@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The latest industry headlines on Home, chosen by the server for the account. -->
+    <string name="news_title">Latest headlines</string>
+    <string name="news_for_driver">For drivers</string>
+    <string name="news_for_fleet">For fleet owners</string>
+    <string name="news_for_travel">For tour and taxi operators</string>
+    <string name="news_for_shipper">For shippers</string>
+    <string name="news_for_supplier">For suppliers</string>
+    <string name="news_for_association">For truck associations</string>
+    <string name="news_for_personal">For vehicle owners</string>
+    <string name="news_from_publishers">From the publishers. Opens on their site.</string>
+    <string name="news_language">Headlines language</string>
+    <string name="news_failed">Headlines could not be loaded.</string>
+    <string name="news_empty">No headlines right now. They refresh every half hour.</string>
+    <string name="news_opens">Opens in your browser</string>
+    <string name="news_ago">%1$s ago</string>
+    <!-- Each language is named in its own script, so it is findable whatever the app speaks. -->
+    <string name="news_lang_en" translatable="false">English</string>
+    <string name="news_lang_hi" translatable="false">हिंदी</string>
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="news_title">તાજા સમાચાર</string>
+    <string name="news_for_driver">ડ્રાઇવરો માટે</string>
+    <string name="news_for_fleet">કાફલા માલિકો માટે</string>
+    <string name="news_for_travel">ટૂર અને ટેક્સી ઓપરેટરો માટે</string>
+    <string name="news_for_shipper">માલ મોકલનારાઓ માટે</string>
+    <string name="news_for_supplier">સપ્લાયરો માટે</string>
+    <string name="news_for_association">ટ્રક એસોસિએશનો માટે</string>
+    <string name="news_for_personal">વાહન માલિકો માટે</string>
+    <string name="news_from_publishers">પ્રકાશકો તરફથી. તેમની સાઇટ પર ખુલે છે.</string>
+    <string name="news_language">સમાચારની ભાષા</string>
+    <string name="news_failed">સમાચાર લોડ થઈ શક્યા નહીં.</string>
+    <string name="news_empty">હમણાં કોઈ સમાચાર નથી. દર અડધા કલાકે નવા આવે છે.</string>
+    <string name="news_opens">બ્રાઉઝરમાં ખુલે છે</string>
+    <string name="news_ago">%1$s પહેલાં</string>
+</resources>

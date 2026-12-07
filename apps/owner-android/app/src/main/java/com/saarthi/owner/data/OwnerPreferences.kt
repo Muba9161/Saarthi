@@ -90,6 +90,11 @@ class OwnerPreferences(context: Context) {
             }.apply()
         }
 
+    /** The language headlines were last read in on Home ("en" or "hi"); null until one is picked. */
+    var headlinesLanguage: String?
+        get() = preferences.getString(KEY_HEADLINES_LANGUAGE, null)
+        set(value) = preferences.edit().putString(KEY_HEADLINES_LANGUAGE, value).apply()
+
     /** The local day (YYYY-MM-DD) the festival greeting was hidden on; it shows again the next day. */
     var festiveGreetingHiddenOn: String?
         get() = preferences.getString(KEY_FESTIVE_GREETING_HIDDEN_ON, null)
@@ -106,5 +111,6 @@ class OwnerPreferences(context: Context) {
         const val KEY_FESTIVE_LOCALE = "festive_calendar_locale"
         const val KEY_FESTIVE_FETCHED_ON = "festive_calendar_fetched_on"
         const val KEY_FESTIVE_GREETING_HIDDEN_ON = "festive_greeting_hidden_on"
+        const val KEY_HEADLINES_LANGUAGE = "headlines_language"
     }
 }

@@ -72,6 +72,7 @@ import com.saarthi.owner.ui.shell.LocalNavigator
 import com.saarthi.owner.ui.shell.ShellActions
 import com.saarthi.owner.ui.shell.TabHeader
 import com.saarthi.owner.ui.shell.TabSpec
+import com.saarthi.owner.ui.news.HeadlinesCard
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -278,6 +279,9 @@ fun AssociationHomeScreen(app: OwnerApp, account: SessionStore.Account, actions:
 
                 // Said even with an SOS in the hero: the alerts already here still need answering, new ones will not come.
                 hold?.let { NoticeCard(stringResource(it.explanation), NoticeTone.WARNING, Modifier.rise(stagger(1)), icon = it.icon) }
+
+                // The headlines under the desk's own state, as on the web.
+                HeadlinesCard(app, Modifier.rise(stagger(1)))
 
                 Row(Modifier.fillMaxWidth().rise(stagger(1)), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     val resolvedToday = book.overview?.resolvedToday ?: 0
