@@ -794,7 +794,6 @@ enum VehicleShareStatus {
   REVOKED
 }
 
-
 enum DocumentOwnerType {
   USER
   DRIVER
@@ -913,6 +912,14 @@ enum ScoreEventType {
   MANUAL_ADJUSTMENT
   EXCESSIVE_IDLING
   TELEMETRY_SAFE_DRIVING
+  /// Returns the points of a deduction a fleet manager upheld a dispute against.
+  DISPUTE_UPHELD
+}
+
+enum ScoreDisputeStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
 }
 
 enum AchievementCode {
@@ -1170,6 +1177,7 @@ model Driver {
   assignments      TruckAssignment[]
   scores           DriverScore[]
   scoreEvents      DriverScoreEvent[]
+  scoreDisputes    DriverScoreDispute[]
   achievements     DriverAchievement[]
   terminalSessions TerminalSession[]     @relation("DriverTerminalSessions")
   terminalIssues   TerminalIssueReport[] @relation("DriverTerminalIssues")
@@ -1211,11 +1219,42 @@ model DriverScoreEvent {
   actorUserId String?        @db.Uuid
   createdAt   DateTime       @default(now())
 
-  driver Driver @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  driver  Driver              @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  dispute DriverScoreDispute? @relation("DisputedScoreEvent")
 
   @@index([driverId, createdAt])
   @@index([eventType])
   @@map("driver_score_events")
+}
+
+/// A driver contesting one score deduction.
+///
+/// One per event: a rejected dispute is the answer, not an invitation to file
+/// again. Accepting does not delete the deduction; it adds a DISPUTE_UPHELD
+/// event that returns the points, so the history still shows what was measured,
+/// what was claimed, and who decided.
+model DriverScoreDispute {
+  id              String             @id @default(uuid()) @db.Uuid
+  organizationId  String             @db.Uuid
+  driverId        String             @db.Uuid
+  scoreEventId    String             @unique @db.Uuid
+  reason          String
+  status          ScoreDisputeStatus @default(PENDING)
+  raisedById      String             @db.Uuid
+  decidedById     String?            @db.Uuid
+  decisionNote    String?
+  decidedAt       DateTime?
+  /// The DISPUTE_UPHELD event an accepted dispute produced.
+  reversalEventId String?            @db.Uuid
+  createdAt       DateTime           @default(now())
+  updatedAt       DateTime           @updatedAt
+
+  driver     Driver           @relation(fields: [driverId], references: [id], onDelete: Cascade)
+  scoreEvent DriverScoreEvent @relation("DisputedScoreEvent", fields: [scoreEventId], references: [id], onDelete: Cascade)
+
+  @@index([organizationId, status, createdAt])
+  @@index([driverId, createdAt])
+  @@map("driver_score_disputes")
 }
 
 model DriverAchievement {
@@ -1386,7 +1425,6 @@ model VehicleShare {
   @@index([vehicleId, status])
   @@map("vehicle_shares")
 }
-
 
 enum RideShareStatus {
   SHARING
@@ -3516,6 +3554,7 @@ enum DeviceCommandType {
   REQUEST_LOCATION
   PING
   UPDATE_CONFIGURATION
+  CAPTURE_EVENT_CLIP
 }
 
 enum DeviceCommandStatus {
@@ -4383,7 +4422,8 @@ model DeviceCommand {
 
   status DeviceCommandStatus @default(PENDING)
 
-  issuedById  String    @db.Uuid
+  /// Null when Saarthi issued it itself, such as a clip asked for by a harsh-braking alert.
+  issuedById  String?   @db.Uuid
   issuedAt    DateTime  @default(now())
   deliveredAt DateTime?
   ackedAt     DateTime?
@@ -4630,12 +4670,59 @@ model TelemetryAlert {
 
   device  HardwareDevice? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
   vehicle Truck           @relation("VehicleTelemetryAlerts", fields: [vehicleId], references: [id], onDelete: Cascade)
+  clips   SafetyEventClip[]
 
   @@index([organizationId, status, occurredAt])
   @@index([vehicleId, occurredAt])
   @@index([driverId, type, occurredAt])
   @@index([type, severity, occurredAt])
   @@map("telemetry_alerts")
+}
+
+enum SafetyClipStatus {
+  /// Asked of the camera; not yet uploaded.
+  REQUESTED
+  UPLOADED
+  /// The camera answered that it had no footage for the window (off, or in use).
+  UNAVAILABLE
+  /// Never answered before the request lapsed.
+  EXPIRED
+  /// Kept for its retention period, then the video was deleted. The row stays as the record.
+  PURGED
+}
+
+/// A short video from the road-facing camera around a harsh-driving alert:
+/// the seconds before and after it, recorded by the Saarthi Device app's
+/// rolling buffer and uploaded when Saarthi asks for them.
+model SafetyEventClip {
+  id             String           @id @default(uuid()) @db.Uuid
+  organizationId String           @db.Uuid
+  vehicleId      String           @db.Uuid
+  alertId        String           @db.Uuid
+  deviceId       String           @db.Uuid
+  commandId      String?          @db.Uuid
+  channel        Int              @default(1)
+  status         SafetyClipStatus @default(REQUESTED)
+
+  windowStart DateTime
+  windowEnd   DateTime
+
+  storageKey  String?
+  contentType String?
+  sizeBytes   Int?
+  durationMs  Int?
+  reason      String?
+
+  requestedAt DateTime  @default(now())
+  uploadedAt  DateTime?
+  purgedAt    DateTime?
+
+  alert TelemetryAlert @relation(fields: [alertId], references: [id], onDelete: Cascade)
+
+  @@unique([alertId, deviceId])
+  @@index([organizationId, status, requestedAt])
+  @@index([deviceId, status])
+  @@map("safety_event_clips")
 }
 
 /// Per-organization (optionally per-vehicle) tuning of an alert rule. A missing
@@ -8279,4 +8366,27 @@ model VerificationCharge {
   @@index([organizationId, createdAt])
   @@index([status, updatedAt])
   @@map("verification_charges")
+}
+
+/// A headline read from a publisher's RSS feed, for the home-page headlines card.
+/// Only the headline, the link and the date are kept: the article stays on the
+/// publisher's site. One row per source, so the same story in two feeds is
+/// kept twice and de-duplicated when read.
+model NewsHeadline {
+  id          String    @id @default(uuid()) @db.Uuid
+  /// A key from `news.sources.ts`, never a URL.
+  sourceKey   String
+  language    String    @db.VarChar(5)
+  title       String
+  url         String
+  /// As the publisher dated it. Null when the feed carries no date.
+  publishedAt DateTime?
+  firstSeenAt DateTime  @default(now())
+  /// What it is ordered by: the publisher's date, or when Saarthi first saw it.
+  sortAt      DateTime
+
+  @@unique([sourceKey, url])
+  @@index([sourceKey, sortAt])
+  @@index([sortAt])
+  @@map("news_headlines")
 }

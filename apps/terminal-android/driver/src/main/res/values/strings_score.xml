@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- My score: the driver's score, clean-driving streak, badges and disputes. -->
+<resources>
+    <string name="score_title">My score</string>
+    <string name="score_lead">How your driving is scored, what you have earned and what comes next.</string>
+    <string name="score_card_title">Driver score</string>
+    <string name="score_card_open">Badges, streak and recent changes</string>
+    <string name="score_out_of">out of 100</string>
+    <string name="score_band_excellent">Excellent</string>
+    <string name="score_band_good">Good</string>
+    <string name="score_band_fair">Fair</string>
+    <string name="score_band_at_risk">At risk</string>
+
+    <string name="score_category_safety">Safety</string>
+    <string name="score_category_reliability">Reliability</string>
+    <string name="score_category_timeliness">Timeliness</string>
+    <string name="score_category_compliance">Compliance</string>
+    <string name="score_category_vehicle_care">Vehicle care</string>
+    <string name="score_loading">Loading your score</string>
+
+    <string name="score_streak_title">Clean-driving streak</string>
+    <plurals name="score_streak_trips">
+        <item quantity="one">%1$d clean trip in a row</item>
+        <item quantity="other">%1$d clean trips in a row</item>
+    </plurals>
+    <plurals name="score_streak_unit">
+        <item quantity="one">clean trip in a row</item>
+        <item quantity="other">clean trips in a row</item>
+    </plurals>
+    <plurals name="score_streak_to_next">
+        <item quantity="one">%1$d more clean trip to reach %2$d.</item>
+        <item quantity="other">%1$d more clean trips to reach %2$d.</item>
+    </plurals>
+    <string name="score_streak_start">Finish a trip with no overspeeding or harsh driving to start your streak.</string>
+    <string name="score_streak_top">Every milestone reached. Keep it going.</string>
+    <string name="score_streak_stop">%1$d trips</string>
+    <string name="score_streak_stop_reached">%1$d trips, reached</string>
+    <string name="score_streak_stop_next">%1$d trips, next milestone</string>
+
+    <string name="score_badges_title">Badges</string>
+    <string name="score_badges_count">%1$d of %2$d earned</string>
+    <string name="score_badge_earned_on">Earned %1$s</string>
+    <string name="score_badge_locked">Not earned yet</string>
+    <string name="score_badge_progress">%1$d%% of the way there</string>
+    <string name="score_badge_how">How to earn it</string>
+    <string name="score_tier_gold">Gold</string>
+    <string name="score_tier_silver">Silver</string>
+    <string name="score_tier_bronze">Bronze</string>
+
+    <string name="score_events_title">Recent changes</string>
+    <string name="score_events_empty">No changes to your score yet.</string>
+    <string name="score_dispute">Dispute</string>
+    <string name="score_dispute_pending">Under review</string>
+    <string name="score_dispute_accepted">Upheld, points returned</string>
+    <string name="score_dispute_rejected">Not upheld</string>
+    <string name="score_dispute_note">Fleet manager: %1$s</string>
+    <string name="score_dispute_title">Dispute this deduction</string>
+    <string name="score_dispute_body">Tell your fleet manager what happened. If they agree, the points come back.</string>
+    <string name="score_dispute_label">What happened</string>
+    <string name="score_dispute_hint">At least 10 characters</string>
+    <string name="score_dispute_send">Send to my fleet</string>
+    <string name="score_dispute_sending">Sending…</string>
+    <string name="score_dispute_sent">Sent to your fleet manager.</string>
+    <string name="score_dispute_failed">The dispute could not be sent. Try again in a moment.</string>
+
+    <string name="score_failed">Your score could not be fetched. Try again in a moment.</string>
+    <string name="score_offline">You are offline. Your score will load once there is signal.</string>
+</resources>

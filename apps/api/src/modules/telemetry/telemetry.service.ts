@@ -6,9 +6,7 @@ import {
   MaintenanceType,
   OPERATOR_MANAGEMENT_ROLES,
   PLAN_LIMITS,
-  Permission,
   PlanTier,
-  RoleName,
   NotificationPriority,
   NotificationType,
   TELEMETRY_ALERT_RULES,
@@ -31,6 +29,8 @@ import { skipTake } from '../../lib/http';
 import { notifyOrganization } from '../notifications/notification.service';
 import { assertTenantAccess, hasFeature, tenantScope } from '../../server/guards';
 import type { AuthContext } from '../../auth/context';
+import { isDriverOnly } from './telemetry-access';
+import { clipsForAlerts, type SafetyClipView } from './safety-clip.service';
 
 /**
  * Telemetry reads, alert management, rule configuration and retention.
@@ -185,26 +185,6 @@ function toPhoneOnlySummary(summary: TelemetryReadingSummary): TelemetryReadingS
     signalStrength: keep(TelemetryMetric.SIGNAL_STRENGTH) ? summary.signalStrength : null,
     diagnostics: keep(TelemetryMetric.DTC) ? summary.diagnostics : [],
   };
-}
-
-/**
- * A caller who is a driver and nothing more.
- *
- * The distinction matters because "is there a driver profile on this account?"
- * is the wrong question: an owner running his own three cars who assigned
- * one to himself has a driver profile too, and he owns the fleet. What
- * separates them is what they may do with the vehicles — an employed driver
- * cannot alter one — so that is what is tested.
- *
- * The same idiom as `isDriverOnly` in `qr.service.ts`, deliberately: the two
- * answer the same question about the same person and must not drift apart. A
- * dispatcher is unaffected, holding no DRIVER role at all.
- */
-function isDriverOnly(auth: AuthContext): boolean {
-  return (
-    auth.user.roles.includes(RoleName.DRIVER) &&
-    !auth.permissions.includes(Permission.TRUCKS_UPDATE)
-  );
 }
 
 /**
@@ -496,6 +476,8 @@ export interface TelemetryAlertSummary {
   resolvedAt: string | null;
   note: string | null;
   occurredAt: string;
+  /** The road-camera clip around the event, when one was asked for. */
+  clip: SafetyClipView | null;
 }
 
 export async function listAlerts(
@@ -552,6 +534,7 @@ export async function listAlerts(
   const driverNames = new Map(
     drivers.map((d) => [d.id, `${d.user.firstName} ${d.user.lastName}`.trim()]),
   );
+  const clips = await clipsForAlerts(alerts.map((a) => a.id));
 
   return {
     items: alerts.map((alert) => ({
@@ -576,6 +559,7 @@ export async function listAlerts(
       resolvedAt: alert.resolvedAt?.toISOString() ?? null,
       note: alert.note,
       occurredAt: alert.occurredAt.toISOString(),
+      clip: clips.get(alert.id) ?? null,
     })),
     pagination: buildPaginationMeta(query.page, query.pageSize, total),
   };
@@ -697,7 +681,11 @@ export async function upsertRule(
         },
       });
 
-  return { type: rule.type as TelemetryAlertType, enabled: rule.enabled, threshold: rule.threshold };
+  return {
+    type: rule.type as TelemetryAlertType,
+    enabled: rule.enabled,
+    threshold: rule.threshold,
+  };
 }
 
 export async function listGeofences(auth: AuthContext) {

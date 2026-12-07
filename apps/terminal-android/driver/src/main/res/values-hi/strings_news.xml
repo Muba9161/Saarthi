@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="news_title">ताज़ा सुर्खियां</string>
+    <string name="news_for_driver">ड्राइवरों के लिए</string>
+    <string name="news_for_fleet">फ्लीट मालिकों के लिए</string>
+    <string name="news_for_travel">टूर और टैक्सी ऑपरेटरों के लिए</string>
+    <string name="news_for_shipper">माल भेजने वालों के लिए</string>
+    <string name="news_for_supplier">सप्लायरों के लिए</string>
+    <string name="news_for_association">ट्रक एसोसिएशनों के लिए</string>
+    <string name="news_for_personal">वाहन मालिकों के लिए</string>
+    <string name="news_from_publishers">प्रकाशकों से। उनकी साइट पर खुलता है।</string>
+    <string name="news_language">सुर्खियों की भाषा</string>
+    <string name="news_failed">सुर्खियां लोड नहीं हो सकीं।</string>
+    <string name="news_empty">अभी कोई सुर्खी नहीं है। हर आधे घंटे में नई आती हैं।</string>
+    <string name="news_opens">ब्राउज़र में खुलता है</string>
+</resources>

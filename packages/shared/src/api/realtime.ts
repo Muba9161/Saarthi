@@ -29,6 +29,7 @@ import type {
   TruckStatus,
   VehicleType,
 } from '../domain/enums';
+import type { DriverWarningKind } from '../domain/driver-safety';
 import type { TerminalState } from '../domain/terminal';
 
 export const RealtimeChannel = {
@@ -151,6 +152,11 @@ export const RealtimeEvent = {
   DEVICE_COMMAND: 'device.command',
   /** Server → device. Configuration the unit must adopt. */
   DEVICE_CONFIG_UPDATED: 'device.config.updated',
+  /**
+   * Server → device. A warning for the driver to hear, said aloud by the phone
+   * or terminal in the cab. Delivered only on that device's own channel.
+   */
+  DRIVER_WARNING: 'driver.warning',
 
   // Association emergency network
   ASSOCIATION_ALERT_CREATED: 'association.alert.created',
@@ -433,6 +439,22 @@ export interface TelemetryAlertPayload {
   occurredAt: string;
 }
 
+/**
+ * What the cab is told to say. Figures only, no sentence: the device words it
+ * in the driver's own language.
+ */
+export interface DriverWarningPayload {
+  kind: DriverWarningKind;
+  vehicleId: string;
+  /** When the reading behind it was taken; a device stays quiet about stale ones. */
+  occurredAt: string;
+  observedValue: number | null;
+  threshold: number | null;
+  unit: string | null;
+  /** The geofence's name, for the two geofence kinds. */
+  place: string | null;
+}
+
 // ---------------------------------------------------------------------------
 // Association payloads
 // ---------------------------------------------------------------------------
@@ -575,6 +597,7 @@ export type ChannelMessage =
       channel: string;
       payload: TelemetryAlertPayload;
     }
+  | { type: typeof RealtimeEvent.DRIVER_WARNING; channel: string; payload: DriverWarningPayload }
   | {
       type: typeof RealtimeEvent.ASSOCIATION_ALERT_CREATED;
       channel: string;

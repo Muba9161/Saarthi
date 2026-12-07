@@ -945,10 +945,7 @@ export async function confirmBooking(
         `${vehicle.registrationNumber} is ${vehicle.status.toLowerCase()} and cannot be assigned.`,
       );
     }
-    if (
-      vehicle.passengerCapacity !== null &&
-      booking.passengers > vehicle.passengerCapacity
-    ) {
+    if (vehicle.passengerCapacity !== null && booking.passengers > vehicle.passengerCapacity) {
       throw errors.businessRule(
         `${vehicle.registrationNumber} seats ${vehicle.passengerCapacity} but this booking is for ${booking.passengers}.`,
       );
@@ -1210,8 +1207,15 @@ export async function completeBooking(
  * follows, with the same events and messages as when the operator does it.
  * Only a step the booking can take is taken; anything else is left alone.
  */
-export async function followTrip(tripId: string, status: TripStatus, actorUserId: string): Promise<void> {
-  const booking = await prisma.travelBooking.findFirst({ where: { tripId }, include: bookingInclude });
+export async function followTrip(
+  tripId: string,
+  status: TripStatus,
+  actorUserId: string,
+): Promise<void> {
+  const booking = await prisma.travelBooking.findFirst({
+    where: { tripId },
+    include: bookingInclude,
+  });
   if (!booking) return;
   if (status === TripStatus.STARTED && booking.status === BookingStatus.CONFIRMED) {
     await markBookingStarted(booking, actorUserId);
@@ -1221,7 +1225,10 @@ export async function followTrip(tripId: string, status: TripStatus, actorUserId
 }
 
 /** The booking under way: status, event, the customer told. The trip is the caller's to move. */
-async function markBookingStarted(booking: BookingRecord, actorUserId: string): Promise<BookingRecord> {
+async function markBookingStarted(
+  booking: BookingRecord,
+  actorUserId: string,
+): Promise<BookingRecord> {
   const updated = await prisma.travelBooking.update({
     where: { id: booking.id },
     data: { status: BookingStatus.IN_PROGRESS, startedAt: new Date() },
@@ -1245,7 +1252,10 @@ async function markBookingStarted(booking: BookingRecord, actorUserId: string): 
 }
 
 /** The booking finished: status, the operator's tally, event, requirement closed, the customer asked to rate. */
-async function markBookingCompleted(booking: BookingRecord, actorUserId: string): Promise<BookingRecord> {
+async function markBookingCompleted(
+  booking: BookingRecord,
+  actorUserId: string,
+): Promise<BookingRecord> {
   const updated = await prisma.travelBooking.update({
     where: { id: booking.id },
     data: { status: BookingStatus.COMPLETED, completedAt: new Date() },
@@ -1320,12 +1330,7 @@ async function issueRefund(
   );
 
   if (outcome.refundAmount <= 0) {
-    await recordEvent(
-      booking.id,
-      BookingEventType.NOTE,
-      outcome.explanation,
-      actorUserId,
-    );
+    await recordEvent(booking.id, BookingEventType.NOTE, outcome.explanation, actorUserId);
     return 0;
   }
 
@@ -1365,13 +1370,10 @@ async function issueRefund(
       data: { refundAmount: outcome.refundAmount, refundedAt: new Date() },
     });
 
-    await recordEvent(
-      booking.id,
-      BookingEventType.REFUNDED,
-      outcome.explanation,
-      actorUserId,
-      { refundAmount: outcome.refundAmount, refundPercent: outcome.refundPercent },
-    );
+    await recordEvent(booking.id, BookingEventType.REFUNDED, outcome.explanation, actorUserId, {
+      refundAmount: outcome.refundAmount,
+      refundPercent: outcome.refundPercent,
+    });
 
     void notify({
       userId: booking.bookedByUserId,
@@ -1515,12 +1517,7 @@ export async function rateBooking(
     recalculateProviderRating(booking.providerOrganizationId),
   ]);
 
-  await recordEvent(
-    booking.id,
-    BookingEventType.RATED,
-    `Rated ${input.rating}/5.`,
-    auth.user.id,
-  );
+  await recordEvent(booking.id, BookingEventType.RATED, `Rated ${input.rating}/5.`, auth.user.id);
 
   // A driver rating is a real signal about the trip, so it feeds the same
   // explainable score the freight side uses rather than a separate reputation.
@@ -1537,7 +1534,7 @@ export async function rateBooking(
         sourceId: booking.id,
       },
     });
-    const { recalculateDriverScore } = await import('../drivers/driver.service');
+    const { recalculateDriverScore } = await import('../drivers/driver-score.service');
     await recalculateDriverScore(booking.driverId);
   }
 
@@ -1685,10 +1682,7 @@ export async function bookingTracking(
   });
 
   if (!booking.vehicleId) return unavailable('No vehicle has been assigned yet.');
-  if (
-    booking.status !== BookingStatus.CONFIRMED &&
-    booking.status !== BookingStatus.IN_PROGRESS
-  ) {
+  if (booking.status !== BookingStatus.CONFIRMED && booking.status !== BookingStatus.IN_PROGRESS) {
     return unavailable('Tracking is available once the trip is confirmed and under way.');
   }
 

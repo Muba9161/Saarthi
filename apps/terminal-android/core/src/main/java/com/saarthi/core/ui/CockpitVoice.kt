@@ -234,6 +234,8 @@ fun rememberCockpitVoice(viewModel: TerminalViewModel, wakeWord: Boolean): Cockp
         }
     }
 
+    SpeakDriverWarnings(viewModel, engine)
+
     return remember(amplitude, guidanceMuted, wakeActive) {
         CockpitVoice(engine = engine, amplitude = amplitude, guidanceMuted = guidanceMuted, wakeWordOn = wakeActive)
     }

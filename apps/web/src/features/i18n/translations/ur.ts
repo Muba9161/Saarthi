@@ -288,7 +288,6 @@ export const ur: Catalogue = {
   'Fleet command centre': 'فلیٹ کمانڈ سینٹر',
   'Your fleet at a glance': 'ایک نظر میں آپ کا بیڑا',
   'New requirement': 'نئی ضرورت',
-  'Run demo simulation': 'ڈیمو سمیولیشن چلائیں',
   'No organization selected': 'کوئی ادارہ منتخب نہیں',
   'Your account is not linked to an organization yet.':
     'آپ کا اکاؤنٹ ابھی کسی ادارے سے منسلک نہیں۔',
@@ -387,4 +386,18 @@ export const ur: Catalogue = {
   'Hide the greeting': 'مبارکباد چھپائیں',
   'The operating system for everything you move.':
     'آپ جو کچھ بھی لے جاتے ہیں، اس سب کے لیے آپریٹنگ سسٹم۔',
+  'Latest headlines': 'تازہ ترین سرخیاں',
+  'For drivers': 'ڈرائیوروں کے لیے',
+  'For fleet owners': 'بیڑے کے مالکان کے لیے',
+  'For tour and taxi operators': 'ٹور اور ٹیکسی آپریٹرز کے لیے',
+  'For shippers': 'مال بھیجنے والوں کے لیے',
+  'For suppliers': 'سپلائرز کے لیے',
+  'For truck associations': 'ٹرک ایسوسی ایشنز کے لیے',
+  'For vehicle owners': 'گاڑی مالکان کے لیے',
+  'From the publishers. Opens on their site.': 'ناشرین کی طرف سے۔ ان کی سائٹ پر کھلتا ہے۔',
+  'Headlines language': 'سرخیوں کی زبان',
+  'Headlines could not be loaded.': 'سرخیاں لوڈ نہیں ہو سکیں۔',
+  'No headlines right now. They refresh every half hour.':
+    'ابھی کوئی سرخی نہیں۔ ہر آدھے گھنٹے میں نئی آتی ہیں۔',
+  'opens in a new tab': 'نئے ٹیب میں کھلتا ہے',
 };

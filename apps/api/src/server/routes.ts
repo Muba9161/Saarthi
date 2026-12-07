@@ -67,14 +67,17 @@ import { vehiclePairingRoutes } from '../modules/devices/pairing.routes';
 import { deviceClientRoutes } from '../modules/devices/device-client.routes';
 import { videoGatewayRoutes } from '../modules/devices/video-gateway.routes';
 import { telemetryRoutes } from '../modules/telemetry/telemetry.routes';
+import { newsRoutes } from '../modules/news/news.routes';
 import { terminalRoutes, vehicleTerminalRoutes } from '../modules/terminal/terminal.routes';
 import { terminalClientRoutes } from '../modules/terminal/terminal-client.routes';
 import { terminalPapersRoutes } from '../modules/terminal/terminal-papers.routes';
+import { terminalScoreRoutes } from '../modules/terminal/terminal-score.routes';
 import { terminalTripQueueRoutes } from '../modules/terminal/terminal-trip-queue.routes';
 import { terminalSlipRoutes } from '../modules/terminal/terminal-slips.routes';
 import { terminalReleaseRoutes } from '../modules/terminal/release.routes';
 import { DRIVER_APP, OWNER_APP, publicAppRoutes } from '../modules/terminal/app-download.routes';
 import { deviceGatewayRoutes } from '../modules/telemetry/gateway.routes';
+import { safetyClipGatewayRoutes } from '../modules/telemetry/safety-clip.routes';
 import { aiRoutes } from '../modules/ai/ai.routes';
 import { loanRoutes, vehicleLoanRoutes } from '../modules/loans/loan.routes';
 import { subscriptionRoutes } from '../modules/subscriptions/subscription.routes';
@@ -256,6 +259,7 @@ export async function registerApiRoutes(app: FastifyInstance): Promise<void> {
   await app.register(publicAppRoutes(DRIVER_APP), { prefix: '/driver-app/public' });
   await app.register(publicAppRoutes(OWNER_APP), { prefix: '/owner-app/public' });
   await app.register(telemetryRoutes, { prefix: '/telemetry' });
+  await app.register(newsRoutes, { prefix: '/news' });
   // Multi-camera devices (YC06). Registration hangs off the device; watching a
   // camera is its own surface, because that is how a person thinks about it.
   await app.register(cameraRoutes, { prefix: '/devices' });
@@ -271,6 +275,8 @@ export async function registerApiRoutes(app: FastifyInstance): Promise<void> {
   // the base URL would mean configuring two.
   await app.register(deviceClientRoutes, { prefix: '/device-gateway' });
   await app.register(deviceGatewayRoutes, { prefix: '/device-gateway' });
+  // A camera's answer to a CAPTURE_EVENT_CLIP command.
+  await app.register(safetyClipGatewayRoutes, { prefix: '/device-gateway' });
   // The Saarthi Terminal client surface. A third plugin on the same prefix, so
   // a tablet in a truck configures one base URL and no more. It re-declares
   // nothing: heartbeat, telemetry, location, SOS, commands and camera are the
@@ -278,6 +284,7 @@ export async function registerApiRoutes(app: FastifyInstance): Promise<void> {
   await app.register(terminalClientRoutes, { prefix: '/device-gateway/terminal' });
   // The driver's papers wallet and road expense slips, on the same base URL.
   await app.register(terminalPapersRoutes, { prefix: '/device-gateway/terminal' });
+  await app.register(terminalScoreRoutes, { prefix: '/device-gateway/terminal' });
   await app.register(terminalTripQueueRoutes, { prefix: '/device-gateway/terminal' });
   await app.register(terminalSlipRoutes, { prefix: '/device-gateway/terminal' });
   // The video gateway's authorisation callback. Its caller is an SFU, not a

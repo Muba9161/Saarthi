@@ -53,6 +53,7 @@ import com.saarthi.owner.ui.design.rise
 import com.saarthi.owner.ui.design.stagger
 import com.saarthi.owner.ui.shell.LocalNavigator
 import com.saarthi.owner.ui.shell.ShellActions
+import com.saarthi.owner.ui.news.HeadlinesCard
 import kotlinx.coroutines.delay
 
 private const val REFRESH_MS = 45_000L
@@ -91,6 +92,7 @@ fun CustomerHomeScreen(app: OwnerApp, actions: ShellActions) {
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         FestiveGreeting(app, Modifier.rise())
+        HeadlinesCard(app, Modifier.rise(stagger(1)))
         Box(
             Modifier
                 .fillMaxWidth()

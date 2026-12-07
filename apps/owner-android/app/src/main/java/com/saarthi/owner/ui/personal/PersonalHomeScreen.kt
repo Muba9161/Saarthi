@@ -81,6 +81,7 @@ import com.saarthi.owner.ui.shell.LocalNavigator
 import com.saarthi.owner.ui.sharing.SharingScreen
 import com.saarthi.owner.ui.shell.ShellActions
 import com.saarthi.owner.ui.rides.LiveRidesOnHome
+import com.saarthi.owner.ui.news.HeadlinesCard
 import kotlinx.coroutines.delay
 
 private const val REFRESH_MS = 30_000L
@@ -133,6 +134,7 @@ fun PersonalHomeScreen(app: OwnerApp, account: SessionStore.Account, actions: Sh
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         FestiveGreeting(app, Modifier.rise())
+        HeadlinesCard(app, Modifier.rise(stagger(1)))
         when (val shown = state) {
             Loadable.Loading -> SkeletonCards()
             is Loadable.Failed -> FailedCard(shown.message, { model.refresh() })

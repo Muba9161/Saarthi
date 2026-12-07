@@ -11,6 +11,7 @@ import com.saarthi.owner.network.AssistantApi
 import com.saarthi.owner.network.CommerceApi
 import com.saarthi.owner.network.HandoverApi
 import com.saarthi.owner.network.LiveRidesApi
+import com.saarthi.owner.network.NewsApi
 import com.saarthi.owner.network.AssociationApi
 import com.saarthi.owner.network.DriversApi
 import com.saarthi.owner.network.DrivingApi
@@ -99,6 +100,8 @@ class OwnerApp : Application() {
         private set
     lateinit var liveRides: LiveRidesApi
         private set
+    lateinit var news: NewsApi
+        private set
 
     /** Today's festival, if any, and whether this person wants it shown. */
     lateinit var festive: FestiveStore
@@ -141,6 +144,7 @@ class OwnerApp : Application() {
         travelPackages = TravelPackagesApi(api)
         driving = DrivingApi(api)
         liveRides = LiveRidesApi(api)
+        news = NewsApi(api)
         festive = FestiveStore(FestiveApi(api), preferences, session)
         Push.start(this)
     }

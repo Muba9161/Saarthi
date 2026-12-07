@@ -2,7 +2,14 @@ import * as React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Activity, ShieldCheck, Wrench } from 'lucide-react';
-import { Feature, Permission, RealtimeEvent, humanizeEnum } from '@saarthi/shared';
+import {
+  Feature,
+  Permission,
+  RealtimeEvent,
+  SafetyClipStatus,
+  TelemetryAlertType,
+  humanizeEnum,
+} from '@saarthi/shared';
 import { api } from '@/lib/api-client';
 import type { MaintenanceRecommendation, TelemetryAlertSummary } from '@/lib/mobility-types';
 import type { Paginated } from '@/lib/api-types';
@@ -15,6 +22,19 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { SafetyClipCell, SafetyClipDialog } from '@/features/telemetry/safety-clip';
+
+type AlertFilter = 'open' | 'safety' | 'all';
+
+/** The driving the driver controls: what the safety review is about. */
+const SAFETY_TYPES = [
+  TelemetryAlertType.HARSH_BRAKING,
+  TelemetryAlertType.HARSH_ACCELERATION,
+  TelemetryAlertType.OVERSPEED,
+].join(',');
+
+/** A clip still on its way is worth checking for; nothing else changes on its own. */
+const CLIP_POLL_MS = 15_000;
 
 /**
  * Telemetry alerts and the maintenance recommendations they add up to.
@@ -27,8 +47,9 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 export function TelemetryAlertsPage() {
   const { can, hasFeature } = useAuth();
   const queryClient = useQueryClient();
-  const [filter, setFilter] = React.useState<'open' | 'all'>('open');
+  const [filter, setFilter] = React.useState<AlertFilter>('open');
   const [page, setPage] = React.useState(1);
+  const [watching, setWatching] = React.useState<TelemetryAlertSummary | null>(null);
 
   const canRead = can(Permission.TELEMETRY_ALERTS_READ);
   const canManage = can(Permission.TELEMETRY_ALERTS_MANAGE);
@@ -40,8 +61,13 @@ export function TelemetryAlertsPage() {
         page,
         pageSize: 20,
         ...(filter === 'open' ? { openOnly: true } : {}),
+        ...(filter === 'safety' ? { type: SAFETY_TYPES } : {}),
       }),
     enabled: canRead,
+    refetchInterval: (query) =>
+      query.state.data?.items.some((alert) => alert.clip?.status === SafetyClipStatus.REQUESTED)
+        ? CLIP_POLL_MS
+        : false,
   });
 
   const recommendations = useQuery({
@@ -96,6 +122,12 @@ export function TelemetryAlertsPage() {
             </Badge>
           </div>
           <p className="truncate text-xs text-muted-foreground">{row.message}</p>
+          {/* On a phone the clip column is off-screen, so the clip travels with the alert. */}
+          {row.clip ? (
+            <div className="mt-1.5 md:hidden">
+              <SafetyClipCell alert={row} onWatch={setWatching} />
+            </div>
+          ) : null}
         </div>
       ),
     },
@@ -149,6 +181,12 @@ export function TelemetryAlertsPage() {
         ),
     },
     {
+      key: 'clip',
+      header: 'Clip',
+      hideOnMobile: true,
+      cell: (row) => <SafetyClipCell alert={row} onWatch={setWatching} />,
+    },
+    {
       key: 'when',
       header: 'When',
       hideOnMobile: true,
@@ -184,7 +222,7 @@ export function TelemetryAlertsPage() {
       <PageHeader
         eyebrow="Saarthi Connect"
         title="Telemetry alerts"
-        description="Raised from connected hardware. Each one records what was measured and the limit it crossed."
+        description="Raised from connected hardware, most serious first. Each one records what was measured and the limit it crossed, and a harsh brake or launch carries the road-camera clip around it."
       />
 
       {(recommendations.data?.length ?? 0) > 0 ? (
@@ -221,9 +259,7 @@ export function TelemetryAlertsPage() {
                     size="sm"
                     className="w-full gap-1.5"
                     loading={accept.isPending}
-                    onClick={() =>
-                      accept.mutate({ vehicleId: entry.vehicleId, code: entry.code })
-                    }
+                    onClick={() => accept.mutate({ vehicleId: entry.vehicleId, code: entry.code })}
                   >
                     <Wrench className="h-3.5 w-3.5" />
                     Schedule this work
@@ -239,12 +275,13 @@ export function TelemetryAlertsPage() {
         <Tabs
           value={filter}
           onValueChange={(value) => {
-            setFilter(value as 'open' | 'all');
+            setFilter(value as AlertFilter);
             setPage(1);
           }}
         >
           <TabsList>
             <TabsTrigger value="open">Open</TabsTrigger>
+            <TabsTrigger value="safety">Safety</TabsTrigger>
             <TabsTrigger value="all">All</TabsTrigger>
           </TabsList>
         </Tabs>
@@ -269,6 +306,8 @@ export function TelemetryAlertsPage() {
           emptyDescription="No telemetry alerts have been raised."
         />
       )}
+
+      <SafetyClipDialog alert={watching} onClose={() => setWatching(null)} />
 
       <Card>
         <CardContent className="flex items-start gap-2 py-3 text-xs text-muted-foreground">

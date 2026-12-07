@@ -291,7 +291,6 @@ export const ta: Catalogue = {
   'Fleet command centre': 'கட்டுப்பாட்டு மையம்',
   'Your fleet at a glance': 'ஒரே பார்வையில் உங்கள் வாகனங்கள்',
   'New requirement': 'புதிய தேவை',
-  'Run demo simulation': 'டெமோ உருவகப்படுத்தலை இயக்கு',
   'No organization selected': 'நிறுவனம் தேர்ந்தெடுக்கப்படவில்லை',
   'Your account is not linked to an organization yet.':
     'உங்கள் கணக்கு இன்னும் எந்த நிறுவனத்துடனும் இணைக்கப்படவில்லை.',
@@ -392,4 +391,19 @@ export const ta: Catalogue = {
   'Hide the greeting': 'வாழ்த்தை மறை',
   'The operating system for everything you move.':
     'நீங்கள் கொண்டு செல்லும் அனைத்திற்குமான இயக்க அமைப்பு.',
+  'Latest headlines': 'சமீபத்திய தலைப்புச் செய்திகள்',
+  'For drivers': 'ஓட்டுநர்களுக்கு',
+  'For fleet owners': 'வாகனத் தொகுப்பு உரிமையாளர்களுக்கு',
+  'For tour and taxi operators': 'சுற்றுலா மற்றும் டாக்ஸி இயக்குநர்களுக்கு',
+  'For shippers': 'சரக்கு அனுப்புபவர்களுக்கு',
+  'For suppliers': 'விநியோகஸ்தர்களுக்கு',
+  'For truck associations': 'லாரி சங்கங்களுக்கு',
+  'For vehicle owners': 'வாகன உரிமையாளர்களுக்கு',
+  'From the publishers. Opens on their site.':
+    'வெளியீட்டாளர்களிடமிருந்து. அவர்களின் தளத்தில் திறக்கும்.',
+  'Headlines language': 'தலைப்புச் செய்திகளின் மொழி',
+  'Headlines could not be loaded.': 'தலைப்புச் செய்திகளை ஏற்ற முடியவில்லை.',
+  'No headlines right now. They refresh every half hour.':
+    'இப்போது தலைப்புச் செய்திகள் இல்லை. ஒவ்வொரு அரை மணி நேரத்திலும் புதியவை வரும்.',
+  'opens in a new tab': 'புதிய தாவலில் திறக்கும்',
 };

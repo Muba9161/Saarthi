@@ -132,7 +132,6 @@ export const VehicleShareStatus = asEnum({
 });
 export type VehicleShareStatus = EnumValue<typeof VehicleShareStatus>;
 
-
 /** A journey shared with family from a vehicle that is not on Saarthi. */
 export const RideShareStatus = asEnum({
   SHARING: 'SHARING',
@@ -706,8 +705,17 @@ export const ScoreEventType = asEnum({
   /** Raised from connected-hardware telemetry rather than phone GPS. */
   EXCESSIVE_IDLING: 'EXCESSIVE_IDLING',
   TELEMETRY_SAFE_DRIVING: 'TELEMETRY_SAFE_DRIVING',
+  /** Returns the points of a deduction a fleet manager upheld a dispute against. */
+  DISPUTE_UPHELD: 'DISPUTE_UPHELD',
 });
 export type ScoreEventType = EnumValue<typeof ScoreEventType>;
+
+export const ScoreDisputeStatus = asEnum({
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  REJECTED: 'REJECTED',
+});
+export type ScoreDisputeStatus = EnumValue<typeof ScoreDisputeStatus>;
 
 export const AchievementCode = asEnum({
   SAFE_DRIVER: 'SAFE_DRIVER',
@@ -1483,8 +1491,20 @@ export const DeviceCommandType = asEnum({
   REQUEST_LOCATION: 'REQUEST_LOCATION',
   PING: 'PING',
   UPDATE_CONFIGURATION: 'UPDATE_CONFIGURATION',
+  /** Upload the road-facing camera's footage around a harsh-driving alert. */
+  CAPTURE_EVENT_CLIP: 'CAPTURE_EVENT_CLIP',
 });
 export type DeviceCommandType = EnumValue<typeof DeviceCommandType>;
+
+/** Where a harsh-driving clip stands. See `SafetyEventClip` in the schema. */
+export const SafetyClipStatus = asEnum({
+  REQUESTED: 'REQUESTED',
+  UPLOADED: 'UPLOADED',
+  UNAVAILABLE: 'UNAVAILABLE',
+  EXPIRED: 'EXPIRED',
+  PURGED: 'PURGED',
+});
+export type SafetyClipStatus = EnumValue<typeof SafetyClipStatus>;
 export const DEVICE_COMMAND_TYPES = Object.values(DeviceCommandType) as DeviceCommandType[];
 
 export const DeviceCommandStatus = asEnum({

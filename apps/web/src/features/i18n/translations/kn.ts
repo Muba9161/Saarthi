@@ -288,7 +288,6 @@ export const kn: Catalogue = {
   'Fleet command centre': 'ಫ್ಲೀಟ್ ಕಮಾಂಡ್ ಸೆಂಟರ್',
   'Your fleet at a glance': 'ಒಂದೇ ನೋಟದಲ್ಲಿ ನಿಮ್ಮ ವಾಹನಗಳು',
   'New requirement': 'ಹೊಸ ಅಗತ್ಯ',
-  'Run demo simulation': 'ಡೆಮೊ ಸಿಮ್ಯುಲೇಶನ್ ನಡೆಸಿ',
   'No organization selected': 'ಯಾವುದೇ ಸಂಸ್ಥೆ ಆಯ್ಕೆಯಾಗಿಲ್ಲ',
   'Your account is not linked to an organization yet.':
     'ನಿಮ್ಮ ಖಾತೆ ಇನ್ನೂ ಯಾವುದೇ ಸಂಸ್ಥೆಗೆ ಜೋಡಣೆಯಾಗಿಲ್ಲ.',
@@ -386,4 +385,18 @@ export const kn: Catalogue = {
   'Turn off': 'ಆಫ್ ಮಾಡಿ',
   'Hide the greeting': 'ಶುಭಾಶಯವನ್ನು ಮರೆಮಾಡಿ',
   'The operating system for everything you move.': 'ನೀವು ಸಾಗಿಸುವ ಎಲ್ಲದಕ್ಕೂ ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್.',
+  'Latest headlines': 'ಇತ್ತೀಚಿನ ಮುಖ್ಯಾಂಶಗಳು',
+  'For drivers': 'ಚಾಲಕರಿಗಾಗಿ',
+  'For fleet owners': 'ವಾಹನ ಸಮೂಹ ಮಾಲೀಕರಿಗಾಗಿ',
+  'For tour and taxi operators': 'ಪ್ರವಾಸ ಮತ್ತು ಟ್ಯಾಕ್ಸಿ ನಿರ್ವಾಹಕರಿಗಾಗಿ',
+  'For shippers': 'ಸರಕು ಕಳುಹಿಸುವವರಿಗಾಗಿ',
+  'For suppliers': 'ಪೂರೈಕೆದಾರರಿಗಾಗಿ',
+  'For truck associations': 'ಟ್ರಕ್ ಸಂಘಗಳಿಗಾಗಿ',
+  'For vehicle owners': 'ವಾಹನ ಮಾಲೀಕರಿಗಾಗಿ',
+  'From the publishers. Opens on their site.': 'ಪ್ರಕಾಶಕರಿಂದ. ಅವರ ಸೈಟ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.',
+  'Headlines language': 'ಮುಖ್ಯಾಂಶಗಳ ಭಾಷೆ',
+  'Headlines could not be loaded.': 'ಮುಖ್ಯಾಂಶಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.',
+  'No headlines right now. They refresh every half hour.':
+    'ಈಗ ಯಾವುದೇ ಮುಖ್ಯಾಂಶಗಳಿಲ್ಲ. ಪ್ರತಿ ಅರ್ಧ ಗಂಟೆಗೆ ಹೊಸವು ಬರುತ್ತವೆ.',
+  'opens in a new tab': 'ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ',
 };

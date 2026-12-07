@@ -368,6 +368,27 @@ data class CommandAck(
     val error: String? = null,
 )
 
+/** What a CAPTURE_EVENT_CLIP command asks for. Mirrors `captureEventClipPayloadSchema`. */
+@Serializable
+data class CaptureEventClipPayload(
+    val clipId: String,
+    val channel: Int,
+    val occurredAt: String,
+    val beforeSeconds: Int,
+    val afterSeconds: Int,
+)
+
+@Serializable
+data class EventClipUnavailable(
+    val reason: String,
+)
+
+@Serializable
+data class EventClipDto(
+    val id: String,
+    val status: String,
+)
+
 // ---------------------------------------------------------------------------
 // Video
 // ---------------------------------------------------------------------------

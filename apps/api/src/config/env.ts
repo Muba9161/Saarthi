@@ -107,18 +107,33 @@ const envSchema = z.object({
 
   STORAGE_PROVIDER: z.enum(['local', 'object']).default('local'),
   STORAGE_LOCAL_PATH: z.string().default('./storage/documents'),
-  STORAGE_MAX_FILE_SIZE: z.coerce.number().int().min(1024).default(10 * 1024 * 1024),
+  STORAGE_MAX_FILE_SIZE: z.coerce
+    .number()
+    .int()
+    .min(1024)
+    .default(10 * 1024 * 1024),
 
   // --- Media library --------------------------------------------------------
   //
   // Smaller than the document cap on purpose: renditions are produced in the
   // browser before upload, so anything larger than this is a client that did
   // not resize rather than a legitimately large photograph.
-  MEDIA_MAX_FILE_SIZE: z.coerce.number().int().min(1024).default(5 * 1024 * 1024),
-  MEDIA_THUMBNAIL_MAX_SIZE: z.coerce.number().int().min(1024).default(512 * 1024),
+  MEDIA_MAX_FILE_SIZE: z.coerce
+    .number()
+    .int()
+    .min(1024)
+    .default(5 * 1024 * 1024),
+  MEDIA_THUMBNAIL_MAX_SIZE: z.coerce
+    .number()
+    .int()
+    .min(1024)
+    .default(512 * 1024),
   MEDIA_MAX_PER_OWNER: z.coerce.number().int().min(1).max(200).default(24),
   /// How long a soft-deleted asset is kept before its bytes are purged.
   MEDIA_RETENTION_DAYS: z.coerce.number().int().min(1).max(365).default(30),
+  /// How long a harsh-driving clip's video is kept before it is deleted; the
+  /// record that there was one stays.
+  SAFETY_CLIP_RETENTION_DAYS: z.coerce.number().int().min(1).max(365).default(30),
 
   // --- Supplier inventory ---------------------------------------------------
   STOCK_RESERVATION_TTL_HOURS: z.coerce.number().int().min(1).max(720).default(72),
@@ -411,9 +426,18 @@ const envSchema = z.object({
   WAY2API_API_KEY: z.string().optional(),
   WAY2API_TIMEOUT_MS: z.coerce.number().int().min(1000).max(120_000).default(20_000),
   /** Cap on the RC PDF Saarthi will pull down and store. */
-  VEHICLE_RC_PDF_MAX_BYTES: z.coerce.number().int().min(1024).default(8 * 1024 * 1024),
+  VEHICLE_RC_PDF_MAX_BYTES: z.coerce
+    .number()
+    .int()
+    .min(1024)
+    .default(8 * 1024 * 1024),
   /** Seconds a stored RC record may be reused before a fresh lookup is billed. */
-  VEHICLE_CACHE_TTL: z.coerce.number().int().min(0).max(30 * 86_400).default(86_400),
+  VEHICLE_CACHE_TTL: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .max(30 * 86_400)
+    .default(86_400),
   /** RC lookups per user per minute — the provider bills each one. */
   /**
    * Hard ceiling on billable provider calls for this environment (0 = none).
@@ -438,7 +462,12 @@ const envSchema = z.object({
   // --- Driving licence lookup (Way2API) -------------------------------------
   // Shares the Way2API credentials above; trial credits and billing are
   // per-service, so the cache window and ceiling are its own.
-  LICENCE_CACHE_TTL: z.coerce.number().int().min(0).max(30 * 86_400).default(86_400),
+  LICENCE_CACHE_TTL: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .max(30 * 86_400)
+    .default(86_400),
   LICENCE_LOOKUP_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(365),
   LICENCE_LOOKUP_BUDGET: z.coerce.number().int().min(0).default(0),
   LICENCE_LOOKUP_RATE_LIMIT_MAX: z.coerce.number().int().min(1).default(10),
@@ -456,7 +485,12 @@ const envSchema = z.object({
    */
   IDENTITY_ENCRYPTION_KEY: blankAsUnset(z.string().min(32)),
   /** Seconds a stored identity answer may be reused before a fresh call bills. */
-  IDENTITY_CACHE_TTL: z.coerce.number().int().min(0).max(365 * 86_400).default(30 * 86_400),
+  IDENTITY_CACHE_TTL: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .max(365 * 86_400)
+    .default(30 * 86_400),
   /** How long a check is kept at all. Longer than the cache: this is retention. */
   IDENTITY_RETENTION_DAYS: z.coerce.number().int().min(1).max(3650).default(730),
   /** Hard ceiling on billable identity calls from this environment. 0 = none. */
@@ -502,7 +536,12 @@ const envSchema = z.object({
   /** Optional: the directory serves unauthenticated reads today. */
   SSR_PETROL_API_KEY: z.string().optional(),
   SSR_PETROL_TIMEOUT_MS: z.coerce.number().int().min(1000).max(60_000).default(12_000),
-  PETROL_STATION_CACHE_TTL: z.coerce.number().int().min(0).max(30 * 86_400).default(21_600),
+  PETROL_STATION_CACHE_TTL: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .max(30 * 86_400)
+    .default(21_600),
 
   // --- Nearby places (OpenStreetMap via Overpass) --------------------------
   //
@@ -556,7 +595,12 @@ const envSchema = z.object({
   PHOTON_TIMEOUT_MS: z.coerce.number().int().min(1_000).max(20_000).default(6_000),
 
   /** Seconds a places search is reused before the directory is queried again. */
-  NEARBY_PLACE_CACHE_TTL: z.coerce.number().int().min(0).max(30 * 86_400).default(10_800),
+  NEARBY_PLACE_CACHE_TTL: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .max(30 * 86_400)
+    .default(10_800),
 
   // --- City fuel rates -----------------------------------------------------
   //
@@ -573,7 +617,12 @@ const envSchema = z.object({
    * Retail rates revise once daily at 06:00 IST, so a six-hour cache is fresh
    * enough while keeping Saarthi to a handful of requests per city per day.
    */
-  FUEL_RATE_CACHE_TTL: z.coerce.number().int().min(0).max(7 * 86_400).default(21_600),
+  FUEL_RATE_CACHE_TTL: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .max(7 * 86_400)
+    .default(21_600),
 
   // `openfreemap` needs no credentials at all. The older values stay accepted
   // so an existing deployment does not fail to boot on an outdated .env.
@@ -633,7 +682,12 @@ const envSchema = z.object({
    * again. A Saarthi Rahi's identity does not change hourly, and re-validating
    * on every referral click would put GODWeb in the path of a public URL.
    */
-  GODWEB_CACHE_TTL: z.coerce.number().int().min(0).max(30 * 86_400).default(3_600),
+  GODWEB_CACHE_TTL: z.coerce
+    .number()
+    .int()
+    .min(0)
+    .max(30 * 86_400)
+    .default(3_600),
 
   // --- Sales, referrals & commission ----------------------------------------
   /**
@@ -670,12 +724,7 @@ const envSchema = z.object({
    * a failure, and telling a Saarthi Rahi to check a cable that is fine wastes
    * their visit.
    */
-  SALES_ONBOARDING_TELEMETRY_GRACE_MINUTES: z.coerce
-    .number()
-    .int()
-    .min(1)
-    .max(1_440)
-    .default(15),
+  SALES_ONBOARDING_TELEMETRY_GRACE_MINUTES: z.coerce.number().int().min(1).max(1_440).default(15),
 
   // --- Refer & Earn ----------------------------------------------------------
   /**
@@ -751,11 +800,15 @@ if (isProduction) {
     COOKIE_SECRET: raw.COOKIE_SECRET,
   })) {
     if (weak.some((needle) => value.toLowerCase().includes(needle))) {
-      throw new Error(`${key} still contains a placeholder value — refusing to start in production.`);
+      throw new Error(
+        `${key} still contains a placeholder value — refusing to start in production.`,
+      );
     }
   }
   if (raw.DEMO_MODE) {
-    throw new Error('DEMO_MODE must be false in production — simulation endpoints would be exposed.');
+    throw new Error(
+      'DEMO_MODE must be false in production — simulation endpoints would be exposed.',
+    );
   }
   // In production every emailed link (password reset, Saarthi Rahi signup) and
   // every vehicle QR code is built on FRONTEND_URL, never on the request — see
@@ -875,6 +928,7 @@ export const config = {
     maxThumbnailSize: raw.MEDIA_THUMBNAIL_MAX_SIZE,
     maxPerOwner: raw.MEDIA_MAX_PER_OWNER,
     retentionDays: raw.MEDIA_RETENTION_DAYS,
+    safetyClipRetentionDays: raw.SAFETY_CLIP_RETENTION_DAYS,
   },
 
   inventory: {

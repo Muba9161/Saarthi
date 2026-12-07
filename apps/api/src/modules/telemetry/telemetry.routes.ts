@@ -10,11 +10,20 @@ import {
   upsertAlertRuleSchema,
   upsertGeofenceSchema,
 } from '@saarthi/shared';
-import { created, noContent, ok, paginated, parseBody, parseParams, parseQuery } from '../../lib/http';
+import {
+  created,
+  noContent,
+  ok,
+  paginated,
+  parseBody,
+  parseParams,
+  parseQuery,
+} from '../../lib/http';
 import { requireAuth, requireFeature, requirePermission } from '../../server/guards';
 import { AuditAction, auditFromRequest } from '../audit/audit.service';
 import * as telemetryService from './telemetry.service';
 import { vehicleDeviceHistory } from '../devices/device.service';
+import { openSafetyClip } from './safety-clip.service';
 
 /**
  * Telemetry routes.
@@ -110,6 +119,35 @@ export async function telemetryRoutes(app: FastifyInstance): Promise<void> {
       });
 
       return ok(reply, alert);
+    },
+  );
+
+  /**
+   * The road-camera clip around an alert. Streamed, private and never cached by
+   * a shared proxy: it is footage of a driver at work.
+   */
+  app.get(
+    '/alerts/:id/clip',
+    { preHandler: requirePermission(Permission.TELEMETRY_ALERTS_READ) },
+    async (request, reply) => {
+      const auth = requireAuth(request);
+      const { id } = parseParams(idParamSchema, request.params);
+      const video = await openSafetyClip(auth, id);
+
+      await auditFromRequest(request, {
+        action: AuditAction.SAFETY_CLIP_VIEWED,
+        entityType: 'SafetyEventClip',
+        entityId: video.clipId,
+        organizationId: video.organizationId,
+        after: { alertId: id },
+      });
+
+      return reply
+        .header('content-type', video.contentType)
+        .header('content-length', video.size)
+        .header('content-disposition', 'inline')
+        .header('cache-control', 'private, no-store')
+        .send(video.stream);
     },
   );
 

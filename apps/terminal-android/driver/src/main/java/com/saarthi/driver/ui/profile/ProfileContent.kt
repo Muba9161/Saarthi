@@ -61,6 +61,7 @@ import com.saarthi.driver.ui.design.card
 import com.saarthi.driver.ui.design.pressable
 import com.saarthi.driver.ui.design.rise
 import com.saarthi.driver.ui.design.stagger
+import com.saarthi.driver.ui.score.ScoreCard
 
 /** What the profile shows about the shift, when there is one. */
 class ShiftDetails(val plate: String, val stateWord: String, val hoursToday: String)
@@ -72,6 +73,8 @@ class ProfileActions(
     val fullMap: () -> Unit,
     val signOut: () -> Unit,
     val toast: (String) -> Unit,
+    /** Opens My score; only a shift has one, since the score is fetched over the vehicle's pairing. */
+    val openScore: (() -> Unit)? = null,
 )
 
 /**
@@ -107,6 +110,11 @@ fun ProfileContent(
 
         if (shift == null && fleet?.joined == false) {
             JoinCard(actions.joinFleet, Modifier.rise(stagger(1)))
+        }
+
+        val openScore = actions.openScore
+        if (shift != null && openScore != null) {
+            ScoreCard(openScore, Modifier.rise(stagger(1)))
         }
 
         GroupLabel(stringResource(R.string.profile_work), Modifier.rise(stagger(2)))

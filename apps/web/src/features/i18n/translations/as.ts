@@ -289,7 +289,6 @@ export const as: Catalogue = {
   'Fleet command centre': 'ফ্লিট কমাণ্ড চেণ্টাৰ',
   'Your fleet at a glance': 'এবাৰ চাওঁতেই আপোনাৰ বাহিনী',
   'New requirement': 'নতুন প্ৰয়োজন',
-  'Run demo simulation': 'ডেমো ছিমুলেশ্বন চলাওক',
   'No organization selected': 'কোনো প্ৰতিষ্ঠান নিৰ্বাচিত নাই',
   'Your account is not linked to an organization yet.':
     'আপোনাৰ একাউণ্ট এতিয়াও কোনো প্ৰতিষ্ঠানৰ সৈতে সংযুক্ত নহয়।',
@@ -387,4 +386,18 @@ export const as: Catalogue = {
   'Hide the greeting': 'শুভেচ্ছা লুকুৱাওক',
   'The operating system for everything you move.':
     'আপুনি যি পৰিবহণ কৰে, তাৰ সকলোৰে বাবে অপাৰেটিং চিষ্টেম।',
+  'Latest headlines': 'শেহতীয়া শিৰোনাম',
+  'For drivers': 'চালকৰ বাবে',
+  'For fleet owners': 'বাহিনীৰ গৰাকীৰ বাবে',
+  'For tour and taxi operators': 'ভ্ৰমণ আৰু টেক্সী পৰিচালকৰ বাবে',
+  'For shippers': 'পণ্য প্ৰেৰকৰ বাবে',
+  'For suppliers': 'যোগানধাৰীৰ বাবে',
+  'For truck associations': 'ট্ৰাক সংস্থাৰ বাবে',
+  'For vehicle owners': 'বাহনৰ গৰাকীৰ বাবে',
+  'From the publishers. Opens on their site.': 'প্ৰকাশকৰ পৰা। তেওঁলোকৰ ছাইটত খোল খায়।',
+  'Headlines language': 'শিৰোনামৰ ভাষা',
+  'Headlines could not be loaded.': 'শিৰোনাম ল’ড কৰিব পৰা নগ’ল।',
+  'No headlines right now. They refresh every half hour.':
+    'এতিয়া কোনো শিৰোনাম নাই। প্ৰতি আধা ঘণ্টাত নতুন হয়।',
+  'opens in a new tab': 'নতুন টেবত খোল খায়',
 };

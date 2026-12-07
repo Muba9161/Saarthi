@@ -288,7 +288,6 @@ export const or: Catalogue = {
   'Fleet command centre': 'ଫ୍ଲିଟ କମାଣ୍ଡ ସେଣ୍ଟର',
   'Your fleet at a glance': 'ଏକ ନଜରରେ ଆପଣଙ୍କ ଯାନବାହିନୀ',
   'New requirement': 'ନୂଆ ଆବଶ୍ୟକତା',
-  'Run demo simulation': 'ଡେମୋ ସିମୁଲେସନ ଚଲାନ୍ତୁ',
   'No organization selected': 'କୌଣସି ସଂସ୍ଥା ବଛାଯାଇନାହିଁ',
   'Your account is not linked to an organization yet.':
     'ଆପଣଙ୍କ ଖାତା ଏପର୍ଯ୍ୟନ୍ତ କୌଣସି ସଂସ୍ଥା ସହ ଯୋଡ଼ାଯାଇନାହିଁ।',
@@ -386,4 +385,18 @@ export const or: Catalogue = {
   'Hide the greeting': 'ଶୁଭେଚ୍ଛା ଲୁଚାନ୍ତୁ',
   'The operating system for everything you move.':
     'ଆପଣ ଯାହା କିଛି ପରିବହନ କରନ୍ତି, ସେ ସବୁ ପାଇଁ ଅପରେଟିଂ ସିଷ୍ଟମ୍।',
+  'Latest headlines': 'ସଦ୍ୟତମ ଶିରୋନାମା',
+  'For drivers': 'ଚାଳକଙ୍କ ପାଇଁ',
+  'For fleet owners': 'ଯାନବାହିନୀ ମାଲିକଙ୍କ ପାଇଁ',
+  'For tour and taxi operators': 'ଭ୍ରମଣ ଓ ଟ୍ୟାକ୍ସି ଅପରେଟରଙ୍କ ପାଇଁ',
+  'For shippers': 'ମାଲ ପଠାଉଥିବା ଲୋକଙ୍କ ପାଇଁ',
+  'For suppliers': 'ଯୋଗାଣକାରୀଙ୍କ ପାଇଁ',
+  'For truck associations': 'ଟ୍ରକ ସଂଘଙ୍କ ପାଇଁ',
+  'For vehicle owners': 'ଯାନ ମାଲିକଙ୍କ ପାଇଁ',
+  'From the publishers. Opens on their site.': 'ପ୍ରକାଶକଙ୍କ ଠାରୁ। ସେମାନଙ୍କ ସାଇଟରେ ଖୋଲେ।',
+  'Headlines language': 'ଶିରୋନାମାର ଭାଷା',
+  'Headlines could not be loaded.': 'ଶିରୋନାମା ଲୋଡ ହୋଇପାରିଲା ନାହିଁ।',
+  'No headlines right now. They refresh every half hour.':
+    'ଏବେ କୌଣସି ଶିରୋନାମା ନାହିଁ। ପ୍ରତି ଅଧ ଘଣ୍ଟାରେ ନୂଆ ଆସେ।',
+  'opens in a new tab': 'ନୂଆ ଟ୍ୟାବରେ ଖୋଲେ',
 };

@@ -288,7 +288,6 @@ export const ne: Catalogue = {
   'Fleet command centre': 'फ्लिट कमाण्ड सेन्टर',
   'Your fleet at a glance': 'एक नजरमा तपाईंको बेडा',
   'New requirement': 'नयाँ आवश्यकता',
-  'Run demo simulation': 'डेमो सिमुलेसन चलाउनुहोस्',
   'No organization selected': 'कुनै संस्था छानिएको छैन',
   'Your account is not linked to an organization yet.':
     'तपाईंको खाता अझै कुनै संस्थासँग जोडिएको छैन।',
@@ -386,4 +385,18 @@ export const ne: Catalogue = {
   'Hide the greeting': 'शुभकामना लुकाउनुहोस्',
   'The operating system for everything you move.':
     'तपाईंले ओसार्ने सबै कुराका लागि अपरेटिङ सिस्टम।',
+  'Latest headlines': 'ताजा समाचार',
+  'For drivers': 'चालकहरूका लागि',
+  'For fleet owners': 'बेडा मालिकहरूका लागि',
+  'For tour and taxi operators': 'टुर र ट्याक्सी सञ्चालकहरूका लागि',
+  'For shippers': 'मालवस्तु पठाउनेहरूका लागि',
+  'For suppliers': 'आपूर्तिकर्ताहरूका लागि',
+  'For truck associations': 'ट्रक संघहरूका लागि',
+  'For vehicle owners': 'सवारी धनीहरूका लागि',
+  'From the publishers. Opens on their site.': 'प्रकाशकहरूबाट। उनीहरूको साइटमा खुल्छ।',
+  'Headlines language': 'समाचारको भाषा',
+  'Headlines could not be loaded.': 'समाचार लोड गर्न सकिएन।',
+  'No headlines right now. They refresh every half hour.':
+    'अहिले कुनै समाचार छैन। हरेक आधा घण्टामा नयाँ आउँछ।',
+  'opens in a new tab': 'नयाँ ट्याबमा खुल्छ',
 };

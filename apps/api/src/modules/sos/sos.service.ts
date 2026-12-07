@@ -155,12 +155,14 @@ async function toSummary(incident: IncidentRecord): Promise<SosIncidentSummary> 
     resolutionNote: incident.resolutionNote,
     responderCount: incident.responders.length,
     acknowledgedCount: incident.responders.filter((responder) =>
-      ([
-        SosResponderStatus.ACKNOWLEDGED,
-        SosResponderStatus.ASSIGNED,
-        SosResponderStatus.ARRIVED,
-        SosResponderStatus.COMPLETED,
-      ] as SosResponderStatus[]).includes(responder.status as SosResponderStatus),
+      (
+        [
+          SosResponderStatus.ACKNOWLEDGED,
+          SosResponderStatus.ASSIGNED,
+          SosResponderStatus.ARRIVED,
+          SosResponderStatus.COMPLETED,
+        ] as SosResponderStatus[]
+      ).includes(responder.status as SosResponderStatus),
     ).length,
     updatedAt: incident.updatedAt.toISOString(),
   };
@@ -367,7 +369,10 @@ export async function broadcastToResponders(incidentId: string): Promise<number>
  * A fleet manager widening the search by hand — for their own fleet's
  * incident only. The automatic escalation calls `expandSearchRadius` directly.
  */
-export async function expandSearchRadiusFor(auth: AuthContext, incidentId: string): Promise<boolean> {
+export async function expandSearchRadiusFor(
+  auth: AuthContext,
+  incidentId: string,
+): Promise<boolean> {
   const incident = await prisma.sosIncident.findUnique({
     where: { id: incidentId },
     select: { organizationId: true },
@@ -457,7 +462,11 @@ export async function triggerSos(
         where: { id: tripId },
         select: { organizationId: true, truckId: true },
       });
-      if (!trip || trip.organizationId !== organizationId || (truckId && trip.truckId !== truckId)) {
+      if (
+        !trip ||
+        trip.organizationId !== organizationId ||
+        (truckId && trip.truckId !== truckId)
+      ) {
         throw errors.notFound('Trip');
       }
     }
@@ -558,11 +567,9 @@ async function escalateIncident(
   if (tripId) {
     const trip = await prisma.trip.findUnique({ where: { id: tripId } });
     if (trip && sosStateMachine.canTransition(SosStatus.TRIGGERED, SosStatus.BROADCASTING)) {
-      const canFlag = ([
-        TripStatus.STARTED,
-        TripStatus.IN_TRANSIT,
-        TripStatus.DELAYED,
-      ] as TripStatus[]).includes(trip.status as TripStatus);
+      const canFlag = (
+        [TripStatus.STARTED, TripStatus.IN_TRANSIT, TripStatus.DELAYED] as TripStatus[]
+      ).includes(trip.status as TripStatus);
       if (canFlag) {
         await prisma.trip.update({
           where: { id: tripId },
@@ -696,12 +703,12 @@ export async function triggerSosFromDevice(
   }
 
   const contactPhone = driverId
-    ? (
+    ? ((
         await prisma.driver.findUnique({
           where: { id: driverId },
           select: { user: { select: { phone: true } } },
         })
-      )?.user.phone ?? null
+      )?.user.phone ?? null)
     : null;
 
   const incident = await prisma.sosIncident.create({
@@ -735,9 +742,7 @@ export async function triggerSosFromDevice(
                 ? ` (battery ${input.batteryPercent}%`
                 : '') +
               (input.networkType ? `, ${input.networkType.toLowerCase()}` : '') +
-              (input.batteryPercent !== null && input.batteryPercent !== undefined
-                ? ').'
-                : '.'),
+              (input.batteryPercent !== null && input.batteryPercent !== undefined ? ').' : '.'),
           },
         ],
       },
@@ -880,10 +885,7 @@ export async function listIncidents(
         OR: [
           { organizationId: auth.organizationId ?? '__none__' },
           ...(auth.driverId
-            ? [
-                { driverId: auth.driverId },
-                { responders: { some: { driverId: auth.driverId } } },
-              ]
+            ? [{ driverId: auth.driverId }, { responders: { some: { driverId: auth.driverId } } }]
             : []),
         ],
       };
@@ -1030,7 +1032,9 @@ export async function respondToIncident(
     nextStatus = SosStatus.ACKNOWLEDGED;
   } else if (
     input.action === 'ARRIVED' &&
-    ([SosStatus.ACKNOWLEDGED, SosStatus.HELP_ASSIGNED] as SosStatus[]).includes(incident.status as SosStatus)
+    ([SosStatus.ACKNOWLEDGED, SosStatus.HELP_ASSIGNED] as SosStatus[]).includes(
+      incident.status as SosStatus,
+    )
   ) {
     nextStatus = SosStatus.ASSISTANCE_ARRIVED;
   }
@@ -1061,9 +1065,8 @@ export async function respondToIncident(
         sourceId: incidentId,
       },
     });
-    const { recalculateDriverScore, evaluateAndAwardAchievements } = await import(
-      '../drivers/driver.service'
-    );
+    const { recalculateDriverScore, evaluateAndAwardAchievements } =
+      await import('../drivers/driver-score.service');
     await recalculateDriverScore(auth.driverId);
     await evaluateAndAwardAchievements(auth.driverId);
   }
@@ -1170,7 +1173,13 @@ export async function pendingRequestsForDriver(driverId: string) {
   const responders = await prisma.sosResponder.findMany({
     where: {
       driverId,
-      status: { in: [SosResponderStatus.NOTIFIED, SosResponderStatus.ACKNOWLEDGED, SosResponderStatus.ASSIGNED] },
+      status: {
+        in: [
+          SosResponderStatus.NOTIFIED,
+          SosResponderStatus.ACKNOWLEDGED,
+          SosResponderStatus.ASSIGNED,
+        ],
+      },
       incident: { status: { in: ACTIVE_SOS_STATUSES } },
     },
     include: { incident: { include: incidentInclude } },

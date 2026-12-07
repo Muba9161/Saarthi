@@ -12,7 +12,7 @@ import { queue } from '../infra/queue';
 import { logger } from '../lib/logger';
 import { notifyOrganization } from '../modules/notifications/notification.service';
 import { runMaintenanceReminderSweep } from '../modules/maintenance/maintenance.service';
-import { recalculateDriverScore } from '../modules/drivers/driver.service';
+import { recalculateDriverScore } from '../modules/drivers/driver-score.service';
 import { runVehicleLookupRetentionSweep } from '../modules/vehicle-lookup/vehicle-lookup.service';
 import { runVehicleOwnershipSweep } from '../modules/vehicles/vehicle-ownership.service';
 import { runLicenceLookupRetentionSweep } from '../modules/licence-lookup/licence-lookup.service';
@@ -25,6 +25,8 @@ import { runEnrolmentExpirySweep } from '../modules/devices/enrolment.service';
 import { runPairingTokenSweep } from '../modules/devices/pairing.service';
 import { runStreamSessionSweep } from '../modules/devices/camera.service';
 import { runTelemetryRetentionSweep } from '../modules/telemetry/telemetry.service';
+import { runSafetyClipSweep } from '../modules/telemetry/safety-clip.service';
+import { runNewsRefresh } from '../modules/news/news.service';
 import { runReturnLoadMatchSweep } from '../modules/return-loads/return-load.service';
 import { runMediaOrphanSweep } from '../modules/media/media.service';
 import { runEmiReminderSweep, runOverdueSweep } from '../modules/loans/loan-reminder.service';
@@ -313,6 +315,33 @@ export function registerBackgroundJobs(): void {
     initialDelayMs: 240_000,
     handler: async () => {
       await runTelemetryRetentionSweep();
+    },
+  });
+
+  // A clip request nobody answered lapses, and a kept clip's video is deleted
+  // once it is past its retention. Often enough that a lapsed request shows
+  // as lapsed within minutes rather than looking like it is still coming.
+  queue.registerRepeating({
+    name: 'telemetry:safety-clip-sweep',
+    everyMs: 5 * 60_000,
+    initialDelayMs: 150_000,
+    handler: async () => {
+      const result = await runSafetyClipSweep();
+      if (result.expired > 0 || result.purged > 0) {
+        jobLogger.info(result, 'Safety clips swept');
+      }
+    },
+  });
+
+  // Home-page headlines. Publishers post a few times a day; every half hour is
+  // fresh enough and polite to their servers.
+  queue.registerRepeating({
+    name: 'news:refresh',
+    everyMs: 30 * 60_000,
+    initialDelayMs: 90_000,
+    handler: async () => {
+      const result = await runNewsRefresh();
+      if (result.failed.length > 0) jobLogger.warn(result, 'Some news feeds could not be read');
     },
   });
 

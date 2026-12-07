@@ -293,7 +293,6 @@ export const ml: Catalogue = {
   'Fleet command centre': 'ഫ്ലീറ്റ് കമാൻഡ് സെന്റർ',
   'Your fleet at a glance': 'ഒറ്റനോട്ടത്തിൽ നിങ്ങളുടെ വാഹനങ്ങൾ',
   'New requirement': 'പുതിയ ആവശ്യം',
-  'Run demo simulation': 'ഡെമോ സിമുലേഷൻ പ്രവർത്തിപ്പിക്കുക',
   'No organization selected': 'സ്ഥാപനം തിരഞ്ഞെടുത്തിട്ടില്ല',
   'Your account is not linked to an organization yet.':
     'നിങ്ങളുടെ അക്കൗണ്ട് ഇതുവരെ ഒരു സ്ഥാപനവുമായി ബന്ധിപ്പിച്ചിട്ടില്ല.',
@@ -392,4 +391,18 @@ export const ml: Catalogue = {
   'Hide the greeting': 'ആശംസ മറയ്ക്കുക',
   'The operating system for everything you move.':
     'നിങ്ങൾ കൊണ്ടുപോകുന്ന എല്ലാത്തിനുമുള്ള ഓപ്പറേറ്റിംഗ് സിസ്റ്റം.',
+  'Latest headlines': 'പുതിയ തലക്കെട്ടുകൾ',
+  'For drivers': 'ഡ്രൈവർമാർക്ക്',
+  'For fleet owners': 'വാഹനനിര ഉടമകൾക്ക്',
+  'For tour and taxi operators': 'ടൂർ, ടാക്സി ഓപ്പറേറ്റർമാർക്ക്',
+  'For shippers': 'ചരക്ക് അയയ്ക്കുന്നവർക്ക്',
+  'For suppliers': 'വിതരണക്കാർക്ക്',
+  'For truck associations': 'ട്രക്ക് അസോസിയേഷനുകൾക്ക്',
+  'For vehicle owners': 'വാഹന ഉടമകൾക്ക്',
+  'From the publishers. Opens on their site.': 'പ്രസാധകരിൽ നിന്ന്. അവരുടെ സൈറ്റിൽ തുറക്കും.',
+  'Headlines language': 'തലക്കെട്ടുകളുടെ ഭാഷ',
+  'Headlines could not be loaded.': 'തലക്കെട്ടുകൾ ലോഡ് ചെയ്യാനായില്ല.',
+  'No headlines right now. They refresh every half hour.':
+    'ഇപ്പോൾ തലക്കെട്ടുകളൊന്നുമില്ല. ഓരോ അര മണിക്കൂറിലും പുതിയവ വരും.',
+  'opens in a new tab': 'പുതിയ ടാബിൽ തുറക്കും',
 };

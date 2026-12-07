@@ -29,7 +29,8 @@ const SENSITIVE_KEYS = new Set([
 export function redactSensitive(value: unknown, depth = 0): unknown {
   if (value === null || value === undefined) return value;
   if (depth > 6) return '[truncated]';
-  if (Array.isArray(value)) return value.slice(0, 50).map((item) => redactSensitive(item, depth + 1));
+  if (Array.isArray(value))
+    return value.slice(0, 50).map((item) => redactSensitive(item, depth + 1));
   if (value instanceof Date) return value.toISOString();
   if (typeof value === 'object') {
     const output: Record<string, unknown> = {};
@@ -66,7 +67,8 @@ export async function recordAudit(entry: AuditEntry, db: Db = prisma): Promise<v
         entityId: entry.entityId ?? null,
         actorUserId: entry.actorUserId ?? null,
         organizationId: entry.organizationId ?? null,
-        beforeData: entry.before === undefined ? undefined : (redactSensitive(entry.before) as never),
+        beforeData:
+          entry.before === undefined ? undefined : (redactSensitive(entry.before) as never),
         afterData: entry.after === undefined ? undefined : (redactSensitive(entry.after) as never),
         ipAddress: entry.ipAddress ?? null,
         userAgent: entry.userAgent ?? null,
@@ -74,14 +76,20 @@ export async function recordAudit(entry: AuditEntry, db: Db = prisma): Promise<v
       },
     });
   } catch (error) {
-    logger.error({ err: error, action: entry.action, entityType: entry.entityType }, 'Audit write failed');
+    logger.error(
+      { err: error, action: entry.action, entityType: entry.entityType },
+      'Audit write failed',
+    );
   }
 }
 
 /** Convenience wrapper that pulls actor/tenant/request metadata off the request. */
 export async function auditFromRequest(
   request: FastifyRequest,
-  entry: Omit<AuditEntry, 'actorUserId' | 'organizationId' | 'ipAddress' | 'userAgent' | 'requestId'> & {
+  entry: Omit<
+    AuditEntry,
+    'actorUserId' | 'organizationId' | 'ipAddress' | 'userAgent' | 'requestId'
+  > & {
     organizationId?: string | null;
   },
   db: Db = prisma,
@@ -147,6 +155,8 @@ export const AuditAction = {
   MARKETPLACE_REFUND_ISSUED: 'finance.marketplace_refund_issued',
   ORGANIZATION_INVITE_CODE_REGENERATED: 'organization.invite_code_regenerated',
   DRIVER_SCORE_ADJUSTED: 'driver.score_adjusted',
+  DRIVER_SCORE_DISPUTED: 'driver.score_disputed',
+  DRIVER_SCORE_DISPUTE_DECIDED: 'driver.score_dispute_decided',
 
   DOCUMENT_UPLOADED: 'document.uploaded',
   DOCUMENT_REPLACED: 'document.replaced',
@@ -269,6 +279,7 @@ export const AuditAction = {
   MOCK_DEVICE_STOPPED: 'device.mock_stopped',
 
   TELEMETRY_ALERT_UPDATED: 'telemetry.alert_updated',
+  SAFETY_CLIP_VIEWED: 'telemetry.safety_clip_viewed',
   TELEMETRY_RULE_UPDATED: 'telemetry.rule_updated',
   GEOFENCE_UPDATED: 'telemetry.geofence_updated',
 
@@ -319,7 +330,6 @@ export const AuditAction = {
   VEHICLE_SHARE_ACCEPTED: 'vehicle.share_accepted',
   VEHICLE_SHARE_DECLINED: 'vehicle.share_declined',
   VEHICLE_SHARE_ENDED: 'vehicle.share_ended',
-
 
   RETURN_LOAD_CREATED: 'returnload.created',
   RETURN_LOAD_UPDATED: 'returnload.updated',

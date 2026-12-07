@@ -135,6 +135,13 @@ export const DEFAULT_SCORING_CONFIG: ScoringConfig = {
       points: 2,
       reason: 'Completed a monitored trip with no harsh braking, acceleration or overspeed.',
     },
+    // Carries the category and the opposite of the points of the deduction it
+    // answers; the figures here are never applied on their own.
+    [ScoreEventType.DISPUTE_UPHELD]: {
+      category: ScoreCategory.SAFETY,
+      points: 0,
+      reason: "A disputed deduction was upheld in the driver's favour and its points returned.",
+    },
     [ScoreEventType.MANUAL_ADJUSTMENT]: {
       category: ScoreCategory.RELIABILITY,
       points: 0,

@@ -1,4 +1,6 @@
 import type {
+  ScoreDisputeStatus,
+  StreakProgress,
   CommerceAttributeValues,
   CommerceCategoryNode,
   CommerceCategoryRef,
@@ -106,6 +108,15 @@ export interface DriverSummary {
   archivedAt: string | null;
 }
 
+export interface ScoreDispute {
+  id: string;
+  status: ScoreDisputeStatus;
+  reason: string;
+  decisionNote: string | null;
+  createdAt: string;
+  decidedAt: string | null;
+}
+
 export interface DriverScoreDetail {
   driverId: string;
   overall: number;
@@ -129,7 +140,12 @@ export interface DriverScoreDetail {
     points: number;
     reason: string;
     createdAt: string;
+    /** Whether the driver may still dispute this one. */
+    disputable: boolean;
+    dispute: ScoreDispute | null;
   }[];
+  /** Consecutive clean trips and the milestones around them. */
+  streak: StreakProgress;
   /** This driver's own fortnight, for the sparklines on their profile. */
   trends: {
     days: string[];

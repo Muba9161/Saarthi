@@ -350,7 +350,6 @@ export const en = {
   'Fleet command centre': 'Fleet command centre',
   'Your fleet at a glance': 'Your fleet at a glance',
   'New requirement': 'New requirement',
-  'Run demo simulation': 'Run demo simulation',
   'No organization selected': 'No organization selected',
   'Your account is not linked to an organization yet.':
     'Your account is not linked to an organization yet.',
@@ -436,6 +435,20 @@ export const en = {
   'Turn off': 'Turn off',
   'Hide the greeting': 'Hide the greeting',
   'The operating system for everything you move.': 'The operating system for everything you move.',
+  'Latest headlines': 'Latest headlines',
+  'For drivers': 'For drivers',
+  'For fleet owners': 'For fleet owners',
+  'For tour and taxi operators': 'For tour and taxi operators',
+  'For shippers': 'For shippers',
+  'For suppliers': 'For suppliers',
+  'For truck associations': 'For truck associations',
+  'For vehicle owners': 'For vehicle owners',
+  'From the publishers. Opens on their site.': 'From the publishers. Opens on their site.',
+  'Headlines language': 'Headlines language',
+  'Headlines could not be loaded.': 'Headlines could not be loaded.',
+  'No headlines right now. They refresh every half hour.':
+    'No headlines right now. They refresh every half hour.',
+  'opens in a new tab': 'opens in a new tab',
 } as const;
 
 /** Every translatable string. Other locales supply a subset of these. */
