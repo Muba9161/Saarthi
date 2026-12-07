@@ -23,5 +23,6 @@
       open. A camera in a cab points at a person, and the strongest
       disclosure available is a line they cannot dismiss while it happens.
     -->
+    <string name="service_text_recording">Sharing location for %1$s. The road camera keeps the last 3 minutes, for safety clips.</string>
     <string name="service_text_streaming">Sharing location and streaming the camera for %1$s.</string>
 </resources>
