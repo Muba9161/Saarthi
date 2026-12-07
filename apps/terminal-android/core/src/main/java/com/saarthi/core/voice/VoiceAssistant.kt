@@ -571,6 +571,27 @@ class VoiceAssistant(
         engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, UTTERANCE_GUIDANCE)
     }
 
+    /**
+     * A safety warning: overspeed, harsh driving, a geofence, a vehicle fault.
+     *
+     * Like [speakGuidance] it leaves [AssistantState] alone, and it flushes: a
+     * warning outranks a turn instruction and is only worth saying now. Unlike
+     * guidance it is read in the language it is written in, because it is
+     * worded in the driver's own. An answer being read is ended properly first
+     * rather than cut off underneath, so the assistant is not left showing a
+     * sentence that is no longer being spoken.
+     */
+    fun speakWarning(text: String) {
+        val engine = tts ?: return
+        if (answering) hush()
+        pauseListening()
+        speaker.claim()
+        speaking = true
+        useVoice(SpokenText.localeOf(text))
+        DebugLog.info("voice", "Warning: $text")
+        engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, UTTERANCE_WARNING)
+    }
+
     /** Stop mid-sentence — the driver muted guidance, or navigation ended. */
     fun stopSpeaking() {
         if (!speaking) return
@@ -898,6 +919,7 @@ class VoiceAssistant(
     private companion object {
         const val UTTERANCE_ANSWER = "saarthi-answer"
         const val UTTERANCE_GUIDANCE = "saarthi-guidance"
+        const val UTTERANCE_WARNING = "saarthi-warning"
 
         /**
          * How long the microphone stays closed between wake attempts.

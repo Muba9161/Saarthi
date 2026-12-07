@@ -147,6 +147,9 @@ object Lucide {
     const val navigation = "m3 11 19-9-9 19-2-8-8-2z"
     /** Opens in another app — the Google Maps handoff. */
     const val externalLink = "M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"
+    /** Headlines: Lucide's newspaper. */
+    const val newspaper =
+        "M15 18h-5M18 14h-8M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2M11 6h6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"
     const val send = "m22 2-7 20-4-9-9-4ZM22 2 11 13"
     const val languages = "m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"
     const val calculator =

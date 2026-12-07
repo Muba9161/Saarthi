@@ -37,6 +37,7 @@ import com.saarthi.driver.ui.shift.link
 import com.saarthi.driver.ui.shift.sentence
 import com.saarthi.driver.ui.shift.tabBarClearance
 import com.saarthi.driver.ui.shift.word
+import com.saarthi.driver.ui.news.HeadlinesCard
 
 /** What Home can ask the shell to do. */
 class HomeActions(
@@ -127,10 +128,20 @@ fun HomeTab(cockpit: TerminalViewModel, fallbackPlate: String?, actions: HomeAct
             )
         }
 
+        /*
+         * Near the top, under the vehicle and any hours warning; a job just
+         * assigned comes first, so with one waiting the headlines sit under it.
+         * Reading, not driving: gone while the vehicle moves, as the map's
+         * non-driving controls are.
+         */
+        val headlines = !state.moving
+        if (headlines && dispatch == null) HeadlinesCard(Modifier.rise(stagger(2)))
+
         StatTiles(cockpit, fuelType, hours, paperWallet, actions.openPapers, Modifier.rise(stagger(3)))
 
         if (dispatch != null) {
             DispatchSection(cockpit, onRouted = actions.openMap, modifier = Modifier.rise(stagger(4)))
+            if (headlines) HeadlinesCard(Modifier.rise(stagger(4)))
         }
 
         Text(

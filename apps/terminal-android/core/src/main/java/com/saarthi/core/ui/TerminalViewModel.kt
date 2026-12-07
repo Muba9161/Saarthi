@@ -37,11 +37,15 @@ import com.saarthi.core.telemetry.Metric
 import com.saarthi.core.telemetry.SimulatedTelemetryProvider
 import com.saarthi.core.telemetry.TelemetrySnapshot
 import com.saarthi.core.util.DebugLog
+import com.saarthi.core.voice.DriverWarning
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -360,6 +364,16 @@ class TerminalViewModel(application: Application) : AndroidViewModel(application
      * beside a truck is watching this screen for it. Everything else the socket
      * carries is handled by the next scheduled refresh.
      */
+    /**
+     * Warnings for the cab to say aloud, as they arrive.
+     *
+     * Not replayed: one that arrives with no cockpit on screen to speak it is
+     * gone, because saying it later, once a screen opens, would be saying
+     * something that is no longer true.
+     */
+    private val _warnings = MutableSharedFlow<DriverWarning>(extraBufferCapacity = 4)
+    val warnings: SharedFlow<DriverWarning> = _warnings.asSharedFlow()
+
     private fun observeRealtime() {
         viewModelScope.launch {
             app.realtime.messages.collect { message ->
@@ -370,6 +384,8 @@ class TerminalViewModel(application: Application) : AndroidViewModel(application
                     }
 
                     "device.config.updated" -> repository.refresh()
+
+                    DriverWarning.EVENT -> DriverWarning.from(message)?.let { _warnings.tryEmit(it) }
 
                     else -> Unit
                 }

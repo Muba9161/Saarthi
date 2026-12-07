@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="news_title">ताज्या बातम्या</string>
+    <string name="news_for_driver">चालकांसाठी</string>
+    <string name="news_for_fleet">ताफा मालकांसाठी</string>
+    <string name="news_for_travel">टूर आणि टॅक्सी ऑपरेटरांसाठी</string>
+    <string name="news_for_shipper">माल पाठवणाऱ्यांसाठी</string>
+    <string name="news_for_supplier">पुरवठादारांसाठी</string>
+    <string name="news_for_association">ट्रक संघटनांसाठी</string>
+    <string name="news_for_personal">वाहन मालकांसाठी</string>
+    <string name="news_from_publishers">प्रकाशकांकडून. त्यांच्या साइटवर उघडते.</string>
+    <string name="news_language">बातम्यांची भाषा</string>
+    <string name="news_failed">बातम्या लोड करता आल्या नाहीत.</string>
+    <string name="news_empty">सध्या कोणत्याही बातम्या नाहीत. दर अर्ध्या तासाने नव्या येतात.</string>
+    <string name="news_opens">ब्राउझरमध्ये उघडते</string>
+</resources>

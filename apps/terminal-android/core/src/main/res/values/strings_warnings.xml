@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Warnings said aloud in the cab. Spoken, not read: short, the action first, and
+  no symbols a speech engine would spell out.
+-->
+<resources>
+    <string name="warning_overspeed_figures">Slow down. You are doing %1$d. The limit is %2$d.</string>
+    <string name="warning_overspeed">Slow down. You are over the speed limit.</string>
+    <string name="warning_harsh_braking">Harsh braking. Keep a safe distance and brake gently.</string>
+    <string name="warning_harsh_acceleration">Harsh acceleration. Pull away gently.</string>
+    <string name="warning_geofence_left_named">You have left %1$s.</string>
+    <string name="warning_geofence_left">You have left the permitted area.</string>
+    <string name="warning_geofence_entered_named">You have entered %1$s. This is a restricted area.</string>
+    <string name="warning_geofence_entered">You have entered a restricted area.</string>
+    <string name="warning_engine_hot">Engine temperature is high. Pull over safely and let it cool.</string>
+    <string name="warning_not_charging">The battery is not charging. Head for a workshop before the vehicle stops.</string>
+    <string name="warning_fault_code">The vehicle has reported a fault. Get it checked soon.</string>
+</resources>
