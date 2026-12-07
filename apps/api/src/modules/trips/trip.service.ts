@@ -28,7 +28,8 @@ import { skipTake } from '../../lib/http';
 import { notifyAsync, notifyOrganization } from '../notifications/notification.service';
 import { broadcastTripEvent, broadcastTripUpdate, broadcastTruckStatus } from '../../realtime/realtime.service';
 import { recordTripFuel } from './trip-fuel.service';
-import { recalculateDriverScore, evaluateAndAwardAchievements } from '../drivers/driver.service';
+import { recalculateDriverScore, evaluateAndAwardAchievements } from '../drivers/driver-score.service';
+import { awardSafeTripBonus } from '../drivers/driver-safe-driving.service';
 import { releaseVehicleFromAdHocTrip } from '../terminal/adhoc-trip.service';
 import {
   holdsRealTrip,
@@ -808,6 +809,8 @@ export async function transitionTrip(
   }
 
   if (isComplete && trip.driverId) {
+    // Before the recalculation, so the bonus is in the score the driver sees.
+    await awardSafeTripBonus(trip, trip.driverId);
     await recalculateDriverScore(trip.driverId);
     await evaluateAndAwardAchievements(trip.driverId);
   }

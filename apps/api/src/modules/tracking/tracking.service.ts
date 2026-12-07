@@ -1,4 +1,5 @@
 import {
+  DriverWarningKind,
   DEFAULT_SAFETY_THRESHOLDS,
   MOVING_TRIP_STATUSES,
   NotificationPriority,
@@ -24,6 +25,7 @@ import {
   broadcastTripProgress,
   broadcastTruckLocation,
 } from '../../realtime/realtime.service';
+import { warnCab } from '../devices/cab-warning.service';
 import { notifyOrganization } from '../notifications/notification.service';
 import { cache } from '../../infra/cache';
 import { cacheKeys, cacheTtl } from '../../infra/cache-keys';
@@ -438,6 +440,20 @@ export async function ingestLocation(
     }
 
     derived.events.push(event.type);
+
+    // Harsh driving from GPS alone is said in the cab too, for a vehicle with no
+    // accelerometer to raise it. Overspeed is not: the fleet's own limit, in the
+    // telemetry rules, is the one the driver hears.
+    if (event.type === 'HARSH_BRAKING' || event.type === 'HARSH_ACCELERATION') {
+      await warnCab({
+        kind: event.type === 'HARSH_BRAKING' ? DriverWarningKind.HARSH_BRAKING : DriverWarningKind.HARSH_ACCELERATION,
+        vehicleId: truck.id,
+        driverId: truck.currentDriverId,
+        occurredAt: recordedAt,
+        observedValue: Math.abs(Math.round(speedDelta)),
+        unit: 'km/h',
+      });
+    }
 
     if (event.type === 'ROUTE_DEVIATION') {
       void notifyOrganization(truck.organizationId, {

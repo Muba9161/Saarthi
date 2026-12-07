@@ -7,9 +7,12 @@ import {
   addDriverLicenceSchema,
   adjustScoreSchema,
   createDriverSchema,
+  decideScoreDisputeSchema,
   driverListQuerySchema,
   idParamSchema,
   joinFleetSchema,
+  raiseScoreDisputeSchema,
+  scoreDisputeListQuerySchema,
   selfDriverSchema,
   updateDriverSchema,
 } from '@saarthi/shared';
@@ -23,6 +26,13 @@ import {
 import { AuditAction, auditFromRequest } from '../audit/audit.service';
 import * as authService from '../../auth/auth.service';
 import * as driverService from './driver.service';
+import * as driverScoreService from './driver-score.service';
+import {
+  decideScoreDispute,
+  listScoreDisputes,
+  raiseScoreDispute,
+} from './driver-score-dispute.service';
+import { errors } from '../../lib/errors';
 import { addOwnLicence } from './driver-licence.service';
 import { driverAppInviteStatus, inviteDriversToApp } from './driver-app-invite.service';
 import { releaseDriver } from './driver-release.service';
@@ -243,7 +253,7 @@ export async function driverRoutes(app: FastifyInstance): Promise<void> {
     async (request, reply) => {
       const auth = requireAuth(request);
       const { id } = parseParams(idParamSchema, request.params);
-      return ok(reply, await driverService.getDriverScore(auth, id));
+      return ok(reply, await driverScoreService.getDriverScore(auth, id));
     },
   );
 
@@ -259,7 +269,7 @@ export async function driverRoutes(app: FastifyInstance): Promise<void> {
       const auth = requireAuth(request);
       const { id } = parseParams(idParamSchema, request.params);
       const input = parseBody(adjustScoreSchema, request.body);
-      const score = await driverService.adjustDriverScore(auth, id, input);
+      const score = await driverScoreService.adjustDriverScore(auth, id, input);
 
       await auditFromRequest(request, {
         action: AuditAction.DRIVER_SCORE_ADJUSTED,
@@ -269,6 +279,83 @@ export async function driverRoutes(app: FastifyInstance): Promise<void> {
       });
 
       return ok(reply, score);
+    },
+  );
+
+  /*
+   * Score disputes.
+   *
+   * Raising one is the driver's own act on their own score, so the route
+   * insists the caller *is* that driver; a manager disputing on a driver's
+   * behalf would be deciding their own case. Deciding needs the same right as
+   * a manual adjustment, because accepting one changes the score.
+   */
+  app.post(
+    '/:id/score/disputes',
+    {
+      preHandler: [
+        requirePermission(Permission.DRIVERS_SCORE_READ),
+        requireFeature(Feature.DRIVER_SCORING),
+      ],
+    },
+    async (request, reply) => {
+      const auth = requireAuth(request);
+      const { id } = parseParams(idParamSchema, request.params);
+      if (auth.driverId !== id) {
+        throw errors.forbidden('Only the driver can dispute their own score.');
+      }
+      const input = parseBody(raiseScoreDisputeSchema, request.body);
+      const dispute = await raiseScoreDispute({ driverId: id, userId: auth.user.id }, input);
+
+      await auditFromRequest(request, {
+        action: AuditAction.DRIVER_SCORE_DISPUTED,
+        entityType: 'Driver',
+        entityId: id,
+        after: { disputeId: dispute.id, scoreEventId: input.scoreEventId, reason: input.reason },
+      });
+
+      return created(reply, dispute);
+    },
+  );
+
+  app.get(
+    '/score-disputes',
+    {
+      preHandler: [
+        requirePermission(Permission.DRIVERS_SCORE_ADJUST),
+        requireFeature(Feature.DRIVER_SCORING),
+      ],
+    },
+    async (request, reply) => {
+      const auth = requireAuth(request);
+      const query = parseQuery(scoreDisputeListQuerySchema, request.query);
+      const result = await listScoreDisputes(auth, query);
+      return paginated(reply, result.items, result.pagination);
+    },
+  );
+
+  app.post(
+    '/score-disputes/:id/decision',
+    {
+      preHandler: [
+        requirePermission(Permission.DRIVERS_SCORE_ADJUST),
+        requireFeature(Feature.DRIVER_SCORING),
+      ],
+    },
+    async (request, reply) => {
+      const auth = requireAuth(request);
+      const { id } = parseParams(idParamSchema, request.params);
+      const input = parseBody(decideScoreDisputeSchema, request.body);
+      const dispute = await decideScoreDispute(auth, id, input);
+
+      await auditFromRequest(request, {
+        action: AuditAction.DRIVER_SCORE_DISPUTE_DECIDED,
+        entityType: 'DriverScoreDispute',
+        entityId: id,
+        after: { decision: input.decision, note: input.note ?? null },
+      });
+
+      return ok(reply, dispute);
     },
   );
 
@@ -283,7 +370,7 @@ export async function driverRoutes(app: FastifyInstance): Promise<void> {
     async (request, reply) => {
       const auth = requireAuth(request);
       const { id } = parseParams(idParamSchema, request.params);
-      return ok(reply, await driverService.getDriverAchievements(auth, id));
+      return ok(reply, await driverScoreService.getDriverAchievements(auth, id));
     },
   );
 }

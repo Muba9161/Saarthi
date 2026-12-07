@@ -1537,7 +1537,7 @@ export async function rateBooking(
         sourceId: booking.id,
       },
     });
-    const { recalculateDriverScore } = await import('../drivers/driver.service');
+    const { recalculateDriverScore } = await import('../drivers/driver-score.service');
     await recalculateDriverScore(booking.driverId);
   }
 

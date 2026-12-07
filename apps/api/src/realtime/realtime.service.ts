@@ -12,6 +12,7 @@ import {
   type DeviceConfigPayload,
   type DeviceHeartbeatPayload,
   type DeviceStatusPayload,
+  type DriverWarningPayload,
   type NotificationPayload,
   type OrderUpdatePayload,
   type SimulationUpdatePayload,
@@ -424,6 +425,20 @@ export async function broadcastDeviceConfig(payload: DeviceConfigPayload): Promi
     channel: RealtimeChannel.device(payload.deviceId),
     payload,
   });
+}
+
+/** A warning to be said aloud in the cab, on each of these devices' own channels. */
+export async function broadcastDriverWarning(
+  deviceIds: readonly string[],
+  payload: DriverWarningPayload,
+): Promise<void> {
+  for (const deviceId of deviceIds) {
+    await publish(RealtimeChannel.device(deviceId), {
+      type: RealtimeEvent.DRIVER_WARNING,
+      channel: RealtimeChannel.device(deviceId),
+      payload,
+    });
+  }
 }
 
 export async function broadcastTelemetryAlert(payload: TelemetryAlertPayload): Promise<void> {

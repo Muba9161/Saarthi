@@ -1062,7 +1062,7 @@ export async function respondToIncident(
       },
     });
     const { recalculateDriverScore, evaluateAndAwardAchievements } = await import(
-      '../drivers/driver.service'
+      '../drivers/driver-score.service'
     );
     await recalculateDriverScore(auth.driverId);
     await evaluateAndAwardAchievements(auth.driverId);

@@ -147,6 +147,8 @@ export const AuditAction = {
   MARKETPLACE_REFUND_ISSUED: 'finance.marketplace_refund_issued',
   ORGANIZATION_INVITE_CODE_REGENERATED: 'organization.invite_code_regenerated',
   DRIVER_SCORE_ADJUSTED: 'driver.score_adjusted',
+  DRIVER_SCORE_DISPUTED: 'driver.score_disputed',
+  DRIVER_SCORE_DISPUTE_DECIDED: 'driver.score_dispute_decided',
 
   DOCUMENT_UPLOADED: 'document.uploaded',
   DOCUMENT_REPLACED: 'document.replaced',
@@ -269,6 +271,7 @@ export const AuditAction = {
   MOCK_DEVICE_STOPPED: 'device.mock_stopped',
 
   TELEMETRY_ALERT_UPDATED: 'telemetry.alert_updated',
+  SAFETY_CLIP_VIEWED: 'telemetry.safety_clip_viewed',
   TELEMETRY_RULE_UPDATED: 'telemetry.rule_updated',
   GEOFENCE_UPDATED: 'telemetry.geofence_updated',
 

@@ -96,6 +96,10 @@ function validatePayload(
       }
       return parsed.data;
     }
+    case DeviceCommandType.CAPTURE_EVENT_CLIP:
+      // Asked for by Saarthi when an alert is raised, with a clip record to
+      // receive the upload. Issued by hand there would be nothing to receive it.
+      throw errors.businessRule('Event clips are requested by Saarthi when a harsh-driving alert is raised.');
     case DeviceCommandType.REQUEST_LOCATION:
     case DeviceCommandType.PING:
       // No arguments. Anything sent is discarded rather than forwarded, so a
@@ -140,6 +144,88 @@ function toView(record: {
 
 // ---------------------------------------------------------------------------
 // Issuing
+
+/**
+ * A command Saarthi gives a device itself, with nobody behind it: a clip asked
+ * for by a harsh-braking alert. Validated and delivered like any other.
+ */
+export async function issueSystemCommand(input: {
+  device: { id: string; organizationId: string; deviceIdentifier: string };
+  type: DeviceCommandType;
+  payload: Record<string, unknown>;
+  ttlSeconds: number;
+}): Promise<DeviceCommandRecord> {
+  const now = new Date();
+  const command = await recordAndPush({
+    device: input.device,
+    type: input.type,
+    payload: input.payload,
+    issuedAt: now,
+    expiresAt: new Date(now.getTime() + input.ttlSeconds * 1000),
+    issuedById: null,
+  });
+  return toView(command);
+}
+
+/**
+ * Store a command, log it on the device, and push it to a listening socket.
+ *
+ * The row is the authority; the push is only speed, so a device that is not
+ * listening finds the command on its next poll.
+ */
+async function recordAndPush(input: {
+  device: { id: string; organizationId: string; deviceIdentifier: string };
+  type: DeviceCommandType;
+  payload: Record<string, unknown> | null;
+  issuedAt: Date;
+  expiresAt: Date;
+  issuedById: string | null;
+  beforePush?: () => Promise<void>;
+}) {
+  const { device, type, payload, issuedAt, expiresAt, issuedById } = input;
+  const command = await prisma.deviceCommand.create({
+    data: {
+      deviceId: device.id,
+      organizationId: device.organizationId,
+      type,
+      payload: payload === null ? undefined : (payload as never),
+      status: DeviceCommandStatus.PENDING,
+      issuedById,
+      issuedAt,
+      expiresAt,
+    },
+  });
+
+  await input.beforePush?.();
+
+  await prisma.deviceEvent.create({
+    data: {
+      deviceId: device.id,
+      organizationId: device.organizationId,
+      eventType: DeviceEventType.COMMAND_ISSUED,
+      description: issuedById ? `${type} requested.` : `${type} requested by Saarthi.`,
+      actorUserId: issuedById,
+      metadata: { commandId: command.id, ...(payload ? { payload } : {}) } as never,
+    },
+  });
+
+  await broadcastDeviceCommand({
+    commandId: command.id,
+    deviceId: device.id,
+    organizationId: device.organizationId,
+    type,
+    payload,
+    issuedAt: issuedAt.toISOString(),
+    expiresAt: expiresAt.toISOString(),
+  });
+
+  commandLogger.info(
+    { deviceIdentifier: device.deviceIdentifier, type, commandId: command.id },
+    'Device command issued',
+  );
+  return command;
+}
+
 // ---------------------------------------------------------------------------
 
 export async function issueCommand(
@@ -172,26 +258,21 @@ export async function issueCommand(
   const now = new Date();
   const expiresAt = new Date(now.getTime() + ttlSeconds * 1000);
 
-  const command = await prisma.deviceCommand.create({
-    data: {
-      deviceId: device.id,
-      organizationId: device.organizationId,
-      type: input.type,
-      payload: payload === null ? undefined : (payload as never),
-      status: DeviceCommandStatus.PENDING,
-      issuedById: auth.user.id,
-      issuedAt: now,
-      expiresAt,
-    },
-  });
-
-  // Configuration changes take effect on the device record immediately, so they
-  // survive the unit being offline when the change was made — a phone that
-  // reconnects tomorrow picks up the new interval from `/config` whether or not
-  // it ever saw the command.
-  if (CONFIGURATION_COMMANDS.includes(input.type) && payload) {
-    const interval = payload.reportingIntervalSeconds;
-    if (typeof interval === 'number') {
+  const command = await recordAndPush({
+    device,
+    type: input.type,
+    payload,
+    issuedAt: now,
+    expiresAt,
+    issuedById: auth.user.id,
+    // Configuration changes take effect on the device record immediately, so they
+    // survive the unit being offline when the change was made — a phone that
+    // reconnects tomorrow picks up the new interval from `/config` whether or not
+    // it ever saw the command.
+    beforePush: async () => {
+      if (!CONFIGURATION_COMMANDS.includes(input.type) || !payload) return;
+      const interval = payload.reportingIntervalSeconds;
+      if (typeof interval !== 'number') return;
       await prisma.hardwareDevice.update({
         where: { id: device.id },
         data: { reportingIntervalSeconds: interval },
@@ -204,36 +285,8 @@ export async function issueCommand(
         simulationAllowed: false,
         updatedAt: now.toISOString(),
       });
-    }
-  }
-
-  await prisma.deviceEvent.create({
-    data: {
-      deviceId: device.id,
-      organizationId: device.organizationId,
-      eventType: DeviceEventType.COMMAND_ISSUED,
-      description: `${input.type} requested.`,
-      actorUserId: auth.user.id,
-      metadata: { commandId: command.id, ...(payload ? { payload } : {}) } as never,
     },
   });
-
-  // Push it now for a device holding a socket. A device that is not listening
-  // finds it on its next poll — the row is the authority, this is only speed.
-  await broadcastDeviceCommand({
-    commandId: command.id,
-    deviceId: device.id,
-    organizationId: device.organizationId,
-    type: input.type,
-    payload,
-    issuedAt: now.toISOString(),
-    expiresAt: expiresAt.toISOString(),
-  });
-
-  commandLogger.info(
-    { deviceIdentifier: device.deviceIdentifier, type: input.type, commandId: command.id },
-    'Device command issued',
-  );
 
   return toView(command);
 }

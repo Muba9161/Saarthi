@@ -150,3 +150,19 @@ export async function driverPhoneMayReport(deviceId: string): Promise<DriverPhon
           'Not on an approved shift: a driver’s phone reports only while its driver is signed on.',
       };
 }
+
+/**
+ * Whether this device is the named driver's own phone.
+ *
+ * A driver's phone is paired with their name on the assignment; a terminal
+ * fitted to the vehicle is not. Private views, such as the driver's full score,
+ * are offered on the first and never on the second, where whoever sits in the
+ * cab next would read them.
+ */
+export async function isDriversOwnPhone(deviceId: string, driverId: string): Promise<boolean> {
+  const assignment = await prisma.deviceAssignment.findFirst({
+    where: { deviceId, driverId, status: DeviceAssignmentStatus.ACTIVE },
+    select: { id: true },
+  });
+  return assignment !== null;
+}

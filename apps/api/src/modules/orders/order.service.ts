@@ -1251,7 +1251,7 @@ export async function rateOrder(
       },
     });
     const { recalculateDriverScore, evaluateAndAwardAchievements } = await import(
-      '../drivers/driver.service'
+      '../drivers/driver-score.service'
     );
     await recalculateDriverScore(order.assignedDriverId);
     await evaluateAndAwardAchievements(order.assignedDriverId);

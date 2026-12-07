@@ -1,5 +1,6 @@
 import {
   AlertSeverity,
+  DriverWarningKind,
   NotificationPriority,
   NotificationType,
   OPERATOR_OPERATIONS_ROLES,
@@ -14,7 +15,9 @@ import {
 } from '@saarthi/shared';
 import { prisma } from '../../database/prisma';
 import { logger } from '../../lib/logger';
+import { warnCab } from '../devices/cab-warning.service';
 import { notifyOrganization } from '../notifications/notification.service';
+import { requestSafetyClips } from './safety-clip.service';
 import { broadcastTelemetryAlert } from '../../realtime/realtime.service';
 
 /**
@@ -121,6 +124,10 @@ interface Finding {
   observedValue: number | null;
   threshold: number | null;
   unit: string | null;
+  /** Said aloud in the cab as well, when the driver can act on it at the wheel. */
+  warning?: DriverWarningKind;
+  /** The geofence's name, for a spoken geofence warning. */
+  place?: string;
 }
 
 /**
@@ -185,7 +192,7 @@ async function raise(context: RuleContext, finding: Finding): Promise<void> {
       data: { scoreEventId: scoreEvent.id },
     });
 
-    const { recalculateDriverScore } = await import('../drivers/driver.service');
+    const { recalculateDriverScore } = await import('../drivers/driver-score.service');
     await recalculateDriverScore(vehicle.driverId);
   }
 
@@ -206,6 +213,22 @@ async function raise(context: RuleContext, finding: Finding): Promise<void> {
     longitude: reading.location?.longitude ?? null,
     occurredAt: reading.recordedAt.toISOString(),
   });
+
+  if (finding.warning) {
+    await warnCab({
+      kind: finding.warning,
+      vehicleId: vehicle.id,
+      driverId: vehicle.driverId,
+      occurredAt: reading.recordedAt,
+      observedValue: finding.observedValue,
+      threshold: finding.threshold,
+      unit: finding.unit,
+      place: finding.place ?? null,
+    });
+  }
+
+  // The seconds around a harsh brake or launch, from the road camera, for the safety inbox.
+  await requestSafetyClips(alert);
 
   // Only CRITICAL findings interrupt anyone. A warning belongs in the alert
   // list, not in a notification that competes with an SOS.
@@ -253,6 +276,7 @@ export async function evaluateTelemetryRules(context: RuleContext): Promise<numb
   ) {
     findings.push({
       type: TelemetryAlertType.OVERSPEED,
+      warning: DriverWarningKind.OVERSPEED,
       severity: overspeed.severity,
       message: `Travelling at ${Math.round(reading.location.speed)} km/h, above the ${overspeed.threshold} km/h limit.`,
       observedValue: Math.round(reading.location.speed),
@@ -268,6 +292,7 @@ export async function evaluateTelemetryRules(context: RuleContext): Promise<numb
   if (braking?.enabled && has(TelemetryMetric.ACCELEROMETER) && reading.motion.harshBraking) {
     findings.push({
       type: TelemetryAlertType.HARSH_BRAKING,
+      warning: DriverWarningKind.HARSH_BRAKING,
       severity: braking.severity,
       message: `Harsh braking detected at ${reading.motion.accelerationX?.toFixed(2) ?? '?'} g.`,
       observedValue: reading.motion.accelerationX,
@@ -284,6 +309,7 @@ export async function evaluateTelemetryRules(context: RuleContext): Promise<numb
   ) {
     findings.push({
       type: TelemetryAlertType.HARSH_ACCELERATION,
+      warning: DriverWarningKind.HARSH_ACCELERATION,
       severity: accelerating.severity,
       message: `Harsh acceleration detected at ${reading.motion.accelerationX?.toFixed(2) ?? '?'} g.`,
       observedValue: reading.motion.accelerationX,
@@ -303,6 +329,7 @@ export async function evaluateTelemetryRules(context: RuleContext): Promise<numb
   ) {
     findings.push({
       type: TelemetryAlertType.ENGINE_TEMPERATURE,
+      warning: DriverWarningKind.ENGINE_HOT,
       severity: temperature.severity,
       message: `Coolant temperature ${Math.round(reading.vehicleData.coolantTemperature)} °C, above the ${temperature.threshold} °C limit.`,
       observedValue: Math.round(reading.vehicleData.coolantTemperature),
@@ -343,6 +370,7 @@ export async function evaluateTelemetryRules(context: RuleContext): Promise<numb
   ) {
     findings.push({
       type: TelemetryAlertType.LOW_VOLTAGE,
+      warning: DriverWarningKind.NOT_CHARGING,
       // Always at least a warning, whatever the fleet set for a flat battery.
       // This one does not wait until morning.
       severity: AlertSeverity.WARNING,
@@ -456,6 +484,7 @@ export async function evaluateTelemetryRules(context: RuleContext): Promise<numb
     const codes = reading.diagnostics.map((entry) => entry.code).join(', ');
     findings.push({
       type: TelemetryAlertType.DIAGNOSTIC_FAULT,
+      warning: DriverWarningKind.FAULT_CODE,
       severity: diagnostic.severity,
       message: `Vehicle reported fault code(s) ${codes}.`,
       observedValue: reading.diagnostics.length,
@@ -490,6 +519,9 @@ export async function evaluateTelemetryRules(context: RuleContext): Promise<numb
 
       findings.push({
         type: TelemetryAlertType.GEOFENCE_BREACH,
+        warning:
+          fence.kind === 'INCLUSION' ? DriverWarningKind.GEOFENCE_LEFT : DriverWarningKind.GEOFENCE_ENTERED,
+        place: fence.name,
         severity: geofence.severity,
         message:
           fence.kind === 'INCLUSION'

@@ -146,3 +146,82 @@ async function pairTerminal(owner: TestUser, vehicleId: string): Promise<Enrolle
     token: paired.body.data.token.accessToken,
   };
 }
+
+/**
+ * A driver's own phone on the vehicle, the Saarthi Driver app's way: the owner
+ * assigns the driver, the driver scans the vehicle and pairs this phone, the
+ * owner approves the shift. Returns the phone's device token.
+ */
+export async function pairDriverPhone(
+  owner: TestUser,
+  driver: TestUser,
+  vehicle: { id: string; registration: string },
+): Promise<string> {
+  const assigned = await request({
+    method: 'POST',
+    url: `/api/v1/trucks/${vehicle.id}/assign-driver`,
+    user: owner,
+    payload: { driverId: driver.driverId },
+  });
+  expect(assigned.status).toBe(200);
+
+  const scanned = await request<{ id: string }>({
+    method: 'POST',
+    url: '/api/v1/terminal/assignments/request',
+    user: driver,
+    payload: { registrationNumber: vehicle.registration },
+  });
+  expect(scanned.status).toBe(201);
+  const sessionId = scanned.body.data.id;
+
+  const issued = await request<{ pairingCode: string }>({
+    method: 'POST',
+    url: `/api/v1/terminal/assignments/${sessionId}/vehicle-pairing`,
+    user: driver,
+    payload: {},
+  });
+  expect(issued.status).toBe(201);
+  const enrolled = await request<{ token: { accessToken: string } }>({
+    method: 'POST',
+    url: '/api/v1/device-gateway/enroll',
+    payload: {
+      installationId: unique('driver-phone-0000000000'),
+      platform: 'ANDROID',
+      deviceModel: 'Redmi Note 12',
+      appVersion: '1.0.0',
+      deviceType: DeviceType.VEHICLE_TERMINAL,
+    },
+  });
+  expect(enrolled.status).toBe(201);
+  const paired = await request<{ token: { accessToken: string } }>({
+    method: 'POST',
+    url: '/api/v1/device-gateway/terminal/pair',
+    headers: terminalAuth(enrolled.body.data.token.accessToken),
+    payload: { pairingCode: issued.body.data.pairingCode },
+  });
+  expect(paired.status).toBe(201);
+
+  await prisma.terminalSession.update({
+    where: { id: sessionId },
+    data: {
+      status: TerminalSessionStatus.SELFIE_SUBMITTED,
+      selfieMediaId: crypto.randomUUID(),
+      selfieCapturedAt: new Date(),
+    },
+  });
+  const submitted = await request({
+    method: 'POST',
+    url: `/api/v1/terminal/assignments/${sessionId}/submit`,
+    user: driver,
+    payload: {},
+  });
+  expect(submitted.status).toBe(200);
+  const approved = await request({
+    method: 'POST',
+    url: `/api/v1/terminal/assignments/${sessionId}/approve`,
+    user: owner,
+    payload: {},
+  });
+  expect(approved.status).toBe(200);
+  return paired.body.data.token.accessToken;
+}

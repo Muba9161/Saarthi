@@ -119,6 +119,9 @@ const envSchema = z.object({
   MEDIA_MAX_PER_OWNER: z.coerce.number().int().min(1).max(200).default(24),
   /// How long a soft-deleted asset is kept before its bytes are purged.
   MEDIA_RETENTION_DAYS: z.coerce.number().int().min(1).max(365).default(30),
+  /// How long a harsh-driving clip's video is kept before it is deleted; the
+  /// record that there was one stays.
+  SAFETY_CLIP_RETENTION_DAYS: z.coerce.number().int().min(1).max(365).default(30),
 
   // --- Supplier inventory ---------------------------------------------------
   STOCK_RESERVATION_TTL_HOURS: z.coerce.number().int().min(1).max(720).default(72),
@@ -875,6 +878,7 @@ export const config = {
     maxThumbnailSize: raw.MEDIA_THUMBNAIL_MAX_SIZE,
     maxPerOwner: raw.MEDIA_MAX_PER_OWNER,
     retentionDays: raw.MEDIA_RETENTION_DAYS,
+    safetyClipRetentionDays: raw.SAFETY_CLIP_RETENTION_DAYS,
   },
 
   inventory: {
