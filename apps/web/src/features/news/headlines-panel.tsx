@@ -86,7 +86,11 @@ export function HeadlinesPanel({
           <span>{t('Latest headlines')}</span>
         </span>
       }
-      description={feed.data ? t(AUDIENCE_LABEL[feed.data.audience]) : t('From the publishers. Opens on their site.')}
+      description={
+        feed.data
+          ? t(AUDIENCE_LABEL[feed.data.audience])
+          : t('From the publishers. Opens on their site.')
+      }
       actions={
         <Tabs value={language} onValueChange={(value) => setLanguage(value as NewsLanguage)}>
           <TabsList aria-label={t('Headlines language')}>
@@ -105,7 +109,12 @@ export function HeadlinesPanel({
       ) : feed.isError ? (
         <div className="flex flex-col items-center gap-3 py-6 text-center">
           <p className="text-sm text-muted-foreground">{t('Headlines could not be loaded.')}</p>
-          <Button variant="secondary" size="sm" className="gap-1.5" onClick={() => void feed.refetch()}>
+          <Button
+            variant="secondary"
+            size="sm"
+            className="gap-1.5"
+            onClick={() => void feed.refetch()}
+          >
             <RotateCw className="size-3.5" aria-hidden />
             <span>{t('Try again')}</span>
           </Button>
@@ -132,7 +141,9 @@ export function HeadlinesPanel({
                     {item.title}
                   </span>
                   <span className="mt-1 block truncate text-xs text-muted-foreground">
-                    {item.publishedAt ? `${item.sourceName} · ${relativeTimeFrom(item.publishedAt)}` : item.sourceName}
+                    {item.publishedAt
+                      ? `${item.sourceName} · ${relativeTimeFrom(item.publishedAt)}`
+                      : item.sourceName}
                   </span>
                 </span>
                 <ArrowUpRight

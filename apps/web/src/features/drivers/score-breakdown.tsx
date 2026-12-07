@@ -52,7 +52,13 @@ type ScoreEvent = DriverScoreDetail['recentEvents'][number];
  * Explainable score view: the weighted radar, the trend, and the exact events
  * that moved the number — every one of them carrying its reason.
  */
-export function ScoreBreakdown({ score, driverId }: { score: DriverScoreDetail; driverId: string }) {
+export function ScoreBreakdown({
+  score,
+  driverId,
+}: {
+  score: DriverScoreDetail;
+  driverId: string;
+}) {
   const { can, session } = useAuth();
   const [adjustOpen, setAdjustOpen] = React.useState(false);
   const [disputing, setDisputing] = React.useState<ScoreEvent | null>(null);
@@ -249,7 +255,9 @@ function AdjustDialog({
   const mutation = useMutation({
     mutationFn: () => api.post(`/drivers/${driverId}/score/adjust`, { category, points, reason }),
     onSuccess: () => {
-      toast.success('Score adjusted', { description: 'The reason is recorded on the driver profile.' });
+      toast.success('Score adjusted', {
+        description: 'The reason is recorded on the driver profile.',
+      });
       void queryClient.invalidateQueries({ queryKey: ['driver', driverId] });
       onOpenChange(false);
       setPoints(0);
@@ -276,11 +284,13 @@ function AdjustDialog({
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
-                {['SAFETY', 'RELIABILITY', 'TIMELINESS', 'COMPLIANCE', 'VEHICLE_CARE'].map((entry) => (
-                  <SelectItem key={entry} value={entry}>
-                    {humanizeEnum(entry)}
-                  </SelectItem>
-                ))}
+                {['SAFETY', 'RELIABILITY', 'TIMELINESS', 'COMPLIANCE', 'VEHICLE_CARE'].map(
+                  (entry) => (
+                    <SelectItem key={entry} value={entry}>
+                      {humanizeEnum(entry)}
+                    </SelectItem>
+                  ),
+                )}
               </SelectContent>
             </Select>
           </div>

@@ -233,9 +233,7 @@ export const deviceSimulatedVehicleDataSchema = z.object({
     .max(10)
     .optional(),
 });
-export type DeviceSimulatedVehicleDataInput = z.infer<
-  typeof deviceSimulatedVehicleDataSchema
->;
+export type DeviceSimulatedVehicleDataInput = z.infer<typeof deviceSimulatedVehicleDataSchema>;
 
 /**
  * Engine data the vehicle actually reported.
@@ -395,9 +393,7 @@ export const acknowledgeDeviceCommandSchema = z.object({
   result: z.record(z.unknown()).optional(),
   error: optionalTrimmedString(500),
 });
-export type AcknowledgeDeviceCommandInput = z.infer<
-  typeof acknowledgeDeviceCommandSchema
->;
+export type AcknowledgeDeviceCommandInput = z.infer<typeof acknowledgeDeviceCommandSchema>;
 
 /** Arguments for CHANGE_REPORTING_INTERVAL, validated when the command is issued. */
 export const changeReportingIntervalPayloadSchema = z.object({

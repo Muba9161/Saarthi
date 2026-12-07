@@ -33,7 +33,8 @@ const PIB_HI_NAME = 'पत्र सूचना कार्यालय';
 /** Road, transport and fuel notices: what changes a day on the road. */
 const TRANSPORT_EN =
   /\b(roads?|highways?|expressways?|NHAI|tolls?|FASTag|transport\w*|vehicles?|motor|trucks?|drivers?|logistic\w*|freight|petrol|diesel|fuel|traffic|e-challan)\b/i;
-const TRANSPORT_HI = /(सड़क|राजमार्ग|एक्सप्रेसवे|परिवहन|टोल|फास्टैग|वाहन|ट्रक|चालक|ड्राइवर|लॉजिस्टिक|माल ढुलाई|पेट्रोल|डीजल|ईंधन|यातायात|NHAI)/;
+const TRANSPORT_HI =
+  /(सड़क|राजमार्ग|एक्सप्रेसवे|परिवहन|टोल|फास्टैग|वाहन|ट्रक|चालक|ड्राइवर|लॉजिस्टिक|माल ढुलाई|पेट्रोल|डीजल|ईंधन|यातायात|NHAI)/;
 const TOURISM_EN = /\b(touris\w*|travel\w*|hotels?|hospitality)\b/i;
 // "यात्रा" is left out: it is also the word for a minister's visit.
 const TOURISM_HI = /(पर्यटन|पर्यटक|होटल)/;
@@ -44,18 +45,63 @@ const TOURISM_HI = /(पर्यटन|पर्यटक|होटल)/;
  */
 export const NEWS_SOURCES: readonly NewsSource[] = [
   // English
-  { key: 'autocarpro-cv', url: 'https://www.autocarpro.in/rssfeeds/category-commercial-vehicles', language: 'en', name: 'Autocar Professional' },
-  { key: 'autocarpro-pv', url: 'https://www.autocarpro.in/rssfeeds/category-passenger-vehicles', language: 'en', name: 'Autocar Professional' },
-  { key: 'etinfra-roads', url: 'https://infra.economictimes.indiatimes.com/rss/roads-highways', language: 'en', name: 'ETInfra' },
-  { key: 'etinfra-logistics', url: 'https://infra.economictimes.indiatimes.com/rss/logistics', language: 'en', name: 'ETInfra' },
-  { key: 'ettravel-agents', url: 'https://travel.economictimes.indiatimes.com/rss/travel-agents', language: 'en', name: 'ETTravelWorld' },
-  { key: 'ettravel-tourism', url: 'https://travel.economictimes.indiatimes.com/rss/tourism', language: 'en', name: 'ETTravelWorld' },
+  {
+    key: 'autocarpro-cv',
+    url: 'https://www.autocarpro.in/rssfeeds/category-commercial-vehicles',
+    language: 'en',
+    name: 'Autocar Professional',
+  },
+  {
+    key: 'autocarpro-pv',
+    url: 'https://www.autocarpro.in/rssfeeds/category-passenger-vehicles',
+    language: 'en',
+    name: 'Autocar Professional',
+  },
+  {
+    key: 'etinfra-roads',
+    url: 'https://infra.economictimes.indiatimes.com/rss/roads-highways',
+    language: 'en',
+    name: 'ETInfra',
+  },
+  {
+    key: 'etinfra-logistics',
+    url: 'https://infra.economictimes.indiatimes.com/rss/logistics',
+    language: 'en',
+    name: 'ETInfra',
+  },
+  {
+    key: 'ettravel-agents',
+    url: 'https://travel.economictimes.indiatimes.com/rss/travel-agents',
+    language: 'en',
+    name: 'ETTravelWorld',
+  },
+  {
+    key: 'ettravel-tourism',
+    url: 'https://travel.economictimes.indiatimes.com/rss/tourism',
+    language: 'en',
+    name: 'ETTravelWorld',
+  },
   { key: 'pib-en-transport', url: PIB_EN, language: 'en', name: PIB_EN_NAME, match: TRANSPORT_EN },
   { key: 'pib-en-tourism', url: PIB_EN, language: 'en', name: PIB_EN_NAME, match: TOURISM_EN },
-  { key: 'autocarpro-news', url: 'https://www.autocarpro.in/rssfeeds/news', language: 'en', name: 'Autocar Professional' },
+  {
+    key: 'autocarpro-news',
+    url: 'https://www.autocarpro.in/rssfeeds/news',
+    language: 'en',
+    name: 'Autocar Professional',
+  },
   // Hindi
-  { key: 'amarujala-auto', url: 'https://www.amarujala.com/rss/automobiles.xml', language: 'hi', name: 'अमर उजाला' },
-  { key: 'amarujala-travel', url: 'https://www.amarujala.com/rss/travel.xml', language: 'hi', name: 'अमर उजाला' },
+  {
+    key: 'amarujala-auto',
+    url: 'https://www.amarujala.com/rss/automobiles.xml',
+    language: 'hi',
+    name: 'अमर उजाला',
+  },
+  {
+    key: 'amarujala-travel',
+    url: 'https://www.amarujala.com/rss/travel.xml',
+    language: 'hi',
+    name: 'अमर उजाला',
+  },
   { key: 'pib-hi-transport', url: PIB_HI, language: 'hi', name: PIB_HI_NAME, match: TRANSPORT_HI },
   { key: 'pib-hi-tourism', url: PIB_HI, language: 'hi', name: PIB_HI_NAME, match: TOURISM_HI },
 ];

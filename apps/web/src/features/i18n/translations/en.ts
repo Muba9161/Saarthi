@@ -446,7 +446,8 @@ export const en = {
   'From the publishers. Opens on their site.': 'From the publishers. Opens on their site.',
   'Headlines language': 'Headlines language',
   'Headlines could not be loaded.': 'Headlines could not be loaded.',
-  'No headlines right now. They refresh every half hour.': 'No headlines right now. They refresh every half hour.',
+  'No headlines right now. They refresh every half hour.':
+    'No headlines right now. They refresh every half hour.',
   'opens in a new tab': 'opens in a new tab',
 } as const;
 

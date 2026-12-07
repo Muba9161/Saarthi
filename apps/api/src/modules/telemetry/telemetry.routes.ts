@@ -10,7 +10,15 @@ import {
   upsertAlertRuleSchema,
   upsertGeofenceSchema,
 } from '@saarthi/shared';
-import { created, noContent, ok, paginated, parseBody, parseParams, parseQuery } from '../../lib/http';
+import {
+  created,
+  noContent,
+  ok,
+  paginated,
+  parseBody,
+  parseParams,
+  parseQuery,
+} from '../../lib/http';
 import { requireAuth, requireFeature, requirePermission } from '../../server/guards';
 import { AuditAction, auditFromRequest } from '../audit/audit.service';
 import * as telemetryService from './telemetry.service';

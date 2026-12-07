@@ -177,8 +177,7 @@ async function raise(context: RuleContext, finding: Finding): Promise<void> {
                 : finding.type === TelemetryAlertType.EXCESSIVE_IDLING
                   ? 'EXCESSIVE_IDLING'
                   : 'ROUTE_DEVIATION',
-        category:
-          finding.type === TelemetryAlertType.EXCESSIVE_IDLING ? 'VEHICLE_CARE' : 'SAFETY',
+        category: finding.type === TelemetryAlertType.EXCESSIVE_IDLING ? 'VEHICLE_CARE' : 'SAFETY',
         points: penalty,
         // Phrased so the driver can see the measurement, not just the verdict.
         reason: finding.message,
@@ -520,7 +519,9 @@ export async function evaluateTelemetryRules(context: RuleContext): Promise<numb
       findings.push({
         type: TelemetryAlertType.GEOFENCE_BREACH,
         warning:
-          fence.kind === 'INCLUSION' ? DriverWarningKind.GEOFENCE_LEFT : DriverWarningKind.GEOFENCE_ENTERED,
+          fence.kind === 'INCLUSION'
+            ? DriverWarningKind.GEOFENCE_LEFT
+            : DriverWarningKind.GEOFENCE_ENTERED,
         place: fence.name,
         severity: geofence.severity,
         message:

@@ -403,6 +403,7 @@ export const raj: Catalogue = {
   'From the publishers. Opens on their site.': 'प्रकासकां सूं। वांरी साइट माथै खुलै।',
   'Headlines language': 'सुर्खियां री भासा',
   'Headlines could not be loaded.': 'सुर्खियां लोड कोनी हो सकी।',
-  'No headlines right now. They refresh every half hour.': 'अबार कोई सुर्खी कोनी। हर आधा घंटा में नुंवी आवै।',
+  'No headlines right now. They refresh every half hour.':
+    'अबार कोई सुर्खी कोनी। हर आधा घंटा में नुंवी आवै।',
   'opens in a new tab': 'नुंवा टैब में खुलै',
 };

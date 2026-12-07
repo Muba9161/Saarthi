@@ -24,8 +24,16 @@ export interface EnrolledTerminal {
 }
 
 const CHECKLIST_PASS = [
-  'TYRES', 'COOLANT', 'ENGINE_OIL', 'BRAKES', 'LIGHTS',
-  'BATTERY', 'FUEL', 'MIRRORS', 'EMERGENCY_EQUIPMENT', 'DOCUMENTS',
+  'TYRES',
+  'COOLANT',
+  'ENGINE_OIL',
+  'BRAKES',
+  'LIGHTS',
+  'BATTERY',
+  'FUEL',
+  'MIRRORS',
+  'EMERGENCY_EQUIPMENT',
+  'DOCUMENTS',
 ].map((code) => ({ code, status: 'OK' }));
 
 export function terminalAuth(token: string): Record<string, string> {
@@ -40,7 +48,9 @@ export async function verifyDriver(driver: TestUser): Promise<void> {
   });
 }
 
-export async function createFleetVehicle(organizationId: string): Promise<{ id: string; registration: string }> {
+export async function createFleetVehicle(
+  organizationId: string,
+): Promise<{ id: string; registration: string }> {
   const registration = unique('UP32').toUpperCase().slice(-12);
   const truck = await prisma.truck.create({
     data: {

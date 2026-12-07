@@ -53,7 +53,12 @@ describe('driver safety rules', () => {
   });
 
   it('places the streak between milestones', () => {
-    expect(streakProgress(0)).toMatchObject({ milestones: [5, 10, 25, 50, 100], reached: [], next: 5, progressToNext: 0 });
+    expect(streakProgress(0)).toMatchObject({
+      milestones: [5, 10, 25, 50, 100],
+      reached: [],
+      next: 5,
+      progressToNext: 0,
+    });
     expect(streakProgress(7)).toMatchObject({ reached: [5], next: 10, progressToNext: 0.4 });
     expect(streakProgress(120)).toMatchObject({ next: null, progressToNext: 1 });
   });
@@ -232,7 +237,12 @@ describe('driver score disputes', () => {
     const dispute = await raise(driver, driver.driverId!, event.id);
     const url = `/api/v1/drivers/score-disputes/${dispute.body.data.id}/decision`;
 
-    const bare = await request({ method: 'POST', url, user: owner, payload: { decision: 'REJECTED' } });
+    const bare = await request({
+      method: 'POST',
+      url,
+      user: owner,
+      payload: { decision: 'REJECTED' },
+    });
     expect(bare.status).toBe(400);
 
     const rejected = await request<DisputeBody>({
@@ -242,9 +252,7 @@ describe('driver score disputes', () => {
       payload: { decision: 'REJECTED', note: 'The dashcam shows a clear road ahead.' },
     });
     expect(rejected.body.data.status).toBe('REJECTED');
-    expect(
-      await prisma.driverScoreEvent.count({ where: { eventType: 'DISPUTE_UPHELD' } }),
-    ).toBe(0);
+    expect(await prisma.driverScoreEvent.count({ where: { eventType: 'DISPUTE_UPHELD' } })).toBe(0);
   });
 
   it('keeps another fleet out of the dispute queue', async () => {

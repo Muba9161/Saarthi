@@ -398,6 +398,7 @@ export const pa: Catalogue = {
   'From the publishers. Opens on their site.': 'ਪ੍ਰਕਾਸ਼ਕਾਂ ਵੱਲੋਂ। ਉਨ੍ਹਾਂ ਦੀ ਸਾਈਟ ’ਤੇ ਖੁੱਲ੍ਹਦਾ ਹੈ।',
   'Headlines language': 'ਸੁਰਖੀਆਂ ਦੀ ਭਾਸ਼ਾ',
   'Headlines could not be loaded.': 'ਸੁਰਖੀਆਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ।',
-  'No headlines right now. They refresh every half hour.': 'ਹੁਣ ਕੋਈ ਸੁਰਖੀ ਨਹੀਂ। ਹਰ ਅੱਧੇ ਘੰਟੇ ਨਵੀਆਂ ਆਉਂਦੀਆਂ ਹਨ।',
+  'No headlines right now. They refresh every half hour.':
+    'ਹੁਣ ਕੋਈ ਸੁਰਖੀ ਨਹੀਂ। ਹਰ ਅੱਧੇ ਘੰਟੇ ਨਵੀਆਂ ਆਉਂਦੀਆਂ ਹਨ।',
   'opens in a new tab': 'ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹਦਾ ਹੈ',
 };

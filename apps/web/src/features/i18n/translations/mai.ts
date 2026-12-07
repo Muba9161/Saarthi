@@ -395,6 +395,7 @@ export const mai: Catalogue = {
   'From the publishers. Opens on their site.': 'प्रकाशक सभ सँ। हुनक साइट पर खुजैत अछि।',
   'Headlines language': 'सुर्खीक भाषा',
   'Headlines could not be loaded.': 'सुर्खी लोड नहि भऽ सकल।',
-  'No headlines right now. They refresh every half hour.': 'एखन कोनो सुर्खी नहि अछि। सभ आधा घंटा पर नव अबैत अछि।',
+  'No headlines right now. They refresh every half hour.':
+    'एखन कोनो सुर्खी नहि अछि। सभ आधा घंटा पर नव अबैत अछि।',
   'opens in a new tab': 'नव टैब मे खुजैत अछि',
 };

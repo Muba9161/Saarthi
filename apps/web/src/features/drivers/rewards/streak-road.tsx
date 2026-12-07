@@ -219,7 +219,10 @@ function MilestoneStop({
               ? 'border-success bg-success text-success-foreground'
               : 'border-border bg-background text-muted-foreground',
           )}
-          style={{ left: `${(point.x / VIEW_WIDTH) * 100}%`, top: `${(point.y / VIEW_HEIGHT) * 100}%` }}
+          style={{
+            left: `${(point.x / VIEW_WIDTH) * 100}%`,
+            top: `${(point.y / VIEW_HEIGHT) * 100}%`,
+          }}
           initial={reduced ? false : { scale: 0 }}
           animate={{ scale: 1 }}
           transition={
@@ -242,8 +245,12 @@ function MilestoneStop({
       </TooltipTrigger>
       <TooltipContent>
         <p className="font-medium">{count} clean trips in a row</p>
-        {badgeStop ? <p className="text-xs opacity-80">Unlocks the Zero Incident Streak badge</p> : null}
-        <p className="text-xs opacity-80">{reached ? 'Reached' : isNext ? 'Next milestone' : 'Ahead'}</p>
+        {badgeStop ? (
+          <p className="text-xs opacity-80">Unlocks the Zero Incident Streak badge</p>
+        ) : null}
+        <p className="text-xs opacity-80">
+          {reached ? 'Reached' : isNext ? 'Next milestone' : 'Ahead'}
+        </p>
       </TooltipContent>
     </Tooltip>
   );

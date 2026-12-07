@@ -382,9 +382,7 @@ export async function broadcastDeviceCommand(payload: DeviceCommandPayload): Pro
  * fetched through the media endpoint by somebody entitled to it, never pushed
  * onto every socket subscribed to a fleet.
  */
-export async function broadcastTerminalSession(
-  payload: TerminalSessionPayload,
-): Promise<void> {
+export async function broadcastTerminalSession(payload: TerminalSessionPayload): Promise<void> {
   /*
    * The device channel exists only when there is a device.
    *
@@ -503,10 +501,7 @@ export async function broadcastBooking(
   };
   await publish(RealtimeChannel.booking(payload.bookingId), message);
   // Both sides of the transaction see it on their own tenant stream.
-  for (const organizationId of [
-    payload.customerOrganizationId,
-    payload.providerOrganizationId,
-  ]) {
+  for (const organizationId of [payload.customerOrganizationId, payload.providerOrganizationId]) {
     await publish(
       RealtimeChannel.fleet(organizationId),
       retarget(message, RealtimeChannel.fleet(organizationId)),

@@ -396,6 +396,7 @@ export const kok: Catalogue = {
   'From the publishers. Opens on their site.': 'प्रकाशकां कडल्यान. तांच्या सायटीचेर उगडटा.',
   'Headlines language': 'मथाळ्यांची भास',
   'Headlines could not be loaded.': 'मथाळीं लोड जावंक शकलीं ना.',
-  'No headlines right now. They refresh every half hour.': 'आतां मथाळीं नात. दर अर्द्या वरान नवीं येतात.',
+  'No headlines right now. They refresh every half hour.':
+    'आतां मथाळीं नात. दर अर्द्या वरान नवीं येतात.',
   'opens in a new tab': 'नव्या टॅबांत उगडटा',
 };

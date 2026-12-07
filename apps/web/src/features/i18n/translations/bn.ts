@@ -397,6 +397,7 @@ export const bn: Catalogue = {
   'From the publishers. Opens on their site.': 'প্রকাশকদের কাছ থেকে। তাদের সাইটে খোলে।',
   'Headlines language': 'শিরোনামের ভাষা',
   'Headlines could not be loaded.': 'শিরোনাম লোড করা যায়নি।',
-  'No headlines right now. They refresh every half hour.': 'এখন কোনো শিরোনাম নেই। প্রতি আধ ঘণ্টায় নতুন আসে।',
+  'No headlines right now. They refresh every half hour.':
+    'এখন কোনো শিরোনাম নেই। প্রতি আধ ঘণ্টায় নতুন আসে।',
   'opens in a new tab': 'নতুন ট্যাবে খোলে',
 };

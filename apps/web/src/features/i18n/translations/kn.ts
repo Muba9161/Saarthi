@@ -396,6 +396,7 @@ export const kn: Catalogue = {
   'From the publishers. Opens on their site.': 'ಪ್ರಕಾಶಕರಿಂದ. ಅವರ ಸೈಟ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ.',
   'Headlines language': 'ಮುಖ್ಯಾಂಶಗಳ ಭಾಷೆ',
   'Headlines could not be loaded.': 'ಮುಖ್ಯಾಂಶಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗಲಿಲ್ಲ.',
-  'No headlines right now. They refresh every half hour.': 'ಈಗ ಯಾವುದೇ ಮುಖ್ಯಾಂಶಗಳಿಲ್ಲ. ಪ್ರತಿ ಅರ್ಧ ಗಂಟೆಗೆ ಹೊಸವು ಬರುತ್ತವೆ.',
+  'No headlines right now. They refresh every half hour.':
+    'ಈಗ ಯಾವುದೇ ಮುಖ್ಯಾಂಶಗಳಿಲ್ಲ. ಪ್ರತಿ ಅರ್ಧ ಗಂಟೆಗೆ ಹೊಸವು ಬರುತ್ತವೆ.',
   'opens in a new tab': 'ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ',
 };

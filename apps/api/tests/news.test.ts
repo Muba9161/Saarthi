@@ -1,5 +1,11 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
-import { NewsAudience, OrganizationType, PlanTier, RoleName, type NewsFeedView } from '@saarthi/shared';
+import {
+  NewsAudience,
+  OrganizationType,
+  PlanTier,
+  RoleName,
+  type NewsFeedView,
+} from '@saarthi/shared';
 import { prisma } from '../src/database/prisma';
 import { cleanTitle, parseFeed, safeUrl } from '../src/modules/news/news.parser';
 import { runNewsRefresh, selectForSource } from '../src/modules/news/news.service';
@@ -34,11 +40,19 @@ describe('News feed parsing', () => {
   it('reads RSS items, decoding entities a publisher escaped twice', () => {
     const items = parseFeed(
       rss([
-        { title: 'India&amp;#039;s <b>truck</b> sales rise', link: 'https://example.com/a?x=1&amp;y=2', pubDate: 'Mon, 07 Dec 2026 09:53:37 +0530' },
+        {
+          title: 'India&amp;#039;s <b>truck</b> sales rise',
+          link: 'https://example.com/a?x=1&amp;y=2',
+          pubDate: 'Mon, 07 Dec 2026 09:53:37 +0530',
+        },
       ]),
     );
     expect(items).toEqual([
-      { title: "India's truck sales rise", url: 'https://example.com/a?x=1&y=2', publishedAt: new Date('2026-12-07T04:23:37.000Z') },
+      {
+        title: "India's truck sales rise",
+        url: 'https://example.com/a?x=1&y=2',
+        publishedAt: new Date('2026-12-07T04:23:37.000Z'),
+      },
     ]);
   });
 
@@ -51,7 +65,11 @@ describe('News feed parsing', () => {
     const atom = `<?xml version="1.0"?><!DOCTYPE feed [<!ENTITY x "boom">]><feed xmlns="http://www.w3.org/2005/Atom">
       <entry><title>Highway opens</title><link rel="alternate" href="https://example.com/h"/><updated>2026-12-06T10:00:00Z</updated></entry></feed>`;
     expect(parseFeed(atom)).toEqual([
-      { title: 'Highway opens', url: 'https://example.com/h', publishedAt: new Date('2026-12-06T10:00:00Z') },
+      {
+        title: 'Highway opens',
+        url: 'https://example.com/h',
+        publishedAt: new Date('2026-12-06T10:00:00Z'),
+      },
     ]);
   });
 
@@ -62,8 +80,16 @@ describe('News feed parsing', () => {
   it('keeps only the topic and the language a source is filed under', () => {
     const pib = newsSource('pib-en-transport')!;
     const kept = selectForSource(pib, [
-      { title: 'NHAI opens a new toll plaza on NH-48', url: 'https://pib.gov.in/1', publishedAt: null },
-      { title: 'National Handicrafts Awards announced', url: 'https://pib.gov.in/2', publishedAt: null },
+      {
+        title: 'NHAI opens a new toll plaza on NH-48',
+        url: 'https://pib.gov.in/1',
+        publishedAt: null,
+      },
+      {
+        title: 'National Handicrafts Awards announced',
+        url: 'https://pib.gov.in/2',
+        publishedAt: null,
+      },
       { title: 'सड़क सुरक्षा सप्ताह शुरू', url: 'https://pib.gov.in/3', publishedAt: null },
     ]);
     expect(kept.map((item) => item.url)).toEqual(['https://pib.gov.in/1']);
@@ -107,11 +133,21 @@ describe('News headlines', () => {
       calls.push(url);
       if (url.includes('amarujala.com/rss/travel')) throw new Error('HTTP 503');
       const hindi = url.includes('amarujala') || url.includes('Lang=2');
-      const title = hindi ? `सड़क परिवहन समाचार ${url.length}` : `Road transport news ${url.length}`;
+      const title = hindi
+        ? `सड़क परिवहन समाचार ${url.length}`
+        : `Road transport news ${url.length}`;
       return rss([
         { title, link: `${url.replace(/\?.*/, '')}/story-${url.length}`, pubDate: recent },
-        { title: hindi ? 'पुरानी खबर' : 'Old story', link: `${url.replace(/\?.*/, '')}/old`, pubDate: 'Mon, 02 Nov 2026 09:00:00 +0530' },
-        { title: hindi ? 'कल की खबर' : 'Tomorrow story', link: `${url.replace(/\?.*/, '')}/future`, pubDate: 'Fri, 01 Jan 2027 09:00:00 +0530' },
+        {
+          title: hindi ? 'पुरानी खबर' : 'Old story',
+          link: `${url.replace(/\?.*/, '')}/old`,
+          pubDate: 'Mon, 02 Nov 2026 09:00:00 +0530',
+        },
+        {
+          title: hindi ? 'कल की खबर' : 'Tomorrow story',
+          link: `${url.replace(/\?.*/, '')}/future`,
+          pubDate: 'Fri, 01 Jan 2027 09:00:00 +0530',
+        },
       ]);
     };
   }
@@ -136,7 +172,11 @@ describe('News headlines', () => {
   });
 
   async function headlinesFor(user: TestUser, lang = 'en') {
-    return request<NewsFeedView>({ method: 'GET', url: `/api/v1/news/headlines?lang=${lang}&limit=30`, user });
+    return request<NewsFeedView>({
+      method: 'GET',
+      url: `/api/v1/news/headlines?lang=${lang}&limit=30`,
+      user,
+    });
   }
 
   it('gives each kind of account its own sources', async () => {
@@ -144,26 +184,49 @@ describe('News headlines', () => {
     const fleet = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.BUSINESS);
     const travel = await createOrganization(OrganizationType.MOBILITY_PROVIDER, PlanTier.BUSINESS);
     const personal = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.PERSONAL);
-    await prisma.organization.update({ where: { id: personal.id }, data: { isPersonalSeat: true } });
+    await prisma.organization.update({
+      where: { id: personal.id },
+      data: { isPersonalSeat: true },
+    });
     // The Personal plan alone is not a private owner: a business on it keeps the fleet set.
     const smallBusiness = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.PERSONAL);
 
     const cases: Array<[TestUser, NewsAudience]> = [
-      [await createUser({ role: RoleName.DRIVER, organizationId: fleet.id, driver: true }), NewsAudience.DRIVER],
-      [await createUser({ role: RoleName.FLEET_OWNER, organizationId: fleet.id }), NewsAudience.FLEET],
-      [await createUser({ role: RoleName.MOBILITY_PROVIDER, organizationId: travel.id }), NewsAudience.TRAVEL],
-      [await createUser({ role: RoleName.FLEET_OWNER, organizationId: personal.id }), NewsAudience.PERSONAL],
-      [await createUser({ role: RoleName.FLEET_OWNER, organizationId: smallBusiness.id }), NewsAudience.FLEET],
+      [
+        await createUser({ role: RoleName.DRIVER, organizationId: fleet.id, driver: true }),
+        NewsAudience.DRIVER,
+      ],
+      [
+        await createUser({ role: RoleName.FLEET_OWNER, organizationId: fleet.id }),
+        NewsAudience.FLEET,
+      ],
+      [
+        await createUser({ role: RoleName.MOBILITY_PROVIDER, organizationId: travel.id }),
+        NewsAudience.TRAVEL,
+      ],
+      [
+        await createUser({ role: RoleName.FLEET_OWNER, organizationId: personal.id }),
+        NewsAudience.PERSONAL,
+      ],
+      [
+        await createUser({ role: RoleName.FLEET_OWNER, organizationId: smallBusiness.id }),
+        NewsAudience.FLEET,
+      ],
     ];
 
     for (const [user, audience] of cases) {
       const response = await headlinesFor(user);
       expect(response.status).toBe(200);
       expect(response.body.data.audience).toBe(audience);
-      const allowed = new Set(AUDIENCE_SOURCES[audience].en.map((key) => newsSource(key)!.url.replace(/\?.*/, '')));
+      const allowed = new Set(
+        AUDIENCE_SOURCES[audience].en.map((key) => newsSource(key)!.url.replace(/\?.*/, '')),
+      );
       expect(response.body.data.items.length).toBeGreaterThan(0);
       for (const item of response.body.data.items) {
-        expect([...allowed].some((prefix) => item.url.startsWith(prefix)), `${audience}: ${item.url}`).toBe(true);
+        expect(
+          [...allowed].some((prefix) => item.url.startsWith(prefix)),
+          `${audience}: ${item.url}`,
+        ).toBe(true);
       }
     }
   });
@@ -171,7 +234,11 @@ describe('News headlines', () => {
   it('answers in Hindi with Hindi headlines only, newest first, without repeats', async () => {
     await runNewsRefresh(fakeFetcher([]), now);
     const fleet = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.BUSINESS);
-    const driver = await createUser({ role: RoleName.DRIVER, organizationId: fleet.id, driver: true });
+    const driver = await createUser({
+      role: RoleName.DRIVER,
+      organizationId: fleet.id,
+      driver: true,
+    });
 
     const response = await headlinesFor(driver, 'hi');
     expect(response.body.data.language).toBe('hi');
@@ -179,7 +246,9 @@ describe('News headlines', () => {
     expect(items.length).toBeGreaterThan(0);
     for (const item of items) expect(item.title).toMatch(/[ऀ-ॿ]/);
     expect(new Set(items.map((item) => item.url)).size).toBe(items.length);
-    const dated = items.map((item) => item.publishedAt).filter((value): value is string => value !== null);
+    const dated = items
+      .map((item) => item.publishedAt)
+      .filter((value): value is string => value !== null);
     expect([...dated].sort().reverse()).toEqual(dated);
   });
 

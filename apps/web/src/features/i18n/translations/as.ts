@@ -397,6 +397,7 @@ export const as: Catalogue = {
   'From the publishers. Opens on their site.': 'প্ৰকাশকৰ পৰা। তেওঁলোকৰ ছাইটত খোল খায়।',
   'Headlines language': 'শিৰোনামৰ ভাষা',
   'Headlines could not be loaded.': 'শিৰোনাম ল’ড কৰিব পৰা নগ’ল।',
-  'No headlines right now. They refresh every half hour.': 'এতিয়া কোনো শিৰোনাম নাই। প্ৰতি আধা ঘণ্টাত নতুন হয়।',
+  'No headlines right now. They refresh every half hour.':
+    'এতিয়া কোনো শিৰোনাম নাই। প্ৰতি আধা ঘণ্টাত নতুন হয়।',
   'opens in a new tab': 'নতুন টেবত খোল খায়',
 };

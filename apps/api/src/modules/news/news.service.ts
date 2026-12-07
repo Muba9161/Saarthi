@@ -48,7 +48,10 @@ export function audienceFor(auth: AuthContext): NewsAudience {
   }
 }
 
-export async function listHeadlines(auth: AuthContext, query: NewsHeadlinesQuery): Promise<NewsFeedView> {
+export async function listHeadlines(
+  auth: AuthContext,
+  query: NewsHeadlinesQuery,
+): Promise<NewsFeedView> {
   const audience = audienceFor(auth);
   const sourceKeys = AUDIENCE_SOURCES[audience][query.lang];
 
@@ -151,7 +154,10 @@ export async function runNewsRefresh(
       }
     } catch (error) {
       failed.push(source.key);
-      newsLogger.warn({ source: source.key, err: (error as Error).message }, 'News feed could not be read');
+      newsLogger.warn(
+        { source: source.key, err: (error as Error).message },
+        'News feed could not be read',
+      );
     }
   }
 

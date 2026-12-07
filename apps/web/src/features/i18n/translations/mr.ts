@@ -396,6 +396,7 @@ export const mr: Catalogue = {
   'From the publishers. Opens on their site.': 'प्रकाशकांकडून. त्यांच्या साइटवर उघडते.',
   'Headlines language': 'बातम्यांची भाषा',
   'Headlines could not be loaded.': 'बातम्या लोड करता आल्या नाहीत.',
-  'No headlines right now. They refresh every half hour.': 'सध्या कोणत्याही बातम्या नाहीत. दर अर्ध्या तासाने नव्या येतात.',
+  'No headlines right now. They refresh every half hour.':
+    'सध्या कोणत्याही बातम्या नाहीत. दर अर्ध्या तासाने नव्या येतात.',
   'opens in a new tab': 'नवीन टॅबमध्ये उघडते',
 };

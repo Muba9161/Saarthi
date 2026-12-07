@@ -397,6 +397,7 @@ export const hi: Catalogue = {
   'From the publishers. Opens on their site.': 'प्रकाशकों से। उनकी साइट पर खुलता है।',
   'Headlines language': 'सुर्खियों की भाषा',
   'Headlines could not be loaded.': 'सुर्खियां लोड नहीं हो सकीं।',
-  'No headlines right now. They refresh every half hour.': 'अभी कोई सुर्खी नहीं है। हर आधे घंटे में नई आती हैं।',
+  'No headlines right now. They refresh every half hour.':
+    'अभी कोई सुर्खी नहीं है। हर आधे घंटे में नई आती हैं।',
   'opens in a new tab': 'नए टैब में खुलता है',
 };

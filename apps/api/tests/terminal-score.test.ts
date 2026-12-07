@@ -11,7 +11,12 @@ import {
   type TestOrganization,
   type TestUser,
 } from './helpers';
-import { createFleetVehicle, pairDriverPhone, signOnDriver, terminalAuth } from './terminal-fixtures';
+import {
+  createFleetVehicle,
+  pairDriverPhone,
+  signOnDriver,
+  terminalAuth,
+} from './terminal-fixtures';
 
 /**
  * My score in the driver app: the signed-on driver's score, streak and badges,
@@ -73,9 +78,14 @@ describe('Terminal: my score', () => {
     expect(response.status, JSON.stringify(response.body)).toBe(200);
     const { score, achievements } = response.body.data;
     expect(score.streak).toMatchObject({ current: 0, milestones: [5, 10, 25, 50, 100] });
-    expect(score.recentEvents.find((row) => row.id === event.id)).toMatchObject({ disputable: true, dispute: null });
+    expect(score.recentEvents.find((row) => row.id === event.id)).toMatchObject({
+      disputable: true,
+      dispute: null,
+    });
     expect(achievements.length).toBeGreaterThan(0);
-    expect(achievements[0]).toEqual(expect.objectContaining({ name: expect.any(String), tier: expect.any(String) }));
+    expect(achievements[0]).toEqual(
+      expect.objectContaining({ name: expect.any(String), tier: expect.any(String) }),
+    );
   });
 
   it('lets the driver dispute a deduction from the phone, once', async () => {
@@ -87,7 +97,10 @@ describe('Terminal: my score', () => {
         method: 'POST',
         url: '/api/v1/device-gateway/terminal/score/disputes',
         headers: terminalAuth(token),
-        payload: { scoreEventId: event.id, reason: 'The limit on that road was raised to 100 last month.' },
+        payload: {
+          scoreEventId: event.id,
+          reason: 'The limit on that road was raised to 100 last month.',
+        },
       });
 
     const first = await raise();

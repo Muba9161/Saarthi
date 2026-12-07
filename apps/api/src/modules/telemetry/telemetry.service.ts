@@ -681,7 +681,11 @@ export async function upsertRule(
         },
       });
 
-  return { type: rule.type as TelemetryAlertType, enabled: rule.enabled, threshold: rule.threshold };
+  return {
+    type: rule.type as TelemetryAlertType,
+    enabled: rule.enabled,
+    threshold: rule.threshold,
+  };
 }
 
 export async function listGeofences(auth: AuthContext) {

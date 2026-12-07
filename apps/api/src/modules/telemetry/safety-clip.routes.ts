@@ -45,7 +45,9 @@ export async function safetyClipGatewayRoutes(app: FastifyInstance): Promise<voi
     let durationField: string | undefined;
     // The app-wide multipart ceiling is the document limit; a clip is larger, so
     // it is raised here only, and a truncated upload is refused rather than kept.
-    for await (const part of request.parts({ limits: { fileSize: EVENT_CLIP.maxBytes, files: 1 } })) {
+    for await (const part of request.parts({
+      limits: { fileSize: EVENT_CLIP.maxBytes, files: 1 },
+    })) {
       if (part.type === 'file') {
         const buffer = await part.toBuffer();
         if (part.file.truncated) {

@@ -397,6 +397,7 @@ export const doi: Catalogue = {
   'From the publishers. Opens on their site.': 'प्रकाशकें कोला। उंदी साइट उप्पर खुलदा ऐ।',
   'Headlines language': 'सुर्खियें दी भाशा',
   'Headlines could not be loaded.': 'सुर्खियां लोड नेईं होई सकियां।',
-  'No headlines right now. They refresh every half hour.': 'हून कोई सुर्खी नेईं। हर अद्धे घैंटे च नमियां औंदियां न।',
+  'No headlines right now. They refresh every half hour.':
+    'हून कोई सुर्खी नेईं। हर अद्धे घैंटे च नमियां औंदियां न।',
   'opens in a new tab': 'नमें टैब च खुलदा ऐ',
 };

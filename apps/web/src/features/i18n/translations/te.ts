@@ -396,6 +396,7 @@ export const te: Catalogue = {
   'From the publishers. Opens on their site.': 'ప్రచురణకర్తల నుండి. వారి సైట్‌లో తెరుచుకుంటుంది.',
   'Headlines language': 'ముఖ్యాంశాల భాష',
   'Headlines could not be loaded.': 'ముఖ్యాంశాలను లోడ్ చేయలేకపోయాం.',
-  'No headlines right now. They refresh every half hour.': 'ప్రస్తుతం ముఖ్యాంశాలు లేవు. ప్రతి అరగంటకు కొత్తవి వస్తాయి.',
+  'No headlines right now. They refresh every half hour.':
+    'ప్రస్తుతం ముఖ్యాంశాలు లేవు. ప్రతి అరగంటకు కొత్తవి వస్తాయి.',
   'opens in a new tab': 'కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది',
 };

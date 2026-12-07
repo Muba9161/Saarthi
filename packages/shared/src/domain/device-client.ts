@@ -189,8 +189,7 @@ export const DeviceSimulationMode = {
   /** No engine block at all — the phone reports only what it can measure. */
   OFF: 'OFF',
 } as const;
-export type DeviceSimulationMode =
-  (typeof DeviceSimulationMode)[keyof typeof DeviceSimulationMode];
+export type DeviceSimulationMode = (typeof DeviceSimulationMode)[keyof typeof DeviceSimulationMode];
 
 export const DEVICE_SIMULATION_MODES = Object.values(
   DeviceSimulationMode,
@@ -313,9 +312,7 @@ const PROFILES_BY_MODE = new Map<DeviceSimulationMode, SimulationProfile>(
   DEVICE_SIMULATION_PROFILES.map((profile) => [profile.mode, profile]),
 );
 
-export function simulationProfile(
-  mode: DeviceSimulationMode,
-): SimulationProfile | undefined {
+export function simulationProfile(mode: DeviceSimulationMode): SimulationProfile | undefined {
   return PROFILES_BY_MODE.get(mode);
 }
 

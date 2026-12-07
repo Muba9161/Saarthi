@@ -25,7 +25,9 @@ function QuotedEvent({ event }: { event: ScoreEvent }) {
   return (
     <div className="flex items-start justify-between gap-3 rounded-xl border bg-muted/40 p-3">
       <p className="text-sm">{event.reason}</p>
-      <span className="tabular shrink-0 text-sm font-semibold text-destructive">{event.points}</span>
+      <span className="tabular shrink-0 text-sm font-semibold text-destructive">
+        {event.points}
+      </span>
     </div>
   );
 }
@@ -54,7 +56,8 @@ export function RaiseDisputeDialog({
       setReason('');
       onOpenChange(false);
     },
-    onError: (error) => toast.error('Could not send the dispute', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not send the dispute', { description: errorMessage(error) }),
   });
 
   return (
@@ -138,7 +141,8 @@ export function DecideDisputeDialog({
       setNote('');
       onOpenChange(false);
     },
-    onError: (error) => toast.error('Could not decide the dispute', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not decide the dispute', { description: errorMessage(error) }),
   });
 
   return (

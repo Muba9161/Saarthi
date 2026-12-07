@@ -402,6 +402,7 @@ export const ml: Catalogue = {
   'From the publishers. Opens on their site.': 'പ്രസാധകരിൽ നിന്ന്. അവരുടെ സൈറ്റിൽ തുറക്കും.',
   'Headlines language': 'തലക്കെട്ടുകളുടെ ഭാഷ',
   'Headlines could not be loaded.': 'തലക്കെട്ടുകൾ ലോഡ് ചെയ്യാനായില്ല.',
-  'No headlines right now. They refresh every half hour.': 'ഇപ്പോൾ തലക്കെട്ടുകളൊന്നുമില്ല. ഓരോ അര മണിക്കൂറിലും പുതിയവ വരും.',
+  'No headlines right now. They refresh every half hour.':
+    'ഇപ്പോൾ തലക്കെട്ടുകളൊന്നുമില്ല. ഓരോ അര മണിക്കൂറിലും പുതിയവ വരും.',
   'opens in a new tab': 'പുതിയ ടാബിൽ തുറക്കും',
 };

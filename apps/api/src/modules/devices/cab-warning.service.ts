@@ -64,6 +64,9 @@ export async function warnCab(warning: CabWarning): Promise<void> {
     };
     await broadcastDriverWarning(devices, payload);
   } catch (error) {
-    cabWarningLogger.warn({ err: error, vehicleId: warning.vehicleId, kind: warning.kind }, 'Cab warning not delivered');
+    cabWarningLogger.warn(
+      { err: error, vehicleId: warning.vehicleId, kind: warning.kind },
+      'Cab warning not delivered',
+    );
   }
 }

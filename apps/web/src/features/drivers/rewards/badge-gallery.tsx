@@ -39,7 +39,10 @@ export function BadgeGallery({ achievements }: { achievements: AchievementState[
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          <AnimatedNumber value={earned} className="tabular text-3xl font-semibold text-foreground" />
+          <AnimatedNumber
+            value={earned}
+            className="tabular text-3xl font-semibold text-foreground"
+          />
           <span className="ml-1.5">of {achievements.length} badges earned</span>
         </p>
         <AnimatedBar
@@ -87,7 +90,9 @@ function BadgeDetail({ achievement }: { achievement: AchievementState }) {
           }}
         >
           <Icon
-            className={achievement.earned ? 'size-11 text-black/70' : 'size-11 text-muted-foreground'}
+            className={
+              achievement.earned ? 'size-11 text-black/70' : 'size-11 text-muted-foreground'
+            }
             strokeWidth={1.75}
           />
         </span>

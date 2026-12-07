@@ -397,6 +397,7 @@ export const ur: Catalogue = {
   'From the publishers. Opens on their site.': 'ناشرین کی طرف سے۔ ان کی سائٹ پر کھلتا ہے۔',
   'Headlines language': 'سرخیوں کی زبان',
   'Headlines could not be loaded.': 'سرخیاں لوڈ نہیں ہو سکیں۔',
-  'No headlines right now. They refresh every half hour.': 'ابھی کوئی سرخی نہیں۔ ہر آدھے گھنٹے میں نئی آتی ہیں۔',
+  'No headlines right now. They refresh every half hour.':
+    'ابھی کوئی سرخی نہیں۔ ہر آدھے گھنٹے میں نئی آتی ہیں۔',
   'opens in a new tab': 'نئے ٹیب میں کھلتا ہے',
 };

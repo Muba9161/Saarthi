@@ -29,9 +29,15 @@ function formatDuration(ms: number): string {
 
 /** Why there is no video, in the words a fleet manager would use. */
 const MISSING: Record<string, { label: string; detail: string }> = {
-  [SafetyClipStatus.UNAVAILABLE]: { label: 'No clip', detail: 'The camera had no footage for this moment.' },
+  [SafetyClipStatus.UNAVAILABLE]: {
+    label: 'No clip',
+    detail: 'The camera had no footage for this moment.',
+  },
   [SafetyClipStatus.EXPIRED]: { label: 'No answer', detail: 'The camera did not answer in time.' },
-  [SafetyClipStatus.PURGED]: { label: 'Deleted', detail: 'Removed once it passed its retention period.' },
+  [SafetyClipStatus.PURGED]: {
+    label: 'Deleted',
+    detail: 'Removed once it passed its retention period.',
+  },
 };
 
 export function SafetyClipCell({
@@ -68,7 +74,13 @@ export function SafetyClipCell({
 
   if (clip.status === SafetyClipStatus.REQUESTED) {
     return (
-      <Badge variant="info" size="sm" dot className="motion-safe:[&>span:first-child]:animate-pulse" title="The camera is sending the clip.">
+      <Badge
+        variant="info"
+        size="sm"
+        dot
+        className="motion-safe:[&>span:first-child]:animate-pulse"
+        title="The camera is sending the clip."
+      >
         <span>Clip on its way</span>
       </Badge>
     );
@@ -114,7 +126,9 @@ function useClipVideo(alertId: string | null, attempt: number): Playback {
   }, [alertId, attempt]);
 
   // Until the effect catches up, another alert's (already released) video is not this one's.
-  return playback.state !== 'loading' && playback.alertId !== alertId ? { state: 'loading' } : playback;
+  return playback.state !== 'loading' && playback.alertId !== alertId
+    ? { state: 'loading' }
+    : playback;
 }
 
 export function SafetyClipDialog({
@@ -153,7 +167,12 @@ export function SafetyClipDialog({
                 <div className="flex size-full flex-col items-center justify-center gap-3 px-6 text-center text-slate-300">
                   <AlertTriangle className="size-6 text-warning" />
                   <span className="text-sm">The clip could not be loaded.</span>
-                  <Button variant="secondary" size="sm" className="gap-1.5" onClick={() => setAttempt((n) => n + 1)}>
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="gap-1.5"
+                    onClick={() => setAttempt((n) => n + 1)}
+                  >
                     <RotateCw className="size-3.5" />
                     <span>Try again</span>
                   </Button>
@@ -169,7 +188,10 @@ export function SafetyClipDialog({
               <DialogHeader>
                 <DialogTitle className="flex flex-wrap items-center gap-2">
                   <span>{humanizeEnum(alert.type)}</span>
-                  <Badge variant={alert.severity === 'CRITICAL' ? 'destructive' : 'warning'} size="sm">
+                  <Badge
+                    variant={alert.severity === 'CRITICAL' ? 'destructive' : 'warning'}
+                    size="sm"
+                  >
                     {alert.severity.toLowerCase()}
                   </Badge>
                 </DialogTitle>
@@ -178,15 +200,21 @@ export function SafetyClipDialog({
 
               <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3">
                 <div>
-                  <dt className="text-2xs uppercase tracking-wider text-muted-foreground">Driver</dt>
+                  <dt className="text-2xs uppercase tracking-wider text-muted-foreground">
+                    Driver
+                  </dt>
                   <dd className="truncate">{alert.driverName ?? 'Not signed on'}</dd>
                 </div>
                 <div>
                   <dt className="text-2xs uppercase tracking-wider text-muted-foreground">When</dt>
-                  <dd className="tabular-nums">{new Date(alert.occurredAt).toLocaleString('en-IN')}</dd>
+                  <dd className="tabular-nums">
+                    {new Date(alert.occurredAt).toLocaleString('en-IN')}
+                  </dd>
                 </div>
                 <div>
-                  <dt className="text-2xs uppercase tracking-wider text-muted-foreground">Window</dt>
+                  <dt className="text-2xs uppercase tracking-wider text-muted-foreground">
+                    Window
+                  </dt>
                   <dd>
                     {`${EVENT_CLIP.beforeSeconds} s before, ${EVENT_CLIP.afterSeconds} s after`}
                   </dd>

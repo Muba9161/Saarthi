@@ -401,6 +401,7 @@ export const sa: Catalogue = {
   'From the publishers. Opens on their site.': 'प्रकाशकेभ्यः। तेषां जालस्थाने उद्घाट्यते।',
   'Headlines language': 'शीर्षकाणां भाषा',
   'Headlines could not be loaded.': 'शीर्षकाणि आनेतुं न शक्तानि।',
-  'No headlines right now. They refresh every half hour.': 'इदानीं शीर्षकाणि न सन्ति। प्रत्यर्धघण्टं नूतनानि आगच्छन्ति।',
+  'No headlines right now. They refresh every half hour.':
+    'इदानीं शीर्षकाणि न सन्ति। प्रत्यर्धघण्टं नूतनानि आगच्छन्ति।',
   'opens in a new tab': 'नूतने ट्याब्-मध्ये उद्घाट्यते',
 };

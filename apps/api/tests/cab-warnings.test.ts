@@ -22,7 +22,12 @@ import {
   type TestOrganization,
   type TestUser,
 } from './helpers';
-import { createFleetVehicle, pairDriverPhone, signOnDriver, terminalAuth } from './terminal-fixtures';
+import {
+  createFleetVehicle,
+  pairDriverPhone,
+  signOnDriver,
+  terminalAuth,
+} from './terminal-fixtures';
 
 /**
  * Warnings said aloud in the cab: a reading that breaks a rule the driver can
@@ -71,7 +76,9 @@ describe('Cab warnings', () => {
   }
 
   /** The phone's realtime socket, collecting what arrives on it. */
-  async function listen(token: string): Promise<{ messages: Array<{ type: string; payload?: unknown }>; close: () => void }> {
+  async function listen(
+    token: string,
+  ): Promise<{ messages: Array<{ type: string; payload?: unknown }>; close: () => void }> {
     const app = await getApp();
     if (!app.server.listening) await app.listen({ port: 0, host: '127.0.0.1' });
     const { port } = app.server.address() as AddressInfo;
@@ -126,7 +133,9 @@ describe('Cab warnings', () => {
     try {
       expect((await report(token, 60)).status).toBe(200);
       await new Promise((resolve) => setTimeout(resolve, 400));
-      expect(phone.messages.some((message) => message.type === RealtimeEvent.DRIVER_WARNING)).toBe(false);
+      expect(phone.messages.some((message) => message.type === RealtimeEvent.DRIVER_WARNING)).toBe(
+        false,
+      );
     } finally {
       phone.close();
     }
@@ -142,7 +151,11 @@ describe('Cab warnings', () => {
     expect(await cabDevicesFor(vehicle.id, driver.driverId!)).toEqual([kioskDevice.id]);
 
     // A phone paired for somebody else does not make the terminal go quiet, and is not told.
-    const other = await createUser({ role: RoleName.DRIVER, organizationId: fleet.id, driver: true });
+    const other = await createUser({
+      role: RoleName.DRIVER,
+      organizationId: fleet.id,
+      driver: true,
+    });
     const otherPhone = await prisma.hardwareDevice.create({
       data: {
         organizationId: fleet.id,

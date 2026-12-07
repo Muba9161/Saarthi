@@ -85,10 +85,15 @@ export async function requestSafetyClips(alert: {
           // MOBILE too, with cameras, but keeps no rolling recording to cut from.
           deviceType: DeviceType.MOBILE_TEST_DEVICE,
           archivedAt: null,
-          assignments: { some: { vehicleId: alert.vehicleId, status: DeviceAssignmentStatus.ACTIVE } },
+          assignments: {
+            some: { vehicleId: alert.vehicleId, status: DeviceAssignmentStatus.ACTIVE },
+          },
         },
       },
-      select: { channel: true, device: { select: { id: true, organizationId: true, deviceIdentifier: true } } },
+      select: {
+        channel: true,
+        device: { select: { id: true, organizationId: true, deviceIdentifier: true } },
+      },
     });
 
     let requested = 0;
@@ -117,7 +122,10 @@ export async function requestSafetyClips(alert: {
         payload,
         ttlSeconds: EVENT_CLIP.requestTtlSeconds,
       });
-      await prisma.safetyEventClip.update({ where: { id: clip.id }, data: { commandId: command.id } });
+      await prisma.safetyEventClip.update({
+        where: { id: clip.id },
+        data: { commandId: command.id },
+      });
       requested += 1;
     }
     return requested;
@@ -205,7 +213,8 @@ export async function clipsForAlerts(alertIds: string[]): Promise<Map<string, Sa
     where: { alertId: { in: alertIds } },
     orderBy: { requestedAt: 'asc' },
   });
-  const rank = (status: string) => (status === SafetyClipStatus.UPLOADED ? 2 : status === SafetyClipStatus.REQUESTED ? 1 : 0);
+  const rank = (status: string) =>
+    status === SafetyClipStatus.UPLOADED ? 2 : status === SafetyClipStatus.REQUESTED ? 1 : 0;
   const best = new Map<string, (typeof rows)[number]>();
   for (const row of rows) {
     const current = best.get(row.alertId);
@@ -221,7 +230,13 @@ export async function clipsForAlerts(alertIds: string[]): Promise<Map<string, Sa
 export async function openSafetyClip(
   auth: AuthContext,
   alertId: string,
-): Promise<{ stream: Readable; size: number; contentType: string; clipId: string; organizationId: string }> {
+): Promise<{
+  stream: Readable;
+  size: number;
+  contentType: string;
+  clipId: string;
+  organizationId: string;
+}> {
   const alert = await prisma.telemetryAlert.findUnique({
     where: { id: alertId },
     select: { organizationId: true, driverId: true },
@@ -251,7 +266,9 @@ export async function openSafetyClip(
  * Lapse requests nobody answered, and delete videos past their retention.
  * The rows stay, so the alert still says a clip existed and when it went.
  */
-export async function runSafetyClipSweep(now = new Date()): Promise<{ expired: number; purged: number }> {
+export async function runSafetyClipSweep(
+  now = new Date(),
+): Promise<{ expired: number; purged: number }> {
   const expired = await prisma.safetyEventClip.updateMany({
     where: {
       status: SafetyClipStatus.REQUESTED,

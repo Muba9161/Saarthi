@@ -396,6 +396,7 @@ export const or: Catalogue = {
   'From the publishers. Opens on their site.': 'ପ୍ରକାଶକଙ୍କ ଠାରୁ। ସେମାନଙ୍କ ସାଇଟରେ ଖୋଲେ।',
   'Headlines language': 'ଶିରୋନାମାର ଭାଷା',
   'Headlines could not be loaded.': 'ଶିରୋନାମା ଲୋଡ ହୋଇପାରିଲା ନାହିଁ।',
-  'No headlines right now. They refresh every half hour.': 'ଏବେ କୌଣସି ଶିରୋନାମା ନାହିଁ। ପ୍ରତି ଅଧ ଘଣ୍ଟାରେ ନୂଆ ଆସେ।',
+  'No headlines right now. They refresh every half hour.':
+    'ଏବେ କୌଣସି ଶିରୋନାମା ନାହିଁ। ପ୍ରତି ଅଧ ଘଣ୍ଟାରେ ନୂଆ ଆସେ।',
   'opens in a new tab': 'ନୂଆ ଟ୍ୟାବରେ ଖୋଲେ',
 };

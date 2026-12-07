@@ -132,7 +132,6 @@ export const VehicleShareStatus = asEnum({
 });
 export type VehicleShareStatus = EnumValue<typeof VehicleShareStatus>;
 
-
 /** A journey shared with family from a vehicle that is not on Saarthi. */
 export const RideShareStatus = asEnum({
   SHARING: 'SHARING',

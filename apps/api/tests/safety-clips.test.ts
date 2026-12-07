@@ -12,7 +12,10 @@ import {
 } from '@saarthi/shared';
 import { prisma } from '../src/database/prisma';
 import { storageProvider } from '../src/providers/storage';
-import { requestSafetyClips, runSafetyClipSweep } from '../src/modules/telemetry/safety-clip.service';
+import {
+  requestSafetyClips,
+  runSafetyClipSweep,
+} from '../src/modules/telemetry/safety-clip.service';
 import {
   closeApp,
   createOrganization,
@@ -62,7 +65,9 @@ describe('Safety clips', () => {
 
   beforeEach(async () => {
     await resetDatabase();
-    fleet = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.BUSINESS, { trackers: 25 });
+    fleet = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.BUSINESS, {
+      trackers: 25,
+    });
     owner = await createUser({ role: RoleName.FLEET_OWNER, organizationId: fleet.id });
     vehicleId = await makeVehicle(fleet.id);
   });
@@ -81,7 +86,10 @@ describe('Safety clips', () => {
   }
 
   /** A phone running the Saarthi Device app, enrolled and paired to the vehicle as a fleet does it. */
-  async function pairCamera(user: TestUser, toVehicle: string): Promise<{ deviceId: string; token: string }> {
+  async function pairCamera(
+    user: TestUser,
+    toVehicle: string,
+  ): Promise<{ deviceId: string; token: string }> {
     const enrolled = await request<{ token: { accessToken: string } }>({
       method: 'POST',
       url: '/api/v1/device-gateway/enroll',
@@ -101,14 +109,20 @@ describe('Safety clips', () => {
       user,
       payload: { deviceType: 'MOBILE_TEST_DEVICE' },
     });
-    const paired = await request<{ identity: { deviceId: string }; token: { accessToken: string } }>({
+    const paired = await request<{
+      identity: { deviceId: string };
+      token: { accessToken: string };
+    }>({
       method: 'POST',
       url: '/api/v1/device-gateway/pair',
       headers: deviceAuth(enrolled.body.data.token.accessToken),
       payload: { token: issued.body.data.token },
     });
     expect(paired.status).toBe(201);
-    return { deviceId: paired.body.data.identity.deviceId, token: paired.body.data.token.accessToken };
+    return {
+      deviceId: paired.body.data.identity.deviceId,
+      token: paired.body.data.token.accessToken,
+    };
   }
 
   async function raiseAlert(type: TelemetryAlertType = TelemetryAlertType.HARSH_BRAKING) {
@@ -125,12 +139,15 @@ describe('Safety clips', () => {
   }
 
   function upload(token: string, clipId: string, content: Buffer, durationMs = '20000') {
-    const body = multipart({ durationMs }, {
-      fieldName: 'clip',
-      fileName: 'clip.mp4',
-      contentType: 'video/mp4',
-      content,
-    });
+    const body = multipart(
+      { durationMs },
+      {
+        fieldName: 'clip',
+        fileName: 'clip.mp4',
+        contentType: 'video/mp4',
+        content,
+      },
+    );
     return request<{ status: string; sizeBytes: number; durationMs: number | null }>({
       method: 'POST',
       url: `/api/v1/device-gateway/clips/${clipId}`,
@@ -177,7 +194,10 @@ describe('Safety clips', () => {
 
   it('asks nothing of a Terminal or a driver phone, which keep no rolling recording', async () => {
     const camera = await pairCamera(owner, vehicleId);
-    await prisma.hardwareDevice.update({ where: { id: camera.deviceId }, data: { deviceType: 'VEHICLE_TERMINAL' } });
+    await prisma.hardwareDevice.update({
+      where: { id: camera.deviceId },
+      data: { deviceType: 'VEHICLE_TERMINAL' },
+    });
     expect(await requestSafetyClips(await raiseAlert())).toBe(0);
   });
 
@@ -190,16 +210,28 @@ describe('Safety clips', () => {
 
     const uploaded = await upload(camera.token, clip.id, video);
     expect(uploaded.status).toBe(200);
-    expect(uploaded.body.data).toMatchObject({ status: SafetyClipStatus.UPLOADED, sizeBytes: video.length, durationMs: 20000 });
+    expect(uploaded.body.data).toMatchObject({
+      status: SafetyClipStatus.UPLOADED,
+      sizeBytes: video.length,
+      durationMs: 20000,
+    });
 
-    const listed = await request<{ items: Array<{ id: string; clip: { status: string } | null }> }>({
+    const listed = await request<{ items: Array<{ id: string; clip: { status: string } | null }> }>(
+      {
+        method: 'GET',
+        url: '/api/v1/telemetry/alerts',
+        user: owner,
+      },
+    );
+    expect(listed.body.data.items.find((a) => a.id === alert.id)?.clip?.status).toBe(
+      SafetyClipStatus.UPLOADED,
+    );
+
+    const watched = await requestRaw({
       method: 'GET',
-      url: '/api/v1/telemetry/alerts',
+      url: `/api/v1/telemetry/alerts/${alert.id}/clip`,
       user: owner,
     });
-    expect(listed.body.data.items.find((a) => a.id === alert.id)?.clip?.status).toBe(SafetyClipStatus.UPLOADED);
-
-    const watched = await requestRaw({ method: 'GET', url: `/api/v1/telemetry/alerts/${alert.id}/clip`, user: owner });
     expect(watched.status).toBe(200);
     expect(watched.headers['content-type']).toBe('video/mp4');
     expect(watched.headers['cache-control']).toBe('private, no-store');
@@ -211,7 +243,11 @@ describe('Safety clips', () => {
     await requestSafetyClips(await raiseAlert());
     const clip = await onlyClip();
 
-    const notVideo = await upload(camera.token, clip.id, Buffer.from('%PDF-1.7 not a video at all'));
+    const notVideo = await upload(
+      camera.token,
+      clip.id,
+      Buffer.from('%PDF-1.7 not a video at all'),
+    );
     expect(notVideo.status).toBe(400);
     expect((await onlyClip()).status).toBe(SafetyClipStatus.REQUESTED);
 
@@ -238,14 +274,29 @@ describe('Safety clips', () => {
     await upload(camera.token, (await onlyClip()).id, sampleMp4());
 
     const otherFleet = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.BUSINESS);
-    const outsider = await createUser({ role: RoleName.FLEET_OWNER, organizationId: otherFleet.id });
-    const driver = await createUser({ role: RoleName.DRIVER, organizationId: fleet.id, driver: true });
+    const outsider = await createUser({
+      role: RoleName.FLEET_OWNER,
+      organizationId: otherFleet.id,
+    });
+    const driver = await createUser({
+      role: RoleName.DRIVER,
+      organizationId: fleet.id,
+      driver: true,
+    });
 
     // Another fleet is told the alert does not exist, so ids cannot be probed.
-    const fromOutside = await requestRaw({ method: 'GET', url: `/api/v1/telemetry/alerts/${alert.id}/clip`, user: outsider });
+    const fromOutside = await requestRaw({
+      method: 'GET',
+      url: `/api/v1/telemetry/alerts/${alert.id}/clip`,
+      user: outsider,
+    });
     expect(fromOutside.status).toBe(404);
     // A driver may not read the fleet's alerts at all.
-    const fromDriver = await requestRaw({ method: 'GET', url: `/api/v1/telemetry/alerts/${alert.id}/clip`, user: driver });
+    const fromDriver = await requestRaw({
+      method: 'GET',
+      url: `/api/v1/telemetry/alerts/${alert.id}/clip`,
+      user: driver,
+    });
     expect([403, 404]).toContain(fromDriver.status);
   });
 
@@ -270,9 +321,12 @@ describe('Safety clips', () => {
     const camera = await pairCamera(owner, vehicleId);
     await requestSafetyClips(await raiseAlert());
     await requestSafetyClips(await raiseAlert());
-    const [kept, unanswered] = await prisma.safetyEventClip.findMany({ orderBy: { requestedAt: 'asc' } });
+    const [kept, unanswered] = await prisma.safetyEventClip.findMany({
+      orderBy: { requestedAt: 'asc' },
+    });
     await upload(camera.token, kept!.id, sampleMp4());
-    const storageKey = (await prisma.safetyEventClip.findUniqueOrThrow({ where: { id: kept!.id } })).storageKey!;
+    const storageKey = (await prisma.safetyEventClip.findUniqueOrThrow({ where: { id: kept!.id } }))
+      .storageKey!;
 
     // Nothing is due yet.
     expect(await runSafetyClipSweep()).toEqual({ expired: 0, purged: 0 });
@@ -284,9 +338,9 @@ describe('Safety clips', () => {
     expect(purged.status).toBe(SafetyClipStatus.PURGED);
     expect(purged.storageKey).toBeNull();
     expect(await storageProvider.exists(storageKey)).toBe(false);
-    expect((await prisma.safetyEventClip.findUniqueOrThrow({ where: { id: unanswered!.id } })).status).toBe(
-      SafetyClipStatus.EXPIRED,
-    );
+    expect(
+      (await prisma.safetyEventClip.findUniqueOrThrow({ where: { id: unanswered!.id } })).status,
+    ).toBe(SafetyClipStatus.EXPIRED);
   });
 
   it('does not let a person issue a clip capture by hand', async () => {

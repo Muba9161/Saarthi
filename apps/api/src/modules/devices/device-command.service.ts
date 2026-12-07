@@ -52,9 +52,7 @@ const DEFAULT_COMMAND_TTL_SECONDS = 300;
  * reporting interval is what Saarthi wants, and it should survive the unit being
  * offline when the change was made.
  */
-const CONFIGURATION_COMMANDS: DeviceCommandType[] = [
-  DeviceCommandType.CHANGE_REPORTING_INTERVAL,
-];
+const CONFIGURATION_COMMANDS: DeviceCommandType[] = [DeviceCommandType.CHANGE_REPORTING_INTERVAL];
 
 export interface DeviceCommandRecord extends DeviceCommandView {
   status: DeviceCommandStatus;
@@ -99,7 +97,9 @@ function validatePayload(
     case DeviceCommandType.CAPTURE_EVENT_CLIP:
       // Asked for by Saarthi when an alert is raised, with a clip record to
       // receive the upload. Issued by hand there would be nothing to receive it.
-      throw errors.businessRule('Event clips are requested by Saarthi when a harsh-driving alert is raised.');
+      throw errors.businessRule(
+        'Event clips are requested by Saarthi when a harsh-driving alert is raised.',
+      );
     case DeviceCommandType.REQUEST_LOCATION:
     case DeviceCommandType.PING:
       // No arguments. Anything sent is discarded rather than forwarded, so a

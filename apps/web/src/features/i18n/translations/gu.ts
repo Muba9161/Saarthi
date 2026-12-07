@@ -397,6 +397,7 @@ export const gu: Catalogue = {
   'From the publishers. Opens on their site.': 'પ્રકાશકો તરફથી. તેમની સાઇટ પર ખુલે છે.',
   'Headlines language': 'સમાચારની ભાષા',
   'Headlines could not be loaded.': 'સમાચાર લોડ થઈ શક્યા નહીં.',
-  'No headlines right now. They refresh every half hour.': 'હમણાં કોઈ સમાચાર નથી. દર અડધા કલાકે નવા આવે છે.',
+  'No headlines right now. They refresh every half hour.':
+    'હમણાં કોઈ સમાચાર નથી. દર અડધા કલાકે નવા આવે છે.',
   'opens in a new tab': 'નવા ટેબમાં ખુલે છે',
 };

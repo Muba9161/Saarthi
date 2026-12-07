@@ -11,7 +11,12 @@ import { DeleteAction } from '@/components/common/delete-action';
 import { StatCard } from '@/components/common/stat-card';
 import { toSeriesPoints } from '@/components/common/mini-chart';
 import { StatusBadge } from '@/components/common/status-badge';
-import { EmptyState, ErrorState, FeatureLockedState, LoadingState } from '@/components/common/states';
+import {
+  EmptyState,
+  ErrorState,
+  FeatureLockedState,
+  LoadingState,
+} from '@/components/common/states';
 import { ScoreBreakdown } from '@/features/drivers/score-breakdown';
 import { BadgeGallery } from '@/features/drivers/rewards/badge-gallery';
 import type { AchievementState } from '@/features/drivers/rewards/badge-medallion';
@@ -41,7 +46,8 @@ export function DriverDetailPage() {
   const score = useQuery({
     queryKey: ['driver', id, 'score'],
     queryFn: () => api.get<DriverScoreDetail>(`/drivers/${id}/score`),
-    enabled: Boolean(id) && hasFeature(Feature.DRIVER_SCORING) && can(Permission.DRIVERS_SCORE_READ),
+    enabled:
+      Boolean(id) && hasFeature(Feature.DRIVER_SCORING) && can(Permission.DRIVERS_SCORE_READ),
   });
 
   const achievements = useQuery({
@@ -51,7 +57,8 @@ export function DriverDetailPage() {
   });
 
   if (driver.isLoading) return <LoadingState label="Loading driver…" />;
-  if (driver.error) return <ErrorState error={driver.error} onRetry={() => void driver.refetch()} />;
+  if (driver.error)
+    return <ErrorState error={driver.error} onRetry={() => void driver.refetch()} />;
   if (!driver.data) return <EmptyState title="Driver not found" />;
 
   const person = driver.data;
@@ -73,7 +80,12 @@ export function DriverDetailPage() {
 
   return (
     <div className="space-y-5">
-      <Button variant="ghost" size="sm" className="-ml-2" onClick={() => navigate('/fleet/drivers')}>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="-ml-2"
+        onClick={() => navigate('/fleet/drivers')}
+      >
         <ArrowLeft className="size-4" />
         All drivers
       </Button>
@@ -160,7 +172,11 @@ export function DriverDetailPage() {
           label="Experience"
           value={`${person.experienceYears} yr`}
           icon={Award}
-          hint={person.currentTruck ? `Driving ${person.currentTruck.registrationNumber}` : 'No truck assigned'}
+          hint={
+            person.currentTruck
+              ? `Driving ${person.currentTruck.registrationNumber}`
+              : 'No truck assigned'
+          }
         />
       </div>
 
@@ -185,7 +201,10 @@ export function DriverDetailPage() {
 
         <TabsContent value="achievements">
           {!hasFeature(Feature.DRIVER_ACHIEVEMENTS) ? (
-            <FeatureLockedState feature="Driver achievements" featureKey={Feature.DRIVER_ACHIEVEMENTS} />
+            <FeatureLockedState
+              feature="Driver achievements"
+              featureKey={Feature.DRIVER_ACHIEVEMENTS}
+            />
           ) : (
             <Card>
               <CardHeader className="pb-3">
@@ -245,7 +264,9 @@ export function DriverDetailPage() {
         <Card>
           <CardContent className="flex items-center justify-between gap-3 p-4">
             <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">Assigned truck</p>
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                Assigned truck
+              </p>
               <Link
                 to={`/fleet/trucks/${person.currentTruck.id}`}
                 className="text-sm font-medium hover:underline"

@@ -38,7 +38,10 @@ const ICONS: Record<string, LucideIcon> = {
  * gradient can share them. Restrained on purpose: the shine is in the motion,
  * not in saturation.
  */
-export const TIER_FINISH: Record<BadgeTier, { from: string; to: string; glow: string; label: string }> = {
+export const TIER_FINISH: Record<
+  BadgeTier,
+  { from: string; to: string; glow: string; label: string }
+> = {
   GOLD: { from: '#f5d27a', to: '#b8862b', glow: 'rgba(245, 196, 81, 0.45)', label: 'Gold' },
   SILVER: { from: '#e6ebf2', to: '#8d99ab', glow: 'rgba(170, 186, 208, 0.45)', label: 'Silver' },
   BRONZE: { from: '#f0b48a', to: '#9a5b34', glow: 'rgba(214, 140, 92, 0.42)', label: 'Bronze' },

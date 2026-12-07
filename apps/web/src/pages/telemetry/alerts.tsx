@@ -259,9 +259,7 @@ export function TelemetryAlertsPage() {
                     size="sm"
                     className="w-full gap-1.5"
                     loading={accept.isPending}
-                    onClick={() =>
-                      accept.mutate({ vehicleId: entry.vehicleId, code: entry.code })
-                    }
+                    onClick={() => accept.mutate({ vehicleId: entry.vehicleId, code: entry.code })}
                   >
                     <Wrench className="h-3.5 w-3.5" />
                     Schedule this work

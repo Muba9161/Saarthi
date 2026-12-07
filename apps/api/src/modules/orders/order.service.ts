@@ -33,7 +33,10 @@ import {
   markRequirementFulfilled,
 } from '../requirements/fulfilment.service';
 import type { AuthContext } from '../../auth/context';
-import { assertOrderStatusAllowed, onOrderCancelled } from '../marketplace-finance/order-finance.service';
+import {
+  assertOrderStatusAllowed,
+  onOrderCancelled,
+} from '../marketplace-finance/order-finance.service';
 import { bookBackhaul, notifyBackhaulBooked } from '../return-loads/backhaul-lifecycle';
 import {
   actingParty,
@@ -175,9 +178,7 @@ export async function createOrder(
 ): Promise<OrderSummary> {
   const customer = await prisma.customer.findUnique({ where: { organizationId } });
   if (!customer) {
-    throw errors.businessRule(
-      'Only a customer organization can post a transport requirement.',
-    );
+    throw errors.businessRule('Only a customer organization can post a transport requirement.');
   }
 
   const distance = distanceKm(
@@ -326,7 +327,11 @@ export async function updateOrder(
   if (order.customerOrganizationId !== auth.organizationId && !auth.isPlatformAdmin) {
     throw errors.forbidden('Only the customer who posted this requirement can change it.');
   }
-  if (!([OrderStatus.DRAFT, OrderStatus.REQUESTED, OrderStatus.QUOTED] as OrderStatus[]).includes(order.status)) {
+  if (
+    !([OrderStatus.DRAFT, OrderStatus.REQUESTED, OrderStatus.QUOTED] as OrderStatus[]).includes(
+      order.status,
+    )
+  ) {
     throw errors.businessRule(
       'This requirement can no longer be changed because transport has already been arranged.',
     );
@@ -846,11 +851,19 @@ export async function acceptQuote(
     return { tripId: trip.id, backhaul: booked };
   });
 
-  await recordEvent(orderId, 'QUOTE_ACCEPTED', 'Customer accepted the transport quote.', auth.user.id, {
-    quoteId,
-    price: transportPrice,
+  await recordEvent(
+    orderId,
+    'QUOTE_ACCEPTED',
+    'Customer accepted the transport quote.',
+    auth.user.id,
+    {
+      quoteId,
+      price: transportPrice,
+    },
+  );
+  await recordEvent(orderId, 'TRIP_CREATED', 'Trip created and assigned.', auth.user.id, {
+    tripId,
   });
-  await recordEvent(orderId, 'TRIP_CREATED', 'Trip created and assigned.', auth.user.id, { tripId });
 
   void notifyOrganization(quote.fleetOrganizationId, {
     type: NotificationType.ORDER_UPDATED,
@@ -1187,7 +1200,9 @@ export async function cancelOrder(
     void notifyOrganization(organizationId, {
       type: NotificationType.ORDER_UPDATED,
       title: 'Order cancelled',
-      body: reason ? `${order.reference} was cancelled: ${reason}` : `${order.reference} was cancelled.`,
+      body: reason
+        ? `${order.reference} was cancelled: ${reason}`
+        : `${order.reference} was cancelled.`,
       priority: NotificationPriority.HIGH,
       actionUrl: `/orders/${orderId}`,
     });
@@ -1250,14 +1265,18 @@ export async function rateOrder(
         sourceId: orderId,
       },
     });
-    const { recalculateDriverScore, evaluateAndAwardAchievements } = await import(
-      '../drivers/driver-score.service'
-    );
+    const { recalculateDriverScore, evaluateAndAwardAchievements } =
+      await import('../drivers/driver-score.service');
     await recalculateDriverScore(order.assignedDriverId);
     await evaluateAndAwardAchievements(order.assignedDriverId);
   }
 
-  await recordEvent(orderId, 'RATED', `Customer rated this delivery ${input.rating}/5.`, auth.user.id);
+  await recordEvent(
+    orderId,
+    'RATED',
+    `Customer rated this delivery ${input.rating}/5.`,
+    auth.user.id,
+  );
 }
 
 // ---------------------------------------------------------------------------
@@ -1355,7 +1374,9 @@ export async function matchTransport(
     const capacityRatio = input.requiredCapacityTons / truck.capacityTons;
     const capacityScore = Math.max(0, Math.min(1, capacityRatio)) * 20;
     if (capacityRatio >= 0.8) {
-      reasons.push(`${truck.capacityTons}T capacity closely matches the ${input.requiredCapacityTons}T load.`);
+      reasons.push(
+        `${truck.capacityTons}T capacity closely matches the ${input.requiredCapacityTons}T load.`,
+      );
     }
 
     const score = driver.overallScore ?? 70;

@@ -396,6 +396,7 @@ export const ne: Catalogue = {
   'From the publishers. Opens on their site.': 'प्रकाशकहरूबाट। उनीहरूको साइटमा खुल्छ।',
   'Headlines language': 'समाचारको भाषा',
   'Headlines could not be loaded.': 'समाचार लोड गर्न सकिएन।',
-  'No headlines right now. They refresh every half hour.': 'अहिले कुनै समाचार छैन। हरेक आधा घण्टामा नयाँ आउँछ।',
+  'No headlines right now. They refresh every half hour.':
+    'अहिले कुनै समाचार छैन। हरेक आधा घण्टामा नयाँ आउँछ।',
   'opens in a new tab': 'नयाँ ट्याबमा खुल्छ',
 };

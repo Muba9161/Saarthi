@@ -16,7 +16,15 @@ import {
   selfDriverSchema,
   updateDriverSchema,
 } from '@saarthi/shared';
-import { created, noContent, ok, paginated, parseBody, parseParams, parseQuery } from '../../lib/http';
+import {
+  created,
+  noContent,
+  ok,
+  paginated,
+  parseBody,
+  parseParams,
+  parseQuery,
+} from '../../lib/http';
 import {
   requireAuth,
   requireFeature,
@@ -46,12 +54,16 @@ const driverAppInviteSchema = z.object({
 export async function driverRoutes(app: FastifyInstance): Promise<void> {
   app.addHook('preHandler', app.authenticate);
 
-  app.get('/', { preHandler: requirePermission(Permission.DRIVERS_READ) }, async (request, reply) => {
-    const auth = requireAuth(request);
-    const query = parseQuery(driverListQuerySchema, request.query);
-    const result = await driverService.listDrivers(auth, query);
-    return paginated(reply, result.items, result.pagination);
-  });
+  app.get(
+    '/',
+    { preHandler: requirePermission(Permission.DRIVERS_READ) },
+    async (request, reply) => {
+      const auth = requireAuth(request);
+      const query = parseQuery(driverListQuerySchema, request.query);
+      const result = await driverService.listDrivers(auth, query);
+      return paginated(reply, result.items, result.pagination);
+    },
+  );
 
   /** Which drivers have already been asked to install the Driver App. */
   app.get(

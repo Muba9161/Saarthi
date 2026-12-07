@@ -250,9 +250,8 @@ export async function decideScoreDispute(
   if (accepted) {
     // Imported late: the score view reads disputes, and a static import each
     // way would be a cycle.
-    const { evaluateAndAwardAchievements, recalculateDriverScore } = await import(
-      './driver-score.service'
-    );
+    const { evaluateAndAwardAchievements, recalculateDriverScore } =
+      await import('./driver-score.service');
     await recalculateDriverScore(dispute.driverId);
     // An upheld dispute can restore a streak, and with it a badge.
     await evaluateAndAwardAchievements(dispute.driverId);

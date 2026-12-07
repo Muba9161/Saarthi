@@ -399,9 +399,11 @@ export const ta: Catalogue = {
   'For suppliers': 'விநியோகஸ்தர்களுக்கு',
   'For truck associations': 'லாரி சங்கங்களுக்கு',
   'For vehicle owners': 'வாகன உரிமையாளர்களுக்கு',
-  'From the publishers. Opens on their site.': 'வெளியீட்டாளர்களிடமிருந்து. அவர்களின் தளத்தில் திறக்கும்.',
+  'From the publishers. Opens on their site.':
+    'வெளியீட்டாளர்களிடமிருந்து. அவர்களின் தளத்தில் திறக்கும்.',
   'Headlines language': 'தலைப்புச் செய்திகளின் மொழி',
   'Headlines could not be loaded.': 'தலைப்புச் செய்திகளை ஏற்ற முடியவில்லை.',
-  'No headlines right now. They refresh every half hour.': 'இப்போது தலைப்புச் செய்திகள் இல்லை. ஒவ்வொரு அரை மணி நேரத்திலும் புதியவை வரும்.',
+  'No headlines right now. They refresh every half hour.':
+    'இப்போது தலைப்புச் செய்திகள் இல்லை. ஒவ்வொரு அரை மணி நேரத்திலும் புதியவை வரும்.',
   'opens in a new tab': 'புதிய தாவலில் திறக்கும்',
 };
