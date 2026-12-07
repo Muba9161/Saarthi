@@ -288,7 +288,6 @@ export const kok: Catalogue = {
   'Fleet command centre': 'फ्लीट कमांड सेंटर',
   'Your fleet at a glance': 'एका नदरेंत तुमचीं वाहनां',
   'New requirement': 'नवी गरज',
-  'Run demo simulation': 'डेमो सिम्युलेशन चलयात',
   'No organization selected': 'कोणतीच संस्था वेंचिल्ली ना',
   'Your account is not linked to an organization yet.':
     'तुमचें खातें अजून खंयच्याय संस्थे कडेन जोडिल्लें ना.',
@@ -386,4 +385,17 @@ export const kok: Catalogue = {
   'Hide the greeting': 'परबी लिपयात',
   'The operating system for everything you move.':
     'तुमी जें कितें व्हरतात, ताचे खातीर ऑपरेटिंग सिस्टम.',
+  'Latest headlines': 'नवीन मथाळीं',
+  'For drivers': 'चालकां खातीर',
+  'For fleet owners': 'वाहनसमूह मालकां खातीर',
+  'For tour and taxi operators': 'टूर आनी टॅक्सी ऑपरेटरां खातीर',
+  'For shippers': 'माल धाडपी लोकां खातीर',
+  'For suppliers': 'पुरवठादारां खातीर',
+  'For truck associations': 'ट्रक संघटनां खातीर',
+  'For vehicle owners': 'वाहन मालकां खातीर',
+  'From the publishers. Opens on their site.': 'प्रकाशकां कडल्यान. तांच्या सायटीचेर उगडटा.',
+  'Headlines language': 'मथाळ्यांची भास',
+  'Headlines could not be loaded.': 'मथाळीं लोड जावंक शकलीं ना.',
+  'No headlines right now. They refresh every half hour.': 'आतां मथाळीं नात. दर अर्द्या वरान नवीं येतात.',
+  'opens in a new tab': 'नव्या टॅबांत उगडटा',
 };

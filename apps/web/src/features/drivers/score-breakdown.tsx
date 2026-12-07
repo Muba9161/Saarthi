@@ -13,9 +13,9 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
-import { Minus, Plus, SlidersHorizontal } from 'lucide-react';
+import { SlidersHorizontal } from 'lucide-react';
 import { toast } from 'sonner';
-import { Permission, humanizeEnum, relativeTimeFrom } from '@saarthi/shared';
+import { Permission, humanizeEnum } from '@saarthi/shared';
 import { api, errorMessage } from '@/lib/api-client';
 import type { DriverScoreDetail } from '@/lib/api-types';
 import { useAuth } from '@/features/auth/auth-context';
@@ -41,14 +41,25 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { Progress } from '@/components/ui/progress';
+import { RevealOnScroll } from '@/components/motion';
+import { StreakRoad } from './rewards/streak-road';
+import { ScoreEventRow } from './rewards/score-event-row';
+import { DecideDisputeDialog, RaiseDisputeDialog } from './rewards/score-dispute-dialogs';
+
+type ScoreEvent = DriverScoreDetail['recentEvents'][number];
 
 /**
  * Explainable score view: the weighted radar, the trend, and the exact events
  * that moved the number — every one of them carrying its reason.
  */
 export function ScoreBreakdown({ score, driverId }: { score: DriverScoreDetail; driverId: string }) {
-  const { can } = useAuth();
+  const { can, session } = useAuth();
   const [adjustOpen, setAdjustOpen] = React.useState(false);
+  const [disputing, setDisputing] = React.useState<ScoreEvent | null>(null);
+  const [deciding, setDeciding] = React.useState<ScoreEvent | null>(null);
+  // Only the driver disputes their own score; only a manager answers.
+  const isOwnScore = session?.driver?.id === driverId;
+  const canDecide = !isOwnScore && can(Permission.DRIVERS_SCORE_ADJUST);
 
   const radarData = Object.entries(score.categories).map(([category, value]) => ({
     category: humanizeEnum(category),
@@ -62,6 +73,14 @@ export function ScoreBreakdown({ score, driverId }: { score: DriverScoreDetail; 
 
   return (
     <div className="space-y-4">
+      <RevealOnScroll>
+        <Card className="overflow-hidden">
+          <CardContent className="p-5 sm:p-6">
+            <StreakRoad streak={score.streak} />
+          </CardContent>
+        </Card>
+      </RevealOnScroll>
+
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-2">
@@ -161,7 +180,11 @@ export function ScoreBreakdown({ score, driverId }: { score: DriverScoreDetail; 
         <CardHeader className="pb-3">
           <SectionHeader
             title="What changed the score"
-            description="Every adjustment carries the reason that produced it."
+            description={
+              isOwnScore
+                ? 'Every adjustment carries its reason. Think a measurement is wrong? Dispute it.'
+                : 'Every adjustment carries the reason that produced it.'
+            }
             actions={
               can(Permission.DRIVERS_SCORE_ADJUST) ? (
                 <Button variant="outline" size="sm" onClick={() => setAdjustOpen(true)}>
@@ -180,31 +203,14 @@ export function ScoreBreakdown({ score, driverId }: { score: DriverScoreDetail; 
           ) : (
             <ul className="divide-y divide-border">
               {score.recentEvents.map((event) => (
-                <li key={event.id} className="flex items-start gap-3 py-2.5">
-                  <span
-                    className={`mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full ${
-                      event.points >= 0
-                        ? 'bg-success/12 text-success'
-                        : 'bg-destructive/12 text-destructive'
-                    }`}
-                  >
-                    {event.points >= 0 ? <Plus className="size-3" /> : <Minus className="size-3" />}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm">{event.reason}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {humanizeEnum(event.category)} · {relativeTimeFrom(event.createdAt)}
-                    </p>
-                  </div>
-                  <span
-                    className={`tabular shrink-0 text-sm font-medium ${
-                      event.points >= 0 ? 'text-success' : 'text-destructive'
-                    }`}
-                  >
-                    {event.points > 0 ? '+' : ''}
-                    {event.points}
-                  </span>
-                </li>
+                <ScoreEventRow
+                  key={event.id}
+                  event={event}
+                  canDispute={isOwnScore}
+                  canDecide={canDecide}
+                  onDispute={() => setDisputing(event)}
+                  onDecide={() => setDeciding(event)}
+                />
               ))}
             </ul>
           )}
@@ -212,6 +218,16 @@ export function ScoreBreakdown({ score, driverId }: { score: DriverScoreDetail; 
       </Card>
 
       <AdjustDialog open={adjustOpen} onOpenChange={setAdjustOpen} driverId={driverId} />
+      <RaiseDisputeDialog
+        event={disputing}
+        driverId={driverId}
+        onOpenChange={(open) => (open ? null : setDisputing(null))}
+      />
+      <DecideDisputeDialog
+        event={deciding}
+        driverId={driverId}
+        onOpenChange={(open) => (open ? null : setDeciding(null))}
+      />
     </div>
   );
 }

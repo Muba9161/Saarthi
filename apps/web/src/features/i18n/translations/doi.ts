@@ -288,7 +288,6 @@ export const doi: Catalogue = {
   'Fleet command centre': 'फ्लीट कमांड सेंटर',
   'Your fleet at a glance': 'इक नजरे च तुंदा बेड़ा',
   'New requirement': 'नमीं लोड़',
-  'Run demo simulation': 'डेमो सिम्युलेशन चलाओ',
   'No organization selected': 'कोई संगठन नेईं चुनेआ',
   'Your account is not linked to an organization yet.':
     'तुंदा खाता हल्ले कुसै संगठन कन्नै नेईं जुड़ेदा।',
@@ -387,4 +386,17 @@ export const doi: Catalogue = {
   'Hide the greeting': 'बधाई छपाओ',
   'The operating system for everything you move.':
     'तुस जो किश बी लेई जंदे ओ, उस सब्भै आस्तै ऑपरेटिंग सिस्टम।',
+  'Latest headlines': 'ताज़ा सुर्खियां',
+  'For drivers': 'चालकें आस्तै',
+  'For fleet owners': 'बेड़ा मालकें आस्तै',
+  'For tour and taxi operators': 'टूर ते टैक्सी ऑपरेटरें आस्तै',
+  'For shippers': 'माल भेजने आह्‌लें आस्तै',
+  'For suppliers': 'सप्लायरें आस्तै',
+  'For truck associations': 'ट्रक एसोसिएशनें आस्तै',
+  'For vehicle owners': 'गड्डी मालकें आस्तै',
+  'From the publishers. Opens on their site.': 'प्रकाशकें कोला। उंदी साइट उप्पर खुलदा ऐ।',
+  'Headlines language': 'सुर्खियें दी भाशा',
+  'Headlines could not be loaded.': 'सुर्खियां लोड नेईं होई सकियां।',
+  'No headlines right now. They refresh every half hour.': 'हून कोई सुर्खी नेईं। हर अद्धे घैंटे च नमियां औंदियां न।',
+  'opens in a new tab': 'नमें टैब च खुलदा ऐ',
 };

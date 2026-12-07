@@ -295,7 +295,6 @@ export const raj: Catalogue = {
   'Fleet command centre': 'फ्लीट कमांड सेंटर',
   'Your fleet at a glance': 'एक नजर में आपरो बेड़ो',
   'New requirement': 'नवी जरूरत',
-  'Run demo simulation': 'डेमो सिमुलेशन चलावो',
   'No organization selected': 'कोई संगठन चुण्यो कोनी',
   'Your account is not linked to an organization yet.':
     'आपरो खातो हाल किणी संगठन सूं जुड़्यो कोनी।',
@@ -393,4 +392,17 @@ export const raj: Catalogue = {
   'Hide the greeting': 'बधाई लुकाओ',
   'The operating system for everything you move.':
     'थे जिको कीं ले जावो, उण सगळां सारू ऑपरेटिंग सिस्टम।',
+  'Latest headlines': 'ताजा सुर्खियां',
+  'For drivers': 'ड्राइवरां सारू',
+  'For fleet owners': 'बेड़ा मालकां सारू',
+  'For tour and taxi operators': 'टूर अर टैक्सी ऑपरेटरां सारू',
+  'For shippers': 'माल भेजण वाळां सारू',
+  'For suppliers': 'सप्लायरां सारू',
+  'For truck associations': 'ट्रक संघां सारू',
+  'For vehicle owners': 'गाडी मालकां सारू',
+  'From the publishers. Opens on their site.': 'प्रकासकां सूं। वांरी साइट माथै खुलै।',
+  'Headlines language': 'सुर्खियां री भासा',
+  'Headlines could not be loaded.': 'सुर्खियां लोड कोनी हो सकी।',
+  'No headlines right now. They refresh every half hour.': 'अबार कोई सुर्खी कोनी। हर आधा घंटा में नुंवी आवै।',
+  'opens in a new tab': 'नुंवा टैब में खुलै',
 };

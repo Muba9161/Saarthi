@@ -287,7 +287,6 @@ export const mai: Catalogue = {
   'Fleet command centre': 'फ्लीट कमांड सेंटर',
   'Your fleet at a glance': 'एक नजरि मे अहाँक बेड़ा',
   'New requirement': 'नव आवश्यकता',
-  'Run demo simulation': 'डेमो सिमुलेशन चलाउ',
   'No organization selected': 'कोनो संगठन नै चुनल गेल',
   'Your account is not linked to an organization yet.':
     'अहाँक खाता अखन धरि कोनो संगठन सँ जुड़ल नै अछि।',
@@ -385,4 +384,17 @@ export const mai: Catalogue = {
   'Hide the greeting': 'शुभकामना नुकाउ',
   'The operating system for everything you move.':
     'अहाँ जे किछु ल’ जाइत छी, ओहि सभक लेल ऑपरेटिंग सिस्टम।',
+  'Latest headlines': 'ताजा सुर्खी',
+  'For drivers': 'चालक सभक लेल',
+  'For fleet owners': 'बेड़ा मालिक सभक लेल',
+  'For tour and taxi operators': 'टूर आ टैक्सी संचालक सभक लेल',
+  'For shippers': 'माल पठाबऽ बला सभक लेल',
+  'For suppliers': 'आपूर्तिकर्ता सभक लेल',
+  'For truck associations': 'ट्रक संघ सभक लेल',
+  'For vehicle owners': 'वाहन मालिक सभक लेल',
+  'From the publishers. Opens on their site.': 'प्रकाशक सभ सँ। हुनक साइट पर खुजैत अछि।',
+  'Headlines language': 'सुर्खीक भाषा',
+  'Headlines could not be loaded.': 'सुर्खी लोड नहि भऽ सकल।',
+  'No headlines right now. They refresh every half hour.': 'एखन कोनो सुर्खी नहि अछि। सभ आधा घंटा पर नव अबैत अछि।',
+  'opens in a new tab': 'नव टैब मे खुजैत अछि',
 };

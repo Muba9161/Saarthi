@@ -287,7 +287,6 @@ export const mr: Catalogue = {
   'Fleet command centre': 'फ्लीट कमांड सेंटर',
   'Your fleet at a glance': 'एका नजरेत तुमचा ताफा',
   'New requirement': 'नवी आवश्यकता',
-  'Run demo simulation': 'डेमो सिम्युलेशन चालवा',
   'No organization selected': 'कोणतीही संस्था निवडलेली नाही',
   'Your account is not linked to an organization yet.':
     'तुमचे खाते अजून कोणत्याही संस्थेशी जोडलेले नाही.',
@@ -386,4 +385,17 @@ export const mr: Catalogue = {
   'Hide the greeting': 'शुभेच्छा लपवा',
   'The operating system for everything you move.':
     'तुम्ही जे काही वाहून नेता, त्या सगळ्यासाठी ऑपरेटिंग सिस्टम.',
+  'Latest headlines': 'ताज्या बातम्या',
+  'For drivers': 'चालकांसाठी',
+  'For fleet owners': 'ताफा मालकांसाठी',
+  'For tour and taxi operators': 'टूर आणि टॅक्सी ऑपरेटरांसाठी',
+  'For shippers': 'माल पाठवणाऱ्यांसाठी',
+  'For suppliers': 'पुरवठादारांसाठी',
+  'For truck associations': 'ट्रक संघटनांसाठी',
+  'For vehicle owners': 'वाहन मालकांसाठी',
+  'From the publishers. Opens on their site.': 'प्रकाशकांकडून. त्यांच्या साइटवर उघडते.',
+  'Headlines language': 'बातम्यांची भाषा',
+  'Headlines could not be loaded.': 'बातम्या लोड करता आल्या नाहीत.',
+  'No headlines right now. They refresh every half hour.': 'सध्या कोणत्याही बातम्या नाहीत. दर अर्ध्या तासाने नव्या येतात.',
+  'opens in a new tab': 'नवीन टॅबमध्ये उघडते',
 };

@@ -32,6 +32,7 @@ import { PageHeader } from '@/components/common/page-header';
 import { EmptyState, LoadingState } from '@/components/common/states';
 import { ScoreBadge, StatusBadge } from '@/components/common/status-badge';
 import { BentoGrid, BentoMetric, BentoMetrics, BentoTile } from '@/components/common/bento';
+import { HeadlinesPanel } from '@/features/news/headlines-panel';
 import { FleetMap } from '@/features/maps/fleet-map';
 import { DriverAppCard } from '@/features/driver/driver-app-card';
 import { DriverSignOnCard } from '@/features/terminal/driver-signon-card';
@@ -182,7 +183,7 @@ export function DriverHomePage() {
 
   /** The score on its own, for the screen that has no trip to put it beside. */
   const scoreTile = session?.driver ? (
-    <BentoTile span={4}>
+    <BentoTile span={6}>
       <div className="flex h-full flex-col justify-center gap-3 p-5">
         <p className="section-label">Your safety score</p>
         <div className="flex flex-wrap items-center gap-2.5">
@@ -275,7 +276,7 @@ export function DriverHomePage() {
         <LoadingState label="Checking for a trip…" />
       ) : !current ? (
         <BentoGrid>
-          <BentoTile span={scoreTile ? 8 : 12} plain>
+          <BentoTile span={6} plain>
             <EmptyState
               icon={Navigation}
               title="No active trip"
@@ -292,13 +293,15 @@ export function DriverHomePage() {
               }
             />
           </BentoTile>
+          {/* Beside the empty trip and the score stacked under it. */}
+          <HeadlinesPanel rows={scoreTile ? 2 : 1} />
           {scoreTile}
         </BentoGrid>
       ) : (
         <BentoGrid>
           {/* --------------------------------------------------- row 1 --- */}
 
-          <BentoTile span={showMap ? 6 : 12}>
+          <BentoTile span={6}>
             <div className="flex flex-col gap-5 p-5">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -391,9 +394,12 @@ export function DriverHomePage() {
             </div>
           </BentoTile>
 
-          {/* Where the truck actually is, beside what to do about it. */}
+          {/* The day's headlines, beside the trip; the map takes the row below. */}
+          <HeadlinesPanel />
+
+          {/* Where the truck actually is, under what to do about it. */}
           {showMap && position ? (
-            <BentoTile span={6} className="p-0">
+            <BentoTile span={12} className="p-0">
               <div className="relative h-full">
                 <FleetMap
                   trucks={[

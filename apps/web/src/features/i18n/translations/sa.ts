@@ -293,7 +293,6 @@ export const sa: Catalogue = {
   'Fleet command centre': 'यानसमूह-नियन्त्रणकेन्द्रम्',
   'Your fleet at a glance': 'एकदृष्ट्या भवतः यानसमूहः',
   'New requirement': 'नवीना आवश्यकता',
-  'Run demo simulation': 'निदर्शन-अनुकरणं चालयतु',
   'No organization selected': 'काचित् संस्था न चयनिता',
   'Your account is not linked to an organization yet.':
     'भवतः खाता अद्यापि कयापि संस्थया सह न सम्बद्धा।',
@@ -391,4 +390,17 @@ export const sa: Catalogue = {
   'Hide the greeting': 'शुभाशयं गोपयतु',
   'The operating system for everything you move.':
     'भवान् यत् किमपि वहति, तस्य सर्वस्य कृते सञ्चालनतन्त्रम्।',
+  'Latest headlines': 'नूतनशीर्षकाणि',
+  'For drivers': 'चालकेभ्यः',
+  'For fleet owners': 'यानसमूहस्वामिभ्यः',
+  'For tour and taxi operators': 'पर्यटन-टैक्सी-सञ्चालकेभ्यः',
+  'For shippers': 'वस्तुप्रेषकेभ्यः',
+  'For suppliers': 'आपूरकेभ्यः',
+  'For truck associations': 'ट्रकसङ्घेभ्यः',
+  'For vehicle owners': 'वाहनस्वामिभ्यः',
+  'From the publishers. Opens on their site.': 'प्रकाशकेभ्यः। तेषां जालस्थाने उद्घाट्यते।',
+  'Headlines language': 'शीर्षकाणां भाषा',
+  'Headlines could not be loaded.': 'शीर्षकाणि आनेतुं न शक्तानि।',
+  'No headlines right now. They refresh every half hour.': 'इदानीं शीर्षकाणि न सन्ति। प्रत्यर्धघण्टं नूतनानि आगच्छन्ति।',
+  'opens in a new tab': 'नूतने ट्याब्-मध्ये उद्घाट्यते',
 };
