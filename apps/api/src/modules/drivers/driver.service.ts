@@ -1,51 +1,27 @@
 import crypto from 'node:crypto';
 import {
-  DEFAULT_SCORING_CONFIG,
   DriverAvailability,
   MembershipStatus,
   RoleName,
-  type ScoreCategory,
-  TripStatus,
   VerificationStatus,
   buildPaginationMeta,
-  buildScoreBreakdown,
-  computeCategoryScores,
-  computeOverallScore,
-  evaluateAchievements,
-  emptyAchievementMetrics,
-  isDisputableScoreEvent,
-  streakProgress,
-  type StreakProgress,
   resolveDocumentValidity,
-  type AdjustScoreInput,
   type CreateDriverInput,
   type DriverListQuery,
   type JoinFleetInput,
   type Paginated,
   type SelfDriverInput,
   type UpdateDriverInput,
-  type AppliedScoreEvent,
 } from '@saarthi/shared';
 import { type Prisma, prisma } from '../../database/prisma';
 import { errors } from '../../lib/errors';
 import { skipTake } from '../../lib/http';
-import {
-  TREND_WINDOW_DAYS,
-  countByDay,
-  sumByDay,
-  toSeries,
-  trendDays,
-  trendWindowStart,
-  type TrendPoint,
-} from '../../lib/trend';
 import { assertTenantAccess } from '../../server/guards';
 import { passwordHasher } from '../../auth/password';
 import { generateOpaqueToken } from '../../auth/tokens';
 import { config } from '../../config/env';
 import { moveDriverRecords } from './driver-fleet-move';
 import { driverPhotoUrls } from './driver-photo';
-import { cleanDrivingStreakFor } from './driver-safe-driving.service';
-import { disputesForEvents, type ScoreDisputeView } from './driver-score-dispute.service';
 import { logger } from '../../lib/logger';
 import type { AuthContext } from '../../auth/context';
 import {
