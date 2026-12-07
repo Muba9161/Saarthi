@@ -59,8 +59,8 @@ val saarthiMapStyleUrlLight: String =
  */
 val releaseStoreFile: String? = setting("releaseStoreFile")
 
-val appVersionCode = 7
-val appVersionName = "0.7.0"
+val appVersionCode = 8
+val appVersionName = "0.8.0"
 
 android {
     namespace = "com.saarthi.owner"
