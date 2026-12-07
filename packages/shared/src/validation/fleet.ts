@@ -255,6 +255,36 @@ export const adjustScoreSchema = z.object({
 });
 export type AdjustScoreInput = z.infer<typeof adjustScoreSchema>;
 
+/** A driver contesting one of their own score deductions. */
+export const raiseScoreDisputeSchema = z.object({
+  scoreEventId: uuidSchema,
+  reason: trimmedString(10, 500),
+});
+export type RaiseScoreDisputeInput = z.infer<typeof raiseScoreDisputeSchema>;
+
+/**
+ * A fleet manager's answer to a dispute.
+ *
+ * Rejecting needs a note: the driver loses the argument and is owed the reason.
+ * Accepting can stand on its own, because the returned points say it.
+ */
+export const decideScoreDisputeSchema = z
+  .object({
+    decision: z.enum(['ACCEPTED', 'REJECTED']),
+    note: optionalTrimmedString(500),
+  })
+  .refine((value) => value.decision === 'ACCEPTED' || (value.note?.length ?? 0) >= 5, {
+    message: 'Tell the driver why the dispute is rejected.',
+    path: ['note'],
+  });
+export type DecideScoreDisputeInput = z.infer<typeof decideScoreDisputeSchema>;
+
+export const scoreDisputeListQuerySchema = paginationSchema.extend({
+  status: z.enum(['PENDING', 'ACCEPTED', 'REJECTED']).optional(),
+  driverId: uuidSchema.optional(),
+});
+export type ScoreDisputeListQuery = z.infer<typeof scoreDisputeListQuerySchema>;
+
 // ---------------------------------------------------------------------------
 // Maintenance & fuel
 // ---------------------------------------------------------------------------

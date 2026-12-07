@@ -144,6 +144,22 @@ export const ENGINE_ONLY_METRICS: TelemetryMetric[] = [
   TelemetryMetric.DTC,
 ];
 
+/**
+ * A harsh-driving clip: the road-facing camera's seconds either side of the
+ * alert, as an MP4. Sized for a mobile connection: twenty seconds at 720p is
+ * about 6 MB, and the ceiling leaves room for a phone that encodes richly.
+ */
+export const EVENT_CLIP = Object.freeze({
+  beforeSeconds: 10,
+  afterSeconds: 10,
+  /** The camera that sees the road; a cabin camera is not asked. */
+  channel: 1,
+  maxBytes: 25 * 1024 * 1024,
+  contentType: 'video/mp4',
+  /** How long a camera has to answer before the request lapses. */
+  requestTtlSeconds: 15 * 60,
+});
+
 /** The camera channels a phone registers when it pairs. */
 export const MOBILE_CAMERA_CHANNELS = [
   { channel: 1, position: 'FRONT', label: 'Road-facing camera' },

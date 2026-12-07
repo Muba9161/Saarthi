@@ -408,6 +408,22 @@ export const changeReportingIntervalPayloadSchema = z.object({
     .max(MAX_REPORTING_INTERVAL_SECONDS),
 });
 
+/** Arguments for CAPTURE_EVENT_CLIP, as the device receives them. */
+export const captureEventClipPayloadSchema = z.object({
+  clipId: uuidSchema,
+  channel: z.coerce.number().int().min(1).max(16),
+  /** The alert's moment; the clip runs from `beforeSeconds` ahead of it to `afterSeconds` after. */
+  occurredAt: z.string().datetime(),
+  beforeSeconds: z.coerce.number().int().min(1).max(60),
+  afterSeconds: z.coerce.number().int().min(1).max(60),
+});
+export type CaptureEventClipPayload = z.infer<typeof captureEventClipPayloadSchema>;
+
+/** The camera had nothing for the window: switched off, in use for live view, or overwritten. */
+export const eventClipUnavailableSchema = z.object({
+  reason: z.string().trim().min(3).max(300),
+});
+
 /** Arguments for START_CAMERA / STOP_CAMERA. */
 export const cameraCommandPayloadSchema = z.object({
   cameraId: uuidSchema.optional(),
