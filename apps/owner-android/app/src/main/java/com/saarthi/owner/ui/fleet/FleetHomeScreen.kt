@@ -47,6 +47,7 @@ import com.saarthi.owner.ui.design.stagger
 import com.saarthi.owner.ui.festive.FestiveGreeting
 import com.saarthi.owner.ui.festive.QuietFestival
 import com.saarthi.owner.ui.rides.LiveRidesOnHome
+import com.saarthi.owner.ui.news.HeadlinesCard
 import kotlinx.coroutines.delay
 
 /** How often a fleet's home reads itself again while it is on screen. */
@@ -119,6 +120,8 @@ fun FleetHomeScreen(app: OwnerApp, account: SessionStore.Account, onOpenAlerts: 
                             maxLines = 1,
                         )
                     }
+                    // The headlines open Home, under the greeting, except while an SOS is open: it heads the screen.
+                    if (!emergency) HeadlinesCard(app, Modifier.rise(stagger(1)))
                     LiveRidesOnHome(app, Modifier.rise())
                     InvitationsOnHome(app, account, Modifier.rise())
                     DriveCard(app, account, Modifier.rise())
@@ -127,6 +130,7 @@ fun FleetHomeScreen(app: OwnerApp, account: SessionStore.Account, onOpenAlerts: 
                             navigator.push("sos-${incident.id}") { SosAlertScreen(app.sos, account, incident) }
                         }
                     }
+                    if (emergency) HeadlinesCard(app, Modifier.rise(stagger(1)))
                     FleetNowCard(data, modifier = Modifier.rise(stagger(1)), onOpenMap = onOpenMap)
                     NeedsYouNow(
                         home = data,

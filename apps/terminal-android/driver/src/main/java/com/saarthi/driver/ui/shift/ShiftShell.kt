@@ -47,6 +47,7 @@ import com.saarthi.driver.ui.profile.ProfileActions
 import com.saarthi.driver.ui.profile.ProfileContent
 import com.saarthi.driver.ui.profile.ShiftDetails
 import com.saarthi.driver.ui.profile.TOAST_MS
+import com.saarthi.driver.ui.score.ScorePanel
 import com.saarthi.driver.ui.shift.adapter.AdapterSheet
 import com.saarthi.driver.ui.shift.assistant.AssistantOverlay
 import com.saarthi.driver.ui.shift.assistant.rememberWakeWordMicrophone
@@ -80,7 +81,7 @@ private data class HandoverAsk(val kind: HandoverKind, val tripId: String?)
 private fun Throwable.isHandoverRefusal(): Boolean =
     (this as? SaarthiApi.Failure.Refused)?.code?.startsWith("HANDOVER_CODE") == true
 
-private enum class Overlay { NONE, NOTICES, CHECK, EXPENSE, ADD_TRIP, END_TRIP, REMOVE_TRIP, NEARBY, FULL_MAP, ASSISTANT, VEHICLE, ADAPTER, SOS, LICENCE, SIGN_OFF, SIGN_OUT }
+private enum class Overlay { NONE, NOTICES, SCORE, CHECK, EXPENSE, ADD_TRIP, END_TRIP, REMOVE_TRIP, NEARBY, FULL_MAP, ASSISTANT, VEHICLE, ADAPTER, SOS, LICENCE, SIGN_OFF, SIGN_OUT }
 
 /**
  * The shift: five tabs under a floating header and tab bar, and every sheet and
@@ -352,6 +353,7 @@ fun ShiftShell(
                                 fullMap = { overlay = Overlay.FULL_MAP },
                                 signOut = { overlay = Overlay.SIGN_OUT },
                                 toast = { toast = it },
+                                openScore = { overlay = Overlay.SCORE },
                             ),
                             modifier = Modifier
                                 .fillMaxSize()
@@ -392,6 +394,8 @@ fun ShiftShell(
             }
         }
 
+        // Before the toast, so "sent to your fleet manager" shows over the panel that raised it.
+        ScorePanel(overlay == Overlay.SCORE, cockpit, onClose = { overlay = Overlay.NONE }, onToast = { toast = it })
         ShellToast(toast)
         SosBanner(sosReference?.takeIf { it != dismissedSos }) { dismissedSos = sosReference }
 

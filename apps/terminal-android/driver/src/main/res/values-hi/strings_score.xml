@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="score_title">मेरा स्कोर</string>
+    <string name="score_lead">आपकी ड्राइविंग का स्कोर कैसे बनता है, आपने क्या कमाया है और आगे क्या है।</string>
+    <string name="score_card_title">ड्राइवर स्कोर</string>
+    <string name="score_card_open">बैज, स्ट्रीक और हाल के बदलाव</string>
+    <string name="score_out_of">100 में से</string>
+    <string name="score_band_excellent">बेहतरीन</string>
+    <string name="score_band_good">अच्छा</string>
+    <string name="score_band_fair">ठीक-ठाक</string>
+    <string name="score_band_at_risk">जोखिम में</string>
+
+    <string name="score_category_safety">सुरक्षा</string>
+    <string name="score_category_reliability">भरोसेमंदी</string>
+    <string name="score_category_timeliness">समय की पाबंदी</string>
+    <string name="score_category_compliance">नियमों का पालन</string>
+    <string name="score_category_vehicle_care">वाहन की देखभाल</string>
+    <string name="score_loading">आपका स्कोर लोड हो रहा है</string>
+
+    <string name="score_streak_title">सुरक्षित ड्राइविंग स्ट्रीक</string>
+    <plurals name="score_streak_trips">
+        <item quantity="one">लगातार %1$d सुरक्षित ट्रिप</item>
+        <item quantity="other">लगातार %1$d सुरक्षित ट्रिप</item>
+    </plurals>
+    <!-- Hindi does not change this wording with the count; the number is shown beside it. -->
+    <plurals name="score_streak_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">लगातार सुरक्षित ट्रिप</item>
+        <item quantity="other">लगातार सुरक्षित ट्रिप</item>
+    </plurals>
+    <plurals name="score_streak_to_next">
+        <item quantity="one">%2$d तक पहुँचने के लिए %1$d और सुरक्षित ट्रिप।</item>
+        <item quantity="other">%2$d तक पहुँचने के लिए %1$d और सुरक्षित ट्रिप।</item>
+    </plurals>
+    <string name="score_streak_start">बिना ओवरस्पीड या झटकेदार ड्राइविंग के एक ट्रिप पूरी करें और अपनी स्ट्रीक शुरू करें।</string>
+    <string name="score_streak_top">हर पड़ाव पूरा हो गया। ऐसे ही चलते रहें।</string>
+    <string name="score_streak_stop">%1$d ट्रिप</string>
+    <string name="score_streak_stop_reached">%1$d ट्रिप, पूरा हुआ</string>
+    <string name="score_streak_stop_next">%1$d ट्रिप, अगला पड़ाव</string>
+
+    <string name="score_badges_title">बैज</string>
+    <string name="score_badges_count">%2$d में से %1$d मिले</string>
+    <string name="score_badge_earned_on">%1$s को मिला</string>
+    <string name="score_badge_locked">अभी नहीं मिला</string>
+    <string name="score_badge_progress">%1$d%% पूरा</string>
+    <string name="score_badge_how">कैसे मिलेगा</string>
+    <string name="score_tier_gold">गोल्ड</string>
+    <string name="score_tier_silver">सिल्वर</string>
+    <string name="score_tier_bronze">ब्रॉन्ज़</string>
+
+    <string name="score_events_title">हाल के बदलाव</string>
+    <string name="score_events_empty">आपके स्कोर में अभी कोई बदलाव नहीं हुआ है।</string>
+    <string name="score_dispute">आपत्ति करें</string>
+    <string name="score_dispute_pending">जाँच जारी है</string>
+    <string name="score_dispute_accepted">मंज़ूर, अंक वापस मिले</string>
+    <string name="score_dispute_rejected">मंज़ूर नहीं हुई</string>
+    <string name="score_dispute_note">फ़्लीट मैनेजर: %1$s</string>
+    <string name="score_dispute_title">इस कटौती पर आपत्ति करें</string>
+    <string name="score_dispute_body">अपने फ़्लीट मैनेजर को बताएँ कि क्या हुआ था। अगर वे सहमत हुए, तो अंक वापस मिल जाएँगे।</string>
+    <string name="score_dispute_label">क्या हुआ था</string>
+    <string name="score_dispute_hint">कम से कम 10 अक्षर</string>
+    <string name="score_dispute_send">मेरे फ़्लीट को भेजें</string>
+    <string name="score_dispute_sending">भेजा जा रहा है…</string>
+    <string name="score_dispute_sent">आपके फ़्लीट मैनेजर को भेज दिया गया।</string>
+    <string name="score_dispute_failed">आपत्ति नहीं भेजी जा सकी। थोड़ी देर में फिर कोशिश करें।</string>
+
+    <string name="score_failed">आपका स्कोर नहीं मिल सका। थोड़ी देर में फिर कोशिश करें।</string>
+    <string name="score_offline">आप ऑफ़लाइन हैं। सिग्नल आते ही आपका स्कोर दिख जाएगा।</string>
+</resources>

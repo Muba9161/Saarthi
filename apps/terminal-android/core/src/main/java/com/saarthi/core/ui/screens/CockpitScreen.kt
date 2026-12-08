@@ -126,6 +126,7 @@ import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.core.update.UpdateInstaller
 import com.saarthi.core.update.UpdateManager
 import com.saarthi.core.ui.TouchTarget
+import com.saarthi.core.ui.SpeakDriverWarnings
 import com.saarthi.core.util.DebugLog
 import com.saarthi.core.voice.VoiceAssistant
 import kotlinx.coroutines.delay
@@ -423,6 +424,8 @@ fun CockpitScreen(
 
         if (cue != null) voice.speakGuidance(cue)
     }
+
+    SpeakDriverWarnings(viewModel, voice)
 
     /*
      * The assistant always goes away.

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="warning_overspeed_figures">गति कम करें। आपकी गति %1$d है। सीमा %2$d है।</string>
+    <string name="warning_overspeed">गति कम करें। आप गति सीमा से ऊपर हैं।</string>
+    <string name="warning_harsh_braking">तेज़ ब्रेक लगा। सुरक्षित दूरी रखें और धीरे ब्रेक लगाएँ।</string>
+    <string name="warning_harsh_acceleration">तेज़ एक्सीलरेशन। गाड़ी धीरे से आगे बढ़ाएँ।</string>
+    <string name="warning_geofence_left_named">आप %1$s से बाहर निकल गए हैं।</string>
+    <string name="warning_geofence_left">आप अनुमत क्षेत्र से बाहर निकल गए हैं।</string>
+    <string name="warning_geofence_entered_named">आप %1$s में आ गए हैं। यह प्रतिबंधित क्षेत्र है।</string>
+    <string name="warning_geofence_entered">आप प्रतिबंधित क्षेत्र में आ गए हैं।</string>
+    <string name="warning_engine_hot">इंजन का तापमान ज़्यादा है। सुरक्षित जगह रुकें और इंजन ठंडा होने दें।</string>
+    <string name="warning_not_charging">बैटरी चार्ज नहीं हो रही है। गाड़ी रुकने से पहले वर्कशॉप जाएँ।</string>
+    <string name="warning_fault_code">गाड़ी ने एक खराबी बताई है। जल्द जाँच करवाएँ।</string>
+</resources>

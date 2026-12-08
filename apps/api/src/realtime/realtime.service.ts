@@ -12,6 +12,7 @@ import {
   type DeviceConfigPayload,
   type DeviceHeartbeatPayload,
   type DeviceStatusPayload,
+  type DriverWarningPayload,
   type NotificationPayload,
   type OrderUpdatePayload,
   type SimulationUpdatePayload,
@@ -381,9 +382,7 @@ export async function broadcastDeviceCommand(payload: DeviceCommandPayload): Pro
  * fetched through the media endpoint by somebody entitled to it, never pushed
  * onto every socket subscribed to a fleet.
  */
-export async function broadcastTerminalSession(
-  payload: TerminalSessionPayload,
-): Promise<void> {
+export async function broadcastTerminalSession(payload: TerminalSessionPayload): Promise<void> {
   /*
    * The device channel exists only when there is a device.
    *
@@ -424,6 +423,20 @@ export async function broadcastDeviceConfig(payload: DeviceConfigPayload): Promi
     channel: RealtimeChannel.device(payload.deviceId),
     payload,
   });
+}
+
+/** A warning to be said aloud in the cab, on each of these devices' own channels. */
+export async function broadcastDriverWarning(
+  deviceIds: readonly string[],
+  payload: DriverWarningPayload,
+): Promise<void> {
+  for (const deviceId of deviceIds) {
+    await publish(RealtimeChannel.device(deviceId), {
+      type: RealtimeEvent.DRIVER_WARNING,
+      channel: RealtimeChannel.device(deviceId),
+      payload,
+    });
+  }
 }
 
 export async function broadcastTelemetryAlert(payload: TelemetryAlertPayload): Promise<void> {
@@ -488,10 +501,7 @@ export async function broadcastBooking(
   };
   await publish(RealtimeChannel.booking(payload.bookingId), message);
   // Both sides of the transaction see it on their own tenant stream.
-  for (const organizationId of [
-    payload.customerOrganizationId,
-    payload.providerOrganizationId,
-  ]) {
+  for (const organizationId of [payload.customerOrganizationId, payload.providerOrganizationId]) {
     await publish(
       RealtimeChannel.fleet(organizationId),
       retarget(message, RealtimeChannel.fleet(organizationId)),

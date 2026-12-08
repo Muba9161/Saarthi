@@ -57,6 +57,7 @@ import com.saarthi.owner.ui.design.stagger
 import com.saarthi.owner.ui.design.Lucide
 import com.saarthi.owner.ui.shell.TabHeader
 import com.saarthi.owner.ui.shell.TabSpec
+import com.saarthi.owner.ui.news.HeadlinesCard
 
 /**
  * The tabs of a business whose own screens are still to come: its home, with
@@ -137,6 +138,7 @@ private fun BusinessHomeScreen(app: OwnerApp, account: SessionStore.Account, onO
 
         // The festival's greeting, under who the business is.
         FestiveGreeting(app, Modifier.rise(stagger(1)))
+        HeadlinesCard(app, Modifier.rise(stagger(1)))
 
         GroupLabel(stringResource(R.string.fleet_home_latest))
         when (val shown = state) {

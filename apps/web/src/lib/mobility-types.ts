@@ -7,6 +7,7 @@ import type {
   DeviceStatus,
   PricingModel,
   ProviderStatus,
+  SafetyClipStatus,
   ServiceType,
   SosType,
   TelemetryAlertStatus,
@@ -597,6 +598,18 @@ export interface TelemetryAlertSummary {
   resolvedAt: string | null;
   note: string | null;
   occurredAt: string;
+  /** The road-camera clip around the event, when one was asked for. */
+  clip: SafetyClipSummary | null;
+}
+
+export interface SafetyClipSummary {
+  id: string;
+  status: SafetyClipStatus;
+  sizeBytes: number | null;
+  durationMs: number | null;
+  reason: string | null;
+  requestedAt: string;
+  uploadedAt: string | null;
 }
 
 export interface TelemetryRule {

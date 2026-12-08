@@ -288,7 +288,6 @@ export const gu: Catalogue = {
   'Fleet command centre': 'ફ્લીટ કમાન્ડ સેન્ટર',
   'Your fleet at a glance': 'એક નજરમાં તમારો કાફલો',
   'New requirement': 'નવી જરૂરિયાત',
-  'Run demo simulation': 'ડેમો સિમ્યુલેશન ચલાવો',
   'No organization selected': 'કોઈ સંસ્થા પસંદ કરી નથી',
   'Your account is not linked to an organization yet.':
     'તમારું ખાતું હજી કોઈ સંસ્થા સાથે જોડાયેલું નથી.',
@@ -387,4 +386,18 @@ export const gu: Catalogue = {
   'Hide the greeting': 'શુભેચ્છા છુપાવો',
   'The operating system for everything you move.':
     'તમે જે કંઈ પણ લઈ જાઓ છો, તે બધા માટેની ઓપરેટિંગ સિસ્ટમ.',
+  'Latest headlines': 'તાજા સમાચાર',
+  'For drivers': 'ડ્રાઇવરો માટે',
+  'For fleet owners': 'કાફલા માલિકો માટે',
+  'For tour and taxi operators': 'ટૂર અને ટેક્સી ઓપરેટરો માટે',
+  'For shippers': 'માલ મોકલનારાઓ માટે',
+  'For suppliers': 'સપ્લાયરો માટે',
+  'For truck associations': 'ટ્રક એસોસિએશનો માટે',
+  'For vehicle owners': 'વાહન માલિકો માટે',
+  'From the publishers. Opens on their site.': 'પ્રકાશકો તરફથી. તેમની સાઇટ પર ખુલે છે.',
+  'Headlines language': 'સમાચારની ભાષા',
+  'Headlines could not be loaded.': 'સમાચાર લોડ થઈ શક્યા નહીં.',
+  'No headlines right now. They refresh every half hour.':
+    'હમણાં કોઈ સમાચાર નથી. દર અડધા કલાકે નવા આવે છે.',
+  'opens in a new tab': 'નવા ટેબમાં ખુલે છે',
 };

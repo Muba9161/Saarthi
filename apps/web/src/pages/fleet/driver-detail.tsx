@@ -11,24 +11,22 @@ import { DeleteAction } from '@/components/common/delete-action';
 import { StatCard } from '@/components/common/stat-card';
 import { toSeriesPoints } from '@/components/common/mini-chart';
 import { StatusBadge } from '@/components/common/status-badge';
-import { EmptyState, ErrorState, FeatureLockedState, LoadingState } from '@/components/common/states';
+import {
+  EmptyState,
+  ErrorState,
+  FeatureLockedState,
+  LoadingState,
+} from '@/components/common/states';
 import { ScoreBreakdown } from '@/features/drivers/score-breakdown';
+import { BadgeGallery } from '@/features/drivers/rewards/badge-gallery';
+import type { AchievementState } from '@/features/drivers/rewards/badge-medallion';
 import { DocumentPanel } from '@/features/documents/document-panel';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { LicenceLookupPanel } from '@/features/drivers/licence-lookup-panel';
 import { SubjectQrPanel } from '@/features/qr/subject-qr-panel';
 import { VerificationWizard } from '@/features/verification/verification-wizard';
-
-interface AchievementRow {
-  code: string;
-  earned: boolean;
-  progress: number;
-  earnedAt: string | null;
-}
 
 export function DriverDetailPage() {
   const { id = '' } = useParams();
@@ -48,17 +46,19 @@ export function DriverDetailPage() {
   const score = useQuery({
     queryKey: ['driver', id, 'score'],
     queryFn: () => api.get<DriverScoreDetail>(`/drivers/${id}/score`),
-    enabled: Boolean(id) && hasFeature(Feature.DRIVER_SCORING) && can(Permission.DRIVERS_SCORE_READ),
+    enabled:
+      Boolean(id) && hasFeature(Feature.DRIVER_SCORING) && can(Permission.DRIVERS_SCORE_READ),
   });
 
   const achievements = useQuery({
     queryKey: ['driver', id, 'achievements'],
-    queryFn: () => api.get<AchievementRow[]>(`/drivers/${id}/achievements`),
+    queryFn: () => api.get<AchievementState[]>(`/drivers/${id}/achievements`),
     enabled: Boolean(id) && hasFeature(Feature.DRIVER_ACHIEVEMENTS),
   });
 
   if (driver.isLoading) return <LoadingState label="Loading driver…" />;
-  if (driver.error) return <ErrorState error={driver.error} onRetry={() => void driver.refetch()} />;
+  if (driver.error)
+    return <ErrorState error={driver.error} onRetry={() => void driver.refetch()} />;
   if (!driver.data) return <EmptyState title="Driver not found" />;
 
   const person = driver.data;
@@ -80,7 +80,12 @@ export function DriverDetailPage() {
 
   return (
     <div className="space-y-5">
-      <Button variant="ghost" size="sm" className="-ml-2" onClick={() => navigate('/fleet/drivers')}>
+      <Button
+        variant="ghost"
+        size="sm"
+        className="-ml-2"
+        onClick={() => navigate('/fleet/drivers')}
+      >
         <ArrowLeft className="size-4" />
         All drivers
       </Button>
@@ -167,7 +172,11 @@ export function DriverDetailPage() {
           label="Experience"
           value={`${person.experienceYears} yr`}
           icon={Award}
-          hint={person.currentTruck ? `Driving ${person.currentTruck.registrationNumber}` : 'No truck assigned'}
+          hint={
+            person.currentTruck
+              ? `Driving ${person.currentTruck.registrationNumber}`
+              : 'No truck assigned'
+          }
         />
       </div>
 
@@ -192,7 +201,10 @@ export function DriverDetailPage() {
 
         <TabsContent value="achievements">
           {!hasFeature(Feature.DRIVER_ACHIEVEMENTS) ? (
-            <FeatureLockedState feature="Driver achievements" featureKey={Feature.DRIVER_ACHIEVEMENTS} />
+            <FeatureLockedState
+              feature="Driver achievements"
+              featureKey={Feature.DRIVER_ACHIEVEMENTS}
+            />
           ) : (
             <Card>
               <CardHeader className="pb-3">
@@ -201,35 +213,12 @@ export function DriverDetailPage() {
                   description="Earned from recorded operational facts, never awarded manually."
                 />
               </CardHeader>
-              <CardContent className="grid grid-cols-1 gap-3 pt-0 sm:grid-cols-2">
-                {(achievements.data ?? []).map((achievement) => (
-                  <div
-                    key={achievement.code}
-                    className={`rounded-lg border p-3 ${
-                      achievement.earned ? 'border-success/30 bg-success/5' : 'border-border'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-medium">{humanizeEnum(achievement.code)}</p>
-                      {achievement.earned ? (
-                        <Badge variant="success" size="sm">
-                          Earned
-                        </Badge>
-                      ) : (
-                        <span className="tabular text-xs text-muted-foreground">
-                          {Math.round(achievement.progress * 100)}%
-                        </span>
-                      )}
-                    </div>
-                    {!achievement.earned ? (
-                      <Progress value={achievement.progress * 100} className="mt-2 h-1.5" />
-                    ) : achievement.earnedAt ? (
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        {new Date(achievement.earnedAt).toLocaleDateString('en-IN')}
-                      </p>
-                    ) : null}
-                  </div>
-                ))}
+              <CardContent className="pt-0">
+                {achievements.isLoading ? (
+                  <LoadingState />
+                ) : (
+                  <BadgeGallery achievements={achievements.data ?? []} />
+                )}
               </CardContent>
             </Card>
           )}
@@ -275,7 +264,9 @@ export function DriverDetailPage() {
         <Card>
           <CardContent className="flex items-center justify-between gap-3 p-4">
             <div>
-              <p className="text-xs uppercase tracking-wide text-muted-foreground">Assigned truck</p>
+              <p className="text-xs uppercase tracking-wide text-muted-foreground">
+                Assigned truck
+              </p>
               <Link
                 to={`/fleet/trucks/${person.currentTruck.id}`}
                 className="text-sm font-medium hover:underline"

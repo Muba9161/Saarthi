@@ -288,7 +288,6 @@ export const bn: Catalogue = {
   'Fleet command centre': 'ফ্লিট কমান্ড সেন্টার',
   'Your fleet at a glance': 'এক নজরে আপনার বহর',
   'New requirement': 'নতুন প্রয়োজন',
-  'Run demo simulation': 'ডেমো সিমুলেশন চালান',
   'No organization selected': 'কোনও সংস্থা নির্বাচিত নয়',
   'Your account is not linked to an organization yet.':
     'আপনার অ্যাকাউন্ট এখনও কোনও সংস্থার সঙ্গে যুক্ত নয়।',
@@ -387,4 +386,18 @@ export const bn: Catalogue = {
   'Hide the greeting': 'শুভেচ্ছা লুকান',
   'The operating system for everything you move.':
     'আপনি যা কিছু পরিবহণ করেন, তার সবকিছুর অপারেটিং সিস্টেম।',
+  'Latest headlines': 'সর্বশেষ শিরোনাম',
+  'For drivers': 'চালকদের জন্য',
+  'For fleet owners': 'বহর মালিকদের জন্য',
+  'For tour and taxi operators': 'ট্যুর ও ট্যাক্সি অপারেটরদের জন্য',
+  'For shippers': 'পণ্য প্রেরকদের জন্য',
+  'For suppliers': 'সরবরাহকারীদের জন্য',
+  'For truck associations': 'ট্রাক সমিতির জন্য',
+  'For vehicle owners': 'গাড়ির মালিকদের জন্য',
+  'From the publishers. Opens on their site.': 'প্রকাশকদের কাছ থেকে। তাদের সাইটে খোলে।',
+  'Headlines language': 'শিরোনামের ভাষা',
+  'Headlines could not be loaded.': 'শিরোনাম লোড করা যায়নি।',
+  'No headlines right now. They refresh every half hour.':
+    'এখন কোনো শিরোনাম নেই। প্রতি আধ ঘণ্টায় নতুন আসে।',
+  'opens in a new tab': 'নতুন ট্যাবে খোলে',
 };

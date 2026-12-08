@@ -27,6 +27,7 @@ import com.saarthi.device.SaarthiDeviceApp
 import com.saarthi.device.data.DeviceRepository
 import com.saarthi.device.domain.MotionDetector
 import com.saarthi.device.domain.TelemetrySimulator
+import com.saarthi.device.network.CommandAck
 import com.saarthi.device.network.FrameHealth
 import com.saarthi.device.network.FrameLocation
 import com.saarthi.device.network.FrameMotion
@@ -36,8 +37,10 @@ import com.saarthi.device.util.DebugLog
 import com.saarthi.device.util.DeviceEnvironment
 import com.saarthi.device.util.isoNow
 import com.saarthi.device.util.isoOf
+import com.saarthi.device.video.RoadRecorder
 import com.saarthi.device.video.VideoPublisher
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -87,6 +90,7 @@ class TelemetryService : LifecycleService() {
     /** What the notification currently says, so it is not rewritten every fix. */
     private var notifiedVehicle: String? = null
     private var notifiedStreaming = false
+    private var notifiedRecording = false
 
     /**
      * The camera, owned by the service rather than by a screen.
@@ -108,6 +112,17 @@ class TelemetryService : LifecycleService() {
     private var lastStationaryReportAt = 0L
 
     private val publisher by lazy { VideoPublisher.get(this) }
+
+    /**
+     * The road camera's rolling recording, for safety clips. It holds the lens
+     * whenever live view does not, and only while the phone is paired.
+     */
+    private val roadRecorder by lazy { RoadRecorder(this) }
+    private val clipHandler by lazy {
+        EventClipHandler(repository.api, roadRecorder, cacheDir) { publisher.state.value.capturing }
+    }
+    private val commandLock = Mutex()
+    private var commandCheck: Job? = null
     private var publisherWatcher: Job? = null
     private var streamKeepAlive: Job? = null
     private var reconnect: Job? = null
@@ -132,6 +147,8 @@ class TelemetryService : LifecycleService() {
 
             ACTION_START_CAMERA -> {
                 val channel = intent.getIntExtra(EXTRA_CHANNEL, repository.settings.cameraChannel)
+                // Live view needs the lens the road recording holds.
+                roadRecorder.stop()
                 // Re-entered with the camera type included, which is what
                 // Android 14 requires before the capturer touches the lens.
                 startForeground(
@@ -163,6 +180,7 @@ class TelemetryService : LifecycleService() {
         startUploads()
         watchPublisher()
         motion?.start()
+        keepRoadCameraRecording()
 
         DebugLog.add("SERVICE STARTED")
 
@@ -185,6 +203,8 @@ class TelemetryService : LifecycleService() {
         // tracking stops would keep the indicator lit and the lens open with
         // nothing consuming the frames.
         publisher.stopCapture()
+        commandCheck?.cancel()
+        roadRecorder.stop()
         DebugLog.add("SERVICE STOPPED")
         super.onDestroy()
     }
@@ -254,6 +274,8 @@ class TelemetryService : LifecycleService() {
         publisherWatcher = lifecycleScope.launch {
             publisher.state.collect { state ->
                 updateNotificationIfNeeded()
+                // The lens goes back to the road recording once live view lets it go.
+                if (state.capturing) roadRecorder.stop() else keepRoadCameraRecording()
 
                 if (state.publishing && state.sessionId != null) {
                     startStreamKeepAlive(state.sessionId)
@@ -317,6 +339,66 @@ class TelemetryService : LifecycleService() {
             if (!current.wanted || current.publishing) return@launch
 
             startPublishing(channel)
+        }
+    }
+
+    // -----------------------------------------------------------------------
+    // Road camera and safety clips
+    // -----------------------------------------------------------------------
+
+    /** Record while paired and while live view does not have the lens. Safe to call repeatedly. */
+    private fun keepRoadCameraRecording() {
+        val paired = repository.state.value.vehicleRegistration != null
+        if (!paired || publisher.state.value.capturing) {
+            roadRecorder.stop()
+            return
+        }
+        if (!roadRecorder.isRecording) roadRecorder.start()
+        updateNotificationIfNeeded()
+    }
+
+    /**
+     * Collect waiting commands soon, rather than at the next heartbeat.
+     *
+     * Called after a harsh brake or launch: Saarthi will ask for the clip as soon
+     * as the frame reaches it, and the sooner the request is seen the less of
+     * the rolling recording the clip has to outlast.
+     */
+    private fun scheduleCommandCheck(delayMs: Long) {
+        if (commandCheck?.isActive == true) return
+        commandCheck = lifecycleScope.launch {
+            delay(delayMs)
+            processCommands()
+        }
+    }
+
+    /**
+     * Collect and carry out waiting commands.
+     *
+     * Only clip captures are carried out by this app. Anything else is answered
+     * as not supported, so the dashboard shows why rather than a command that
+     * silently lapsed. Each clip runs on its own, because one may wait for the
+     * window after the event to be recorded.
+     */
+    private suspend fun processCommands() {
+        if (!commandLock.tryLock()) return
+        val commands = try {
+            runCatching { repository.api.collectCommands() }
+                .onFailure { DebugLog.add("COMMANDS NOT COLLECTED: ${it.message}") }
+                .getOrDefault(emptyList())
+        } finally {
+            commandLock.unlock()
+        }
+        for (command in commands) {
+            lifecycleScope.launch {
+                val ack = if (command.type == EventClipHandler.TYPE) {
+                    clipHandler.handle(command)
+                } else {
+                    CommandAck(success = false, error = "The Saarthi Device app does not carry out ${command.type}.")
+                }
+                runCatching { repository.api.acknowledgeCommand(command.id, ack) }
+                    .onFailure { DebugLog.add("COMMAND ACK FAILED (${command.type}): ${it.message}") }
+            }
         }
     }
 
@@ -512,6 +594,11 @@ class TelemetryService : LifecycleService() {
                 (if (motionReading?.harshAcceleration == true) " HARSH ACCEL" else ""),
         )
 
+        if (motionReading?.harshBraking == true || motionReading?.harshAcceleration == true) {
+            // After the frame has had time to upload and raise its alert.
+            scheduleCommandCheck(repository.settings.reportingIntervalSeconds * 1000L + COMMAND_CHECK_MARGIN_MS)
+        }
+
         updateNotificationIfNeeded()
     }
 
@@ -524,7 +611,7 @@ class TelemetryService : LifecycleService() {
         heartbeatJob = lifecycleScope.launch {
             while (isActive) {
                 val battery = DeviceEnvironment.battery(this@TelemetryService)
-                repository.heartbeat(
+                val beat = repository.heartbeat(
                     HeartbeatRequest(
                         batteryPercent = battery.percent,
                         batteryCharging = battery.charging,
@@ -537,6 +624,9 @@ class TelemetryService : LifecycleService() {
                     ),
                 )
                 DebugLog.add("HEARTBEAT SENT")
+                if ((beat.getOrNull()?.pendingCommands ?: 0) > 0) processCommands()
+                // Pairing may have changed since the last beat.
+                keepRoadCameraRecording()
                 delay(HEARTBEAT_INTERVAL_MS)
             }
         }
@@ -613,6 +703,9 @@ class TelemetryService : LifecycleService() {
             // being shared, and the person holding the phone deserves to see
             // which is happening.
             streaming -> getString(R.string.service_text_streaming, vehicle)
+            // Said plainly: a lens recording, even only the road, is something
+            // the person holding the phone should never have to guess about.
+            roadRecorder.isRecording -> getString(R.string.service_text_recording, vehicle)
             else -> getString(R.string.service_text_paired, vehicle)
         }
 
@@ -635,10 +728,12 @@ class TelemetryService : LifecycleService() {
     private fun updateNotificationIfNeeded(force: Boolean = false) {
         val vehicle = repository.state.value.vehicleRegistration
         val streaming = publisher.state.value.capturing
-        if (!force && vehicle == notifiedVehicle && streaming == notifiedStreaming) return
+        val recording = roadRecorder.isRecording
+        if (!force && vehicle == notifiedVehicle && streaming == notifiedStreaming && recording == notifiedRecording) return
 
         notifiedVehicle = vehicle
         notifiedStreaming = streaming
+        notifiedRecording = recording
         getSystemService(NotificationManager::class.java)
             .notify(NOTIFICATION_ID, buildNotification(vehicle, streaming))
     }
@@ -666,6 +761,9 @@ class TelemetryService : LifecycleService() {
 
         /** How often a parked vehicle re-reports the same position. */
         private const val STATIONARY_REPORT_INTERVAL_MS = 60_000L
+
+        /** Slack after a frame's upload interval before asking for commands it may have caused. */
+        private const val COMMAND_CHECK_MARGIN_MS = 5_000L
 
         /** How often a live stream tells Saarthi its session is still open. */
         private const val STREAM_KEEPALIVE_MS = 30_000L

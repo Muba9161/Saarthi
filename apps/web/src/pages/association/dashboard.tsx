@@ -24,6 +24,7 @@ import {
   BentoPanel,
   BentoTile,
 } from '@/components/common/bento';
+import { HeadlinesPanel } from '@/features/news/headlines-panel';
 import { EmptyState, UnauthorizedState } from '@/components/common/states';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -232,7 +233,7 @@ export function AssociationDashboardPage() {
           is the first question, so it is the first tile.
         */}
         <BentoHero
-          span={4}
+          span={6}
           eyebrow="Desk status"
           title={
             unverified
@@ -286,6 +287,9 @@ export function AssociationDashboardPage() {
           }
         />
 
+        {/* The day's headlines, beside the desk's own state. */}
+        <HeadlinesPanel />
+
         {/*
           The record and the reach, in one column. They answer the same
           question from two sides — how well this desk responds, and to what —
@@ -293,7 +297,7 @@ export function AssociationDashboardPage() {
         */}
         {profile ? (
           <BentoPanel
-            span={8}
+            span={12}
             title="This desk"
             description="Measured from alert arrival to acknowledgement by a named member."
             bodyClassName="space-y-5"

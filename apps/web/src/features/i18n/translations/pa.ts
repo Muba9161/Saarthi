@@ -289,7 +289,6 @@ export const pa: Catalogue = {
   'Fleet command centre': 'ਫਲੀਟ ਕਮਾਂਡ ਸੈਂਟਰ',
   'Your fleet at a glance': 'ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ ਤੁਹਾਡਾ ਬੇੜਾ',
   'New requirement': 'ਨਵੀਂ ਲੋੜ',
-  'Run demo simulation': 'ਡੈਮੋ ਸਿਮੂਲੇਸ਼ਨ ਚਲਾਓ',
   'No organization selected': 'ਕੋਈ ਸੰਸਥਾ ਨਹੀਂ ਚੁਣੀ',
   'Your account is not linked to an organization yet.':
     'ਤੁਹਾਡਾ ਖਾਤਾ ਹਾਲੇ ਕਿਸੇ ਸੰਸਥਾ ਨਾਲ ਜੁੜਿਆ ਨਹੀਂ।',
@@ -388,4 +387,18 @@ export const pa: Catalogue = {
   'Hide the greeting': 'ਵਧਾਈ ਲੁਕਾਓ',
   'The operating system for everything you move.':
     'ਤੁਸੀਂ ਜੋ ਕੁਝ ਵੀ ਢੋਂਦੇ ਹੋ, ਉਸ ਸਭ ਲਈ ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ।',
+  'Latest headlines': 'ਤਾਜ਼ਾ ਸੁਰਖੀਆਂ',
+  'For drivers': 'ਡਰਾਈਵਰਾਂ ਲਈ',
+  'For fleet owners': 'ਬੇੜਾ ਮਾਲਕਾਂ ਲਈ',
+  'For tour and taxi operators': 'ਟੂਰ ਅਤੇ ਟੈਕਸੀ ਆਪਰੇਟਰਾਂ ਲਈ',
+  'For shippers': 'ਮਾਲ ਭੇਜਣ ਵਾਲਿਆਂ ਲਈ',
+  'For suppliers': 'ਸਪਲਾਇਰਾਂ ਲਈ',
+  'For truck associations': 'ਟਰੱਕ ਐਸੋਸੀਏਸ਼ਨਾਂ ਲਈ',
+  'For vehicle owners': 'ਵਾਹਨ ਮਾਲਕਾਂ ਲਈ',
+  'From the publishers. Opens on their site.': 'ਪ੍ਰਕਾਸ਼ਕਾਂ ਵੱਲੋਂ। ਉਨ੍ਹਾਂ ਦੀ ਸਾਈਟ ’ਤੇ ਖੁੱਲ੍ਹਦਾ ਹੈ।',
+  'Headlines language': 'ਸੁਰਖੀਆਂ ਦੀ ਭਾਸ਼ਾ',
+  'Headlines could not be loaded.': 'ਸੁਰਖੀਆਂ ਲੋਡ ਨਹੀਂ ਹੋ ਸਕੀਆਂ।',
+  'No headlines right now. They refresh every half hour.':
+    'ਹੁਣ ਕੋਈ ਸੁਰਖੀ ਨਹੀਂ। ਹਰ ਅੱਧੇ ਘੰਟੇ ਨਵੀਆਂ ਆਉਂਦੀਆਂ ਹਨ।',
+  'opens in a new tab': 'ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹਦਾ ਹੈ',
 };

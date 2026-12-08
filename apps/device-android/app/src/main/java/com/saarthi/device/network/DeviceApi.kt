@@ -12,8 +12,12 @@ import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.serializer
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
+import okhttp3.MultipartBody
 import okhttp3.Request
+import okhttp3.RequestBody
+import okhttp3.RequestBody.Companion.asRequestBody
 import okhttp3.RequestBody.Companion.toRequestBody
+import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
@@ -77,6 +81,7 @@ class DeviceApi(private val identity: DeviceIdentityStore) {
     private val refreshLock = Mutex()
 
     private val jsonMedia = "application/json; charset=utf-8".toMediaType()
+    private val mp4Media = "video/mp4".toMediaType()
 
     private fun url(path: String): String = "${identity.apiBaseUrl}$API_PREFIX$path"
 
@@ -146,6 +151,25 @@ class DeviceApi(private val identity: DeviceIdentityStore) {
     suspend fun acknowledgeCommand(commandId: String, ack: CommandAck): DeviceCommandDto =
         post("/commands/$commandId/ack", ack)
 
+    /**
+     * Send the video asked for by a CAPTURE_EVENT_CLIP command.
+     *
+     * Multipart, as the server reads every upload. Read from disk by OkHttp as it
+     * goes, so a clip is never held in memory whole.
+     */
+    suspend fun uploadEventClip(clipId: String, file: File, durationMs: Long?): EventClipDto {
+        val body = MultipartBody.Builder()
+            .setType(MultipartBody.FORM)
+            .apply { durationMs?.let { addFormDataPart("durationMs", it.toString()) } }
+            .addFormDataPart("clip", "clip.mp4", file.asRequestBody(mp4Media))
+            .build()
+        return decode(execute(buildRequest("/clips/$clipId", body, authenticated = true)), EventClipDto.serializer())
+    }
+
+    /** The camera had nothing for the moment asked about, and says why. */
+    suspend fun reportEventClipUnavailable(clipId: String, reason: String): EventClipDto =
+        post("/clips/$clipId/unavailable", EventClipUnavailable(reason))
+
     suspend fun publishTicket(channel: Int): PublishTicket =
         post("/camera/publish-ticket", PublishTicketRequest(channel))
 
@@ -180,18 +204,18 @@ class DeviceApi(private val identity: DeviceIdentityStore) {
         body: B,
         authenticated: Boolean = true,
     ): T = decode(
-        execute(buildRequest(path, json.encodeToString(serializer<B>(), body), authenticated)),
+        execute(buildRequest(path, json.encodeToString(serializer<B>(), body).toRequestBody(jsonMedia), authenticated)),
         serializer(),
     )
 
     private suspend fun postRaw(path: String, body: String) {
-        execute(buildRequest(path, body, authenticated = true))
+        execute(buildRequest(path, body.toRequestBody(jsonMedia), authenticated = true))
     }
 
-    private fun buildRequest(path: String, body: String?, authenticated: Boolean): Request.Builder {
+    private fun buildRequest(path: String, body: RequestBody?, authenticated: Boolean): Request.Builder {
         val target = url(path)
         val builder = Request.Builder().url(target)
-        if (body != null) builder.post(body.toRequestBody(jsonMedia)) else builder.get()
+        if (body != null) builder.post(body) else builder.get()
         if (authenticated) {
             identity.accessToken?.let { builder.header("Authorization", "Bearer $it") }
         }

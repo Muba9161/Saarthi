@@ -69,6 +69,7 @@ import com.saarthi.owner.ui.jobs.Pill
 import com.saarthi.owner.ui.shell.LocalNavigator
 import com.saarthi.owner.ui.shell.ShellActions
 import com.saarthi.owner.ui.rides.LiveRidesOnHome
+import com.saarthi.owner.ui.news.HeadlinesCard
 import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.ZoneId
@@ -106,6 +107,7 @@ fun TravelHomeScreen(app: OwnerApp, account: SessionStore.Account, actions: Shel
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         FestiveGreeting(app, Modifier.rise())
+        HeadlinesCard(app, Modifier.rise(stagger(1)))
         when (val shown = state) {
             Loadable.Loading -> SkeletonCards()
             is Loadable.Failed -> FailedCard(shown.message, { model.refresh() })

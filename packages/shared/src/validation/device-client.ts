@@ -233,9 +233,7 @@ export const deviceSimulatedVehicleDataSchema = z.object({
     .max(10)
     .optional(),
 });
-export type DeviceSimulatedVehicleDataInput = z.infer<
-  typeof deviceSimulatedVehicleDataSchema
->;
+export type DeviceSimulatedVehicleDataInput = z.infer<typeof deviceSimulatedVehicleDataSchema>;
 
 /**
  * Engine data the vehicle actually reported.
@@ -395,9 +393,7 @@ export const acknowledgeDeviceCommandSchema = z.object({
   result: z.record(z.unknown()).optional(),
   error: optionalTrimmedString(500),
 });
-export type AcknowledgeDeviceCommandInput = z.infer<
-  typeof acknowledgeDeviceCommandSchema
->;
+export type AcknowledgeDeviceCommandInput = z.infer<typeof acknowledgeDeviceCommandSchema>;
 
 /** Arguments for CHANGE_REPORTING_INTERVAL, validated when the command is issued. */
 export const changeReportingIntervalPayloadSchema = z.object({
@@ -406,6 +402,22 @@ export const changeReportingIntervalPayloadSchema = z.object({
     .int()
     .min(MIN_REPORTING_INTERVAL_SECONDS)
     .max(MAX_REPORTING_INTERVAL_SECONDS),
+});
+
+/** Arguments for CAPTURE_EVENT_CLIP, as the device receives them. */
+export const captureEventClipPayloadSchema = z.object({
+  clipId: uuidSchema,
+  channel: z.coerce.number().int().min(1).max(16),
+  /** The alert's moment; the clip runs from `beforeSeconds` ahead of it to `afterSeconds` after. */
+  occurredAt: z.string().datetime(),
+  beforeSeconds: z.coerce.number().int().min(1).max(60),
+  afterSeconds: z.coerce.number().int().min(1).max(60),
+});
+export type CaptureEventClipPayload = z.infer<typeof captureEventClipPayloadSchema>;
+
+/** The camera had nothing for the window: switched off, in use for live view, or overwritten. */
+export const eventClipUnavailableSchema = z.object({
+  reason: z.string().trim().min(3).max(300),
 });
 
 /** Arguments for START_CAMERA / STOP_CAMERA. */

@@ -1,19 +1,15 @@
 import * as React from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'sonner';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   AlertTriangle,
   ArrowRight,
-  Bot,
   CalendarDays,
   CircleCheck,
   FileWarning,
-  Gauge,
   LifeBuoy,
   Package,
   Route as RouteIcon,
-  Truck,
   Wrench,
 } from 'lucide-react';
 import {
@@ -28,7 +24,7 @@ import {
   humanizeEnum,
   relativeTimeFrom,
 } from '@saarthi/shared';
-import { api, errorMessage } from '@/lib/api-client';
+import { api } from '@/lib/api-client';
 import type {
   DashboardMetrics,
   DocumentSummary,
@@ -36,7 +32,6 @@ import type {
   OrderSummary,
   Paginated,
   TripSummary,
-  TruckSummary,
 } from '@/lib/api-types';
 import type { BookingSummary } from '@/lib/mobility-types';
 import { useAuth } from '@/features/auth/auth-context';
@@ -45,7 +40,6 @@ import { useChannels, useRealtimeEvent } from '@/hooks/use-realtime';
 import { PageHeader, SectionHeader } from '@/components/common/page-header';
 import {
   BentoGrid,
-  BentoHero,
   BentoMetric,
   BentoMetrics,
   BentoPanel,
@@ -63,6 +57,7 @@ import { placeName, tripRouteLabel } from '@/features/trips/trip-route';
 import { DailyBriefCard } from '@/features/ai/daily-brief-card';
 import { RidesSharedWithMeCard } from '@/features/live-ride/rides-shared-with-me';
 import { FestiveGreetingCard } from '@/features/festive';
+import { HeadlinesPanel } from '@/features/news/headlines-panel';
 
 /**
  * The operator's command centre — freight and passenger alike.
@@ -88,7 +83,7 @@ import { FestiveGreetingCard } from '@/features/festive';
  * It is now five tiles on a twelve-column bento, and every row closes at
  * twelve:
  *
- *   hero (4)   ·  needs you now (8)
+ *   headlines (6)  ·  needs you now (6)
  *   the figures, 4 x 2 (12)
  *   trips (4)  ·  live map (8)
  *   commercial (12)
@@ -100,21 +95,11 @@ import { FestiveGreetingCard } from '@/features/festive';
  * eight cells are squeezed into two thirds of the board.
  *
  * The alert chips, the expiring-document list and the counted morning brief
- * became one "needs you now" column, and the Copilot strip folded into the
- * hero. Nothing was dropped: every figure, link and live subscription that was
- * on the old board is still on this one.
+ * became one "needs you now" column. The "Start here" tile that used to open
+ * the board (a reference search, the new-requirement and simulator buttons and
+ * the Copilot link) gave its place to the headlines; each of those still has
+ * its own way in from the navigation or its own page.
  */
-
-/** A record the hero's reference field found. */
-interface LookupHit {
-  key: string;
-  to: string;
-  icon: React.ComponentType<{ className?: string }>;
-  tone: 'default' | 'info' | 'accent';
-  title: string;
-  subtitle: string;
-  status: string;
-}
 
 export function DashboardPage() {
   const { session, can, hasFeature } = useAuth();
@@ -194,111 +179,6 @@ export function DashboardPage() {
     queryFn: () => api.get<DocumentSummary[]>('/documents/expiring', { withinDays: 30 }),
     enabled: Boolean(organizationId) && can(Permission.DOCUMENTS_READ),
   });
-
-  // --- The hero's reference field ---------------------------------------
-  //
-  // One field over the three books this account actually keeps, rather than
-  // three search boxes on three screens. Each source is asked only when the
-  // account may read it, so nothing here can 403; a single hit navigates
-  // straight to the record, because typing a full reference is already an
-  // unambiguous instruction and a one-row result list would just be a second
-  // click.
-  const [lookupValue, setLookupValue] = React.useState('');
-  const [lookupTerm, setLookupTerm] = React.useState('');
-  const [lookupHits, setLookupHits] = React.useState<LookupHit[] | null>(null);
-
-  const lookup = useMutation({
-    mutationFn: async (term: string): Promise<LookupHit[]> => {
-      const sources: Promise<LookupHit[]>[] = [];
-
-      if (can(Permission.TRIPS_READ)) {
-        sources.push(
-          api.get<Paginated<TripSummary>>('/trips', { search: term, pageSize: 4 }).then((page) =>
-            page.items.map((trip) => ({
-              key: `trip-${trip.id}`,
-              to: `/trips/${trip.id}`,
-              icon: RouteIcon,
-              tone: 'default' as const,
-              title: trip.reference,
-              subtitle: tripRouteLabel(trip),
-              status: trip.status,
-            })),
-          ),
-        );
-      }
-
-      if (isMobility && can(Permission.BOOKINGS_READ)) {
-        sources.push(
-          api
-            .get<Paginated<BookingSummary>>('/travel/me/bookings', { search: term, pageSize: 4 })
-            .then((page) =>
-              page.items.map((booking) => ({
-                key: `booking-${booking.id}`,
-                to: `/travel/bookings/${booking.id}`,
-                icon: CalendarDays,
-                tone: 'accent' as const,
-                title: booking.reference,
-                subtitle: `${booking.packageTitle} · ${booking.contactName}`,
-                status: booking.status,
-              })),
-            ),
-        );
-      } else if (!isPersonalSeat && can(Permission.ORDERS_READ)) {
-        sources.push(
-          api.get<Paginated<OrderSummary>>('/orders', { search: term, pageSize: 4 }).then((page) =>
-            page.items.map((order) => ({
-              key: `order-${order.id}`,
-              to: `/orders/${order.id}`,
-              icon: Package,
-              tone: 'accent' as const,
-              title: order.reference,
-              subtitle: `${order.materialName} · ${order.customerName}`,
-              status: order.status,
-            })),
-          ),
-        );
-      }
-
-      if (can(Permission.TRUCKS_READ)) {
-        sources.push(
-          api.get<Paginated<TruckSummary>>('/trucks', { search: term, pageSize: 4 }).then((page) =>
-            page.items.map((truck) => ({
-              key: `truck-${truck.id}`,
-              to: usesVehicleScreen ? `/fleet/vehicles/${truck.id}` : `/fleet/trucks/${truck.id}`,
-              icon: Truck,
-              tone: 'info' as const,
-              title: truck.registrationNumber,
-              subtitle:
-                [truck.manufacturer, truck.model].filter(Boolean).join(' ') || truck.truckType,
-              status: truck.status,
-            })),
-          ),
-        );
-      }
-
-      const groups = await Promise.all(sources);
-      return groups.flat().slice(0, 6);
-    },
-    onSuccess: (hits) => {
-      const only = hits.length === 1 ? hits[0] : undefined;
-      if (only) {
-        setLookupValue('');
-        setLookupHits(null);
-        navigate(only.to);
-        return;
-      }
-      setLookupHits(hits);
-    },
-    onError: (error) =>
-      toast.error(t('Could not run that search'), { description: errorMessage(error) }),
-  });
-
-  const runLookup = () => {
-    const term = lookupValue.trim();
-    if (term.length === 0) return;
-    setLookupTerm(term);
-    lookup.mutate(term);
-  };
 
   // --- Live wiring ------------------------------------------------------
   const [livePositions, setLivePositions] = React.useState<Map<string, LiveTruckPosition>>(
@@ -489,12 +369,6 @@ export function DashboardPage() {
   const tripsSpan = showMap ? 4 : hasCommercialPanel ? 6 : 12;
   const commercialSpan = showMap ? 12 : 6;
 
-  const createRequirement = can(Permission.REQUIREMENTS_CREATE)
-    ? '/requirements/new'
-    : can(Permission.ORDERS_CREATE)
-      ? '/orders/new'
-      : null;
-
   return (
     <div className="space-y-6">
       <PageHeader
@@ -522,89 +396,8 @@ export function DashboardPage() {
       <BentoGrid>
         {/* ---------------------------------------------------- row 1 --- */}
 
-        <BentoHero
-          span={4}
-          eyebrow={t('Start here')}
-          title={
-            isMobility
-              ? t('Find a booking or a vehicle')
-              : isPersonalSeat
-                ? t('Find a trip or a vehicle')
-                : t('Find a consignment')
-          }
-          description={t('Enter a reference or a vehicle number and Saarthi opens the record.')}
-          lookup={{
-            label: t('Search by reference or vehicle number'),
-            placeholder: isMobility ? 'BKG-1042' : 'TRP-1042',
-            value: lookupValue,
-            onChange: (value) => {
-              setLookupValue(value);
-              // A result list under a field the operator has since retyped is
-              // an answer to a question they are no longer asking.
-              if (lookupHits !== null) setLookupHits(null);
-            },
-            onSubmit: runLookup,
-            pending: lookup.isPending,
-            results:
-              lookupHits === null ? null : lookupHits.length === 0 ? (
-                <p className="px-1 text-xs text-muted-foreground">
-                  {t('Nothing matches')} “{lookupTerm}”.
-                </p>
-              ) : (
-                <div className="space-y-0.5 rounded-xl bg-card/70 p-1 ring-1 ring-border/70">
-                  {lookupHits.map((hit) => (
-                    <BentoRow
-                      key={hit.key}
-                      to={hit.to}
-                      icon={hit.icon}
-                      tone={hit.tone}
-                      title={hit.title}
-                      subtitle={hit.subtitle}
-                      trailing={<StatusBadge status={hit.status} size="sm" />}
-                    />
-                  ))}
-                </div>
-              ),
-          }}
-          action={
-            <>
-              {/*
-                The cross-category wizard when the account has it, and the
-                freight-only form otherwise. The wizard is strictly the wider
-                door — it still posts a transport requirement — so an account
-                that can reach both should never be sent to the narrower one.
-              */}
-              {createRequirement ? (
-                <Button asChild>
-                  <Link to={createRequirement}>
-                    <Package className="size-4" />
-                    {t('New requirement')}
-                  </Link>
-                </Button>
-              ) : null}
-              {session.demoMode && can(Permission.TRUCKS_UPDATE) ? (
-                <Button variant="outline" asChild>
-                  <Link to="/simulator">
-                    <Gauge className="size-4" />
-                    {t('Run demo simulation')}
-                  </Link>
-                </Button>
-              ) : null}
-            </>
-          }
-          footer={
-            hasFeature(Feature.AI_COPILOT) ? (
-              <Link
-                to="/copilot"
-                className="group inline-flex items-center gap-2 text-xs font-medium text-primary"
-              >
-                <Bot className="size-3.5" />
-                {t('Ask the Copilot what needs your attention')}
-                <ArrowRight className="size-3 transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            ) : null
-          }
-        />
+        {/* The day's headlines first, beside what needs a person today. */}
+        <HeadlinesPanel />
 
         {/*
           One column for everything that wants a person today, ranked. These
@@ -619,7 +412,7 @@ export function DashboardPage() {
           date is what turns "4 documents" into a morning's work.
         */}
         <BentoPanel
-          span={8}
+          span={6}
           title={t('Needs you now')}
           description={
             attention.length > 0

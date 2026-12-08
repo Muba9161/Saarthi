@@ -102,6 +102,11 @@ class DriverPreferences(context: Context, settings: TerminalSettings) {
         _festiveLooks.value = on
     }
 
+    /** The language headlines were last read in on Home ("en" or "hi"); null until one is picked. */
+    var headlinesLanguage: String?
+        get() = preferences.getString(KEY_HEADLINES_LANGUAGE, null)
+        set(value) = preferences.edit().putString(KEY_HEADLINES_LANGUAGE, value).apply()
+
     private companion object {
         const val FILE = "saarthi_driver_preferences"
         const val KEY_FESTIVE_LOOKS = "festive_looks"
@@ -109,5 +114,6 @@ class DriverPreferences(context: Context, settings: TerminalSettings) {
         const val KEY_INSTRUMENTS = "instruments_on_map"
         const val KEY_WAKE_WORD = "wake_word"
         const val KEY_APP_LOCK = "app_lock"
+        const val KEY_HEADLINES_LANGUAGE = "headlines_language"
     }
 }

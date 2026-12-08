@@ -26,9 +26,17 @@ import { type Prisma, prisma } from '../../database/prisma';
 import { errors } from '../../lib/errors';
 import { skipTake } from '../../lib/http';
 import { notifyAsync, notifyOrganization } from '../notifications/notification.service';
-import { broadcastTripEvent, broadcastTripUpdate, broadcastTruckStatus } from '../../realtime/realtime.service';
+import {
+  broadcastTripEvent,
+  broadcastTripUpdate,
+  broadcastTruckStatus,
+} from '../../realtime/realtime.service';
 import { recordTripFuel } from './trip-fuel.service';
-import { recalculateDriverScore, evaluateAndAwardAchievements } from '../drivers/driver.service';
+import {
+  recalculateDriverScore,
+  evaluateAndAwardAchievements,
+} from '../drivers/driver-score.service';
+import { awardSafeTripBonus } from '../drivers/driver-safe-driving.service';
 import { releaseVehicleFromAdHocTrip } from '../terminal/adhoc-trip.service';
 import {
   holdsRealTrip,
@@ -93,22 +101,23 @@ export async function listTrips(
   auth: AuthContext,
   query: TripListQuery,
 ): Promise<Paginated<TripSummary>> {
-  const scope: Prisma.TripWhereInput = auth.isPlatformAdmin && !auth.organizationId
-    ? {}
-    : auth.driverId
-      ? {
-          OR: [
-            { organizationId: auth.organizationId ?? '__none__' },
-            { driverId: auth.driverId },
-          ],
-        }
-      : {
-          OR: [
-            { organizationId: auth.organizationId ?? '__none__' },
-            { order: { customerOrganizationId: auth.organizationId ?? '__none__' } },
-            { order: { supplierOrganizationId: auth.organizationId ?? '__none__' } },
-          ],
-        };
+  const scope: Prisma.TripWhereInput =
+    auth.isPlatformAdmin && !auth.organizationId
+      ? {}
+      : auth.driverId
+        ? {
+            OR: [
+              { organizationId: auth.organizationId ?? '__none__' },
+              { driverId: auth.driverId },
+            ],
+          }
+        : {
+            OR: [
+              { organizationId: auth.organizationId ?? '__none__' },
+              { order: { customerOrganizationId: auth.organizationId ?? '__none__' } },
+              { order: { supplierOrganizationId: auth.organizationId ?? '__none__' } },
+            ],
+          };
 
   const where: Prisma.TripWhereInput = {
     AND: [
@@ -134,7 +143,14 @@ export async function listTrips(
                 { originAddress: { contains: query.search, mode: 'insensitive' } },
                 // A match would confirm a delivery point the Seller is never shown.
                 ...(seesDelivery(viewerParty(auth))
-                  ? [{ destinationAddress: { contains: query.search, mode: 'insensitive' as const } }]
+                  ? [
+                      {
+                        destinationAddress: {
+                          contains: query.search,
+                          mode: 'insensitive' as const,
+                        },
+                      },
+                    ]
                   : []),
               ],
             }
@@ -387,7 +403,11 @@ export async function createTrip(
     if (!queued) {
       await tx.truck.update({
         where: { id: input.truckId },
-        data: { status: TruckStatus.ASSIGNED, currentTripId: created.id, currentDriverId: driverId },
+        data: {
+          status: TruckStatus.ASSIGNED,
+          currentTripId: created.id,
+          currentDriverId: driverId,
+        },
       });
       await tx.driver.update({ where: { id: driverId }, data: { availability: 'ON_TRIP' } });
     }
@@ -681,8 +701,7 @@ export async function transitionTrip(
               : isCancel
                 ? 'CANCELLED'
                 : 'STATUS_CHANGED',
-        description:
-          input.note ?? `Trip moved from ${trip.status} to ${input.status}.`,
+        description: input.note ?? `Trip moved from ${trip.status} to ${input.status}.`,
         latitude: input.latitude ?? null,
         longitude: input.longitude ?? null,
         metadata: { from: trip.status, to: input.status } as never,
@@ -808,6 +827,8 @@ export async function transitionTrip(
   }
 
   if (isComplete && trip.driverId) {
+    // Before the recalculation, so the bonus is in the score the driver sees.
+    await awardSafeTripBonus(trip, trip.driverId);
     await recalculateDriverScore(trip.driverId);
     await evaluateAndAwardAchievements(trip.driverId);
   }

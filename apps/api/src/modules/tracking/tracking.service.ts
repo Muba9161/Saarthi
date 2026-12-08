@@ -1,4 +1,5 @@
 import {
+  DriverWarningKind,
   DEFAULT_SAFETY_THRESHOLDS,
   MOVING_TRIP_STATUSES,
   NotificationPriority,
@@ -24,6 +25,7 @@ import {
   broadcastTripProgress,
   broadcastTruckLocation,
 } from '../../realtime/realtime.service';
+import { warnCab } from '../devices/cab-warning.service';
 import { notifyOrganization } from '../notifications/notification.service';
 import { cache } from '../../infra/cache';
 import { cacheKeys, cacheTtl } from '../../infra/cache-keys';
@@ -95,7 +97,10 @@ interface DerivedState {
 }
 
 /** The trail state of the last point recorded for this trip, if any. */
-async function previousRouteState(truckId: string, tripId: string): Promise<TrackRouteState | null> {
+async function previousRouteState(
+  truckId: string,
+  tripId: string,
+): Promise<TrackRouteState | null> {
   const last = await prisma.truckLocation.findFirst({
     where: { truckId, tripId },
     orderBy: { recordedAt: 'desc' },
@@ -124,7 +129,8 @@ export async function ingestLocation(
   });
 
   if (!truck) throw errors.notFound('Vehicle');
-  if (truck.archivedAt) throw errors.businessRule('This vehicle is archived and cannot report a position.');
+  if (truck.archivedAt)
+    throw errors.businessRule('This vehicle is archived and cannot report a position.');
 
   // A driver may only post positions for the truck they are driving.
   if (options.auth && !options.auth.isPlatformAdmin) {
@@ -156,8 +162,7 @@ export async function ingestLocation(
    * a trip started since would put their distance on its odometer, their colour
    * on its trail and their stops in its arrival time.
    */
-  const trip =
-    tripNow?.actualStartAt && recordedAt < tripNow.actualStartAt ? null : tripNow;
+  const trip = tripNow?.actualStartAt && recordedAt < tripNow.actualStartAt ? null : tripNow;
 
   // Ignore points for a trip that is not physically moving; they would corrupt
   // distance and ETA maths.
@@ -363,8 +368,7 @@ export async function ingestLocation(
     });
 
     if (trip) {
-      const shouldPromoteToInTransit =
-        trip.status === TripStatus.STARTED && input.speedKph > 5;
+      const shouldPromoteToInTransit = trip.status === TripStatus.STARTED && input.speedKph > 5;
 
       await tx.trip.update({
         where: { id: trip.id },
@@ -438,6 +442,23 @@ export async function ingestLocation(
     }
 
     derived.events.push(event.type);
+
+    // Harsh driving from GPS alone is said in the cab too, for a vehicle with no
+    // accelerometer to raise it. Overspeed is not: the fleet's own limit, in the
+    // telemetry rules, is the one the driver hears.
+    if (event.type === 'HARSH_BRAKING' || event.type === 'HARSH_ACCELERATION') {
+      await warnCab({
+        kind:
+          event.type === 'HARSH_BRAKING'
+            ? DriverWarningKind.HARSH_BRAKING
+            : DriverWarningKind.HARSH_ACCELERATION,
+        vehicleId: truck.id,
+        driverId: truck.currentDriverId,
+        occurredAt: recordedAt,
+        observedValue: Math.abs(Math.round(speedDelta)),
+        unit: 'km/h',
+      });
+    }
 
     if (event.type === 'ROUTE_DEVIATION') {
       void notifyOrganization(truck.organizationId, {
@@ -738,10 +759,7 @@ async function loadFleetPositions(organizationId: string): Promise<LiveTruckPosi
             status: trip.status,
             progressPercent:
               trip.plannedDistanceKm && trip.plannedDistanceKm > 0
-                ? Math.min(
-                    100,
-                    Math.round((trip.actualDistanceKm / trip.plannedDistanceKm) * 100),
-                  )
+                ? Math.min(100, Math.round((trip.actualDistanceKm / trip.plannedDistanceKm) * 100))
                 : 0,
           }
         : null,
@@ -857,8 +875,9 @@ export async function trackingHistory(
 
   const totalDistanceKm =
     points.length > 1
-      ? pathLength(points.map((point) => ({ latitude: point.latitude, longitude: point.longitude }))) /
-        1000
+      ? pathLength(
+          points.map((point) => ({ latitude: point.latitude, longitude: point.longitude })),
+        ) / 1000
       : 0;
 
   return {
@@ -874,7 +893,11 @@ export async function trackingHistory(
  * Scoped by the vehicle alone: the caller has already proved it is that
  * vehicle's terminal, so no fleet, driver or customer check applies here.
  */
-export async function coveredPath(truckId: string, since: Date, limit: number): Promise<TrackPoint[]> {
+export async function coveredPath(
+  truckId: string,
+  since: Date,
+  limit: number,
+): Promise<TrackPoint[]> {
   const locations = await prisma.truckLocation.findMany({
     where: { truckId, recordedAt: { gte: since } },
     orderBy: { recordedAt: 'asc' },

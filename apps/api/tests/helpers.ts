@@ -134,6 +134,7 @@ export async function resetDatabase(): Promise<void> {
     'vehicle_ownership_reviews',
     'trucks',
     'driver_achievements',
+    'driver_score_disputes',
     'driver_score_events',
     'driver_scores',
     'drivers',
@@ -158,6 +159,8 @@ export async function resetDatabase(): Promise<void> {
     // table that later loses its FK does not silently start leaking between
     // test files.
     'telemetry_diagnostic_codes',
+    'safety_event_clips',
+    'news_headlines',
     'telemetry_alerts',
     'telemetry_readings',
     'telemetry_alert_rules',
