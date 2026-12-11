@@ -51,6 +51,15 @@
     -->
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
+    <!--
+      The owner opening this phone's camera in Saarthi, during an approved shift.
+
+      Android 14 requires a foreground service that uses the camera to say so
+      and to hold this permission. Only the driver build: the fitted tablet does
+      not stream. CAMERA itself comes from :core, for the scanner and photos.
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+
     <application
         android:name=".SaarthiDriverApp"
         android:allowBackup="false"
@@ -119,6 +128,18 @@
                 <category android:name="androidx.car.app.category.NAVIGATION" />
             </intent-filter>
         </service>
+
+        <!--
+          The reporting service, from :core, here also declared as using the
+          camera. It enters the foreground as `camera` only on Android 11+, with
+          the camera permission granted and Humsafar in front; otherwise it runs
+          as `location` alone, exactly as before. See `TerminalService`.
+        -->
+        <service
+            android:name="com.saarthi.core.service.TerminalService"
+            android:exported="false"
+            android:foregroundServiceType="location|camera"
+            tools:replace="android:foregroundServiceType" />
 
         <!--
           Riding along: a passenger's phone sharing where it is with the

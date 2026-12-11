@@ -254,6 +254,15 @@ dependencies {
      */
     implementation(libs.mlkit.text.recognition)
 
+    /*
+     * Streaming the phone's camera when the owner opens it in Saarthi.
+     *
+     * Driver only, and a large one (about 11 MB of native code per ABI). The
+     * fitted tablet does not stream, so it does not carry the encoder; see
+     * `SaarthiApp.liveCamera`.
+     */
+    implementation(libs.webrtc)
+
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     testImplementation(libs.junit)
