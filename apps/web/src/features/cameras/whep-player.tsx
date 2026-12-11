@@ -56,7 +56,9 @@ type PlayerState = 'connecting' | 'starting' | 'playing' | 'failed';
 
 export function WhepPlayer({ ticket, onEnded, className }: WhepPlayerProps): React.ReactElement {
   const videoRef = React.useRef<HTMLVideoElement | null>(null);
-  const [state, setState] = React.useState<PlayerState>(ticket.starting ? 'starting' : 'connecting');
+  const [state, setState] = React.useState<PlayerState>(
+    ticket.starting ? 'starting' : 'connecting',
+  );
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -241,7 +243,9 @@ export function WhepPlayer({ ticket, onEnded, className }: WhepPlayerProps): Rea
   }, [ticket, onEnded]);
 
   return (
-    <div className={cn('relative aspect-video w-full overflow-hidden rounded-lg bg-black', className)}>
+    <div
+      className={cn('relative aspect-video w-full overflow-hidden rounded-lg bg-black', className)}
+    >
       <video
         ref={videoRef}
         autoPlay
@@ -313,7 +317,8 @@ export async function sendOffer(
   ticket: Pick<LiveViewResult, 'gatewayUrl' | 'token' | 'starting'>,
   sdp: string,
   isCancelled: () => boolean,
-  wait: (ms: number) => Promise<void> = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms)),
+  wait: (ms: number) => Promise<void> = (ms) =>
+    new Promise((resolve) => window.setTimeout(resolve, ms)),
 ): Promise<Response | null> {
   const deadline = Date.now() + PHONE_START_WAIT_MS;
   for (;;) {

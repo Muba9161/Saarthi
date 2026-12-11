@@ -45,10 +45,7 @@ const POSITION_LABELS: Record<string, string> = {
   OTHER: 'Camera',
 };
 
-export function CameraGrid({
-  vehicleId,
-  registrationNumber,
-}: CameraGridProps): React.ReactElement {
+export function CameraGrid({ vehicleId, registrationNumber }: CameraGridProps): React.ReactElement {
   const [active, setActive] = React.useState<LiveViewResult | null>(null);
 
   const cameras = useQuery({
@@ -157,9 +154,9 @@ export function CameraGrid({
                   <Camera className="mx-auto h-8 w-8 text-muted-foreground" />
                   <p className="mt-2 text-sm font-medium">Simulated stream</p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    This environment has no video gateway. A real ticket was issued and the
-                    session was recorded, so the whole path is exercised - but there is no
-                    footage behind it.
+                    This environment has no video gateway. A real ticket was issued and the session
+                    was recorded, so the whole path is exercised - but there is no footage behind
+                    it.
                   </p>
                 </div>
               </div>
@@ -200,8 +197,8 @@ export function CameraGrid({
       <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         Video never passes through Saarthi. Opening a view issues a short-lived credential and the
-        stream runs from the recorder to your browser - what VorldX Saarthi keeps is the record that it
-        happened.
+        stream runs from the recorder to your browser - what VorldX Saarthi keeps is the record that
+        it happened.
       </p>
     </div>
   );

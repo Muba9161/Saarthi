@@ -35,7 +35,11 @@ describe('sendOffer', () => {
     return fetchMock;
   }
 
-  const ticket = (starting: boolean) => ({ gatewayUrl: 'https://video.test/cam/whep', token: 't', starting });
+  const ticket = (starting: boolean) => ({
+    gatewayUrl: 'https://video.test/cam/whep',
+    token: 't',
+    starting,
+  });
 
   afterEach(() => {
     vi.unstubAllGlobals();

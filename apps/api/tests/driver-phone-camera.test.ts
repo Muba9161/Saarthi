@@ -79,7 +79,9 @@ describe('Driver phone camera', () => {
   beforeEach(async () => {
     await resetDatabase();
 
-    fleet = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.BUSINESS, { trackers: 5 });
+    fleet = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.BUSINESS, {
+      trackers: 5,
+    });
     owner = await createUser({ role: RoleName.FLEET_OWNER, organizationId: fleet.id });
     driver = await createUser({ role: RoleName.DRIVER, organizationId: fleet.id, driver: true });
 
@@ -161,7 +163,9 @@ describe('Driver phone camera', () => {
 
   /** Answered with no body, which `request` cannot parse. */
   async function closeCamera(sessionId: string) {
-    const response = await (await getApp()).inject({
+    const response = await (
+      await getApp()
+    ).inject({
       method: 'POST',
       url: `/api/v1/cameras/sessions/${sessionId}/end`,
       headers: authHeaders(owner),
@@ -182,7 +186,9 @@ describe('Driver phone camera', () => {
 
     expect(response.status).toBe(422);
     expect(await commands(DeviceCommandType.START_CAMERA)).toHaveLength(0);
-    const denied = await prisma.videoStreamSession.findFirst({ where: { cameraId, status: 'DENIED' } });
+    const denied = await prisma.videoStreamSession.findFirst({
+      where: { cameraId, status: 'DENIED' },
+    });
     expect(denied?.reason).toBe('Driver not on an approved shift.');
   });
 
@@ -268,9 +274,13 @@ describe('Driver phone camera', () => {
     await approveShift();
     const grant = await startPublishing(publisher(), 1);
 
-    expect((await keepStreamSessionAlive(grant.sessionId, { deviceId: device.id })).viewers).toBe(0);
+    expect((await keepStreamSessionAlive(grant.sessionId, { deviceId: device.id })).viewers).toBe(
+      0,
+    );
     await openCamera();
-    expect((await keepStreamSessionAlive(grant.sessionId, { deviceId: device.id })).viewers).toBe(1);
+    expect((await keepStreamSessionAlive(grant.sessionId, { deviceId: device.id })).viewers).toBe(
+      1,
+    );
   });
 
   it('marks a camera offline when its publisher goes quiet, unless it reconnected', async () => {
@@ -284,13 +294,17 @@ describe('Driver phone camera', () => {
     const reconnected = await startPublishing(publisher(), 1);
 
     await runStreamSessionSweep();
-    expect((await prisma.deviceCamera.findUniqueOrThrow({ where: { id: cameraId } })).status).toBe('ONLINE');
+    expect((await prisma.deviceCamera.findUniqueOrThrow({ where: { id: cameraId } })).status).toBe(
+      'ONLINE',
+    );
 
     await prisma.videoStreamSession.update({
       where: { id: reconnected.sessionId },
       data: { expiresAt: new Date(Date.now() - 1_000) },
     });
     await runStreamSessionSweep();
-    expect((await prisma.deviceCamera.findUniqueOrThrow({ where: { id: cameraId } })).status).toBe('OFFLINE');
+    expect((await prisma.deviceCamera.findUniqueOrThrow({ where: { id: cameraId } })).status).toBe(
+      'OFFLINE',
+    );
   });
 });

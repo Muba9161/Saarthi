@@ -133,10 +133,7 @@ export async function listDeviceCameras(
  * Resolved through the *current* device assignment rather than a stored link on
  * the vehicle, so a recorder swapped between trucks needs no data migration.
  */
-export async function vehicleCameras(
-  auth: AuthContext,
-  vehicleId: string,
-): Promise<CameraView[]> {
+export async function vehicleCameras(auth: AuthContext, vehicleId: string): Promise<CameraView[]> {
   const vehicle = await prisma.truck.findUnique({ where: { id: vehicleId } });
   if (!vehicle) throw errors.notFound('Vehicle');
   assertTenantAccess(auth, vehicle.organizationId, 'Vehicle');
@@ -302,20 +299,20 @@ export async function startLiveView(
   }
 
   if (!videoProvider.supportsLive) {
-    await recordDeniedSession(
-      auth,
-      camera,
-      assignment,
-      context,
-      'No video gateway configured.',
-    );
+    await recordDeniedSession(auth, camera, assignment, context, 'No video gateway configured.');
     throw errors.providerNotConfigured('video', videoProvider.unavailableReason);
   }
 
   // A driver's phone streams only during that driver's approved shift.
   const phone = await driverPhoneAssignment(camera.deviceId);
   if (phone && !(await onApprovedShift(phone.vehicleId, phone.driverId))) {
-    await recordDeniedSession(auth, camera, assignment, context, 'Driver not on an approved shift.');
+    await recordDeniedSession(
+      auth,
+      camera,
+      assignment,
+      context,
+      'Driver not on an approved shift.',
+    );
     throw errors.businessRule(PHONE_OFF_SHIFT_MESSAGE);
   }
 
@@ -465,23 +462,23 @@ export interface PublishGrant {
  * verified.
  */
 export async function startPublishing(
-  device: { id: string; deviceIdentifier: string; organizationId: string; vehicleId: string | null },
+  device: {
+    id: string;
+    deviceIdentifier: string;
+    organizationId: string;
+    vehicleId: string | null;
+  },
   channel: number,
 ): Promise<PublishGrant> {
   const camera = await prisma.deviceCamera.findUnique({
     where: { deviceId_channel: { deviceId: device.id, channel } },
   });
   if (!camera) {
-    throw errors.notFound(
-      'Camera',
-      `This device has no camera registered on channel ${channel}.`,
-    );
+    throw errors.notFound('Camera', `This device has no camera registered on channel ${channel}.`);
   }
 
   if (!camera.enabled) {
-    throw errors.businessRule(
-      'This camera has been switched off from the Saarthi dashboard.',
-    );
+    throw errors.businessRule('This camera has been switched off from the Saarthi dashboard.');
   }
 
   const phone = await driverPhoneAssignment(device.id);
@@ -563,10 +560,7 @@ export async function startPublishing(
  * it does arrive it gives the access log an honest end time rather than one
  * inferred from a timeout.
  */
-export async function stopPublishing(
-  device: { id: string },
-  sessionId: string,
-): Promise<void> {
+export async function stopPublishing(device: { id: string }, sessionId: string): Promise<void> {
   const session = await prisma.videoStreamSession.findUnique({
     where: { id: sessionId },
     include: { camera: { select: { id: true, deviceId: true } } },
@@ -760,7 +754,12 @@ export async function runStreamSessionSweep(): Promise<number> {
   const now = new Date();
   const lapsed = await prisma.videoStreamSession.findMany({
     where: { status: { in: ['REQUESTED', 'ACTIVE'] }, expiresAt: { lt: now } },
-    select: { id: true, cameraId: true, requestedById: true, camera: { select: { deviceId: true } } },
+    select: {
+      id: true,
+      cameraId: true,
+      requestedById: true,
+      camera: { select: { deviceId: true } },
+    },
   });
   if (lapsed.length === 0) return 0;
 
