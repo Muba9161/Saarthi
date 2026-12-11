@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A vehicle's cameras and their live view. -->
+    <string name="cameras_title">Cameras</string>
+    <string name="camera_watch_recorded_short">Opening one is recorded against your account</string>
+    <string name="camera_watch_recorded">Watching is recorded against your account, including how long you watched.</string>
+    <string name="camera_open">Watch %1$s</string>
+    <string name="camera_status_live">Live</string>
+    <string name="camera_status_off">Not streaming</string>
+    <string name="camera_status_disabled">Switched off</string>
+    <string name="camera_connecting">Connecting to the camera…</string>
+    <string name="camera_starting">Asking the phone in the vehicle to start the camera…</string>
+    <string name="camera_failed_generic">The camera could not be opened.</string>
+    <string name="camera_failed_no_gateway">Saarthi has no video gateway set up here, so there is nothing to play.</string>
+    <string name="camera_failed_insecure">The video gateway uses plain HTTP, which this app will not connect to. It needs HTTPS.</string>
+    <string name="camera_failed_unreachable">Could not reach the video gateway. Check the internet and try again.</string>
+    <string name="camera_failed_refused">Saarthi refused this viewing session. It may have expired. Try again.</string>
+    <string name="camera_failed_not_streaming">This camera is not sending video right now. Try again once the phone in the vehicle has started it.</string>
+    <string name="camera_failed_phone_not_started">The driver\'s phone did not start the camera. Humsafar must be running on it, on an approved shift, with camera permission allowed.</string>
+    <string name="camera_failed_lost">The video did not arrive, or it stopped. The phone in the vehicle may have lost signal.</string>
+    <string name="camera_position_front">Front</string>
+    <string name="camera_position_cabin">Cabin</string>
+    <string name="camera_position_left">Left</string>
+    <string name="camera_position_right">Right</string>
+    <string name="camera_position_rear">Rear</string>
+    <string name="camera_position_cargo">Cargo</string>
+    <string name="camera_position_other">Camera</string>
+</resources>

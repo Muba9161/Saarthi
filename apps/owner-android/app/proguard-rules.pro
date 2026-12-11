@@ -13,6 +13,10 @@
     kotlinx.serialization.KSerializer serializer(...);
 }
 
+# libwebrtc's native code calls back into org.webrtc classes by name over JNI, which
+# R8 cannot see; renaming or stripping them crashes a live camera view on release only.
+-keep class org.webrtc.** { *; }
+
 # Tink (under androidx.security.crypto, which encrypts the saved sign-in) names
 # Error Prone's annotations. They are build-time checks with no code to ship.
 -dontwarn com.google.errorprone.annotations.**

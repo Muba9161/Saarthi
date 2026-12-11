@@ -8,6 +8,7 @@ import com.saarthi.owner.festive.FestiveApi
 import com.saarthi.owner.festive.FestiveStore
 import com.saarthi.owner.network.AlertsApi
 import com.saarthi.owner.network.AssistantApi
+import com.saarthi.owner.network.CamerasApi
 import com.saarthi.owner.network.CommerceApi
 import com.saarthi.owner.network.HandoverApi
 import com.saarthi.owner.network.LiveRidesApi
@@ -53,6 +54,8 @@ class OwnerApp : Application() {
     lateinit var alerts: AlertsApi
         private set
     lateinit var vehicles: VehiclesApi
+        private set
+    lateinit var cameras: CamerasApi
         private set
     lateinit var drivers: DriversApi
         private set
@@ -120,6 +123,7 @@ class OwnerApp : Application() {
         fleet = FleetApi(api)
         alerts = AlertsApi(api)
         vehicles = VehiclesApi(api)
+        cameras = CamerasApi(api)
         drivers = DriversApi(api)
         payments = PaymentsApi(api)
         trips = TripsApi(api)

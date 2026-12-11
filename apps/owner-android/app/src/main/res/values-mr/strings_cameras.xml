@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cameras_title">कॅमेरे</string>
+    <string name="camera_watch_recorded_short">कॅमेरा उघडणे तुमच्या खात्यात नोंदवले जाते</string>
+    <string name="camera_watch_recorded">पाहणे तुमच्या खात्यात नोंदवले जाते, तुम्ही किती वेळ पाहिले तेही.</string>
+    <string name="camera_open">%1$s पहा</string>
+    <string name="camera_status_live">लाइव्ह</string>
+    <string name="camera_status_off">स्ट्रीम होत नाही</string>
+    <string name="camera_status_disabled">बंद आहे</string>
+    <string name="camera_connecting">कॅमेऱ्याशी जोडत आहोत…</string>
+    <string name="camera_starting">वाहनातील फोनला कॅमेरा सुरू करायला सांगत आहोत…</string>
+    <string name="camera_failed_generic">कॅमेरा उघडता आला नाही.</string>
+    <string name="camera_failed_no_gateway">इथे Saarthi चा व्हिडिओ गेटवे सेट केलेला नाही, त्यामुळे दाखवण्यासारखे काही नाही.</string>
+    <string name="camera_failed_insecure">व्हिडिओ गेटवे साध्या HTTP वर आहे, ज्याशी हे ॲप जोडत नाही. त्याला HTTPS हवे.</string>
+    <string name="camera_failed_unreachable">व्हिडिओ गेटवेपर्यंत पोहोचता आले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="camera_failed_refused">Saarthi ने हे पाहण्याचे सत्र नाकारले. कदाचित त्याची मुदत संपली. पुन्हा प्रयत्न करा.</string>
+    <string name="camera_failed_not_streaming">हा कॅमेरा आत्ता व्हिडिओ पाठवत नाही. वाहनातील फोनने तो सुरू केल्यावर पुन्हा प्रयत्न करा.</string>
+    <string name="camera_failed_phone_not_started">ड्रायव्हरच्या फोनने कॅमेरा सुरू केला नाही. त्यावर हमसफर चालू असावे, शिफ्ट मंजूर असावी आणि कॅमेऱ्याची परवानगी दिलेली असावी.</string>
+    <string name="camera_failed_lost">व्हिडिओ आला नाही, किंवा थांबला. वाहनातील फोनचा सिग्नल कदाचित गेला आहे.</string>
+    <string name="camera_position_front">पुढे</string>
+    <string name="camera_position_cabin">केबिन</string>
+    <string name="camera_position_left">डावीकडे</string>
+    <string name="camera_position_right">उजवीकडे</string>
+    <string name="camera_position_rear">मागे</string>
+    <string name="camera_position_cargo">माल</string>
+    <string name="camera_position_other">कॅमेरा</string>
+</resources>

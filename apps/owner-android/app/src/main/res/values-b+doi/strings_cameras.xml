@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cameras_title">कैमरे</string>
+    <string name="camera_watch_recorded_short">कैमरा खोलना तुंदे खाते च दर्ज होंदा ऐ</string>
+    <string name="camera_watch_recorded">दिक्खना तुंदे खाते च दर्ज होंदा ऐ, तुसें किन्नी देर दिक्खेआ ओह् बी।</string>
+    <string name="camera_open">%1$s दिक्खो</string>
+    <string name="camera_status_live">लाइव</string>
+    <string name="camera_status_off">स्ट्रीम नेईं होआ करदा</string>
+    <string name="camera_status_disabled">बंद ऐ</string>
+    <string name="camera_connecting">कैमरे कन्नै जुड़ा करदे…</string>
+    <string name="camera_starting">गड्डी च रक्खे दे फोन गी कैमरा चालू करने आस्तै आखेआ ऐ…</string>
+    <string name="camera_failed_generic">कैमरा नेईं खुल्ली सकेआ।</string>
+    <string name="camera_failed_no_gateway">इत्थें Saarthi दा वीडियो गेटवे सेट नेईं, इस करी दस्सने गी किश नेईं।</string>
+    <string name="camera_failed_insecure">वीडियो गेटवे सादे HTTP पर ऐ, जिसदे कन्नै एह् ऐप नेईं जुड़दा। उसी HTTPS चाहिदा।</string>
+    <string name="camera_failed_unreachable">वीडियो गेटवे तगर नेईं पुज्जी सके। इंटरनेट दिक्खो ते फ्ही कोशश करो।</string>
+    <string name="camera_failed_refused">Saarthi नै एह् दिक्खने दा सत्र मना करी दित्ता। शायद इसदा समां मुक्की गेआ। फ्ही कोशश करो।</string>
+    <string name="camera_failed_not_streaming">एह् कैमरा हुन वीडियो नेईं भेजा करदा। गड्डी च रक्खे दा फोन इसी चालू करै, फ्ही कोशश करो।</string>
+    <string name="camera_failed_phone_not_started">ड्राइवर दे फोन ने कैमरा चालू नेईं कीता। उस पर हमसफ़र चलदा होऐ, शिफ्ट मंजूर होऐ ते कैमरे दी अनुमति दित्ती दी होऐ।</string>
+    <string name="camera_failed_lost">वीडियो नेईं आया, जां रुकी गेआ। गड्डी आह्ले फोन दा सिग्नल शायद चली गेआ ऐ।</string>
+    <string name="camera_position_front">अग्गें</string>
+    <string name="camera_position_cabin">केबिन</string>
+    <string name="camera_position_left">खब्बे</string>
+    <string name="camera_position_right">सज्जे</string>
+    <string name="camera_position_rear">पिच्छें</string>
+    <string name="camera_position_cargo">माल</string>
+    <string name="camera_position_other">कैमरा</string>
+</resources>
