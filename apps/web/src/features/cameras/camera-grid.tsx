@@ -32,6 +32,9 @@ interface CameraGridProps {
   registrationNumber: string;
 }
 
+/** How often camera status is re-read: the same pace the owner app refreshes a vehicle at. */
+const CAMERA_STATUS_REFRESH_MS = 15_000;
+
 const POSITION_LABELS: Record<string, string> = {
   FRONT: 'Front',
   CABIN: 'Cabin',
@@ -51,6 +54,9 @@ export function CameraGrid({
   const cameras = useQuery({
     queryKey: ['vehicle-cameras', vehicleId],
     queryFn: () => api.get<CameraView[]>(`/fleet/vehicles/${vehicleId}/cameras`),
+    // A phone camera goes ONLINE the moment it starts sending; without a refresh
+    // the tile would keep saying Offline until the page was reloaded.
+    refetchInterval: CAMERA_STATUS_REFRESH_MS,
   });
 
   const openLive = useMutation({
@@ -233,6 +239,13 @@ function CameraTile({
         ) : (
           <Camera className="h-6 w-6 text-muted-foreground" />
         )}
+
+        {/* Which feed is on air right now, before anybody opens one. */}
+        {camera.enabled && camera.status === 'ONLINE' ? (
+          <Badge variant="success" size="sm" dot className="absolute left-2 top-2">
+            Streaming
+          </Badge>
+        ) : null}
 
         {!camera.enabled ? (
           <div className="absolute inset-0 flex items-center justify-center bg-background/70">

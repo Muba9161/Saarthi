@@ -13,6 +13,17 @@ import { cn } from '@/lib/utils';
 const KEEPALIVE_INTERVAL_MS = 30_000;
 
 /**
+ * How long to wait for a driver's phone to start streaming, and how often to
+ * ask the gateway meanwhile. The phone hears the request in a second or two and
+ * connects in a few more; one that is offline never will. Matches the owner app.
+ */
+const PHONE_START_WAIT_MS = 45_000;
+const PHONE_START_RETRY_MS = 3_000;
+
+export const PHONE_NOT_STARTED_MESSAGE =
+  "The driver's phone did not start the camera. Humsafar must be running on it, on an approved shift, with camera permission allowed.";
+
+/**
  * Watching a live camera, over WHEP.
  *
  * The receiving half of the same protocol the device publishes with. Like WHIP
@@ -41,11 +52,11 @@ interface WhepPlayerProps {
   className?: string;
 }
 
-type PlayerState = 'connecting' | 'playing' | 'failed';
+type PlayerState = 'connecting' | 'starting' | 'playing' | 'failed';
 
 export function WhepPlayer({ ticket, onEnded, className }: WhepPlayerProps): React.ReactElement {
   const videoRef = React.useRef<HTMLVideoElement | null>(null);
-  const [state, setState] = React.useState<PlayerState>('connecting');
+  const [state, setState] = React.useState<PlayerState>(ticket.starting ? 'starting' : 'connecting');
   const [error, setError] = React.useState<string | null>(null);
 
   React.useEffect(() => {
@@ -148,32 +159,13 @@ export function WhepPlayer({ ticket, onEnded, className }: WhepPlayerProps): Rea
         await waitForIceGathering(connection);
         if (cancelled) return;
 
-        /*
-         * Bounded, because an unbounded one is indistinguishable from success.
-         *
-         * Without a timeout a request that never returns leaves the player on
-         * "Connecting…" for ever, which reads as "nearly there" rather than
-         * "broken" — and a gateway behind a tunnel or a captive portal can
-         * absolutely hold a request open. Fifteen seconds is well past a real
-         * negotiation and well short of a person's patience.
-         */
-        const response = await fetch(ticket.gatewayUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/sdp',
-            Authorization: `Bearer ${ticket.token}`,
-          },
-          body: connection.localDescription?.sdp ?? offer.sdp ?? '',
-          signal: AbortSignal.timeout(15_000),
-        });
-
-        if (!response.ok) {
-          throw new Error(
-            response.status === 401 || response.status === 403
-              ? 'Saarthi refused this viewing session. It may have expired - close and reopen the camera.'
-              : `The video gateway returned ${response.status}.`,
-          );
-        }
+        const response = await sendOffer(
+          ticket,
+          connection.localDescription?.sdp ?? offer.sdp ?? '',
+          () => cancelled,
+        );
+        if (!response) return;
+        if (!response.ok) throw new Error(gatewayRefusalMessage(response.status));
 
         /*
          * A gateway must answer with SDP.
@@ -263,10 +255,14 @@ export function WhepPlayer({ ticket, onEnded, className }: WhepPlayerProps): Rea
 
       {state !== 'playing' ? (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-black/70 p-4 text-center">
-          {state === 'connecting' ? (
+          {state === 'connecting' || state === 'starting' ? (
             <>
               <Loader2 className="size-6 animate-spin text-white/80" />
-              <p className="text-sm text-white/80">Connecting to the camera…</p>
+              <p className="max-w-sm text-sm text-white/80">
+                {state === 'starting'
+                  ? 'Asking the phone in the vehicle to start the camera…'
+                  : 'Connecting to the camera…'}
+              </p>
             </>
           ) : (
             <>
@@ -282,6 +278,56 @@ export function WhepPlayer({ ticket, onEnded, className }: WhepPlayerProps): Rea
       ) : null}
     </div>
   );
+}
+
+/**
+ * A refused WHEP request, in words somebody watching can act on.
+ *
+ * The owner app words the same refusals the same way, so a camera that is not
+ * streaming reads identically on the phone and in the dashboard.
+ */
+export function gatewayRefusalMessage(status: number): string {
+  if (status === 401 || status === 403) {
+    return 'Saarthi refused this viewing session. It may have expired - close and reopen the camera.';
+  }
+  // MediaMTX answers 404 on a path nobody is publishing to: the camera exists,
+  // but no device is sending from it right now.
+  if (status === 404) {
+    return 'This camera is not sending video right now. Try again once the phone in the vehicle has started it.';
+  }
+  return `The video gateway returned ${status}.`;
+}
+
+/**
+ * Send the offer, and keep sending it while a starting phone has no stream yet.
+ *
+ * The gateway answers 404 until the phone's first frames arrive. The same
+ * offer is good for every attempt. Resolves to null when the viewer closed the
+ * player meanwhile; throws once a starting phone has had its chance.
+ *
+ * Each request is bounded, because an unbounded one is indistinguishable from
+ * success: a gateway behind a tunnel or a captive portal can hold a request
+ * open, which would leave the player on "Connecting…" for ever.
+ */
+export async function sendOffer(
+  ticket: Pick<LiveViewResult, 'gatewayUrl' | 'token' | 'starting'>,
+  sdp: string,
+  isCancelled: () => boolean,
+  wait: (ms: number) => Promise<void> = (ms) => new Promise((resolve) => window.setTimeout(resolve, ms)),
+): Promise<Response | null> {
+  const deadline = Date.now() + PHONE_START_WAIT_MS;
+  for (;;) {
+    const response = await fetch(ticket.gatewayUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/sdp', Authorization: `Bearer ${ticket.token}` },
+      body: sdp,
+      signal: AbortSignal.timeout(15_000),
+    });
+    if (response.status !== 404 || !ticket.starting) return response;
+    if (Date.now() >= deadline) throw new Error(PHONE_NOT_STARTED_MESSAGE);
+    await wait(PHONE_START_RETRY_MS);
+    if (isCancelled()) return null;
+  }
 }
 
 /**
