@@ -1,0 +1,47 @@
+[Unit]
+Description=Saarthi video gateway (MediaMTX: WHIP/WHEP)
+Documentation=https://github.com/Muba9161/Saarthi
+# Every connection is authorised by the API, so it is started after it.
+After=network-online.target saarthi-api.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The repository's gateway config, shared with docker-compose's `video` profile.
+# The settings that differ on this server are overridden below; MediaMTX maps
+# every config key to an MTX_ variable.
+ExecStart=/usr/local/bin/mediamtx /opt/saarthi/docker/mediamtx.yml
+# Signalling only on loopback: nginx proxies /video/ to it over TLS.
+Environment=MTX_WEBRTCADDRESS=127.0.0.1:8889
+# The API runs on this host, not behind Docker's host.docker.internal.
+Environment=MTX_AUTHHTTPADDRESS=http://127.0.0.1:4000/api/v1/video-gateway/authorize
+# nginx is the only proxy in front, so the authorisation callback sees the
+# client's address from X-Forwarded-For rather than 127.0.0.1.
+Environment=MTX_WEBRTCTRUSTEDPROXIES=127.0.0.1
+Restart=always
+RestartSec=5
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=saarthi-video
+
+# --- Hardening -------------------------------------------------------------
+# MediaMTX writes nothing to disk here (recording is off in mediamtx.yml), so it
+# runs as a throwaway user with a read-only view of the filesystem.
+DynamicUser=true
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+
+MemoryMax=1G
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target
