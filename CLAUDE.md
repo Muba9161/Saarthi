@@ -51,6 +51,8 @@ Unless Sir explicitly requests it, NEVER:
 
 Git operations require explicit permission.
 
+Never add "🤖 Generated with [Claude Code](https://claude.com/claude-code)" or any other AI-attribution line to pull request descriptions.
+
 ---
 
 # Development Rules
