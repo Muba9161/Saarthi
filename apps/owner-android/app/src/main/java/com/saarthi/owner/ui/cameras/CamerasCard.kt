@@ -34,8 +34,9 @@ import com.saarthi.owner.ui.design.pressable
  */
 fun SessionStore.Account.canWatchCameras(): Boolean =
     can(CamerasApi.CAN_WATCH) &&
-        hasFeature(CamerasApi.FEATURE_HARDWARE) &&
-        hasFeature(CamerasApi.FEATURE_LIVE)
+        // A tracker's recorder, or the driver's phone on any paid plan.
+        (hasFeature(CamerasApi.FEATURE_PHONE_CAMERA) ||
+            (hasFeature(CamerasApi.FEATURE_HARDWARE) && hasFeature(CamerasApi.FEATURE_LIVE)))
 
 /**
  * The cameras on a vehicle, each a way into its live view.

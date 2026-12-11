@@ -171,7 +171,10 @@ export function VehicleDetailPage() {
     // need to see it without being entitled to read what it reports. Not gated on
     // a tracker either: the driver app connects a phone here without one.
     canSeeDevices: can(Permission.DEVICES_READ),
-    canSeeCameras: can(Permission.TELEMETRY_READ) && hasFeature(Feature.HARDWARE_CONNECTIVITY),
+    // A tracker's recorder, or the driver's phone on any paid plan.
+    canSeeCameras:
+      can(Permission.TELEMETRY_READ) &&
+      (hasFeature(Feature.HARDWARE_CONNECTIVITY) || hasFeature(Feature.PHONE_CAMERA)),
   };
   // Offered on the strength of a fitted device rather than the type's declared
   // capability: if a unit is reporting, its readings are worth reading.

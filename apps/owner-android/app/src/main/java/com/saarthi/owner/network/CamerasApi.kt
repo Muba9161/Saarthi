@@ -84,6 +84,9 @@ class CamerasApi(private val api: OwnerApi) {
         const val FEATURE_HARDWARE = "hardware.connectivity"
         const val FEATURE_LIVE = "telemetry.live"
 
+        /** The driver's phone camera, on any paid plan without a tracker. */
+        const val FEATURE_PHONE_CAMERA = "camera.phone"
+
         fun positionWord(position: String): String = when (position) {
             "FRONT" -> Words.get(R.string.camera_position_front)
             "CABIN" -> Words.get(R.string.camera_position_cabin)

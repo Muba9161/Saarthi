@@ -176,6 +176,20 @@ export function requireFeature(feature: Feature): preHandlerHookHandler {
   };
 }
 
+/**
+ * Any one of these features admits the request. For a surface two different
+ * entitlements reach, such as cameras: a tracker's recorder or a driver's phone.
+ * The service then narrows what each one may see.
+ */
+export function requireAnyFeature(...features: Feature[]): preHandlerHookHandler {
+  return async function anyFeatureGuard(request: FastifyRequest, _reply: FastifyReply) {
+    const auth = requireAuth(request);
+    if (features.some((feature) => hasFeature(auth, feature))) return;
+    const first = features[0] as Feature;
+    throw errors.featureNotAvailable(first, featureDenialMessage(first));
+  };
+}
+
 export function hasFeature(auth: AuthContext, feature: Feature): boolean {
   if (auth.isPlatformAdmin) return true;
   if (!config.subscription.enforced) return true;

@@ -9,6 +9,7 @@ import {
 } from '@saarthi/shared';
 import { created, noContent, ok, parseBody, parseParams, parseQuery } from '../../lib/http';
 import {
+  requireAnyFeature,
   requireAuth,
   requireFeature,
   requirePermission,
@@ -96,7 +97,8 @@ export async function cameraStreamRoutes(app: FastifyInstance): Promise<void> {
     {
       preHandler: [
         requirePermission(Permission.TELEMETRY_READ),
-        requireFeature(Feature.TELEMETRY_LIVE),
+        // A tracker's recorder, or a driver's phone on any paid plan.
+        requireAnyFeature(Feature.TELEMETRY_LIVE, Feature.PHONE_CAMERA),
       ],
       config: { rateLimit: { max: 10, timeWindow: '1 minute' } },
     },
@@ -191,7 +193,7 @@ export async function vehicleCameraRoutes(app: FastifyInstance): Promise<void> {
     {
       preHandler: [
         requirePermission(Permission.TELEMETRY_READ),
-        requireFeature(Feature.HARDWARE_CONNECTIVITY),
+        requireAnyFeature(Feature.HARDWARE_CONNECTIVITY, Feature.PHONE_CAMERA),
       ],
     },
     async (request, reply) => {

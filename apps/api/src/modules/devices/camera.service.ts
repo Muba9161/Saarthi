@@ -1,10 +1,10 @@
 import { createHash, randomBytes } from 'node:crypto';
-import { Permission, hasPermission } from '@saarthi/shared';
+import { Feature, Permission, hasPermission } from '@saarthi/shared';
 import { type Prisma, prisma } from '../../database/prisma';
 import { config } from '../../config/env';
 import { errors } from '../../lib/errors';
 import { logger } from '../../lib/logger';
-import { assertTenantAccess } from '../../server/guards';
+import { assertTenantAccess, hasFeature } from '../../server/guards';
 import { AuditAction, recordAudit } from '../audit/audit.service';
 import { videoProvider } from '../../providers/video';
 import type { AuthContext } from '../../auth/context';
@@ -138,8 +138,11 @@ export async function vehicleCameras(auth: AuthContext, vehicleId: string): Prom
   if (!vehicle) throw errors.notFound('Vehicle');
   assertTenantAccess(auth, vehicle.organizationId, 'Vehicle');
 
+  // Without a tracker the account sees its drivers' phone cameras only
+  // (Feature.PHONE_CAMERA); a fitted recorder needs the tracker.
+  const phonesOnly = !hasFeature(auth, Feature.HARDWARE_CONNECTIVITY);
   const assignments = await prisma.deviceAssignment.findMany({
-    where: { vehicleId, status: 'ACTIVE' },
+    where: { vehicleId, status: 'ACTIVE', ...(phonesOnly ? { driverId: { not: null } } : {}) },
     select: { deviceId: true },
   });
   if (assignments.length === 0) return [];
@@ -305,6 +308,13 @@ export async function startLiveView(
 
   // A driver's phone streams only during that driver's approved shift.
   const phone = await driverPhoneAssignment(camera.deviceId);
+  // Without a tracker only a driver's phone may be opened (Feature.PHONE_CAMERA).
+  if (!phone && !hasFeature(auth, Feature.TELEMETRY_LIVE)) {
+    throw errors.featureNotAvailable(
+      Feature.TELEMETRY_LIVE,
+      'This camera is on fitted hardware, which needs a Saarthi tracker on the account.',
+    );
+  }
   if (phone && !(await onApprovedShift(phone.vehicleId, phone.driverId))) {
     await recordDeniedSession(
       auth,

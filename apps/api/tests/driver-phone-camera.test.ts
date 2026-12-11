@@ -11,6 +11,7 @@ import {
 import bcrypt from 'bcryptjs';
 import { prisma } from '../src/database/prisma';
 import { videoProvider } from '../src/providers/video';
+import { invalidateEntitlements } from '../src/modules/subscriptions/entitlements.service';
 import {
   keepStreamSessionAlive,
   runStreamSessionSweep,
@@ -178,6 +179,48 @@ describe('Driver phone camera', () => {
   }
 
   const publisher = () => ({ ...device, vehicleId });
+
+  /**
+   * Sir's rule: a driver's phone streams to the fleet owner on any paid plan.
+   * Fitted recorders still need a tracker.
+   */
+  describe('on a paid plan with no tracker', () => {
+    beforeEach(async () => {
+      await prisma.vehicleTracker.deleteMany({ where: { organizationId: fleet.id } });
+      invalidateEntitlements(fleet.id);
+    });
+
+    function listCameras() {
+      return request<{ id: string }[]>({
+        method: 'GET',
+        url: `/api/v1/fleet/vehicles/${vehicleId}/cameras`,
+        headers: authHeaders(owner),
+      });
+    }
+
+    it("lists and opens the driver's phone cameras", async () => {
+      await pair(true);
+      await approveShift();
+
+      const listed = await listCameras();
+      const opened = await openCamera();
+
+      expect(listed.status).toBe(200);
+      expect(listed.body.data.map((camera) => camera.id)).toEqual([cameraId]);
+      expect(opened.status).toBe(200);
+      expect(opened.body.data.starting).toBe(true);
+    });
+
+    it('keeps fitted recorders out of reach', async () => {
+      await pair(false);
+
+      const listed = await listCameras();
+      const opened = await openCamera();
+
+      expect(listed.body.data).toEqual([]);
+      expect(opened.status).toBe(403);
+    });
+  });
 
   it('refuses to open the camera outside an approved shift, and records the refusal', async () => {
     await pair(true);

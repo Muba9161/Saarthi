@@ -53,6 +53,12 @@ export const Feature = {
   TELEMETRY_LIVE: 'telemetry.live',
   TELEMETRY_HISTORY: 'telemetry.history',
   TELEMETRY_INTELLIGENCE: 'telemetry.intelligence',
+  /**
+   * Watching the driver's phone camera (Humsafar) live, during an approved
+   * shift. Any paid plan, not tracker-only: the phone is the driver's own, not
+   * hardware the fleet bought. Fitted camera recorders still need a tracker.
+   */
+  PHONE_CAMERA: 'camera.phone',
 
   // Mobility & travel.
   //
@@ -230,6 +236,11 @@ export const FEATURE_CATALOGUE: FeatureDefinition[] = [
     key: Feature.TELEMETRY_LIVE,
     name: 'Live telemetry',
     description: 'Realtime engine, fuel and motion data from connected hardware.',
+  },
+  {
+    key: Feature.PHONE_CAMERA,
+    name: 'Driver phone camera',
+    description: "Watch the road or cabin through your driver's phone during an approved shift.",
   },
   {
     key: Feature.TELEMETRY_HISTORY,
@@ -730,6 +741,7 @@ const VEHICLE_OPERATOR_FEATURES: Feature[] = [
   // Driver-facing on-route warnings. The hazard *map* is not here: a dispatcher
   // planning a delivery has a use for it whether or not they own the lorry.
   Feature.ROUTE_INTELLIGENCE_ALERTS,
+  Feature.PHONE_CAMERA,
   // Listed as well as being tracker-only, so that a tracker bought in error
   // against a supplier account grants nothing.
   ...TRACKER_ONLY_FEATURES,
