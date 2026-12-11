@@ -44,6 +44,10 @@ biometric = "1.1.0"
 # agree about what a road looks like — and neither needs an API key.
 maplibre = "11.5.2"
 coil = "2.7.0"
+# WebRTC for the driver's live camera: the owner opens it in Saarthi and the
+# phone publishes over WHIP to the video gateway. The same build the Saarthi
+# Device and owner apps use, so all three speak to the gateway identically.
+webrtc = "125.6422.07"
 # Real backdrop blur for Compose. The web app's glass is CSS
 # `backdrop-blur-2xl`; without an equivalent, a translucent panel over a busy
 # map is mud rather than glass.
@@ -83,6 +87,7 @@ mlkit-text-recognition = { group = "com.google.android.gms", name = "play-servic
 
 maplibre-android = { group = "org.maplibre.gl", name = "android-sdk", version.ref = "maplibre" }
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }
+webrtc = { group = "io.github.webrtc-sdk", name = "android", version.ref = "webrtc" }
 haze = { group = "dev.chrisbanes.haze", name = "haze", version.ref = "haze" }
 
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }

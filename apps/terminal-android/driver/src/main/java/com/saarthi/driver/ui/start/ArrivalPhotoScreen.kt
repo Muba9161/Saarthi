@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.saarthi.core.ui.CameraBinding
+import com.saarthi.core.video.HoldLens
 import com.saarthi.driver.R
 import com.saarthi.driver.network.DriverApi
 import com.saarthi.driver.ui.DriverViewModel
@@ -178,6 +179,7 @@ private fun CaptureScreen(
     val previewView = remember { PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
 
     if (cameraGranted) {
+        HoldLens()
         // Bound through `:core`, which owns the CameraX dependency. Front
         // camera where there is one; some rugged handsets have none, and a
         // photo a colleague takes beats no photo.

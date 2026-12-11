@@ -51,6 +51,7 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.saarthi.core.ui.CameraBinding
+import com.saarthi.core.video.HoldLens
 import com.saarthi.driver.R
 import com.saarthi.driver.ui.capturePhoto
 import com.saarthi.driver.ui.design.Brand
@@ -189,6 +190,8 @@ private fun RearViewfinder(capture: ImageCapture, modifier: Modifier) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val preview = remember { PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
+    // A live stream on this phone gives the lens up while the slip is photographed.
+    HoldLens()
     DisposableEffect(lifecycleOwner) {
         CameraBinding.bind(context, lifecycleOwner, preview, preferFront = false, capture)
         onDispose {

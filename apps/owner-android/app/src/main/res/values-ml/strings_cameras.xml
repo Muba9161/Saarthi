@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cameras_title">ക്യാമറകൾ</string>
+    <string name="camera_watch_recorded_short">ക്യാമറ തുറക്കുന്നത് നിങ്ങളുടെ അക്കൗണ്ടിൽ രേഖപ്പെടുത്തും</string>
+    <string name="camera_watch_recorded">കാണുന്നത് നിങ്ങളുടെ അക്കൗണ്ടിൽ രേഖപ്പെടുത്തും, എത്ര നേരം കണ്ടു എന്നതും.</string>
+    <string name="camera_open">%1$s കാണുക</string>
+    <string name="camera_status_live">ലൈവ്</string>
+    <string name="camera_status_off">സ്ട്രീം ചെയ്യുന്നില്ല</string>
+    <string name="camera_status_disabled">ഓഫാണ്</string>
+    <string name="camera_connecting">ക്യാമറയുമായി ബന്ധിപ്പിക്കുന്നു…</string>
+    <string name="camera_starting">വാഹനത്തിലെ ഫോണിനോട് ക്യാമറ ഓണാക്കാൻ ആവശ്യപ്പെടുന്നു…</string>
+    <string name="camera_failed_generic">ക്യാമറ തുറക്കാനായില്ല.</string>
+    <string name="camera_failed_no_gateway">ഇവിടെ Saarthi വീഡിയോ ഗേറ്റ്‌വേ സജ്ജമാക്കിയിട്ടില്ല, അതിനാൽ കാണിക്കാൻ ഒന്നുമില്ല.</string>
+    <string name="camera_failed_insecure">വീഡിയോ ഗേറ്റ്‌വേ സാധാരണ HTTP-യിലാണ്, ഈ ആപ്പ് അതുമായി ബന്ധിപ്പിക്കില്ല. അതിന് HTTPS വേണം.</string>
+    <string name="camera_failed_unreachable">വീഡിയോ ഗേറ്റ്‌വേയിൽ എത്താനായില്ല. ഇന്റർനെറ്റ് നോക്കി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="camera_failed_refused">Saarthi ഈ കാണൽ സെഷൻ നിരസിച്ചു. കാലാവധി കഴിഞ്ഞിരിക്കാം. വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="camera_failed_not_streaming">ഈ ക്യാമറ ഇപ്പോൾ വീഡിയോ അയയ്ക്കുന്നില്ല. വാഹനത്തിലെ ഫോൺ ഇത് ഓണാക്കിയ ശേഷം വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="camera_failed_phone_not_started">ഡ്രൈവറുടെ ഫോൺ ക്യാമറ ഓണാക്കിയില്ല. അതിൽ ഹംസഫർ പ്രവർത്തിക്കണം, ഷിഫ്റ്റ് അംഗീകരിച്ചിരിക്കണം, ക്യാമറ അനുമതി നൽകിയിരിക്കണം.</string>
+    <string name="camera_failed_lost">വീഡിയോ എത്തിയില്ല, അല്ലെങ്കിൽ നിന്നുപോയി. വാഹനത്തിലെ ഫോണിന് സിഗ്നൽ നഷ്ടപ്പെട്ടിരിക്കാം.</string>
+    <string name="camera_position_front">മുന്നിൽ</string>
+    <string name="camera_position_cabin">ക്യാബിൻ</string>
+    <string name="camera_position_left">ഇടത്</string>
+    <string name="camera_position_right">വലത്</string>
+    <string name="camera_position_rear">പിന്നിൽ</string>
+    <string name="camera_position_cargo">ചരക്ക്</string>
+    <string name="camera_position_other">ക്യാമറ</string>
+</resources>

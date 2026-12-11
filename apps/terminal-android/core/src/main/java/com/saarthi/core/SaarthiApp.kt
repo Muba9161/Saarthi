@@ -10,6 +10,7 @@ import com.saarthi.core.data.TerminalSettings
 import com.saarthi.core.festive.FestiveCalendarSource
 import com.saarthi.core.network.RealtimeClient
 import com.saarthi.core.telemetry.TelemetryHub
+import com.saarthi.core.video.LiveCamera
 import kotlinx.coroutines.CoroutineScope
 
 /**
@@ -63,6 +64,15 @@ interface SaarthiApp {
      * drivers. A licence cached on it would belong to whoever drove last.
      */
     val papers: PaperCache? get() = null
+
+    /**
+     * The phone's camera, for the owner to open during an approved shift.
+     *
+     * Null on the fitted tablet, which does not carry the video encoder. With
+     * it null the reporting service collects no commands at all, exactly as
+     * before this existed.
+     */
+    val liveCamera: LiveCamera? get() = null
 
     /**
      * The festival calendar, held on the device so the right festival shows

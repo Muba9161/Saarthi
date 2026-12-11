@@ -20,6 +20,8 @@ import com.saarthi.driver.festive.FestiveLooks
 import com.saarthi.core.festive.FestiveCalendarSource
 import com.saarthi.core.data.OfflineMaps
 import com.saarthi.core.data.PaperCache
+import com.saarthi.core.video.LiveCamera
+import com.saarthi.driver.video.DriverLiveCamera
 import com.saarthi.driver.data.QuickLoginStore
 import com.saarthi.driver.data.SharedDestinationInbox
 import com.saarthi.driver.network.DriverApi
@@ -112,6 +114,12 @@ class SaarthiDriverApp : Application(), SaarthiApp {
      * one would belong to whoever drove last.
      */
     override val papers: PaperCache by lazy { PaperCache(this, repository.api) }
+
+    /**
+     * The phone's camera, for the owner to open in Saarthi during an approved
+     * shift. Present here and null on the tablet, which carries no encoder.
+     */
+    override val liveCamera: LiveCamera by lazy { DriverLiveCamera(this, repository.api, scope) }
 
     /**
      * The map kept for where there is no signal.

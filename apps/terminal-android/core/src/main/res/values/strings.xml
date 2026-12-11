@@ -24,5 +24,8 @@
     <string name="service_text_unpaired">Not connected to a vehicle.</string>
     <!-- A driver's phone between shifts: paired, but nothing is read or sent. -->
     <string name="service_text_off_shift">Paired to %1$s. Not reporting until your shift is approved.</string>
+    <!-- Somebody allowed to control the vehicle opened one of this phone's cameras in Saarthi. -->
+    <string name="service_text_camera_road">Road camera is live in Saarthi. Reporting for %1$s.</string>
+    <string name="service_text_camera_cabin">Cabin camera is live in Saarthi. Reporting for %1$s.</string>
     <string name="service_action_stop">Stop</string>
 </resources>

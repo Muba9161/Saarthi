@@ -78,6 +78,7 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import com.saarthi.core.ui.CameraBinding
+import com.saarthi.core.video.HoldLens
 import com.saarthi.driver.R
 import com.saarthi.driver.ui.design.Brand
 import com.saarthi.driver.ui.design.CircleButton
@@ -359,6 +360,8 @@ private fun PlateCamera(
     val latestReading by rememberUpdatedState(onReading)
     val latestPlate by rememberUpdatedState(onPlate)
     val latestPreparing by rememberUpdatedState(onPreparing)
+    // A live stream on this phone gives the lens up while the scanner is open.
+    HoldLens()
     val preview = remember { PreviewView(context).apply { scaleType = PreviewView.ScaleType.FILL_CENTER } }
     // Read under the configuration so a turn of the phone recomposes this, and
     // rebinds: the recogniser only reads text the right way up, and the frames

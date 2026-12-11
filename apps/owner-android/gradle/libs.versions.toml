@@ -23,6 +23,9 @@ mlkitTextRecognition = "16.0.1"
 # Push notifications. Set up from build settings rather than google-services.json, so a
 # build with no Firebase project still compiles and simply has push switched off.
 firebaseBom = "33.7.0"
+# Watching a vehicle's camera live. The maintained community build of Google's libwebrtc,
+# pinned to the version the device app publishes with, so both ends run one WebRTC.
+webrtc = "125.6422.07"
 junit = "4.13.2"
 
 [libraries]
@@ -44,6 +47,7 @@ androidx-biometric = { group = "androidx.biometric", name = "biometric", version
 mlkit-text-recognition = { group = "com.google.mlkit", name = "text-recognition", version.ref = "mlkitTextRecognition" }
 firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
 firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging" }
+webrtc = { group = "io.github.webrtc-sdk", name = "android", version.ref = "webrtc" }
 
 okhttp = { group = "com.squareup.okhttp3", name = "okhttp", version.ref = "okhttp" }
 kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }

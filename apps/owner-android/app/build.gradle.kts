@@ -168,6 +168,7 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.maplibre.android)
+    implementation(libs.webrtc)
     implementation(libs.androidx.biometric)
     implementation(libs.mlkit.text.recognition)
     implementation(platform(libs.firebase.bom))

@@ -8,6 +8,15 @@ import { assertTenantAccess } from '../../server/guards';
 import { AuditAction, recordAudit } from '../audit/audit.service';
 import { videoProvider } from '../../providers/video';
 import type { AuthContext } from '../../auth/context';
+import {
+  PHONE_OFF_SHIFT_MESSAGE,
+  canStartPhoneCamera,
+  isPublishing,
+  releasePhoneCameraIfUnwatched,
+  requestPhoneCameraStart,
+  viewerCount,
+} from './driver-phone-camera.service';
+import { driverPhoneAssignment, onApprovedShift } from './driver-phone.rules';
 
 /**
  * Multi-camera devices and live viewing.
@@ -124,10 +133,7 @@ export async function listDeviceCameras(
  * Resolved through the *current* device assignment rather than a stored link on
  * the vehicle, so a recorder swapped between trucks needs no data migration.
  */
-export async function vehicleCameras(
-  auth: AuthContext,
-  vehicleId: string,
-): Promise<CameraView[]> {
+export async function vehicleCameras(auth: AuthContext, vehicleId: string): Promise<CameraView[]> {
   const vehicle = await prisma.truck.findUnique({ where: { id: vehicleId } });
   if (!vehicle) throw errors.notFound('Vehicle');
   assertTenantAccess(auth, vehicle.organizationId, 'Vehicle');
@@ -252,6 +258,12 @@ export interface LiveViewResult {
   iceServers: { urls: string; username?: string; credential?: string }[];
   posterUrl: string | null;
   simulated: boolean;
+  /**
+   * True when this request asked a driver's phone to start the camera. The
+   * gateway has no stream for the first few seconds, so the player keeps
+   * retrying instead of reporting "not streaming".
+   */
+  starting: boolean;
   camera: CameraView;
 }
 
@@ -287,14 +299,21 @@ export async function startLiveView(
   }
 
   if (!videoProvider.supportsLive) {
+    await recordDeniedSession(auth, camera, assignment, context, 'No video gateway configured.');
+    throw errors.providerNotConfigured('video', videoProvider.unavailableReason);
+  }
+
+  // A driver's phone streams only during that driver's approved shift.
+  const phone = await driverPhoneAssignment(camera.deviceId);
+  if (phone && !(await onApprovedShift(phone.vehicleId, phone.driverId))) {
     await recordDeniedSession(
       auth,
       camera,
       assignment,
       context,
-      'No video gateway configured.',
+      'Driver not on an approved shift.',
     );
-    throw errors.providerNotConfigured('video', videoProvider.unavailableReason);
+    throw errors.businessRule(PHONE_OFF_SHIFT_MESSAGE);
   }
 
   const token = randomBytes(32).toString('base64url');
@@ -328,6 +347,15 @@ export async function startLiveView(
     where: { id: session.id },
     data: { status: 'ACTIVE', startedAt: new Date() },
   });
+
+  // Not for a simulated ticket: nothing could watch it, so the phone would open
+  // its camera for nobody.
+  const starting =
+    phone !== null &&
+    !ticket.simulated &&
+    canStartPhoneCamera(auth.permissions) &&
+    !(await isPublishing(camera));
+  if (starting) await requestPhoneCameraStart(camera, auth.user.id);
 
   await recordAudit({
     action: AuditAction.CAMERA_VIEWED,
@@ -364,6 +392,7 @@ export async function startLiveView(
     iceServers: ticket.iceServers ?? [],
     posterUrl: ticket.posterUrl ?? null,
     simulated: ticket.simulated,
+    starting,
     camera: toView(camera, assignment),
   };
 }
@@ -433,23 +462,28 @@ export interface PublishGrant {
  * verified.
  */
 export async function startPublishing(
-  device: { id: string; deviceIdentifier: string; organizationId: string; vehicleId: string | null },
+  device: {
+    id: string;
+    deviceIdentifier: string;
+    organizationId: string;
+    vehicleId: string | null;
+  },
   channel: number,
 ): Promise<PublishGrant> {
   const camera = await prisma.deviceCamera.findUnique({
     where: { deviceId_channel: { deviceId: device.id, channel } },
   });
   if (!camera) {
-    throw errors.notFound(
-      'Camera',
-      `This device has no camera registered on channel ${channel}.`,
-    );
+    throw errors.notFound('Camera', `This device has no camera registered on channel ${channel}.`);
   }
 
   if (!camera.enabled) {
-    throw errors.businessRule(
-      'This camera has been switched off from the Saarthi dashboard.',
-    );
+    throw errors.businessRule('This camera has been switched off from the Saarthi dashboard.');
+  }
+
+  const phone = await driverPhoneAssignment(device.id);
+  if (phone && !(await onApprovedShift(phone.vehicleId, phone.driverId))) {
+    throw errors.businessRule(PHONE_OFF_SHIFT_MESSAGE);
   }
 
   if (!videoProvider.supportsPublishing) {
@@ -526,10 +560,7 @@ export async function startPublishing(
  * it does arrive it gives the access log an honest end time rather than one
  * inferred from a timeout.
  */
-export async function stopPublishing(
-  device: { id: string },
-  sessionId: string,
-): Promise<void> {
+export async function stopPublishing(device: { id: string }, sessionId: string): Promise<void> {
   const session = await prisma.videoStreamSession.findUnique({
     where: { id: sessionId },
     include: { camera: { select: { id: true, deviceId: true } } },
@@ -586,7 +617,7 @@ const SESSION_KEEPALIVE_GRACE_MS = 2 * 60_000;
 export async function keepStreamSessionAlive(
   sessionId: string,
   actor: { auth?: AuthContext; deviceId?: string },
-): Promise<{ expiresAt: string }> {
+): Promise<{ expiresAt: string; viewers?: number }> {
   const session = await prisma.videoStreamSession.findUnique({
     where: { id: sessionId },
     include: { camera: { select: { deviceId: true } } },
@@ -613,6 +644,12 @@ export async function keepStreamSessionAlive(
     data: { expiresAt, status: 'ACTIVE' },
   });
 
+  // A publishing device is told how many people are watching, so a phone that
+  // missed its STOP command can still stop once nobody is.
+  if (!actor.auth && actor.deviceId) {
+    const viewers = await viewerCount({ id: session.cameraId, deviceId: actor.deviceId });
+    return { expiresAt: expiresAt.toISOString(), viewers };
+  }
   return { expiresAt: expiresAt.toISOString() };
 }
 
@@ -627,6 +664,8 @@ export async function endLiveView(auth: AuthContext, sessionId: string): Promise
     where: { id: sessionId },
     data: { status: 'ENDED', endedAt: new Date() },
   });
+
+  await releasePhoneCameraIfUnwatched(session.cameraId);
 }
 
 /**
@@ -712,17 +751,50 @@ export async function runStreamSessionSweep(): Promise<number> {
   // client is connected, so a session past it is one nobody is holding open any
   // more — a closed tab, a phone that lost signal, or a ticket never redeemed.
   // Ending those is what keeps the access log's durations honest.
+  const now = new Date();
+  const lapsed = await prisma.videoStreamSession.findMany({
+    where: { status: { in: ['REQUESTED', 'ACTIVE'] }, expiresAt: { lt: now } },
+    select: {
+      id: true,
+      cameraId: true,
+      requestedById: true,
+      camera: { select: { deviceId: true } },
+    },
+  });
+  if (lapsed.length === 0) return 0;
+
   const result = await prisma.videoStreamSession.updateMany({
-    where: { status: { in: ['REQUESTED', 'ACTIVE'] }, expiresAt: { lt: new Date() } },
+    where: { id: { in: lapsed.map((session) => session.id) } },
     data: {
       status: 'ENDED',
-      endedAt: new Date(),
+      endedAt: now,
       reason: 'Client stopped responding.',
     },
   });
 
-  if (result.count > 0) {
-    cameraLogger.debug({ ended: result.count }, 'Expired video stream sessions');
+  // A device that went quiet mid-stream is not streaming any more, whatever its
+  // camera row last said. Unless it reconnected: a phone back from a dead spot
+  // publishes on a new session while the old one is still running out.
+  const silentPublishers = new Map(
+    lapsed
+      .filter((session) => session.requestedById === session.camera.deviceId)
+      .map((session) => [session.cameraId, session.camera.deviceId]),
+  );
+  for (const [cameraId, deviceId] of silentPublishers) {
+    if (await isPublishing({ id: cameraId, deviceId })) continue;
+    await prisma.deviceCamera.updateMany({
+      where: { id: cameraId, status: 'ONLINE' },
+      data: { status: 'OFFLINE' },
+    });
   }
+
+  const unwatched = new Set(
+    lapsed
+      .filter((session) => session.requestedById !== session.camera.deviceId)
+      .map((session) => session.cameraId),
+  );
+  for (const cameraId of unwatched) await releasePhoneCameraIfUnwatched(cameraId);
+
+  cameraLogger.debug({ ended: result.count }, 'Expired video stream sessions');
   return result.count;
 }

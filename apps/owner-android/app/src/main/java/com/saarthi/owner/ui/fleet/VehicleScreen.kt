@@ -41,9 +41,13 @@ import androidx.compose.ui.unit.sp
 import com.saarthi.owner.OwnerApp
 import com.saarthi.owner.R
 import com.saarthi.owner.data.SessionStore
+import com.saarthi.owner.network.CamerasApi
 import com.saarthi.owner.network.SharingApi
 import com.saarthi.owner.network.TripsApi
 import com.saarthi.owner.network.VehiclesApi
+import com.saarthi.owner.ui.cameras.CameraLiveScreen
+import com.saarthi.owner.ui.cameras.CamerasCard
+import com.saarthi.owner.ui.cameras.canWatchCameras
 import com.saarthi.owner.ui.common.DetailScreen
 import com.saarthi.owner.ui.costs.CostAccess
 import com.saarthi.owner.ui.costs.RunningCostsCard
@@ -120,12 +124,17 @@ fun VehicleScreen(app: OwnerApp, account: SessionStore.Account, initial: Vehicle
     var papers by remember { mutableStateOf<PapersStanding?>(null) }
     // What it measured last; none without a reading the plan shows.
     var readings by remember { mutableStateOf<Readings?>(null) }
+    // Its cameras, refreshed with the rest so "Live" appears once the phone starts sending.
+    val canWatchCameras = remember(account) { account.canWatchCameras() }
+    var cameras by remember { mutableStateOf<List<CamerasApi.Camera>>(emptyList()) }
 
     LaunchedEffect(initial.id, reload) {
         while (true) {
             runCatching { app.vehicles.get(initial.id) }.getOrNull()?.let { vehicle = it }
             trip = vehicle.currentTripId?.let { id -> runCatching { app.trips.get(id) }.getOrNull() }
             readings = attempt { app.vehicles.reading(initial.id) }?.readings()?.takeIf { it.any }
+            // A failed read keeps the last list rather than making the card blink away.
+            if (canWatchCameras) attempt { app.cameras.forVehicle(initial.id) }?.let { cameras = it }
             delay(REFRESH_MS)
         }
     }
@@ -159,6 +168,17 @@ fun VehicleScreen(app: OwnerApp, account: SessionStore.Account, initial: Vehicle
 
         MotionFigures(vehicle, Modifier.rise(stagger(1)))
         readings?.let { ReadingsCard(it, Modifier.rise(stagger(1))) }
+
+        // Only when one is fitted: a vehicle without cameras is not shown an empty section.
+        if (cameras.isNotEmpty()) {
+            CamerasCard(
+                cameras,
+                onOpen = { camera ->
+                    navigator.push("camera-${camera.id}") { CameraLiveScreen(app, vehicle.registrationNumber, camera) }
+                },
+                modifier = Modifier.rise(stagger(2)),
+            )
+        }
 
         trip?.let { current ->
             TripCard(
