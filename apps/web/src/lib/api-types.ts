@@ -1323,6 +1323,11 @@ export interface LiveViewResult {
   iceServers: { urls: string; username?: string; credential?: string }[];
   posterUrl: string | null;
   simulated: boolean;
+  /**
+   * True when opening this view asked a driver's phone to start the camera.
+   * The gateway has no stream for the first few seconds, so the player waits.
+   */
+  starting?: boolean;
   camera: CameraView;
 }
 

@@ -7,9 +7,14 @@ import android.content.Context
 import android.Manifest
 import android.content.pm.PackageManager
 import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.os.Build
 import android.os.IBinder
+import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import androidx.core.app.NotificationCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ProcessLifecycleOwner
 import com.saarthi.core.R
 import com.saarthi.core.CoreConfig
 import com.saarthi.core.SaarthiApp
@@ -26,6 +31,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * The terminal's heartbeat, in the literal sense.
@@ -76,6 +82,12 @@ class TerminalService : Service() {
 
     private val app: SaarthiApp by lazy { SaarthiApp.from(this) }
 
+    /**
+     * Whether this service holds the `camera` foreground type, without which
+     * Android 11+ will not let it open the lens while the app is in the back.
+     */
+    @Volatile private var cameraTypeHeld = false
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
@@ -112,7 +124,7 @@ class TerminalService : Service() {
             return START_NOT_STICKY
         }
 
-        startForeground(NOTIFICATION_ID, buildNotification())
+        enterForeground()
 
         if (loops.isEmpty()) startLoops()
 
@@ -120,6 +132,61 @@ class TerminalService : Service() {
         // A tablet that stopped reporting overnight because Android reclaimed it
         // is a journey nobody can account for afterwards.
         return START_STICKY
+    }
+
+    /**
+     * Enter the foreground: always as `location`, and also as `camera` on a
+     * driver's phone when Android will allow it.
+     *
+     * Android grants the camera type only while the app is in front (or to a
+     * service that already holds it), so a service started at boot or restarted
+     * after being killed comes up without it. [upgradeForCamera] adds it the
+     * next time the driver opens Humsafar. Asking for it when it would be
+     * refused throws, which in a service kills the process; the fallback keeps
+     * the reporting running either way.
+     */
+    private fun enterForeground() {
+        val withCamera = mayDeclareCamera()
+        val location = ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION
+        val types = if (withCamera) location or ServiceInfo.FOREGROUND_SERVICE_TYPE_CAMERA else location
+        cameraTypeHeld = try {
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(), types)
+            withCamera
+        } catch (refused: SecurityException) {
+            if (!withCamera) throw refused
+            DebugLog.warn(TAG, "Camera type refused, reporting without it: ${refused.message}")
+            ServiceCompat.startForeground(this, NOTIFICATION_ID, buildNotification(), location)
+            false
+        }
+    }
+
+    /** Add the camera type once the driver has Humsafar in front, if it is missing. */
+    private fun upgradeForCamera() {
+        if (!cameraTypeHeld && mayDeclareCamera()) enterForeground()
+    }
+
+    private fun mayDeclareCamera(): Boolean =
+        app.liveCamera != null &&
+            // Below Android 11 a foreground service may use the camera without
+            // declaring it, and the type does not exist yet.
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+            hasCameraPermission() &&
+            (cameraTypeHeld || appInFront())
+
+    private fun appInFront(): Boolean =
+        ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+
+    private fun hasCameraPermission(): Boolean =
+        ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) ==
+            PackageManager.PERMISSION_GRANTED
+
+    /** Why the owner's START_CAMERA cannot be carried out right now, or null. */
+    private fun cameraBlocker(): String? = when {
+        !reporting.value -> "The driver is not on an approved shift."
+        !hasCameraPermission() -> "Humsafar has no camera permission on this phone."
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !cameraTypeHeld ->
+            "Android allows the camera only after Humsafar is opened on the phone. Ask the driver to open it once."
+        else -> null
     }
 
     /** Either precision, because the coarse grant is a real answer too. */
@@ -216,6 +283,20 @@ class TerminalService : Service() {
             }
         }
 
+        // --- Live camera (driver's phone only) -------------------------------
+        app.liveCamera?.let { camera ->
+            loops += LiveCameraDuty(app, camera, reporting, ::cameraBlocker).launchIn(serviceScope)
+            // The notification says the camera is live for exactly as long as it is.
+            loops += serviceScope.launch { camera.live.collect { updateNotification() } }
+            loops += serviceScope.launch {
+                withContext(Dispatchers.Main) {
+                    ProcessLifecycleOwner.get().lifecycle.currentStateFlow.collect { state ->
+                        if (state.isAtLeast(Lifecycle.State.STARTED)) upgradeForCamera()
+                    }
+                }
+            }
+        }
+
         DebugLog.info("service", "Terminal service loops started")
     }
 
@@ -245,6 +326,9 @@ class TerminalService : Service() {
         loops.forEach { it.cancel() }
         loops.clear()
         serviceScope.launch { app.telemetry.stop() }
+        // The application's scope, because this service's is cancelled next and
+        // the lens must be released either way.
+        app.liveCamera?.let { camera -> app.scope.launch { camera.stop() } }
         app.realtime.stop()
         serviceScope.cancel()
         DebugLog.info("service", "Terminal service stopped")
@@ -257,6 +341,7 @@ class TerminalService : Service() {
 
     private fun buildNotification(): Notification {
         val registration = app.identity.pairedRegistration
+        val cameraChannel = app.liveCamera?.live?.value
 
         val open = PendingIntent.getActivity(
             this,
@@ -282,6 +367,9 @@ class TerminalService : Service() {
                     registration == null -> getString(R.string.service_text_unpaired)
                     // The privacy notice must not claim reporting that is not happening.
                     !reporting.value -> getString(R.string.service_text_off_shift, registration)
+                    // Nor hide a camera that is live.
+                    cameraChannel == CABIN_CHANNEL -> getString(R.string.service_text_camera_cabin, registration)
+                    cameraChannel != null -> getString(R.string.service_text_camera_road, registration)
                     else -> getString(R.string.service_text_paired, registration)
                 },
             )
@@ -311,6 +399,9 @@ class TerminalService : Service() {
 
         const val ACTION_STOP = "com.saarthi.terminal.STOP"
         private const val NOTIFICATION_ID = 4201
+
+        /** Channel 2 is the cabin-facing camera; channel 1 faces the road. */
+        private const val CABIN_CHANNEL = 2
 
         /** Matches `DEVICE_HEARTBEAT_INTERVAL_SECONDS` in `packages/shared`. */
         private const val HEARTBEAT_INTERVAL_MS = 30_000L

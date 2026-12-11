@@ -61,3 +61,11 @@
 # --- Libraries that ship no consumer rules ---------------------------------
 -dontwarn org.maplibre.**
 -keep class org.maplibre.android.** { *; }
+
+# --- WebRTC -----------------------------------------------------------------
+#
+# The native library calls back into these classes over JNI by name. R8 cannot
+# see those calls, and a stripped observer is a stream that starts in debug and
+# crashes the release build the first time the owner opens a camera.
+-keep class org.webrtc.** { *; }
+-dontwarn org.webrtc.**

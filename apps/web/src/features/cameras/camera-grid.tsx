@@ -32,6 +32,9 @@ interface CameraGridProps {
   registrationNumber: string;
 }
 
+/** How often camera status is re-read: the same pace the owner app refreshes a vehicle at. */
+const CAMERA_STATUS_REFRESH_MS = 15_000;
+
 const POSITION_LABELS: Record<string, string> = {
   FRONT: 'Front',
   CABIN: 'Cabin',
@@ -42,15 +45,15 @@ const POSITION_LABELS: Record<string, string> = {
   OTHER: 'Camera',
 };
 
-export function CameraGrid({
-  vehicleId,
-  registrationNumber,
-}: CameraGridProps): React.ReactElement {
+export function CameraGrid({ vehicleId, registrationNumber }: CameraGridProps): React.ReactElement {
   const [active, setActive] = React.useState<LiveViewResult | null>(null);
 
   const cameras = useQuery({
     queryKey: ['vehicle-cameras', vehicleId],
     queryFn: () => api.get<CameraView[]>(`/fleet/vehicles/${vehicleId}/cameras`),
+    // A phone camera goes ONLINE the moment it starts sending; without a refresh
+    // the tile would keep saying Offline until the page was reloaded.
+    refetchInterval: CAMERA_STATUS_REFRESH_MS,
   });
 
   const openLive = useMutation({
@@ -151,9 +154,9 @@ export function CameraGrid({
                   <Camera className="mx-auto h-8 w-8 text-muted-foreground" />
                   <p className="mt-2 text-sm font-medium">Simulated stream</p>
                   <p className="mt-1 text-xs text-muted-foreground">
-                    This environment has no video gateway. A real ticket was issued and the
-                    session was recorded, so the whole path is exercised - but there is no
-                    footage behind it.
+                    This environment has no video gateway. A real ticket was issued and the session
+                    was recorded, so the whole path is exercised - but there is no footage behind
+                    it.
                   </p>
                 </div>
               </div>
@@ -194,8 +197,8 @@ export function CameraGrid({
       <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
         Video never passes through Saarthi. Opening a view issues a short-lived credential and the
-        stream runs from the recorder to your browser - what VorldX Saarthi keeps is the record that it
-        happened.
+        stream runs from the recorder to your browser - what VorldX Saarthi keeps is the record that
+        it happened.
       </p>
     </div>
   );
@@ -233,6 +236,13 @@ function CameraTile({
         ) : (
           <Camera className="h-6 w-6 text-muted-foreground" />
         )}
+
+        {/* Which feed is on air right now, before anybody opens one. */}
+        {camera.enabled && camera.status === 'ONLINE' ? (
+          <Badge variant="success" size="sm" dot className="absolute left-2 top-2">
+            Streaming
+          </Badge>
+        ) : null}
 
         {!camera.enabled ? (
           <div className="absolute inset-0 flex items-center justify-center bg-background/70">

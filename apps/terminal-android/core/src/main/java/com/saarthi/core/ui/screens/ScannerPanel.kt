@@ -58,6 +58,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.saarthi.core.video.HoldLens
 import androidx.core.content.ContextCompat
 import com.google.mlkit.vision.barcode.BarcodeScanning
 import com.google.mlkit.vision.barcode.common.Barcode
@@ -246,6 +247,8 @@ fun QrCamera(
 ) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val executor = remember { Executors.newSingleThreadExecutor() }
+    // A live stream on this phone gives the lens up while the scanner is open.
+    HoldLens()
     val scanner = remember {
         BarcodeScanning.getClient(
             com.google.mlkit.vision.barcode.BarcodeScannerOptions.Builder()

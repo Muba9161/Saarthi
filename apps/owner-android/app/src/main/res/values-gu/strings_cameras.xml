@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cameras_title">કૅમેરા</string>
+    <string name="camera_watch_recorded_short">કૅમેરા ખોલવું તમારા ખાતામાં નોંધાય છે</string>
+    <string name="camera_watch_recorded">જોવું તમારા ખાતામાં નોંધાય છે, તમે કેટલો સમય જોયું તે પણ.</string>
+    <string name="camera_open">%1$s જુઓ</string>
+    <string name="camera_status_live">લાઇવ</string>
+    <string name="camera_status_off">સ્ટ્રીમ થતું નથી</string>
+    <string name="camera_status_disabled">બંધ છે</string>
+    <string name="camera_connecting">કૅમેરા સાથે જોડાઈ રહ્યા છીએ…</string>
+    <string name="camera_starting">વાહનમાંના ફોનને કૅમેરા ચાલુ કરવા કહી રહ્યા છીએ…</string>
+    <string name="camera_failed_generic">કૅમેરા ખૂલી શક્યો નહીં.</string>
+    <string name="camera_failed_no_gateway">અહીં Saarthi નો વીડિયો ગેટવે સેટ નથી, તેથી બતાવવા માટે કંઈ નથી.</string>
+    <string name="camera_failed_insecure">વીડિયો ગેટવે સાદા HTTP પર છે, જેની સાથે આ ઍપ જોડાતી નથી. તેને HTTPS જોઈએ.</string>
+    <string name="camera_failed_unreachable">વીડિયો ગેટવે સુધી પહોંચી શક્યા નહીં. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="camera_failed_refused">Saarthi એ આ જોવાનું સત્ર નકાર્યું. કદાચ તેનો સમય પૂરો થયો. ફરી પ્રયાસ કરો.</string>
+    <string name="camera_failed_not_streaming">આ કૅમેરા હમણાં વીડિયો મોકલતો નથી. વાહનમાંનો ફોન તેને ચાલુ કરે પછી ફરી પ્રયાસ કરો.</string>
+    <string name="camera_failed_phone_not_started">ડ્રાઇવરના ફોને કૅમેરા ચાલુ કર્યો નહીં. તેમાં હમસફર ચાલુ હોવું જોઈએ, શિફ્ટ મંજૂર હોવી જોઈએ અને કૅમેરાની પરવાનગી આપેલી હોવી જોઈએ.</string>
+    <string name="camera_failed_lost">વીડિયો આવ્યો નહીં, અથવા અટકી ગયો. વાહનના ફોનનું સિગ્નલ કદાચ જતું રહ્યું છે.</string>
+    <string name="camera_position_front">આગળ</string>
+    <string name="camera_position_cabin">કેબિન</string>
+    <string name="camera_position_left">ડાબે</string>
+    <string name="camera_position_right">જમણે</string>
+    <string name="camera_position_rear">પાછળ</string>
+    <string name="camera_position_cargo">માલ</string>
+    <string name="camera_position_other">કૅમેરા</string>
+</resources>

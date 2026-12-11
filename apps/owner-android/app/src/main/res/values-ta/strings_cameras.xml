@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cameras_title">கேமராக்கள்</string>
+    <string name="camera_watch_recorded_short">கேமராவைத் திறப்பது உங்கள் கணக்கில் பதிவாகும்</string>
+    <string name="camera_watch_recorded">பார்ப்பது உங்கள் கணக்கில் பதிவாகும், எவ்வளவு நேரம் பார்த்தீர்கள் என்பதும்.</string>
+    <string name="camera_open">%1$s பார்க்கவும்</string>
+    <string name="camera_status_live">லைவ்</string>
+    <string name="camera_status_off">ஸ்ட்ரீம் ஆகவில்லை</string>
+    <string name="camera_status_disabled">அணைக்கப்பட்டது</string>
+    <string name="camera_connecting">கேமராவுடன் இணைக்கிறது…</string>
+    <string name="camera_starting">வாகனத்தில் உள்ள போனிடம் கேமராவை இயக்கச் சொல்கிறது…</string>
+    <string name="camera_failed_generic">கேமராவைத் திறக்க முடியவில்லை.</string>
+    <string name="camera_failed_no_gateway">இங்கு Saarthi வீடியோ கேட்வே அமைக்கப்படவில்லை, அதனால் காட்ட எதுவும் இல்லை.</string>
+    <string name="camera_failed_insecure">வீடியோ கேட்வே சாதாரண HTTP-யில் உள்ளது, இந்த ஆப் அதனுடன் இணையாது. அதற்கு HTTPS தேவை.</string>
+    <string name="camera_failed_unreachable">வீடியோ கேட்வேயை அடைய முடியவில்லை. இணையத்தைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
+    <string name="camera_failed_refused">Saarthi இந்தப் பார்வை அமர்வை மறுத்தது. காலாவதியாகியிருக்கலாம். மீண்டும் முயலவும்.</string>
+    <string name="camera_failed_not_streaming">இந்தக் கேமரா இப்போது வீடியோ அனுப்பவில்லை. வாகனத்தில் உள்ள போன் இதை இயக்கிய பின் மீண்டும் முயலவும்.</string>
+    <string name="camera_failed_phone_not_started">ஓட்டுநரின் போன் கேமராவை இயக்கவில்லை. அதில் ஹம்சஃபர் இயங்க வேண்டும், ஷிஃப்ட் அங்கீகரிக்கப்பட்டிருக்க வேண்டும், கேமரா அனுமதி வழங்கப்பட்டிருக்க வேண்டும்.</string>
+    <string name="camera_failed_lost">வீடியோ வரவில்லை, அல்லது நின்றுவிட்டது. வாகனத்தில் உள்ள போனின் சிக்னல் போயிருக்கலாம்.</string>
+    <string name="camera_position_front">முன்பக்கம்</string>
+    <string name="camera_position_cabin">கேபின்</string>
+    <string name="camera_position_left">இடது</string>
+    <string name="camera_position_right">வலது</string>
+    <string name="camera_position_rear">பின்பக்கம்</string>
+    <string name="camera_position_cargo">சரக்கு</string>
+    <string name="camera_position_other">கேமரா</string>
+</resources>
