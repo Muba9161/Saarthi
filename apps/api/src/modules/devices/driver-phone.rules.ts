@@ -134,21 +134,38 @@ export async function driverPhoneMayReport(deviceId: string): Promise<DriverPhon
     };
   }
 
-  const onShift = await prisma.terminalSession.findFirst({
-    where: {
-      vehicleId: assignment.vehicleId,
-      driverId: assignment.driverId,
-      status: { in: AUTHORIZED_TERMINAL_SESSION_STATUSES },
-    },
-    select: { id: true },
-  });
-  return onShift
+  return (await onApprovedShift(assignment.vehicleId, assignment.driverId))
     ? { allowed: true }
     : {
         allowed: false,
         reason:
           'Not on an approved shift: a driver’s phone reports only while its driver is signed on.',
       };
+}
+
+/** Whether this driver holds an approved shift on this vehicle right now. */
+export async function onApprovedShift(vehicleId: string, driverId: string): Promise<boolean> {
+  const session = await prisma.terminalSession.findFirst({
+    where: { vehicleId, driverId, status: { in: AUTHORIZED_TERMINAL_SESSION_STATUSES } },
+    select: { id: true },
+  });
+  return session !== null;
+}
+
+/**
+ * The vehicle and driver a driver's phone is paired for, or null for any other
+ * device. A fitted tracker or tablet is paired with no driver on the assignment.
+ */
+export async function driverPhoneAssignment(
+  deviceId: string,
+): Promise<{ vehicleId: string; driverId: string } | null> {
+  const assignment = await prisma.deviceAssignment.findFirst({
+    where: { deviceId, status: DeviceAssignmentStatus.ACTIVE, driverId: { not: null } },
+    select: { vehicleId: true, driverId: true },
+  });
+  return assignment?.driverId
+    ? { vehicleId: assignment.vehicleId, driverId: assignment.driverId }
+    : null;
 }
 
 /**

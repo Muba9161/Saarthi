@@ -146,14 +146,19 @@ function toView(record: {
 // Issuing
 
 /**
- * A command Saarthi gives a device itself, with nobody behind it: a clip asked
- * for by a harsh-braking alert. Validated and delivered like any other.
+ * A command Saarthi gives a device itself: a clip asked for by a harsh-braking
+ * alert, or a driver's phone camera started because the owner opened it.
+ * Delivered like any other.
+ *
+ * `issuedById` names the person whose action prompted it, when there is one,
+ * so the device's log says who started a camera rather than "Saarthi".
  */
 export async function issueSystemCommand(input: {
   device: { id: string; organizationId: string; deviceIdentifier: string };
   type: DeviceCommandType;
   payload: Record<string, unknown>;
   ttlSeconds: number;
+  issuedById?: string | null;
 }): Promise<DeviceCommandRecord> {
   const now = new Date();
   const command = await recordAndPush({
@@ -162,7 +167,7 @@ export async function issueSystemCommand(input: {
     payload: input.payload,
     issuedAt: now,
     expiresAt: new Date(now.getTime() + input.ttlSeconds * 1000),
-    issuedById: null,
+    issuedById: input.issuedById ?? null,
   });
   return toView(command);
 }
