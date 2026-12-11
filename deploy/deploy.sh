@@ -96,6 +96,12 @@ fi
 install -m 644 "$SITE_SRC" "/etc/nginx/sites-available/${DOMAIN}.conf"
 ln -sfn "/etc/nginx/sites-available/${DOMAIN}.conf" "/etc/nginx/sites-enabled/${DOMAIN}.conf"
 install -m 644 "$REPO_DIR/deploy/systemd/saarthi-api.service" /etc/systemd/system/saarthi-api.service
+# The video gateway is optional: only a server where deploy/video-gateway.sh
+# installed MediaMTX gets its unit.
+MEDIAMTX_BIN="/usr/local/bin/mediamtx"
+if [[ -x "$MEDIAMTX_BIN" ]]; then
+  install -m 644 "$REPO_DIR/deploy/systemd/saarthi-video.service" /etc/systemd/system/saarthi-video.service
+fi
 systemctl daemon-reload
 
 # The .env holds every secret the app has. Root writes it, the service reads it.
@@ -115,6 +121,19 @@ for i in $(seq 1 30); do
   [[ $i -eq 30 ]] && { journalctl -u saarthi-api -n 40 --no-pager; fail "API did not become ready"; }
   sleep 1
 done
+
+# After the API, because the gateway asks it to authorise every connection.
+# Restarted so a changed docker/mediamtx.yml or unit takes effect; a stream
+# that drops here reconnects the same way it does after the API restarts.
+if [[ -x "$MEDIAMTX_BIN" ]]; then
+  log "Restarting the video gateway"
+  systemctl enable saarthi-video >/dev/null
+  systemctl restart saarthi-video
+  systemctl is-active --quiet saarthi-video \
+    || { journalctl -u saarthi-video -n 40 --no-pager; fail "Video gateway did not start"; }
+else
+  echo "video gateway not installed (deploy/video-gateway.sh), skipping"
+fi
 
 log "Reloading nginx"
 nginx -t
