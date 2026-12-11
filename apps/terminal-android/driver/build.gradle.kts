@@ -111,8 +111,8 @@ val releaseStoreFile: String? = setting("releaseStoreFile")
 // code are indistinguishable to Android and to the release pipeline: a phone
 // that installed the first is never offered the second, and the upload endpoint
 // refuses the duplicate rather than replacing it silently.
-val appVersionCode = 28
-val appVersionName = "1.13.0"
+val appVersionCode = 29
+val appVersionName = "1.14.0"
 
 android {
     namespace = "com.saarthi.driver"
