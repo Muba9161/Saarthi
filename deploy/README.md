@@ -38,8 +38,10 @@ The API deliberately does not serve the SPA — see the comment in
 |---|---|
 | `provision.sh` | One-time server setup: packages, Node, Postgres, Redis, nginx, ufw, swap. Idempotent. |
 | `deploy.sh` | Build and release. Idempotent. `--pull` fetches `origin/main` first. |
-| `nginx/vorldxsaarthi.com.conf` | TLS termination, SPA, API proxy, WebSocket upgrade. |
+| `nginx/vorldxsaarthi.com.conf` | TLS termination, SPA, API proxy, WebSocket upgrade, video gateway proxy. |
 | `systemd/saarthi-api.service` | Service unit with a hardened sandbox. |
+| `video-gateway.sh` | Optional: installs the pinned MediaMTX video gateway and opens its media port. Idempotent. |
+| `systemd/saarthi-video.service` | The video gateway's unit, installed by `deploy.sh` once MediaMTX is present. |
 
 ## First deploy
 
@@ -78,6 +80,36 @@ curl -s https://vorldxsaarthi.com/health | jq .
 
 Readiness is `/health/ready` (checks the database); liveness is `/health/live`.
 
+## Live video
+
+Live camera view runs through MediaMTX, which `saarthi-video.service` runs from
+the repository's `docker/mediamtx.yml`. A phone publishes over WHIP and the
+dashboard or the owner app watches over WHEP. Both go through nginx at
+`/video/`, and MediaMTX asks the API to authorise every connection, so the
+fleet's own permissions and access log govern who sees a camera.
+
+The video itself does not pass through nginx. It flows straight to MediaMTX on
+port 8189 (UDP, with TCP as a fallback). The server has a public address, so a
+phone on mobile data connects out to it and no TURN relay is needed.
+
+```bash
+# 1. Install the gateway and open port 8189 (once; re-run to upgrade)
+bash /opt/saarthi/deploy/video-gateway.sh
+
+# 2. In /opt/saarthi/.env
+VIDEO_PROVIDER=device
+VIDEO_GATEWAY_URL=https://vorldxsaarthi.com/video
+VIDEO_GATEWAY_SECRET=...   # node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+
+# 3. Release: installs and starts saarthi-video, restarts the API with the new settings
+bash /opt/saarthi/deploy/deploy.sh
+
+systemctl status saarthi-video
+journalctl -u saarthi-video -f
+```
+
+Nothing is recorded: recording is off in `docker/mediamtx.yml`.
+
 ## Backups
 
 The database is the only thing that cannot be rebuilt from the repository, along
@@ -100,9 +132,8 @@ These are properties of the application, not of the server setup:
    the live `CASHFREE_APP_ID` / `CASHFREE_SECRET_KEY`, and `CASHFREE_WEBHOOK_URL` (HTTPS URL of
    `/api/v1/webhooks/cashfree`, also registered on the Cashfree dashboard for Payments and
    Subscriptions, webhook version 2026-01-01).
-3. **No video gateway.** `VIDEO_PROVIDER=none`, so live camera view is off and
-   the UI says so. MediaMTX can be added later with the repo's `video` compose
-   profile plus WHIP/WHEP proxying.
+3. **Live video needs the gateway.** Until [Live video](#live-video) is set up,
+   `VIDEO_PROVIDER=none`, so live camera view is off and the UI says so.
 4. **Demo mode is off**, as production requires. The GPS simulator, mock
    devices and self-service verification approval are unavailable; tracking must
    come from real posts to `POST /api/v1/tracking/locations`.
