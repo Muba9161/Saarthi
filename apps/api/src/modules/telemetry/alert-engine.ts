@@ -1,6 +1,7 @@
 import {
   AlertSeverity,
   DriverWarningKind,
+  LOCATION_REPORTING_PRESETS,
   NotificationPriority,
   NotificationType,
   OPERATOR_OPERATIONS_ROLES,
@@ -117,6 +118,61 @@ async function inCooldown(
  */
 const NOT_CHARGING_VOLTS = 13.2;
 
+/**
+ * How far apart two devices' readings may be and still describe one moment.
+ *
+ * A vehicle can report its engine through one device and its movement through
+ * another — an OBD unit with no GPS beside the driver's phone — so a rule that
+ * needs both reads the missing one from the other device. Twice the slowest
+ * reporting preset a phone uses, so one late report does not drop it; anything
+ * older is no longer "now" for a vehicle that may have started moving since.
+ */
+const COMBINED_STATE_MAX_SKEW_MS = 2 * LOCATION_REPORTING_PRESETS.BATTERY_SAVER * 1000;
+
+/** The vehicle's speed at this reading, and where it was measured. */
+interface CurrentSpeed {
+  speedKph: number;
+  /** Set when the speed came from another device's reading; this one has no position. */
+  location: { latitude: number; longitude: number } | null;
+}
+
+/**
+ * The vehicle's speed when this reading was taken: the reading's own, or else
+ * the newest speed any device on the vehicle reported within
+ * `COMBINED_STATE_MAX_SKEW_MS` of it. Null when nothing recent says how fast it
+ * was going — a rule that needs speed then does not fire.
+ */
+async function currentSpeed(context: RuleContext): Promise<CurrentSpeed | null> {
+  const { reading, vehicle } = context;
+  if (reading.metrics.includes(TelemetryMetric.SPEED)) {
+    return { speedKph: reading.location?.speed ?? 0, location: null };
+  }
+
+  const at = reading.recordedAt.getTime();
+  const other = await prisma.telemetryReading.findFirst({
+    where: {
+      vehicleId: vehicle.id,
+      metrics: { has: TelemetryMetric.SPEED },
+      speedKph: { not: null },
+      recordedAt: {
+        gte: new Date(at - COMBINED_STATE_MAX_SKEW_MS),
+        lte: new Date(at + COMBINED_STATE_MAX_SKEW_MS),
+      },
+    },
+    orderBy: { recordedAt: 'desc' },
+    select: { speedKph: true, latitude: true, longitude: true },
+  });
+  if (other?.speedKph === null || other?.speedKph === undefined) return null;
+
+  return {
+    speedKph: other.speedKph,
+    location:
+      other.latitude !== null && other.longitude !== null
+        ? { latitude: other.latitude, longitude: other.longitude }
+        : null,
+  };
+}
+
 interface Finding {
   type: TelemetryAlertType;
   severity: AlertSeverity;
@@ -128,6 +184,8 @@ interface Finding {
   warning?: DriverWarningKind;
   /** The geofence's name, for a spoken geofence warning. */
   place?: string;
+  /** Where it happened, when the reading itself carries no position. */
+  location?: { latitude: number; longitude: number } | null;
 }
 
 /**
@@ -138,6 +196,7 @@ interface Finding {
  */
 async function raise(context: RuleContext, finding: Finding): Promise<void> {
   const { vehicle, reading } = context;
+  const position = reading.location ?? finding.location ?? null;
 
   const alert = await prisma.telemetryAlert.create({
     data: {
@@ -153,8 +212,8 @@ async function raise(context: RuleContext, finding: Finding): Promise<void> {
       observedValue: finding.observedValue,
       threshold: finding.threshold,
       unit: finding.unit,
-      latitude: reading.location?.latitude ?? null,
-      longitude: reading.location?.longitude ?? null,
+      latitude: position?.latitude ?? null,
+      longitude: position?.longitude ?? null,
       occurredAt: reading.recordedAt,
     },
   });
@@ -208,8 +267,8 @@ async function raise(context: RuleContext, finding: Finding): Promise<void> {
     observedValue: finding.observedValue,
     threshold: finding.threshold,
     unit: finding.unit,
-    latitude: reading.location?.latitude ?? null,
-    longitude: reading.location?.longitude ?? null,
+    latitude: position?.latitude ?? null,
+    longitude: position?.longitude ?? null,
     occurredAt: reading.recordedAt.toISOString(),
   });
 
@@ -407,41 +466,62 @@ export async function evaluateTelemetryRules(context: RuleContext): Promise<numb
   }
 
   // --- Idling -------------------------------------------------------------
-  // Engine turning while stationary. Needs both RPM and speed, so a device
-  // reporting only GPS cannot produce a false idling alert.
+  /*
+   * Engine turning while stationary. Needs both RPM and speed, so a device
+   * reporting only GPS cannot produce a false idling alert.
+   *
+   * Evaluated on the reading that measured the engine speed, with the vehicle's
+   * speed taken from the same reading or, when it has none, from another
+   * device's recent one (`currentSpeed`). An OBD unit without GPS beside the
+   * driver's phone splits the two across devices, and requiring both in one
+   * reading meant idling was never detected at all.
+   *
+   * Only a measured RPM decides. A phone's simulator invents an idling engine
+   * beside a real GPS speed, and would otherwise raise alerts — and score
+   * penalties — while the OBD unit reads the engine as off. That also leaves a
+   * single device to evaluate the rule, so two devices posting at the same
+   * moment cannot both pass the cooldown check and raise it twice.
+   */
   const idling = rules.get(TelemetryAlertType.EXCESSIVE_IDLING);
   if (
     idling?.enabled &&
     idling.threshold !== null &&
     has(TelemetryMetric.RPM) &&
-    has(TelemetryMetric.SPEED) &&
+    !reading.simulatedMetrics.includes(TelemetryMetric.RPM) &&
     reading.vehicleData.rpm !== null &&
-    reading.vehicleData.rpm > 300 &&
-    (reading.location?.speed ?? 0) < 2
+    reading.vehicleData.rpm > 300
   ) {
-    const windowStart = new Date(reading.recordedAt.getTime() - idling.threshold * 60_000);
-    // Confirm it has been idling for the whole window, not merely at a light.
-    const movedInWindow = await prisma.telemetryReading.findFirst({
-      where: {
-        vehicleId: vehicle.id,
-        recordedAt: { gte: windowStart, lt: reading.recordedAt },
-        speedKph: { gte: 5 },
-      },
-      select: { id: true },
-    });
-    const readingsInWindow = await prisma.telemetryReading.count({
-      where: { vehicleId: vehicle.id, recordedAt: { gte: windowStart, lt: reading.recordedAt } },
-    });
-
-    if (!movedInWindow && readingsInWindow >= 3) {
-      findings.push({
-        type: TelemetryAlertType.EXCESSIVE_IDLING,
-        severity: idling.severity,
-        message: `Engine idling for more than ${idling.threshold} minutes without moving.`,
-        observedValue: idling.threshold,
-        threshold: idling.threshold,
-        unit: 'minutes',
+    const speed = await currentSpeed(context);
+    if (speed && speed.speedKph < 2) {
+      const windowStart = new Date(reading.recordedAt.getTime() - idling.threshold * 60_000);
+      const inWindow = { gte: windowStart, lt: reading.recordedAt };
+      // Confirm it has been idling for the whole window, not merely at a light.
+      const movedInWindow = await prisma.telemetryReading.findFirst({
+        where: { vehicleId: vehicle.id, recordedAt: inWindow, speedKph: { gte: 5 } },
+        select: { id: true },
       });
+      // Counted from readings that observed the speed. With two devices, the
+      // engine unit's frames alone would make up the count while nothing was
+      // watching whether the vehicle moved.
+      const speedReadingsInWindow = await prisma.telemetryReading.count({
+        where: {
+          vehicleId: vehicle.id,
+          recordedAt: inWindow,
+          metrics: { has: TelemetryMetric.SPEED },
+        },
+      });
+
+      if (!movedInWindow && speedReadingsInWindow >= 3) {
+        findings.push({
+          type: TelemetryAlertType.EXCESSIVE_IDLING,
+          severity: idling.severity,
+          message: `Engine idling for more than ${idling.threshold} minutes without moving.`,
+          observedValue: idling.threshold,
+          threshold: idling.threshold,
+          unit: 'minutes',
+          location: speed.location,
+        });
+      }
     }
   }
 
@@ -453,11 +533,25 @@ export async function evaluateTelemetryRules(context: RuleContext): Promise<numb
     has(TelemetryMetric.FUEL_LEVEL) &&
     reading.vehicleData.fuelLevel !== null
   ) {
+    /*
+     * Like for like: the same device's previous level, and a measurement only
+     * ever against a measurement. Two fuel figures from different devices —
+     * or a phone simulator's invented one against an OBD unit's real one — can
+     * differ by any amount without a drop of fuel leaving the tank, and each
+     * difference read as a leak or a theft. An invented level is compared with
+     * the same simulator's previous one, so a test device still exercises the
+     * rule without its figures ever being set against a real gauge.
+     */
+    const fuelInvented = reading.simulatedMetrics.includes(TelemetryMetric.FUEL_LEVEL);
     const previous = await prisma.telemetryReading.findFirst({
       where: {
         vehicleId: vehicle.id,
+        deviceId: context.deviceId,
         recordedAt: { lt: reading.recordedAt },
         fuelLevel: { not: null },
+        ...(fuelInvented
+          ? { simulatedMetrics: { has: TelemetryMetric.FUEL_LEVEL } }
+          : { NOT: { simulatedMetrics: { has: TelemetryMetric.FUEL_LEVEL } } }),
       },
       orderBy: { recordedAt: 'desc' },
       select: { fuelLevel: true },
