@@ -5,12 +5,12 @@
 #
 #   bash /opt/saarthi/deploy/video-gateway.sh
 #
-# Installs a pinned, checksum-verified MediaMTX binary and ffmpeg build, and
-# opens the WebRTC media port. deploy.sh installs and restarts
+# Installs a pinned, checksum-verified MediaMTX binary and Docker, and opens
+# the WebRTC media port. deploy.sh installs and restarts
 # systemd/saarthi-video.service on every deploy once MediaMTX is here, and
-# systemd/saarthi-video-bridge.service once ffmpeg is too. The API only issues
-# tickets for the gateway once .env sets VIDEO_PROVIDER=device; see
-# "Live video" in README.md.
+# builds the video bridge's image and runs systemd/saarthi-video-bridge.service
+# once Docker is too. The API only issues tickets for the gateway once .env
+# sets VIDEO_PROVIDER=device; see "Live video" in README.md.
 set -euo pipefail
 
 MEDIAMTX_VERSION="v1.22.1"
@@ -18,16 +18,6 @@ MEDIAMTX_VERSION="v1.22.1"
 # that release's checksums.sha256. A download that does not match is refused.
 MEDIAMTX_SHA256="654fefeaefacec7af6b439ab918cddef24189111a50a6df23ee29aa0c0c31d13"
 BIN="/usr/local/bin/mediamtx"
-
-# ffmpeg for the video bridge (apps/video-bridge), which re-encodes an ESP32-CAM's
-# JPEG frames and publishes them to MediaMTX over WHIP. WHIP needs ffmpeg 9 or
-# newer built against OpenSSL for its DTLS handshake; Ubuntu's package is 6.1.
-# A static build from FFmpeg-Builds, pinned to a month-end release because
-# those are kept, and refused unless it matches the checksum published with it.
-FFMPEG_RELEASE="autobuild-2026-11-30-12-45"
-FFMPEG_ARCHIVE="ffmpeg-n9.1-7-gb19b76de55-linux64-gpl-9.1.tar.xz"
-FFMPEG_SHA256="1baa4ab43583a6c9882e7c7e61ed3bf16f8f09254c9a4265d616c30fe1fdf173"
-FFMPEG_BIN="/usr/local/bin/ffmpeg"
 
 log()  { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
 fail() { printf '\n\033[1;31m!!  %s\033[0m\n' "$*" >&2; exit 1; }
@@ -51,24 +41,21 @@ else
 fi
 echo "$("$BIN" --version) at $BIN"
 
-log "ffmpeg for the video bridge (${FFMPEG_ARCHIVE})"
-ffmpeg_build="${FFMPEG_ARCHIVE#ffmpeg-}"
-ffmpeg_build="${ffmpeg_build%%-linux64*}"
-if [[ -x "$FFMPEG_BIN" ]] && "$FFMPEG_BIN" -hide_banner -version 2>/dev/null | head -1 | grep -qF "$ffmpeg_build"; then
+log "Docker, for the video bridge"
+# The video bridge (apps/video-bridge) re-encodes an ESP32-CAM's JPEG frames
+# and publishes them to MediaMTX over WHIP. That needs ffmpeg 9 built with
+# OpenSSL, which Ubuntu does not ship (24.04 has 6.1), so the bridge runs in
+# the image apps/video-bridge/Dockerfile builds, the same one docker-compose's
+# `video` profile runs locally. Ubuntu's own packages; buildx is what reads
+# the Dockerfile's own .dockerignore, so the build context stays small.
+if command -v docker >/dev/null 2>&1 && docker buildx version >/dev/null 2>&1; then
   echo "already installed"
 else
-  ff_tmp="$(mktemp -d)"
-  trap 'rm -rf "${tmp:-}" "$ff_tmp"' EXIT
-  curl -fsSL -o "$ff_tmp/$FFMPEG_ARCHIVE" \
-    "https://github.com/BtbN/FFmpeg-Builds/releases/download/${FFMPEG_RELEASE}/${FFMPEG_ARCHIVE}"
-  echo "${FFMPEG_SHA256}  $ff_tmp/$FFMPEG_ARCHIVE" | sha256sum -c --quiet - \
-    || fail "Checksum mismatch for $FFMPEG_ARCHIVE. Not installing."
-  tar -xJf "$ff_tmp/$FFMPEG_ARCHIVE" -C "$ff_tmp" --strip-components=2 --wildcards '*/bin/ffmpeg'
-  install -m 755 "$ff_tmp/ffmpeg" "$FFMPEG_BIN"
+  apt-get update -qq
+  DEBIAN_FRONTEND=noninteractive apt-get install -y -qq docker.io docker-buildx >/dev/null
 fi
-"$FFMPEG_BIN" -hide_banner -version | head -1
-"$FFMPEG_BIN" -hide_banner -muxers 2>/dev/null | grep -qw whip \
-  || fail "$FFMPEG_BIN has no WHIP muxer; the video bridge cannot publish with it."
+systemctl enable --now docker >/dev/null
+docker --version
 
 log "Firewall: WebRTC media"
 # Signalling (WHIP/WHEP) arrives through nginx on 443. The media itself cannot:

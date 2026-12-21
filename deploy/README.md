@@ -40,9 +40,9 @@ The API deliberately does not serve the SPA — see the comment in
 | `deploy.sh` | Build and release. Idempotent. `--pull` fetches `origin/main` first. |
 | `nginx/vorldxsaarthi.com.conf` | TLS termination, SPA, API proxy, WebSocket upgrade, video gateway proxy. |
 | `systemd/saarthi-api.service` | Service unit with a hardened sandbox. |
-| `video-gateway.sh` | Optional: installs the pinned MediaMTX video gateway and the video bridge's ffmpeg, and opens the media port. Idempotent. |
+| `video-gateway.sh` | Optional: installs the pinned MediaMTX video gateway and Docker (for the video bridge), and opens the media port. Idempotent. |
 | `systemd/saarthi-video.service` | The video gateway's unit, installed by `deploy.sh` once MediaMTX is present. |
-| `systemd/saarthi-video-bridge.service` | The video bridge's unit (ESP32-CAM), installed by `deploy.sh` once MediaMTX and ffmpeg are present. |
+| `systemd/saarthi-video-bridge.service` | The video bridge's unit (ESP32-CAM), run from its Docker image, which `deploy.sh` builds on the server once MediaMTX and Docker are present. |
 
 ## First deploy
 
@@ -96,13 +96,13 @@ phone on mobile data connects out to it and no TURN relay is needed.
 Cameras too small for WebRTC, such as the ESP32-CAM, go through the video
 bridge (`saarthi-video-bridge.service`, `apps/video-bridge`) instead. The camera
 POSTs JPEG frames to `https://vorldxsaarthi.com/video-bridge/...`, nginx passes
-the upload through to the bridge on loopback port 8890, and the bridge's ffmpeg
+the upload through to the bridge on loopback port 8890, and the ffmpeg in the bridge's Docker image
 re-encodes it and publishes to MediaMTX over WHIP like any other camera. No
 extra port is opened. nginx limits attempts per client address there, because
 the bridge asks the API to authorise each one.
 
 ```bash
-# 1. Install the gateway and the bridge's ffmpeg, and open port 8189
+# 1. Install the gateway and Docker, and open port 8189
 #    (once; re-run to upgrade)
 bash /opt/saarthi/deploy/video-gateway.sh
 
@@ -111,8 +111,8 @@ VIDEO_PROVIDER=device
 VIDEO_GATEWAY_URL=https://vorldxsaarthi.com/video
 VIDEO_GATEWAY_SECRET=...   # node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
 
-# 3. Release: installs and starts saarthi-video and saarthi-video-bridge, and
-#    restarts the API with the new settings
+# 3. Release: starts saarthi-video, builds the bridge image on the server and starts
+#    saarthi-video-bridge, and restarts the API with the new settings
 bash /opt/saarthi/deploy/deploy.sh
 
 systemctl status saarthi-video saarthi-video-bridge

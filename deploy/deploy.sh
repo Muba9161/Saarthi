@@ -46,14 +46,15 @@ NODE_OPTIONS="--max-old-space-size=3072" npm run build
 [[ -f apps/api/dist/main.js ]]   || fail "API build produced no dist/main.js"
 [[ -f apps/web/dist/index.html ]] || fail "Web build produced no dist/index.html"
 
-# The video bridge is not part of the root build; it only runs where the video
-# gateway and its ffmpeg are installed (deploy/video-gateway.sh).
+# The video bridge runs from its Docker image, built here from this checkout.
+# Only where deploy/video-gateway.sh installed the gateway and Docker.
 MEDIAMTX_BIN="/usr/local/bin/mediamtx"
-BRIDGE_FFMPEG="/usr/local/bin/ffmpeg"
-if [[ -x "$MEDIAMTX_BIN" && -x "$BRIDGE_FFMPEG" ]]; then
-  log "Building the video bridge"
-  npm run build -w @saarthi/video-bridge
-  [[ -f apps/video-bridge/dist/main.js ]] || fail "Video bridge build produced no dist/main.js"
+bridge_enabled() { [[ -x "$MEDIAMTX_BIN" ]] && command -v docker >/dev/null 2>&1; }
+if bridge_enabled; then
+  log "Building the video bridge image"
+  docker build --pull -q -f apps/video-bridge/Dockerfile -t saarthi-video-bridge "$APP_DIR"
+  # The image this replaced, and its build layers, are no longer used.
+  docker image prune -f >/dev/null
 fi
 
 log "Applying database migrations"
@@ -107,11 +108,11 @@ install -m 644 "$SITE_SRC" "/etc/nginx/sites-available/${DOMAIN}.conf"
 ln -sfn "/etc/nginx/sites-available/${DOMAIN}.conf" "/etc/nginx/sites-enabled/${DOMAIN}.conf"
 install -m 644 "$REPO_DIR/deploy/systemd/saarthi-api.service" /etc/systemd/system/saarthi-api.service
 # The video gateway is optional: only a server where deploy/video-gateway.sh
-# installed MediaMTX gets its unit, and the bridge's once ffmpeg is there too.
+# installed MediaMTX gets its unit, and the bridge's once Docker is there too.
 if [[ -x "$MEDIAMTX_BIN" ]]; then
   install -m 644 "$REPO_DIR/deploy/systemd/saarthi-video.service" /etc/systemd/system/saarthi-video.service
 fi
-if [[ -x "$MEDIAMTX_BIN" && -x "$BRIDGE_FFMPEG" ]]; then
+if bridge_enabled; then
   install -m 644 "$REPO_DIR/deploy/systemd/saarthi-video-bridge.service" /etc/systemd/system/saarthi-video-bridge.service
 fi
 systemctl daemon-reload
@@ -149,20 +150,20 @@ fi
 
 # After the gateway it publishes to. A camera mid-stream is dropped and
 # reconnects on its own, as it does when the link to the car blips.
-if [[ -x "$MEDIAMTX_BIN" && -x "$BRIDGE_FFMPEG" ]]; then
+if bridge_enabled; then
   log "Restarting the video bridge"
   systemctl enable saarthi-video-bridge >/dev/null
   systemctl restart saarthi-video-bridge
-  for i in $(seq 1 15); do
+  for i in $(seq 1 30); do
     if curl -fsS --max-time 3 http://127.0.0.1:8890/health >/dev/null 2>&1; then
       echo "video bridge ready after ${i}s"
       break
     fi
-    [[ $i -eq 15 ]] && { journalctl -u saarthi-video-bridge -n 40 --no-pager; fail "Video bridge did not start"; }
+    [[ $i -eq 30 ]] && { journalctl -u saarthi-video-bridge -n 40 --no-pager; fail "Video bridge did not start"; }
     sleep 1
   done
 else
-  echo "video bridge needs MediaMTX and ffmpeg (deploy/video-gateway.sh), skipping"
+  echo "video bridge needs MediaMTX and Docker (deploy/video-gateway.sh), skipping"
 fi
 
 log "Reloading nginx"
