@@ -1,0 +1,8 @@
+# The build context is the repository root; send only what the bridge needs.
+*
+!tsconfig.base.json
+!apps/video-bridge/package.json
+!apps/video-bridge/tsconfig.json
+!apps/video-bridge/tsconfig.build.json
+!apps/video-bridge/src
+apps/video-bridge/src/**/*.test.ts

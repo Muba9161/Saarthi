@@ -4,7 +4,8 @@
 # `docker compose up -d` on its own starts nothing. Ask for what you want:
 #
 #   docker compose --profile infra up -d     PostgreSQL + Redis
-#   docker compose --profile video up -d     the WHIP/WHEP video gateway
+#   docker compose --profile video up -d     the WHIP/WHEP video gateway and
+#                                            the bridge for JPEG cameras
 #
 name: saarthi
 
@@ -83,6 +84,8 @@ services:
       # this is only ever used where UDP does not arrive — restrictive Wi-Fi, or
       # an HTTP tunnel, which forwards TCP and nothing else.
       - '8189:8189/tcp'
+      # The video bridge's camera ingest; the bridge shares this network.
+      - '8890:8890'
     volumes:
       - ./docker/mediamtx.yml:/mediamtx.yml:ro
     environment:
@@ -117,6 +120,29 @@ services:
       # So the authorisation callback can reach an API running on the host.
       # Docker Desktop provides this already; declaring it makes Linux work too.
       - 'host.docker.internal:host-gateway'
+
+  # The video bridge (apps/video-bridge): cameras too small for WebRTC, such as
+  # the ESP32-CAM, POST JPEG frames here and ffmpeg publishes them to MediaMTX.
+  #
+  # It shares MediaMTX's network namespace rather than having its own. ffmpeg's
+  # WHIP client dials only the first address in MediaMTX's answer — 127.0.0.1 —
+  # and in here that address *is* MediaMTX. For the same reason the bridge's
+  # port is published on the mediamtx service above, not on this one.
+  video-bridge:
+    build:
+      context: .
+      dockerfile: apps/video-bridge/Dockerfile
+    image: saarthi-video-bridge
+    container_name: saarthi-video-bridge
+    profiles: ['video']
+    restart: unless-stopped
+    network_mode: 'service:mediamtx'
+    depends_on: [mediamtx]
+    environment:
+      VIDEO_BRIDGE_AUTHORIZE_URL: http://host.docker.internal:${API_PORT:-4000}/api/v1/video-gateway/authorize
+      VIDEO_BRIDGE_WHIP_URL: http://127.0.0.1:8889
+      VIDEO_BRIDGE_MAX_STREAMS: ${VIDEO_BRIDGE_MAX_STREAMS:-8}
+      VIDEO_BRIDGE_IDLE_TIMEOUT_MS: ${VIDEO_BRIDGE_IDLE_TIMEOUT_MS:-15000}
 
 volumes:
   saarthi-postgres-data:
