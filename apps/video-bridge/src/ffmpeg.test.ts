@@ -9,13 +9,15 @@ describe('encoderArgs', () => {
 
   const valueAfter = (flag: string): string | undefined => args[args.indexOf(flag) + 1];
 
-  it('reads JPEG frames from stdin', () => {
+  it('reads the frame feed from stdin as Matroska, with the timestamps it carries', () => {
     expect(args.slice(args.indexOf('-f'), args.indexOf('-i') + 2)).toEqual([
       '-f',
-      'mjpeg',
+      'matroska',
       '-i',
       'pipe:0',
     ]);
+    expect(args).not.toContain('-use_wallclock_as_timestamps');
+    expect(valueAfter('-fps_mode')).toBe('passthrough');
   });
 
   it('encodes H.264 a WebRTC player can decode, with no audio', () => {
@@ -25,11 +27,8 @@ describe('encoderArgs', () => {
     expect(args).toContain('-an');
   });
 
-  it('keeps timestamps rising when frames arrive in a burst', () => {
-    const filters = valueAfter('-vf') ?? '';
-    expect(filters.startsWith('setpts=')).toBe(true);
-    // Commas inside the expression are escaped, or the filter graph would split there.
-    expect(filters.split(/(?<!\\),/)).toHaveLength(3);
+  it('converts each frame to the even size and 4:2:0 that H.264 needs', () => {
+    expect(valueAfter('-vf')).toBe('scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p');
   });
 
   it('publishes over WHIP with the ticket as the bearer token, URL last', () => {

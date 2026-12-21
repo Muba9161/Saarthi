@@ -2,12 +2,14 @@ import http from 'node:http';
 import type { Logger } from 'pino';
 import type { Authorizer } from './authorize';
 import type { Encoder, StartEncoder } from './ffmpeg';
+import { createFrameFeed } from './frame-feed';
 
 /**
  * The bridge's HTTP surface.
  *
  *   ESP32-CAM ──POST /cameras/{cameraId}/ingest (JPEG frames, chunked)──▶ bridge
- *                                                     │  ffmpeg: JPEG → H.264
+ *                                                     │  frame feed: JPEG → timestamped Matroska
+ *                                                     │  ffmpeg: → H.264
  *                                                     ▼
  *                                   video gateway ({cameraId}/whip) ──WHEP──▶ viewers
  *
@@ -140,6 +142,7 @@ export function createBridge(options: BridgeOptions): Bridge {
       whipUrl: `${options.whipBaseUrl}/${cameraId}/whip`,
       token,
     });
+    const feed = createFrameFeed(log);
 
     let closed = false;
     let idleTimer: NodeJS.Timeout | undefined;
@@ -149,7 +152,8 @@ export function createBridge(options: BridgeOptions): Bridge {
       closed = true;
       clearTimeout(idleTimer);
       if (streams.get(cameraId) === stream) streams.delete(cameraId);
-      req.unpipe(encoder.input);
+      req.unpipe(feed);
+      feed.unpipe(encoder.input);
       encoder.stop();
       respond(req, res, status, { ended: true, reason });
       log.info({ reason }, 'Camera stream closed');
@@ -168,7 +172,11 @@ export function createBridge(options: BridgeOptions): Bridge {
     armIdleTimer();
 
     req.on('data', armIdleTimer);
-    req.pipe(encoder.input, { end: false });
+    feed.once('error', (error) => {
+      log.error({ err: error }, 'Camera frames could not be read');
+      finish(500, 'The bridge could not read the camera frames.');
+    });
+    req.pipe(feed).pipe(encoder.input, { end: false });
     req.once('end', () => finish(200, 'The camera ended the stream.'));
     req.once('close', () => finish(200, 'The camera disconnected.'));
     void encoder.exited.then((code) => finish(502, `The encoder stopped (exit ${String(code)}).`));

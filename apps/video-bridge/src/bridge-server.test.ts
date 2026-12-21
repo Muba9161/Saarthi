@@ -6,6 +6,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import type { Authorizer } from './authorize';
 import { createBridge, type Bridge } from './bridge-server';
 import type { Encoder, PublishTarget } from './ffmpeg';
+import { matroskaFrame, matroskaHeader } from './matroska';
+import { testJpeg } from './test-jpeg';
 
 const CAMERA = '0f8fad5b-d9cb-469f-a165-70867728950e';
 const OTHER_CAMERA = '7c9e6679-7425-40de-944b-e07fc1f90ae7';
@@ -117,8 +119,11 @@ describe('video bridge', () => {
     const { req, response } = openIngest(port, `/cameras/${CAMERA}/ingest`, auth);
 
     await until(() => encoders.started.length === 1);
-    req.write(Buffer.from([0xff, 0xd8, 0x01]));
-    req.write(Buffer.from([0x02, 0xff, 0xd9]));
+    const frame = testJpeg({ capturedAtMs: 40 });
+    req.write(frame.subarray(0, 20));
+    req.write(frame.subarray(20));
+    // Ending the upload tears the stream down; the frame must be through first.
+    await until(() => (encoders.started[0]?.received().length ?? 0) > 0);
     req.end();
 
     const result = await response;
@@ -129,7 +134,10 @@ describe('video bridge', () => {
       whipUrl: `http://gateway.test:8889/${CAMERA}/whip`,
       token: TICKET,
     });
-    expect([...(encoder?.received() ?? [])]).toEqual([0xff, 0xd8, 0x01, 0x02, 0xff, 0xd9]);
+    // As ffmpeg's Matroska input: the header, then the frame stamped 0 ms.
+    expect(encoder?.received()).toEqual(
+      Buffer.concat([matroskaHeader(320, 240), matroskaFrame(0, frame)]),
+    );
     expect(encoder?.stopped).toBe(true);
     expect(bridge?.activeStreams()).toBe(0);
   });

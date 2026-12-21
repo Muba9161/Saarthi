@@ -5,8 +5,9 @@ import type { Logger } from 'pino';
 /**
  * The encoder: one ffmpeg process per camera.
  *
- * In: the camera's JPEG frames, back to back on stdin — ffmpeg's `mjpeg`
- * demuxer finds the frame boundaries itself, so the camera sends no framing.
+ * In: the camera's JPEG frames on stdin as a live Matroska stream, one
+ * timestamped block per frame (frame-feed.ts), so each frame is encoded the
+ * moment it arrives and paced by when it was captured.
  * Out: H.264 over WHIP to the video gateway, the same way a phone publishes, so
  * MediaMTX, the authorisation callback and every viewer treat it identically.
  */
@@ -43,33 +44,22 @@ export function encoderArgs(target: PublishTarget): string[] {
     '32',
     '-analyzeduration',
     '0',
-    // Frames arrive whenever the camera manages to send them, so they are
-    // stamped on arrival rather than at an assumed rate.
-    '-use_wallclock_as_timestamps',
-    '1',
     '-f',
-    'mjpeg',
+    'matroska',
     '-i',
     'pipe:0',
     '-an',
+    // Each frame keeps the timestamp the bridge gave it; frames are neither
+    // dropped nor duplicated to fit a frame rate.
     '-fps_mode',
     'passthrough',
-    // Millisecond resolution. The default rounds to ffmpeg's guess of the frame
-    // rate, which merges frames that arrive close together.
+    // Millisecond resolution, as stamped. The default rounds to ffmpeg's guess
+    // of the frame rate, which merges frames that arrive close together.
     '-enc_time_base:v',
     '1:1000',
+    // H.264 needs even dimensions and 4:2:0; a JPEG may be neither.
     '-vf',
-    [
-      // Frames that arrive together — common on a phone hotspot, which delivers
-      // in bursts — are stamped microseconds apart and would share a
-      // millisecond. Each is kept at least a millisecond after the last, so
-      // timestamps only ever rise, as H.264 and WebRTC require. (The first
-      // frame has no predecessor, and max() with NaN would be NaN.)
-      'setpts=if(isnan(PREV_OUTPTS)\\,PTS\\,max(PTS\\,PREV_OUTPTS+0.001/TB))',
-      // H.264 needs even dimensions and 4:2:0; a JPEG may be neither.
-      'scale=trunc(iw/2)*2:trunc(ih/2)*2',
-      'format=yuv420p',
-    ].join(','),
+    'scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p',
     '-c:v',
     'libx264',
     '-preset',
