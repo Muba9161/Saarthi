@@ -735,7 +735,7 @@ export function VehicleHardware({
         </Card>
       ) : null}
 
-      {active.some((row) => row.provider === 'MOBILE' || row.provider === 'YC06') ? (
+      {active.some((row) => ['MOBILE', 'YC06', 'ESP32_CAM'].includes(row.provider)) ? (
         <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
           <Video className="size-3.5" />
           Cameras on these devices appear under the Cameras tab, listed against{' '}

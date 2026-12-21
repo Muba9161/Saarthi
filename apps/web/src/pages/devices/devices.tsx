@@ -132,6 +132,9 @@ export function DevicesPage() {
       api.post<RegisteredDevice>('/devices', {
         deviceIdentifier: identifier.trim(),
         provider,
+        // An ESP32-CAM is a camera unit; every other family here keeps the
+        // API's default type.
+        ...(provider === 'ESP32_CAM' ? { deviceType: 'DASHCAM' } : {}),
         serialNumber: serialNumber.trim(),
         model: model.trim() || undefined,
       }),
@@ -353,6 +356,9 @@ export function DevicesPage() {
                         <SelectItem value="GENERIC_OBD">Generic OBD device</SelectItem>
                         <SelectItem value="GENERIC_GPS">Generic GPS tracker</SelectItem>
                         <SelectItem value="GENERIC_CAN">Generic CAN / J1939 logger</SelectItem>
+                        <SelectItem value="ESP32_CAM">
+                          ESP32-CAM (camera + Bluetooth OBD)
+                        </SelectItem>
                         <SelectItem value="MOCK">Mock device (demonstrations)</SelectItem>
                       </SelectContent>
                     </Select>
