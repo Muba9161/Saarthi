@@ -2,6 +2,8 @@
 
 #include <HTTPClient.h>
 #include <WiFi.h>
+#include <esp_heap_caps.h>
+#include <mbedtls/platform.h>
 #include <sys/time.h>
 #include <time.h>
 
@@ -12,7 +14,18 @@ namespace saarthi {
 namespace {
 // Any clock before this has not been set: the ESP32 boots at 1970.
 constexpr time_t kEarliestPlausibleTime = 1735689600;  // 2025-01-01
+
+void *psramFirstCalloc(size_t count, size_t size) {
+  void *memory = heap_caps_calloc(count, size, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT);
+  return memory ? memory : heap_caps_calloc(count, size, MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT);
+}
 }  // namespace
+
+void keepTlsInPsram() {
+  // This ESP32 build allocates TLS from internal RAM only. The ESP32's crypto
+  // accelerators read their operands through the CPU, so PSRAM is safe here.
+  if (psramFound()) mbedtls_platform_set_calloc_free(psramFirstCalloc, heap_caps_free);
+}
 
 bool clockIsSet() {
   return time(nullptr) > kEarliestPlausibleTime;

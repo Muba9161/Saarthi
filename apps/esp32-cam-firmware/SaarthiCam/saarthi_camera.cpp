@@ -73,6 +73,10 @@ bool begin() {
     // resolution comes down to what the ESP32 can move and compress.
     config.pixel_format = PIXFORMAT_RGB565;
     config.frame_size = FRAMESIZE_QVGA;
+    // At 20 MHz the GC2145 delivers its pixels faster than the ESP32 stores
+    // them while Wi-Fi and Bluetooth are busy, and every frame arrives short
+    // ("cam_hal: FB-SIZE"). 10 MHz still gives more frames than are sent.
+    config.xclk_freq_hz = 10000000;
     err = esp_camera_init(&config);
   }
   if (err != ESP_OK) {

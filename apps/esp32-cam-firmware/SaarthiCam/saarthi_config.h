@@ -11,7 +11,7 @@
 #error "SaarthiCam: copy config.example.h to config.h in the sketch folder and fill it in."
 #endif
 
-#define SAARTHI_FIRMWARE_VERSION "0.1.0"
+#define SAARTHI_FIRMWARE_VERSION "0.1.1"
 
 // Engine readings: one frame every five seconds while the OBD adapter answers.
 #define SAARTHI_TELEMETRY_INTERVAL_MS 5000

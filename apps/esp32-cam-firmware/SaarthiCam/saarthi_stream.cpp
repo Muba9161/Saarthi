@@ -89,10 +89,28 @@ bool writeChunk(NetworkClient &client, const uint8_t *data, size_t length) {
   return writeText(client, header) && writeAll(client, data, length) && writeText(client, "\r\n");
 }
 
-// The bridge only answers when it ends a stream, so an answer is a reason.
+// The bridge only answers when it ends a stream, so an answer is a reason:
+// its JSON body says why, e.g. {"ended":true,"reason":"The encoder stopped (exit 1)."}
 void logBridgeAnswer(NetworkClient &client) {
-  const String statusLine = client.readStringUntil('\n');
-  Serial.printf("[video] Bridge ended the stream: %s\n", statusLine.c_str());
+  String statusLine = client.readStringUntil('\n');
+  statusLine.trim();
+  for (int i = 0; i < 32; ++i) {  // headers end at an empty line
+    if (client.readStringUntil('\n').length() <= 1) break;
+  }
+  String body;
+  const uint32_t until = millis() + 2000;
+  while (body.length() < 300 && millis() < until && (client.connected() || client.available())) {
+    if (client.available()) {
+      body += static_cast<char>(client.read());
+    } else {
+      delay(10);
+    }
+  }
+  // A reverse proxy may chunk the body; the JSON inside is what matters.
+  const int start = body.indexOf('{');
+  const int end = body.lastIndexOf('}');
+  const String reason = start >= 0 && end > start ? body.substring(start, end + 1) : String();
+  Serial.printf("[video] Bridge ended the stream: %s %s\n", statusLine.c_str(), reason.c_str());
 }
 
 // Sends frames until something stops it. True if at least one frame went out.
@@ -144,7 +162,11 @@ bool publish(const Ticket &ticket) {
   bool sentAny = false;
   uint32_t lastFrameAt = 0;
   uint32_t lastKeepAliveAt = millis();
+  // Per 10 s: how many frames went out, how big, and where the time went.
   uint32_t frames = 0;
+  uint32_t frameBytes = 0;
+  uint32_t captureMs = 0;
+  uint32_t uploadMs = 0;
   uint32_t statsFrom = millis();
 
   while (client.connected()) {
@@ -169,21 +191,37 @@ bool publish(const Ticket &ticket) {
       delay(50);
       continue;
     }
-    const bool written = writeChunk(client, frame.data, frame.length);
+    const uint32_t capturedAt = millis();
+    const size_t length = frame.length;
+    const bool written = writeChunk(client, frame.data, length);
     camera::release();
     if (!written) {
       Serial.println("[video] Upload stalled; reconnecting");
       break;
     }
     sentAny = true;
+    ++frames;
+    frameBytes += length;
+    captureMs += capturedAt - lastFrameAt;
+    uploadMs += millis() - capturedAt;
 
-    if (++frames == 100) {
-      Serial.printf("[video] %.1f fps, signal %d dBm\n", frames * 1000.0f / (millis() - statsFrom), WiFi.RSSI());
+    const uint32_t elapsed = millis() - statsFrom;
+    if (elapsed >= 10000) {
+      Serial.printf("[video] %.1f fps, %u B/frame, capture %u ms, upload %u ms, signal %d dBm\n",
+                    frames * 1000.0f / elapsed, frameBytes / frames, captureMs / frames,
+                    uploadMs / frames, WiFi.RSSI());
       frames = 0;
+      frameBytes = 0;
+      captureMs = 0;
+      uploadMs = 0;
       statsFrom = millis();
     }
   }
 
+  if (frames > 0) {
+    Serial.printf("[video] Last %u frames took %u ms (%u B/frame)\n", frames, millis() - statsFrom,
+                  frameBytes / frames);
+  }
   streaming = false;
   if (client.connected()) writeText(client, "0\r\n\r\n");
   client.stop();

@@ -13,6 +13,8 @@
  */
 
 #include <WiFi.h>
+#include <esp_heap_caps.h>
+#include <esp_rom_sys.h>
 
 #include "saarthi_api.h"
 #include "saarthi_camera.h"
@@ -26,16 +28,34 @@ namespace {
 constexpr uint32_t kObdRetryMinMs = 30000;
 constexpr uint32_t kObdRetryMaxMs = 180000;
 constexpr int kMaxFaultCodes = 20;
+constexpr size_t kPsramFromBytes = 64;
 
 uint32_t lastHeartbeatAt = 0;
 uint32_t lastReadingAt = 0;
 uint32_t lastFaultCodesAt = 0;
+uint32_t lastMemoryLogAt = 0;
 uint32_t lastObdAttemptAt = 0;
 uint32_t obdRetryMs = 0;  // 0: try straight away
 
 String vin;
 String faultCodes[kMaxFaultCodes];
 int faultCount = 0;
+
+// Internal RAM is what runs out first: Wi-Fi, Bluetooth and TLS all need it,
+// and none of them can use the PSRAM the camera frames live in.
+void logMemory(const char *stage) {
+  Serial.printf("[mem] %s: internal %u free, largest block %u; PSRAM %u free\n", stage,
+                heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+                heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+}
+
+// Names the allocation that failed, which a crash backtrace does not. The ROM
+// printf, because the failure may be inside the heap the Serial library uses.
+void onAllocationFailed(size_t size, uint32_t caps, const char *function) {
+  esp_rom_printf("[mem] %u bytes (caps 0x%x) refused in %s\n", static_cast<unsigned>(size),
+                 static_cast<unsigned>(caps), function ? function : "?");
+}
 
 bool due(uint32_t lastAt, uint32_t intervalMs) {
   return lastAt == 0 || millis() - lastAt >= intervalMs;
@@ -106,9 +126,21 @@ void setup() {
   Serial.begin(115200);
   Serial.printf("\nSaarthiCam %s, device %s\n", SAARTHI_FIRMWARE_VERSION, SAARTHI_DEVICE_ID);
 
+  heap_caps_register_failed_alloc_callback(onAllocationFailed);
+  // Camera, Wi-Fi, Bluetooth and TLS together need more internal RAM than the
+  // ESP32 has (Bluetooth alone takes 83 KB). Ordinary allocations above
+  // kPsramFromBytes, which are most of Bluetooth's, go to PSRAM instead; task
+  // stacks and the drivers' DMA buffers still ask for internal RAM by name.
+  if (psramFound()) heap_caps_malloc_extmem_enable(kPsramFromBytes);
+  saarthi::keepTlsInPsram();
+  logMemory("boot");
   if (!camera::begin()) Serial.println("[camera] Unavailable; engine data will still be sent");
-  obd::begin();
+  logMemory("camera");
+  // Wi-Fi first: without Bluetooth the camera still streams.
   startWifi();
+  logMemory("wifi");
+  obd::begin();
+  logMemory("bluetooth");
   if (WiFi.status() == WL_CONNECTED && !saarthi::syncClock(10000)) {
     Serial.println("[time] Clock not set yet; nothing is sent until it is");
   }
@@ -125,5 +157,9 @@ void loop() {
   }
 
   serviceObd();
+  if (due(lastMemoryLogAt, 60000)) {
+    lastMemoryLogAt = millis();
+    logMemory(stream::isStreaming() ? "streaming" : "running");
+  }
   delay(50);
 }

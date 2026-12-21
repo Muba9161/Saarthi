@@ -23,6 +23,11 @@ struct Url {
   String path;  // "/" when the URL has none
 };
 
+// Puts TLS's buffers (tens of KB per connection) in PSRAM. The ESP32's
+// internal RAM cannot hold them beside the camera, Wi-Fi and Bluetooth. Call
+// once, before the first https:// request.
+void keepTlsInPsram();
+
 // Set the clock from NTP. Saarthi rejects readings dated far from its own
 // clock, so nothing is sent until this has succeeded.
 bool syncClock(uint32_t timeoutMs);
