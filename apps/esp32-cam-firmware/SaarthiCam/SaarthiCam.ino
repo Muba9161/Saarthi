@@ -1,0 +1,129 @@
+/*
+ * SaarthiCam — an AI Thinker ESP32-CAM as a Saarthi in-cab unit.
+ *
+ *   Camera  → live video through the Saarthi video bridge.
+ *   OBD     → the car's Bluetooth ELM327 adapter, read here instead of on the
+ *             driver's phone, and sent to Saarthi as engine telemetry.
+ *   GPS     → none. The driver's phone keeps reporting the vehicle's position.
+ *
+ * Registered in Saarthi as hardware family "ESP32-CAM", which takes the
+ * vehicle's camera slot and leaves the position slot to the phone.
+ *
+ * Board: "AI Thinker ESP32-CAM". Settings: copy config.example.h to config.h.
+ */
+
+#include <WiFi.h>
+
+#include "saarthi_api.h"
+#include "saarthi_camera.h"
+#include "saarthi_config.h"
+#include "saarthi_obd.h"
+#include "saarthi_stream.h"
+#include "saarthi_telemetry.h"
+
+namespace {
+
+constexpr uint32_t kObdRetryMinMs = 30000;
+constexpr uint32_t kObdRetryMaxMs = 180000;
+constexpr int kMaxFaultCodes = 20;
+
+uint32_t lastHeartbeatAt = 0;
+uint32_t lastReadingAt = 0;
+uint32_t lastFaultCodesAt = 0;
+uint32_t lastObdAttemptAt = 0;
+uint32_t obdRetryMs = 0;  // 0: try straight away
+
+String vin;
+String faultCodes[kMaxFaultCodes];
+int faultCount = 0;
+
+bool due(uint32_t lastAt, uint32_t intervalMs) {
+  return lastAt == 0 || millis() - lastAt >= intervalMs;
+}
+
+void startWifi() {
+  WiFi.mode(WIFI_STA);
+  // Modem sleep stays on: the ESP32 requires it while Bluetooth is running.
+  WiFi.setAutoReconnect(true);
+  WiFi.begin(SAARTHI_WIFI_SSID, SAARTHI_WIFI_PASSWORD);
+  Serial.printf("[wifi] Joining %s", SAARTHI_WIFI_SSID);
+  const uint32_t start = millis();
+  while (WiFi.status() != WL_CONNECTED && millis() - start < 20000) {
+    delay(500);
+    Serial.print('.');
+  }
+  Serial.println();
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.printf("[wifi] Connected, %s, %d dBm\n", WiFi.localIP().toString().c_str(), WiFi.RSSI());
+  } else {
+    Serial.println("[wifi] Not connected yet; will keep trying");
+  }
+}
+
+void serviceObd() {
+  if (!obd::connected()) {
+    if (!due(lastObdAttemptAt, obdRetryMs)) return;
+    lastObdAttemptAt = millis();
+    if (!obd::connect()) {
+      // An adapter with the ignition off is not coming back in seconds, and
+      // every search slows Wi-Fi while it runs.
+      obdRetryMs = obdRetryMs == 0 ? kObdRetryMinMs : min(obdRetryMs * 2, kObdRetryMaxMs);
+      return;
+    }
+    obdRetryMs = 0;
+    // Cannot change while the adapter stays plugged in: once per connection.
+    vin = obd::readVin();
+    if (vin.length() > 0) Serial.printf("[obd] VIN %s\n", vin.c_str());
+    lastFaultCodesAt = 0;
+  }
+
+  if (!due(lastReadingAt, SAARTHI_TELEMETRY_INTERVAL_MS)) return;
+  lastReadingAt = millis();
+
+  telemetry::Report report;
+  if (!obd::readAll(report.readings)) {
+    Serial.println("[obd] Adapter link lost");
+    obd::disconnect();
+    return;
+  }
+  if (due(lastFaultCodesAt, SAARTHI_FAULT_CODE_INTERVAL_MS)) {
+    lastFaultCodesAt = millis();
+    faultCount = obd::readFaultCodes(faultCodes, kMaxFaultCodes);
+  }
+  report.faultCodes = faultCodes;
+  report.faultCount = faultCount;
+  report.vin = vin;
+
+  if (WiFi.status() == WL_CONNECTED && telemetry::send(report)) {
+    Serial.printf("[telemetry] Sent: %.0f rpm, %.0f C, %.1f V\n", report.readings.rpm,
+                  report.readings.coolantTemperature, report.readings.batteryVoltage);
+  }
+}
+
+}  // namespace
+
+void setup() {
+  Serial.begin(115200);
+  Serial.printf("\nSaarthiCam %s, device %s\n", SAARTHI_FIRMWARE_VERSION, SAARTHI_DEVICE_ID);
+
+  if (!camera::begin()) Serial.println("[camera] Unavailable; engine data will still be sent");
+  obd::begin();
+  startWifi();
+  if (WiFi.status() == WL_CONNECTED && !saarthi::syncClock(10000)) {
+    Serial.println("[time] Clock not set yet; nothing is sent until it is");
+  }
+  stream::begin();
+}
+
+void loop() {
+  if (WiFi.status() == WL_CONNECTED) {
+    if (!saarthi::clockIsSet()) saarthi::syncClock(2000);
+    if (saarthi::clockIsSet() && due(lastHeartbeatAt, SAARTHI_HEARTBEAT_INTERVAL_MS)) {
+      lastHeartbeatAt = millis();
+      telemetry::sendHeartbeat(camera::isReady());
+    }
+  }
+
+  serviceObd();
+  delay(50);
+}
