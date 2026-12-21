@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, KeyRound, Link2, Link2Off, Play, Square } from 'lucide-react';
-import { Permission, humanizeEnum } from '@saarthi/shared';
+import { Permission, humanizeEnum, roleIsExclusivePerVehicle } from '@saarthi/shared';
 import { ApiError, api } from '@/lib/api-client';
 import type {
   DeviceAssignmentHistory,
@@ -151,7 +151,8 @@ export function DeviceDetailPage() {
 
   if (!can(Permission.DEVICES_READ)) return <UnauthorizedState />;
   if (device.isLoading) return <LoadingState label="Loading the device…" />;
-  if (device.error) return <ErrorState error={device.error} onRetry={() => void device.refetch()} />;
+  if (device.error)
+    return <ErrorState error={device.error} onRetry={() => void device.refetch()} />;
   if (!device.data) return <ErrorState error={new Error('Device not found')} />;
 
   const data = device.data;
@@ -423,7 +424,11 @@ export function DeviceDetailPage() {
                       </SelectTrigger>
                       <SelectContent>
                         {(vehicles.data?.items ?? [])
-                          .filter((vehicle) => !vehicle.device)
+                          // Only a position source is one per vehicle; a camera or
+                          // auxiliary unit fits beside whatever is already there.
+                          .filter(
+                            (vehicle) => !roleIsExclusivePerVehicle(data.role) || !vehicle.device,
+                          )
                           .map((vehicle) => (
                             <SelectItem key={vehicle.id} value={vehicle.id}>
                               {vehicle.registrationNumber} · {vehicle.typeLabel}
@@ -523,8 +528,8 @@ export function DeviceDetailPage() {
               </CardHeader>
               <CardContent className="space-y-2 pt-0">
                 <p className="text-sm text-muted-foreground">
-                  The device authenticates with its identifier and a secret. VorldX Saarthi keeps only a
-                  hash, so a lost secret is replaced rather than recovered.
+                  The device authenticates with its identifier and a secret. VorldX Saarthi keeps
+                  only a hash, so a lost secret is replaced rather than recovered.
                 </p>
                 <Button
                   variant="secondary"

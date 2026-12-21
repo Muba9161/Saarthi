@@ -4,6 +4,7 @@ import type {
   BookingStatus,
   CancelledBy,
   DeviceProvider,
+  DeviceRole,
   DeviceStatus,
   PricingModel,
   ProviderStatus,
@@ -419,6 +420,8 @@ export interface DeviceSummary {
   deviceIdentifier: string;
   provider: DeviceProvider;
   deviceType: string;
+  /** Whether this unit is the vehicle's position source, a camera, or neither. */
+  role: DeviceRole;
   serialNumber: string;
   imeiMasked: string | null;
   manufacturer: string | null;
