@@ -196,7 +196,7 @@ to serve a self-hosted OpenFreeMap instance or your own style JSON.
 saarthi/
 ├── apps/
 │   ├── api/            Fastify + Prisma + PostgreSQL + WebSockets
-│   │   ├── prisma/     Schema, migrations, seed (reference + demo)
+│   │   ├── prisma/     Schema, migrations, reference-data seed
 │   │   ├── src/
 │   │   │   ├── auth/           Sessions, tokens, RBAC context
 │   │   │   ├── modules/        One folder per domain (service + routes)
