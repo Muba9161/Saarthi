@@ -168,6 +168,13 @@ const envSchema = z.object({
   // It is refused in production below, because an unenforced deployment is one
   // where every paying customer is on the top plan for free.
   SUBSCRIPTION_ENFORCEMENT: booleanish(true),
+  // Grant the tracker capabilities (hardware connectivity, live and historical
+  // telemetry, telemetry insights) on every active plan, as though each
+  // organization had a tracker fitted. Off by default, which keeps them sold
+  // with the tracker; on while fitted hardware such as the ESP32-CAM is being
+  // trialled without one, and hardware can then be registered without one too.
+  // Plans, vehicle limits and every other feature stay enforced.
+  TRACKER_FEATURES_WITHOUT_TRACKER: booleanish(false),
   /// Days of trial granted to a newly registered organization. 0 = no trial.
   SUBSCRIPTION_TRIAL_DAYS: z.coerce.number().int().min(0).max(365).default(DEFAULT_TRIAL_DAYS),
 
@@ -944,6 +951,8 @@ export const config = {
      * production guard that refuses to start without it.
      */
     enforced: raw.SUBSCRIPTION_ENFORCEMENT,
+    /** Tracker capabilities on every active plan, tracker or not. */
+    trackerFeaturesWithoutTracker: raw.TRACKER_FEATURES_WITHOUT_TRACKER,
     trialDays: raw.SUBSCRIPTION_TRIAL_DAYS,
   },
 

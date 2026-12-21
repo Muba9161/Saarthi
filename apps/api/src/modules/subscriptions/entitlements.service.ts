@@ -187,9 +187,7 @@ export async function countActiveTrackers(organizationId: string): Promise<numbe
   });
 }
 
-export async function resolveSubscription(
-  organizationId: string,
-): Promise<AuthSubscription> {
+export async function resolveSubscription(organizationId: string): Promise<AuthSubscription> {
   // Checked before the cache so flipping the flag takes effect on the next
   // request rather than fifteen seconds later.
   if (!config.subscription.enforced) return unenforcedEntitlement();
@@ -236,8 +234,7 @@ export async function resolveSubscription(
           ? archiveDateFor(subscription.endsAt)
           : subscription.endsAt;
     const expired = accessEndsAt !== null && accessEndsAt.getTime() < Date.now();
-    const active =
-      !expired && ACTIVE_STATUSES.includes(subscription.status as SubscriptionStatus);
+    const active = !expired && ACTIVE_STATUSES.includes(subscription.status as SubscriptionStatus);
 
     const tier = subscription.plan.tier as PlanTier;
     /** Whether this account enters the vehicle/tracker ecosystem at all. */
@@ -247,7 +244,9 @@ export async function resolveSubscription(
       .filter(Boolean);
 
     // Aggregate limits across the plan's feature rows, falling back to the tier.
-    const limitRow = subscription.plan.planFeatures.find((planFeature) => planFeature.limits !== null);
+    const limitRow = subscription.plan.planFeatures.find(
+      (planFeature) => planFeature.limits !== null,
+    );
 
     const limits = limitsFromJson(limitRow?.limits, tier);
 
@@ -299,8 +298,9 @@ export async function resolveSubscription(
      * falls back to the read-only floor above, and reading live telemetry is
      * not part of that.
      */
+    const trackerUnlocked = activeTrackers > 0 || config.subscription.trackerFeaturesWithoutTracker;
     const withTracker =
-      active && activeTrackers > 0 ? [...planFeatures, ...trackerFeatures()] : planFeatures;
+      active && trackerUnlocked ? [...planFeatures, ...trackerFeatures()] : planFeatures;
 
     /*
      * The plan, narrowed to what this kind of business can actually use.
@@ -337,13 +337,17 @@ export async function resolveSubscription(
          * vehicle?" is asked in a dozen places and every one of them reads
          * this number.
          */
-        maxTrucks: runsVehicles
-          ? effectiveVehicleLimit(limits.maxTrucks, activeTopUps)
-          : 0,
+        maxTrucks: runsVehicles ? effectiveVehicleLimit(limits.maxTrucks, activeTopUps) : 0,
         // One device per tracker bought. Not a plan constant: the tracker *is*
         // the device, so anything else would either sell capacity for hardware
-        // that does not exist or refuse hardware that does.
-        maxDevices: runsVehicles ? activeTrackers : 0,
+        // that does not exist or refuse hardware that does. While tracker
+        // features are switched on without a tracker, hardware is not capped
+        // by trackers either, so a fitted camera unit can be registered.
+        maxDevices: !runsVehicles
+          ? 0
+          : config.subscription.trackerFeaturesWithoutTracker
+            ? null
+            : activeTrackers,
         maxVehicleTopUps: runsVehicles ? limits.maxVehicleTopUps : 0,
         maxTrackers: runsVehicles ? limits.maxTrackers : 0,
       },
@@ -392,7 +396,8 @@ export async function createDefaultSubscription(
    * created ACTIVE with no end date, and the trial (30 days by default)
    * applies to the paid plans.
    */
-  const trialDays = tier === PlanTier.FREE ? 0 : options.trialDays ?? config.subscription.trialDays;
+  const trialDays =
+    tier === PlanTier.FREE ? 0 : (options.trialDays ?? config.subscription.trialDays);
 
   await prisma.subscription.upsert({
     where: { organizationId },
@@ -430,7 +435,9 @@ export async function resolveBaseLimits(
   if (!subscription) return null;
 
   const tier = subscription.plan.tier as PlanTier;
-  const limitRow = subscription.plan.planFeatures.find((planFeature) => planFeature.limits !== null);
+  const limitRow = subscription.plan.planFeatures.find(
+    (planFeature) => planFeature.limits !== null,
+  );
 
   return {
     tier,
