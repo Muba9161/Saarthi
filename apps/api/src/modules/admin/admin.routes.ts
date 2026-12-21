@@ -35,6 +35,10 @@ const userListQuerySchema = paginationSchema.extend({
   role: z.string().max(40).optional(),
 });
 
+const organizationListQuerySchema = paginationSchema.extend({
+  search: z.string().trim().max(120).optional(),
+});
+
 const auditQuerySchema = paginationSchema.extend({
   action: z.string().max(80).optional(),
   entityType: z.string().max(80).optional(),
@@ -73,12 +77,30 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
         prisma.driver.count({ where: { archivedAt: null } }),
         prisma.trip.count({
           where: {
-            status: { in: ['ASSIGNED', 'LOADING', 'STARTED', 'IN_TRANSIT', 'DELAYED', 'ARRIVED', 'UNLOADING'] },
+            status: {
+              in: [
+                'ASSIGNED',
+                'LOADING',
+                'STARTED',
+                'IN_TRANSIT',
+                'DELAYED',
+                'ARRIVED',
+                'UNLOADING',
+              ],
+            },
           },
         }),
         prisma.sosIncident.count({
           where: {
-            status: { in: ['TRIGGERED', 'BROADCASTING', 'ACKNOWLEDGED', 'HELP_ASSIGNED', 'ASSISTANCE_ARRIVED'] },
+            status: {
+              in: [
+                'TRIGGERED',
+                'BROADCASTING',
+                'ACKNOWLEDGED',
+                'HELP_ASSIGNED',
+                'ASSISTANCE_ARRIVED',
+              ],
+            },
           },
         }),
         prisma.verificationCase.count({ where: { status: { in: ['SUBMITTED', 'UNDER_REVIEW'] } } }),
@@ -125,7 +147,12 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
         days,
         // A user row is never deleted, only suspended, so nothing leaves this
         // population and the walk back needs no removals.
-        users: walkPopulationBack(days, users, usersCreated.map((row) => row.createdAt), []),
+        users: walkPopulationBack(
+          days,
+          users,
+          usersCreated.map((row) => row.createdAt),
+          [],
+        ),
         trucks: walkPopulationBack(
           days,
           trucks,
@@ -260,11 +287,17 @@ export async function adminRoutes(app: FastifyInstance): Promise<void> {
     '/organizations',
     { preHandler: requirePermission(Permission.ADMIN_ORGANIZATIONS) },
     async (request, reply) => {
-      const query = parseQuery(paginationSchema, request.query);
+      const query = parseQuery(organizationListQuerySchema, request.query);
+      // By name, for the organization switcher a platform admin uses to work
+      // inside a customer's account.
+      const where = query.search
+        ? { name: { contains: query.search, mode: 'insensitive' as const } }
+        : {};
 
       const [total, organizations] = await Promise.all([
-        prisma.organization.count(),
+        prisma.organization.count({ where }),
         prisma.organization.findMany({
+          where,
           include: {
             memberships: { where: { status: MembershipStatus.ACTIVE }, select: { id: true } },
           },

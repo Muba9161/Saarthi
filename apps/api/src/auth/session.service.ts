@@ -158,6 +158,73 @@ export function resolveActiveMembership(
 }
 
 /**
+ * A platform admin working inside an organization they are not a member of.
+ *
+ * Saarthi's staff set up customers' hardware (an ESP32-CAM is registered by a
+ * platform admin and assigned to the customer's vehicle), and every tenant
+ * route reads its organization from the session. Choosing an organization in
+ * the switcher points the admin's session at it; here they are given the role
+ * its account holder has, so they see the customer's own screens under the
+ * customer's plan, on top of their platform permissions. Only an organization
+ * that exists, is not archived and has an account holder can be entered.
+ */
+async function adminWorkingMembership(
+  user: LoadedUser,
+  organizationId: string | null,
+): Promise<LoadedUser['memberships'][number] | null> {
+  if (!organizationId || !globalRoles(user).includes(RoleName.PLATFORM_ADMIN)) return null;
+
+  const [organization, holder] = await Promise.all([
+    prisma.organization.findFirst({
+      where: { id: organizationId, archivedAt: null },
+      select: {
+        id: true,
+        name: true,
+        type: true,
+        verificationStatus: true,
+        isPersonalSeat: true,
+        billingArchivedAt: true,
+        dataPurgeAt: true,
+      },
+    }),
+    // The first active member is the person who opened the account.
+    prisma.membership.findFirst({
+      where: { organizationId, status: MembershipStatus.ACTIVE },
+      orderBy: { createdAt: 'asc' },
+      select: { role: true },
+    }),
+  ]);
+  if (!organization || !holder) return null;
+
+  return {
+    id: `platform-admin:${organization.id}`,
+    organizationId: organization.id,
+    role: holder.role as RoleName,
+    status: MembershipStatus.ACTIVE,
+    isPrimary: false,
+    organization: {
+      ...organization,
+      type: organization.type as OrganizationType,
+      verificationStatus: organization.verificationStatus as VerificationStatus,
+    },
+  };
+}
+
+/**
+ * The tenant for this request: one of the user's own memberships, or, for a
+ * platform admin, the organization they chose to work in.
+ */
+export async function resolveWorkingMembership(
+  user: LoadedUser,
+  requestedOrganizationId: string | null,
+): Promise<LoadedUser['memberships'][number] | null> {
+  return (
+    resolveActiveMembership(user, requestedOrganizationId) ??
+    (await adminWorkingMembership(user, requestedOrganizationId))
+  );
+}
+
+/**
  * Whether this person drives for the organization they are working in.
  *
  * True for an employed driver, and for an owner or manager who added themselves
@@ -212,7 +279,7 @@ export async function buildAuthContext(
     );
   }
 
-  const membership = resolveActiveMembership(user, requestedOrganizationId);
+  const membership = await resolveWorkingMembership(user, requestedOrganizationId);
   const roles = globalRoles(user);
   const isPlatformAdmin = roles.includes(RoleName.PLATFORM_ADMIN);
   const organizationId = membership?.organizationId ?? null;
@@ -254,7 +321,7 @@ export async function buildSessionPayload(
   const user = await loadUser(userId);
   if (!user) throw errors.unauthenticated('Your account could not be found.');
 
-  const membership = resolveActiveMembership(user, requestedOrganizationId);
+  const membership = await resolveWorkingMembership(user, requestedOrganizationId);
   const organizationId = membership?.organizationId ?? null;
   const [subscription, covers] = await Promise.all([
     organizationId ? resolveSubscription(organizationId) : null,

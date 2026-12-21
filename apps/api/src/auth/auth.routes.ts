@@ -230,6 +230,7 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
       auth.user.id,
       auth.sessionId,
       input.organizationId,
+      requestMeta(request),
     );
     return ok(reply, result);
   });

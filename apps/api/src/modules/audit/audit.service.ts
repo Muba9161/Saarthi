@@ -124,6 +124,8 @@ export const AuditAction = {
 
   ORGANIZATION_CREATED: 'organization.created',
   ORGANIZATION_UPDATED: 'organization.updated',
+  /** A platform admin began working inside an organization they are not a member of. */
+  ORGANIZATION_ENTERED_BY_ADMIN: 'organization.entered_by_admin',
   MEMBERSHIP_CREATED: 'membership.created',
   MEMBERSHIP_UPDATED: 'membership.updated',
   MEMBERSHIP_REMOVED: 'membership.removed',

@@ -28,16 +28,21 @@ import {
   refreshTokenExpiry,
   signAccessToken,
 } from './tokens';
-import { buildSessionPayload, loadUser, resolveActiveMembership } from './session.service';
+import {
+  buildSessionPayload,
+  loadUser,
+  resolveActiveMembership,
+  resolveWorkingMembership,
+} from './session.service';
 import { createDefaultSubscription } from '../modules/subscriptions/entitlements.service';
 import { provisionSignupOrder } from '../modules/subscriptions/signup-order.service';
 import { provisionDriverCodeOnRegistration } from '../modules/qr/qr.service';
-import { allocateInviteCode, resolveJoinableFleet } from '../modules/organizations/fleet-invite.service';
-import { assertLicenceFreeInOrganization } from '../modules/drivers/driver-licence.service';
 import {
-  attributeRegistration,
-  liveAttributionFor,
-} from '../modules/sales/referral.service';
+  allocateInviteCode,
+  resolveJoinableFleet,
+} from '../modules/organizations/fleet-invite.service';
+import { assertLicenceFreeInOrganization } from '../modules/drivers/driver-licence.service';
+import { attributeRegistration, liveAttributionFor } from '../modules/sales/referral.service';
 import { linkLeadToOrganization } from '../modules/sales/lead.service';
 import { recordSignup as recordReferralProgramSignup } from '../modules/referral-program/referral-program.service';
 import { AuditAction, recordAudit } from '../modules/audit/audit.service';
@@ -125,7 +130,6 @@ async function toAuthResult(
 // ---------------------------------------------------------------------------
 // Registration
 // ---------------------------------------------------------------------------
-
 
 export async function register(input: RegisterInput, meta: RequestMeta) {
   // Before anything else, and outside the transaction: a wrong guess has to
@@ -272,7 +276,8 @@ export async function register(input: RegisterInput, meta: RequestMeta) {
       });
       driverId = driver.id;
     } else {
-      const organizationType = ROLE_TO_ORGANIZATION_TYPE[registrantRole] ?? OrganizationType.CUSTOMER;
+      const organizationType =
+        ROLE_TO_ORGANIZATION_TYPE[registrantRole] ?? OrganizationType.CUSTOMER;
       const organization = await tx.organization.create({
         data: {
           // A customer may register as an individual — see
@@ -467,19 +472,10 @@ export async function register(input: RegisterInput, meta: RequestMeta) {
    * mints one on first open if this did not manage it.
    */
   if (result.driverId) {
-    await provisionDriverCodeOnRegistration(
-      result.driverId,
-      result.organizationId,
-      result.user.id,
-    );
+    await provisionDriverCodeOnRegistration(result.driverId, result.organizationId, result.user.id);
   }
 
-  const issued = await issueSession(
-    result.user.id,
-    result.organizationId,
-    [registrantRole],
-    meta,
-  );
+  const issued = await issueSession(result.user.id, result.organizationId, [registrantRole], meta);
 
   await recordAudit({
     action: AuditAction.USER_REGISTERED,
@@ -719,17 +715,37 @@ export async function revokeAllSessions(userId: string, exceptSessionId?: string
   return result.count;
 }
 
-/** Point an existing session at a different organization the user belongs to. */
+/**
+ * Point an existing session at a different organization: one the user belongs
+ * to, or, for a platform admin, any organization they need to work in (see
+ * `resolveWorkingMembership`). An admin entering an organization they are not
+ * a member of is audited against that organization.
+ */
 export async function switchOrganization(
   userId: string,
   sessionId: string,
   organizationId: string,
+  meta?: RequestMeta,
 ) {
   const membership = await prisma.membership.findUnique({
     where: { userId_organizationId: { userId, organizationId } },
   });
-  if (!membership || membership.status !== MembershipStatus.ACTIVE) {
-    throw errors.forbidden('You are not an active member of that organization.');
+  const isMember = membership?.status === MembershipStatus.ACTIVE;
+  if (!isMember) {
+    const loaded = await loadUser(userId);
+    const working = loaded ? await resolveWorkingMembership(loaded, organizationId) : null;
+    if (!working) throw errors.forbidden('You are not an active member of that organization.');
+    await recordAudit({
+      action: AuditAction.ORGANIZATION_ENTERED_BY_ADMIN,
+      entityType: 'Organization',
+      entityId: organizationId,
+      actorUserId: userId,
+      organizationId,
+      after: { actingAs: working.role },
+      ipAddress: meta?.ipAddress ?? null,
+      userAgent: meta?.userAgent ?? null,
+      requestId: meta?.requestId ?? null,
+    });
   }
 
   const user = await prisma.user.findUnique({
@@ -816,7 +832,11 @@ export async function requestPasswordReset(
   const { token, hash } = generateOpaqueToken(32);
 
   await prisma.passwordResetToken.create({
-    data: { userId: user.id, tokenHash: hash, expiresAt: new Date(Date.now() + RESET_TOKEN_TTL_MS) },
+    data: {
+      userId: user.id,
+      tokenHash: hash,
+      expiresAt: new Date(Date.now() + RESET_TOKEN_TTL_MS),
+    },
   });
 
   await recordAudit({
