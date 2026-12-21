@@ -18,6 +18,12 @@ Environment=MTX_AUTHHTTPADDRESS=http://127.0.0.1:4000/api/v1/video-gateway/autho
 # nginx is the only proxy in front, so the authorisation callback sees the
 # client's address from X-Forwarded-For rather than 127.0.0.1.
 Environment=MTX_WEBRTCTRUSTEDPROXIES=127.0.0.1
+# Host candidates from the public interface only. Docker's docker0 and
+# loopback add enough candidates to push the WHIP answer past 2 KB, which
+# MediaMTX then sends chunked, and ffmpeg's WHIP muxer (the video bridge)
+# cannot read a chunked answer: every ESP32-CAM publish failed with
+# "answer is (null)".
+Environment=MTX_WEBRTCIPSFROMINTERFACESLIST=eth0
 Restart=always
 RestartSec=5
 
