@@ -251,6 +251,24 @@ describe('Driver phone camera', () => {
     expect(starts[0]!.issuedById).toBe(owner.id);
   });
 
+  it('asks the phone again when a stop has overtaken its start', async () => {
+    await pair(true);
+    await approveShift();
+    const first = await openCamera();
+    // The phone collected the start; the view then gave up and was ended, which stops it.
+    await prisma.deviceCommand.updateMany({
+      where: { deviceId: device.id },
+      data: { status: DeviceCommandStatus.DELIVERED, deliveredAt: new Date() },
+    });
+    await closeCamera(first.body.data.sessionId);
+    expect(await commands(DeviceCommandType.STOP_CAMERA)).toHaveLength(1);
+
+    const again = await openCamera();
+
+    expect(again.body.data.starting).toBe(true);
+    expect(await commands(DeviceCommandType.START_CAMERA)).toHaveLength(2);
+  });
+
   it('does not start the phone for someone who may only watch', async () => {
     await pair(true);
     await approveShift();

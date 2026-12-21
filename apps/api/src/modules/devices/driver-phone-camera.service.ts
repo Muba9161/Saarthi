@@ -92,7 +92,7 @@ async function openCommands(
 ) {
   const commands = await prisma.deviceCommand.findMany({
     where: { deviceId: camera.deviceId, type, status: { in: statuses }, issuedAt: { gte: since } },
-    select: { id: true, payload: true, expiresAt: true },
+    select: { id: true, payload: true, issuedAt: true, expiresAt: true },
   });
   return commands.filter(
     (command) => (command.payload as { channel?: unknown } | null)?.channel === camera.channel,
@@ -104,16 +104,32 @@ async function openCommands(
  *
  * Not repeated while one is still on its way: a second viewer, or the first
  * pressing Try again, would otherwise queue a start per click.
+ *
+ * Unless a STOP has been issued since. The phone does what it heard last, so
+ * a start a stop overtook is not on its way any more: a view that gave up is
+ * ended, which stops the phone, and the Try again straight after it used to
+ * find that start, ask nothing, and wait on a camera being switched off.
  */
 export async function requestPhoneCameraStart(camera: CameraRef, userId: string): Promise<void> {
   const now = new Date();
-  const waiting = await openCommands(
-    camera,
-    DeviceCommandType.START_CAMERA,
-    [DeviceCommandStatus.PENDING, DeviceCommandStatus.DELIVERED],
-    new Date(now.getTime() - START_COMMAND_TTL_SECONDS * 1000),
-  );
-  if (waiting.some((command) => command.expiresAt > now)) return;
+  const waiting = (
+    await openCommands(
+      camera,
+      DeviceCommandType.START_CAMERA,
+      [DeviceCommandStatus.PENDING, DeviceCommandStatus.DELIVERED],
+      new Date(now.getTime() - START_COMMAND_TTL_SECONDS * 1000),
+    )
+  ).filter((command) => command.expiresAt > now);
+  if (waiting.length > 0) {
+    const latest = Math.max(...waiting.map((command) => command.issuedAt.getTime()));
+    const overtaken = await openCommands(
+      camera,
+      DeviceCommandType.STOP_CAMERA,
+      [DeviceCommandStatus.PENDING, DeviceCommandStatus.DELIVERED, DeviceCommandStatus.ACKNOWLEDGED],
+      new Date(latest),
+    );
+    if (overtaken.length === 0) return;
+  }
 
   await issueSystemCommand({
     device: {
