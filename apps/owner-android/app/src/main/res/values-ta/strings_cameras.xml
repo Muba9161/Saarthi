@@ -9,6 +9,8 @@
     <string name="camera_status_disabled">அணைக்கப்பட்டது</string>
     <string name="camera_connecting">கேமராவுடன் இணைக்கிறது…</string>
     <string name="camera_starting">வாகனத்தில் உள்ள போனிடம் கேமராவை இயக்கச் சொல்கிறது…</string>
+    <string name="camera_waiting">கேமரா வீடியோ அனுப்பக் காத்திருக்கிறது…</string>
+    <string name="camera_reconnecting">வீடியோ நின்றுவிட்டது. மீண்டும் இணைக்கிறது…</string>
     <string name="camera_failed_generic">கேமராவைத் திறக்க முடியவில்லை.</string>
     <string name="camera_failed_no_gateway">இங்கு Saarthi வீடியோ கேட்வே அமைக்கப்படவில்லை, அதனால் காட்ட எதுவும் இல்லை.</string>
     <string name="camera_failed_insecure">வீடியோ கேட்வே சாதாரண HTTP-யில் உள்ளது, இந்த ஆப் அதனுடன் இணையாது. அதற்கு HTTPS தேவை.</string>

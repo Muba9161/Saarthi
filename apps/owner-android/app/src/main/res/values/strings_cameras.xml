@@ -10,6 +10,8 @@
     <string name="camera_status_disabled">Switched off</string>
     <string name="camera_connecting">Connecting to the camera…</string>
     <string name="camera_starting">Asking the phone in the vehicle to start the camera…</string>
+    <string name="camera_waiting">Waiting for the camera to send video…</string>
+    <string name="camera_reconnecting">The video stopped. Reconnecting…</string>
     <string name="camera_failed_generic">The camera could not be opened.</string>
     <string name="camera_failed_no_gateway">Saarthi has no video gateway set up here, so there is nothing to play.</string>
     <string name="camera_failed_insecure">The video gateway uses plain HTTP, which this app will not connect to. It needs HTTPS.</string>

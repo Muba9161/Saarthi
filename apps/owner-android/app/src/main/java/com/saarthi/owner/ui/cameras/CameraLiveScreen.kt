@@ -16,7 +16,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -57,6 +56,7 @@ import com.saarthi.owner.ui.design.stagger
 import com.saarthi.owner.video.LiveFailure
 import com.saarthi.owner.video.LiveVideo
 import com.saarthi.owner.video.LiveViewSession
+import com.saarthi.owner.video.LiveViewer
 import org.webrtc.RendererCommon
 import org.webrtc.SurfaceViewRenderer
 
@@ -101,18 +101,16 @@ fun CameraLiveScreen(app: OwnerApp, registrationNumber: String, camera: CamerasA
             keepScreenOn = true
         }
     }
-    // Declared before the session's effect so it is released after the session
-    // has detached from it: effects are disposed in reverse order.
+    // Declared before the viewer's effect so it is released after the viewer's
+    // sessions have detached from it: effects are disposed in reverse order.
     DisposableEffect(renderer) { onDispose { renderer.release() } }
 
-    var attempt by remember { mutableIntStateOf(0) }
-    val session = remember(attempt) { LiveViewSession(video, app.cameras, camera.id) }
-    DisposableEffect(session) { onDispose { session.close() } }
-    LaunchedEffect(session) {
-        renderer.clearImage()
-        session.play(renderer)
-    }
-    val state by session.state.collectAsStateWithLifecycle()
+    // One viewer for the screen's life. It opens a new session for every
+    // reconnection and every Try again, and keeps the same renderer throughout.
+    val viewer = remember(camera.id) { LiveViewer(video, app.cameras, camera.id) }
+    DisposableEffect(viewer) { onDispose { viewer.close() } }
+    LaunchedEffect(viewer) { viewer.watch(renderer) }
+    val state by viewer.state.collectAsStateWithLifecycle()
 
     DetailScreen(eyebrow = formatPlate(registrationNumber), title = camera.title) {
         Box(
@@ -123,7 +121,7 @@ fun CameraLiveScreen(app: OwnerApp, registrationNumber: String, camera: CamerasA
                 .background(Color.Black),
         ) {
             AndroidView(factory = { renderer }, modifier = Modifier.fillMaxSize())
-            StageOverlay(state, onRetry = { attempt++ })
+            StageOverlay(state, onRetry = viewer::retry)
             CornerMask(Saarthi.colors.canvas)
         }
         NoticeCard(
@@ -135,7 +133,7 @@ fun CameraLiveScreen(app: OwnerApp, registrationNumber: String, camera: CamerasA
     }
 }
 
-/** What sits over the picture: a spinner while connecting, the reason and a retry on failure, a Live tag while playing. */
+/** What sits over the picture: a spinner while connecting or waiting, the reason and a retry on failure, a Live tag while playing. */
 @Composable
 private fun StageOverlay(state: LiveViewSession.State, onRetry: () -> Unit) {
     when (state) {
@@ -148,11 +146,20 @@ private fun StageOverlay(state: LiveViewSession.State, onRetry: () -> Unit) {
                 dotColor = Brand.live,
             )
         }
-        LiveViewSession.State.Connecting, LiveViewSession.State.Starting -> StageMessage {
+        LiveViewSession.State.Connecting,
+        LiveViewSession.State.Starting,
+        LiveViewSession.State.Waiting,
+        LiveViewSession.State.Reconnecting,
+        -> StageMessage {
             RingSpinner(track = Color.White.copy(alpha = 0.2f), head = Color.White, size = 28.dp, stroke = 3.dp)
             Text(
                 stringResource(
-                    if (state == LiveViewSession.State.Starting) R.string.camera_starting else R.string.camera_connecting,
+                    when (state) {
+                        LiveViewSession.State.Starting -> R.string.camera_starting
+                        LiveViewSession.State.Waiting -> R.string.camera_waiting
+                        LiveViewSession.State.Reconnecting -> R.string.camera_reconnecting
+                        else -> R.string.camera_connecting
+                    },
                 ),
                 style = SType.body,
                 color = Color.White.copy(alpha = 0.85f),

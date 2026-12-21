@@ -9,6 +9,8 @@
     <string name="camera_status_disabled">બંધ છે</string>
     <string name="camera_connecting">કૅમેરા સાથે જોડાઈ રહ્યા છીએ…</string>
     <string name="camera_starting">વાહનમાંના ફોનને કૅમેરા ચાલુ કરવા કહી રહ્યા છીએ…</string>
+    <string name="camera_waiting">કૅમેરા વીડિયો મોકલે તેની રાહ જોઈ રહ્યા છીએ…</string>
+    <string name="camera_reconnecting">વીડિયો અટકી ગયો. ફરી જોડાઈ રહ્યા છીએ…</string>
     <string name="camera_failed_generic">કૅમેરા ખૂલી શક્યો નહીં.</string>
     <string name="camera_failed_no_gateway">અહીં Saarthi નો વીડિયો ગેટવે સેટ નથી, તેથી બતાવવા માટે કંઈ નથી.</string>
     <string name="camera_failed_insecure">વીડિયો ગેટવે સાદા HTTP પર છે, જેની સાથે આ ઍપ જોડાતી નથી. તેને HTTPS જોઈએ.</string>

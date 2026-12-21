@@ -10,7 +10,7 @@ import kotlinx.serialization.builtins.ListSerializer
  *
  * Saarthi never carries a frame. Opening a live view returns a short-lived
  * ticket for the video gateway, and the player talks to the gateway directly
- * (see `video/LiveView.kt`). What this API does hold is the record that
+ * (see `video/LiveViewer.kt`). What this API does hold is the record that
  * somebody watched: the session it opens is in the camera's access log, so a
  * view that stays open must say so ([keepAlive]) and one that closes must say
  * that too ([end]).

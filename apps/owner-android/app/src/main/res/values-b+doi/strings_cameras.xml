@@ -9,6 +9,8 @@
     <string name="camera_status_disabled">बंद ऐ</string>
     <string name="camera_connecting">कैमरे कन्नै जुड़ा करदे…</string>
     <string name="camera_starting">गड्डी च रक्खे दे फोन गी कैमरा चालू करने आस्तै आखेआ ऐ…</string>
+    <string name="camera_waiting">कैमरे थमां वीडियो औने दा इंतजार ऐ…</string>
+    <string name="camera_reconnecting">वीडियो रुकी गेआ। फ्ही जुड़ा करदे…</string>
     <string name="camera_failed_generic">कैमरा नेईं खुल्ली सकेआ।</string>
     <string name="camera_failed_no_gateway">इत्थें Saarthi दा वीडियो गेटवे सेट नेईं, इस करी दस्सने गी किश नेईं।</string>
     <string name="camera_failed_insecure">वीडियो गेटवे सादे HTTP पर ऐ, जिसदे कन्नै एह् ऐप नेईं जुड़दा। उसी HTTPS चाहिदा।</string>

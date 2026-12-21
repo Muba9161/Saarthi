@@ -9,6 +9,8 @@
     <string name="camera_status_disabled">बंद आहे</string>
     <string name="camera_connecting">कॅमेऱ्याशी जोडत आहोत…</string>
     <string name="camera_starting">वाहनातील फोनला कॅमेरा सुरू करायला सांगत आहोत…</string>
+    <string name="camera_waiting">कॅमेरा व्हिडिओ पाठवेपर्यंत थांबत आहोत…</string>
+    <string name="camera_reconnecting">व्हिडिओ थांबला. पुन्हा जोडत आहोत…</string>
     <string name="camera_failed_generic">कॅमेरा उघडता आला नाही.</string>
     <string name="camera_failed_no_gateway">इथे Saarthi चा व्हिडिओ गेटवे सेट केलेला नाही, त्यामुळे दाखवण्यासारखे काही नाही.</string>
     <string name="camera_failed_insecure">व्हिडिओ गेटवे साध्या HTTP वर आहे, ज्याशी हे ॲप जोडत नाही. त्याला HTTPS हवे.</string>

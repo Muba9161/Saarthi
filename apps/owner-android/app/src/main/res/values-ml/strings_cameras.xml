@@ -9,6 +9,8 @@
     <string name="camera_status_disabled">ഓഫാണ്</string>
     <string name="camera_connecting">ക്യാമറയുമായി ബന്ധിപ്പിക്കുന്നു…</string>
     <string name="camera_starting">വാഹനത്തിലെ ഫോണിനോട് ക്യാമറ ഓണാക്കാൻ ആവശ്യപ്പെടുന്നു…</string>
+    <string name="camera_waiting">ക്യാമറ വീഡിയോ അയയ്ക്കുന്നതിനായി കാത്തിരിക്കുന്നു…</string>
+    <string name="camera_reconnecting">വീഡിയോ നിന്നുപോയി. വീണ്ടും ബന്ധിപ്പിക്കുന്നു…</string>
     <string name="camera_failed_generic">ക്യാമറ തുറക്കാനായില്ല.</string>
     <string name="camera_failed_no_gateway">ഇവിടെ Saarthi വീഡിയോ ഗേറ്റ്‌വേ സജ്ജമാക്കിയിട്ടില്ല, അതിനാൽ കാണിക്കാൻ ഒന്നുമില്ല.</string>
     <string name="camera_failed_insecure">വീഡിയോ ഗേറ്റ്‌വേ സാധാരണ HTTP-യിലാണ്, ഈ ആപ്പ് അതുമായി ബന്ധിപ്പിക്കില്ല. അതിന് HTTPS വേണം.</string>

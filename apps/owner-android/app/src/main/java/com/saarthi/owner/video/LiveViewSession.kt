@@ -6,12 +6,16 @@ import com.saarthi.owner.network.OwnerApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import org.webrtc.DataChannel
 import org.webrtc.IceCandidate
@@ -64,7 +68,9 @@ enum class LiveFailure {
  * while the video plays, and an end the moment the viewer leaves, so the log
  * records how long somebody really watched.
  *
- * Single use. Trying again is a new session, and so a new line in the log.
+ * Single use: [open], then [play], then [close]. Trying again, by hand or
+ * by [LiveViewer] after the picture was lost, is a new session, and so a new
+ * line in the log.
  */
 class LiveViewSession(
     private val video: LiveVideo,
@@ -77,12 +83,25 @@ class LiveViewSession(
 
         /** A driver's phone has been asked to start the camera; waiting for its stream. */
         data object Starting : State
+
+        /** The gateway has no stream from this camera yet, though nobody asked it to start; waiting for one. */
+        data object Waiting : State
+
+        /**
+         * A picture that was playing stopped, and the next session is on its way.
+         * Only [LiveViewer] says this: a session's picture, once lost, stays lost.
+         */
+        data object Reconnecting : State
         data object Playing : State
         data class Failed(val reason: LiveFailure, val detail: String? = null) : State
     }
 
     private val _state = MutableStateFlow<State>(State.Connecting)
     val state: StateFlow<State> = _state.asStateFlow()
+
+    /** Whether the picture ever played, so a lost picture can be told from one that never came. */
+    @Volatile var played = false
+        private set
 
     @Volatile private var closed = false
     private var ticket: CamerasApi.LiveTicket? = null
@@ -103,20 +122,49 @@ class LiveViewSession(
      */
     private val established = CompletableDeferred<Boolean>()
 
-    /** Open the view and draw it into [into]. Returns once the outcome is known; [state] carries it. */
-    suspend fun play(into: VideoSink) {
-        val opened = try {
-            cameras.openLive(cameraId)
+    /**
+     * Ask Saarthi for the ticket, which records the view. False when there is
+     * nothing to play, with [state] saying why.
+     *
+     * Apart from [play] so that [LiveViewer] can have the next session recorded
+     * before it ends the one whose picture was lost.
+     */
+    suspend fun open(): Boolean {
+        currentCoroutineContext().ensureActive()
+        if (closed) return false
+        try {
+            // Not cancellable, and the ticket is kept before anything else can
+            // run: once Saarthi has recorded the view, this session must hold it,
+            // or a screen that went meanwhile could never end it and the access
+            // log would show it open until the server's sweep.
+            withContext(NonCancellable) {
+                cameras.openLive(cameraId).also { opened ->
+                    ticket = opened
+                    // Closed while Saarthi was opening it: end what it opened.
+                    if (closed) release(peer = null, opened = opened, resource = null)
+                }
+            }
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (refused: Exception) {
             // The server's own words when it refused; a reply it could not read has none.
-            return fail(LiveFailure.NOT_OPENED, (refused as? OwnerApi.Failure)?.message?.ifBlank { null })
+            fail(LiveFailure.NOT_OPENED, (refused as? OwnerApi.Failure)?.message?.ifBlank { null })
+            return false
         }
-        ticket = opened
-        if (closed) return
-        if (opened.simulated || opened.protocol == "mock") return fail(LiveFailure.NO_GATEWAY)
+        val opened = ticket ?: return false
+        if (closed) return false
+        if (opened.simulated || opened.protocol == "mock") {
+            fail(LiveFailure.NO_GATEWAY)
+            return false
+        }
         if (opened.starting) _state.value = State.Starting
+        return true
+    }
+
+    /** Draw the view [open] opened into [into]. Returns once the outcome is known; [state] carries it. */
+    suspend fun play(into: VideoSink) {
+        val opened = ticket ?: return
+        if (closed) return
 
         val peer = video.factory.createPeerConnection(configFor(opened), observer)
             ?: return fail(LiveFailure.FAILED)
@@ -153,7 +201,8 @@ class LiveViewSession(
     }
 
     /**
-     * Stop watching. Safe to call more than once and at any point of [play].
+     * Stop watching. Safe to call more than once and at any point of [open]
+     * and [play].
      *
      * The renderer is detached here, synchronously, because the screen releases
      * it straight after; everything with a network in it finishes in the
@@ -164,10 +213,11 @@ class LiveViewSession(
         closed = true
         keepAlive?.cancel()
         sink?.let { remoteTrack?.removeSink(it) }
+        release(connection, ticket, resourceUrl)
+    }
 
-        val peer = connection
-        val opened = ticket
-        val resource = resourceUrl
+    /** End the view at the gateway and at Saarthi, in the background: whoever closed it may be gone. */
+    private fun release(peer: PeerConnection?, opened: CamerasApi.LiveTicket?, resource: String?) {
         video.scope.launch {
             if (opened != null && resource != null) video.whep.stop(resource, opened.token)
             peer?.dispose()
@@ -177,29 +227,34 @@ class LiveViewSession(
     }
 
     /**
-     * Send the offer, and keep sending it while a starting phone has no stream yet.
+     * Send the offer, and keep sending it while the gateway has no stream from
+     * the camera yet.
      *
-     * The gateway answers 404 until the phone's first frames arrive, which
-     * takes a few seconds after it is asked. The same offer is good for every
-     * attempt. Returns null when it gave up, with [state] saying why.
+     * The gateway answers 404 until frames arrive: from a phone that was just
+     * asked to start, a few seconds after it is asked; from a camera whose
+     * stream broke, once it has published again. Giving up on the first 404
+     * made Try again fail on a camera that was seconds from coming back. The
+     * same offer is good for every attempt. Returns null when it gave up, with
+     * [state] saying why.
      */
     private suspend fun awaitStream(opened: CamerasApi.LiveTicket, offerSdp: String): WhepClient.Session? {
-        val deadline = SystemClock.elapsedRealtime() + START_WAIT_MS
+        val deadline = SystemClock.elapsedRealtime() + LiveRetry.streamWaitMs(opened.starting)
         while (true) {
             try {
                 return video.whep.play(opened.gatewayUrl, opened.token, offerSdp)
             } catch (refused: WhepClient.Refusal) {
-                val waiting = opened.starting && refused.reason == LiveFailure.NOT_STREAMING
-                if (!waiting) {
+                if (refused.reason != LiveFailure.NOT_STREAMING) {
                     fail(refused.reason)
                     return null
                 }
                 if (SystemClock.elapsedRealtime() >= deadline) {
-                    fail(LiveFailure.PHONE_NOT_STARTED)
+                    fail(LiveRetry.notStreaming(opened.starting))
                     return null
                 }
+                // A starting phone already says it is being waited for.
+                if (!opened.starting && !closed) _state.value = State.Waiting
             }
-            delay(START_RETRY_MS)
+            delay(LiveRetry.OFFER_RETRY_MS)
             if (closed) return null
         }
     }
@@ -233,6 +288,7 @@ class LiveViewSession(
                 PeerConnection.PeerConnectionState.CONNECTED -> {
                     established.complete(true)
                     if (closed) return
+                    played = true
                     _state.value = State.Playing
                     ticket?.let { startKeepAlive(it.sessionId) }
                 }
@@ -264,14 +320,6 @@ class LiveViewSession(
         /** Long enough for a slow mobile connection, short enough that a hopeless one is reported. */
         const val MEDIA_CONNECT_TIMEOUT_MS = 20_000L
         const val SDP_TIMEOUT_MS = 10_000L
-
-        /**
-         * How long to wait for a driver's phone to start streaming. Its command
-         * arrives over the device socket in a second or two, and the stream
-         * connects in a few more; a phone that is offline never will.
-         */
-        const val START_WAIT_MS = 45_000L
-        const val START_RETRY_MS = 3_000L
 
         fun configFor(ticket: CamerasApi.LiveTicket) = PeerConnection.RTCConfiguration(
             ticket.iceServers.map { server ->
