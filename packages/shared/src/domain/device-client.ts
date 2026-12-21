@@ -166,6 +166,16 @@ export const MOBILE_CAMERA_CHANNELS = [
   { channel: 2, position: 'CABIN', label: 'Cabin-facing camera' },
 ] as const;
 
+/**
+ * The one camera an ESP32-CAM has, created with the device. Channel 1, because
+ * that is where event clips and the firmware's default expect the road.
+ */
+export const ESP32_CAM_CAMERA_CHANNEL = {
+  channel: 1,
+  position: 'FRONT',
+  label: 'Road-facing camera',
+} as const;
+
 // ---------------------------------------------------------------------------
 // Vehicle telemetry simulation (section 23)
 // ---------------------------------------------------------------------------

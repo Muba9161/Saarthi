@@ -1365,6 +1365,13 @@ export const DeviceProvider = asEnum({
   GENERIC_GPS: 'GENERIC_GPS',
   GENERIC_OBD: 'GENERIC_OBD',
   GENERIC_CAN: 'GENERIC_CAN',
+  /**
+   * ESP32-CAM running Saarthi firmware: one camera, plus the engine readings of
+   * a Bluetooth OBD adapter it relays. It has no GPS, so it is a CAMERA unit —
+   * fitting one leaves the vehicle's position source (a driver phone or a
+   * tracker) exactly where it was.
+   */
+  ESP32_CAM: 'ESP32_CAM',
 });
 export type DeviceProvider = EnumValue<typeof DeviceProvider>;
 export const DEVICE_PROVIDERS = Object.values(DeviceProvider) as DeviceProvider[];
@@ -1481,6 +1488,7 @@ export const DEFAULT_DEVICE_ROLE: Record<DeviceProvider, DeviceRole> = {
   [DeviceProvider.GENERIC_GPS]: DeviceRole.TELEMETRY,
   [DeviceProvider.GENERIC_OBD]: DeviceRole.TELEMETRY,
   [DeviceProvider.GENERIC_CAN]: DeviceRole.TELEMETRY,
+  [DeviceProvider.ESP32_CAM]: DeviceRole.CAMERA,
 };
 
 /** Commands Saarthi may send to a connected device. */

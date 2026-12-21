@@ -23,6 +23,9 @@ const ADAPTERS: DeviceAdapter[] = [
   new GenericTelemetryAdapter(DeviceProvider.GENERIC_GPS),
   new GenericTelemetryAdapter(DeviceProvider.GENERIC_OBD),
   new GenericTelemetryAdapter(DeviceProvider.GENERIC_CAN),
+  // Engine readings relayed from a Bluetooth OBD adapter, sent by the firmware
+  // already in the normalised shape. Its video goes through the video gateway.
+  new GenericTelemetryAdapter(DeviceProvider.ESP32_CAM),
 ];
 
 const BY_PROVIDER = new Map<DeviceProvider, DeviceAdapter>(

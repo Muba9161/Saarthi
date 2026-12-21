@@ -103,6 +103,7 @@ export const deviceListQuerySchema = paginationSchema.extend({
     DeviceProvider.GENERIC_GPS,
     DeviceProvider.GENERIC_OBD,
     DeviceProvider.GENERIC_CAN,
+    DeviceProvider.ESP32_CAM,
   ]),
   status: csvEnum([
     DeviceStatus.REGISTERED,

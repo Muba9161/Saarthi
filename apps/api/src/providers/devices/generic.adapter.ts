@@ -18,8 +18,8 @@ import type { AdapterContext, AdapterResult, DeviceAdapter } from './device.adap
  * list is derived from what is actually present, so a caller cannot smuggle in
  * a zero and have it treated as a genuine reading.
  *
- * Serves MOCK, GENERIC_GPS, GENERIC_OBD and GENERIC_CAN — they differ in what
- * they typically send, not in how it is parsed.
+ * Serves MOCK, GENERIC_GPS, GENERIC_OBD, GENERIC_CAN and ESP32_CAM — they
+ * differ in what they typically send, not in how it is parsed.
  */
 export class GenericTelemetryAdapter implements DeviceAdapter {
   readonly name = 'generic-normalized';

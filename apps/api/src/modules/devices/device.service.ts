@@ -10,6 +10,7 @@ import {
   DeviceProvider,
   DeviceRole,
   DeviceStatus,
+  ESP32_CAM_CAMERA_CHANNEL,
   NotificationPriority,
   NotificationType,
   OPERATOR_MANAGEMENT_ROLES,
@@ -319,6 +320,20 @@ export async function registerDevice(
       notes: input.notes ?? null,
       installedAt: input.installedAt ?? null,
       createdById: auth.user.id,
+      // An ESP32-CAM is one fixed lens, so its camera exists with the unit — in
+      // the same write, so there is never a camera unit with no camera.
+      ...(input.provider === DeviceProvider.ESP32_CAM
+        ? {
+            cameras: {
+              create: {
+                organizationId,
+                ...ESP32_CAM_CAMERA_CHANNEL,
+                // It streams live and keeps nothing on the unit.
+                continuousRecording: false,
+              },
+            },
+          }
+        : {}),
     },
     include: deviceInclude,
   });

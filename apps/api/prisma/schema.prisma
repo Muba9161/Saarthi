@@ -3454,6 +3454,10 @@ enum DeviceProvider {
   GENERIC_GPS
   GENERIC_OBD
   GENERIC_CAN
+  /// ESP32-CAM with Saarthi firmware: a camera that also relays a Bluetooth
+  /// OBD adapter's engine readings. No GPS, so it never takes the vehicle's
+  /// position slot — a driver phone or tracker stays the position source.
+  ESP32_CAM
 }
 
 enum DeviceType {
