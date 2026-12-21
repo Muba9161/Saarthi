@@ -84,7 +84,7 @@ export interface DeviceSummary {
     assignedAt: string;
   } | null;
   lastSeenAt: string | null;
-  lastTelemetryAt: string | null
+  lastTelemetryAt: string | null;
   /** Seconds since the last reading, so the UI can show "quiet for 4 min". */
   silentForSeconds: number | null;
   readingCount: number;
@@ -1034,7 +1034,8 @@ export async function deviceOverview(auth: AuthContext): Promise<{
   readingsTrend: TrendPoint[];
 }> {
   const organizationId = auth.organizationId;
-  const scope = auth.isPlatformAdmin && !organizationId ? {} : { organizationId: organizationId ?? '__none__' };
+  const scope =
+    auth.isPlatformAdmin && !organizationId ? {} : { organizationId: organizationId ?? '__none__' };
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
 

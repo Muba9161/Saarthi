@@ -40,9 +40,6 @@ export function registeredProviders(): DeviceProvider[] {
   return [...BY_PROVIDER.keys()];
 }
 
-logger.info(
-  { providers: [...BY_PROVIDER.keys()] },
-  'Device adapters registered',
-);
+logger.info({ providers: [...BY_PROVIDER.keys()] }, 'Device adapters registered');
 
 export * from './device.adapter';

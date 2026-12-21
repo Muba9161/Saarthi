@@ -153,10 +153,7 @@ function useCountdown(expiresAt: string | undefined): number {
       return;
     }
     const tick = (): void => {
-      const seconds = Math.max(
-        0,
-        Math.round((new Date(expiresAt).getTime() - Date.now()) / 1000),
-      );
+      const seconds = Math.max(0, Math.round((new Date(expiresAt).getTime() - Date.now()) / 1000));
       setRemaining(seconds);
     };
     tick();
@@ -201,12 +198,7 @@ function HealthPanel({ client }: { client: DeviceClientHealth }): React.ReactEle
     <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
       <div>
         <p className="text-xs uppercase tracking-wide text-muted-foreground">Battery</p>
-        <span
-          className={cn(
-            'inline-flex items-center gap-1.5 font-medium',
-            low && 'text-warning',
-          )}
-        >
+        <span className={cn('inline-flex items-center gap-1.5 font-medium', low && 'text-warning')}>
           {low ? <BatteryLow className="size-3.5" /> : <BatteryMedium className="size-3.5" />}
           {battery === null ? 'Not reported' : `${battery}%`}
           {client.batteryCharging ? (
@@ -243,9 +235,7 @@ function HealthPanel({ client }: { client: DeviceClientHealth }): React.ReactEle
 
       {client.bufferedEvents !== null && client.bufferedEvents > 0 ? (
         <div className="col-span-2 sm:col-span-4">
-          <p className="text-xs uppercase tracking-wide text-muted-foreground">
-            Waiting to upload
-          </p>
+          <p className="text-xs uppercase tracking-wide text-muted-foreground">Waiting to upload</p>
           {/* Not an error. A device holding events is a device that kept them
               through an outage instead of losing them, which is the behaviour
               we want — so it reads as information, not as a fault. */}
@@ -387,14 +377,10 @@ function DeviceCard({
         <div className="grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">
           <div>
             <p className="text-xs uppercase tracking-wide text-muted-foreground">Fitted</p>
-            <span className="font-medium">
-              {new Date(row.assignedAt).toLocaleDateString()}
-            </span>
+            <span className="font-medium">{new Date(row.assignedAt).toLocaleDateString()}</span>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-wide text-muted-foreground">
-              Last telemetry
-            </p>
+            <p className="text-xs uppercase tracking-wide text-muted-foreground">Last telemetry</p>
             <span className="font-medium">{relativeTime(row.lastTelemetryAt)}</span>
           </div>
           {client?.reportingIntervalSeconds ? (
@@ -504,11 +490,10 @@ function PairingDialog({
                   This code will not work on a phone.
                 </p>
                 <p className="mt-1 text-muted-foreground">
-                  It points at{' '}
-                  <code className="rounded bg-muted px-1">{code.qrPayload.api}</code>, which on a
-                  phone means the phone itself. The code carries whichever address this dashboard
-                  was opened on - reopen it on your machine&rsquo;s network address or tunnel URL,
-                  then generate a new code.
+                  It points at <code className="rounded bg-muted px-1">{code.qrPayload.api}</code>,
+                  which on a phone means the phone itself. The code carries whichever address this
+                  dashboard was opened on - reopen it on your machine&rsquo;s network address or
+                  tunnel URL, then generate a new code.
                 </p>
               </div>
             ) : (
@@ -531,7 +516,12 @@ function PairingDialog({
             </p>
 
             <div className="flex justify-end gap-2">
-              <Button variant="outline" size="sm" onClick={onCancel} disabled={cancelling || expired}>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={onCancel}
+                disabled={cancelling || expired}
+              >
                 Cancel code
               </Button>
               <Button size="sm" onClick={onClose}>
@@ -595,10 +585,7 @@ export function VehicleHardware({
     mutationFn: (kind: PairingKind) => {
       setPairingKind(kind);
       return kind === 'TERMINAL'
-        ? api.post<IssuedPairingCode>(
-            `/fleet/vehicles/${vehicleId}/terminal-pairing`,
-            {},
-          )
+        ? api.post<IssuedPairingCode>(`/fleet/vehicles/${vehicleId}/terminal-pairing`, {})
         : api.post<IssuedPairingCode>(`/fleet/vehicles/${vehicleId}/pairing-token`, {
             deviceType: 'MOBILE_TEST_DEVICE',
           });
@@ -607,9 +594,7 @@ export function VehicleHardware({
     onError: (error) => {
       // "This vehicle already reports its position from X" is an ordinary
       // answer, not a failure — it tells the operator exactly what to do next.
-      toast.error(
-        error instanceof ApiError ? error.message : errorMessage(error),
-      );
+      toast.error(error instanceof ApiError ? error.message : errorMessage(error));
     },
   });
 
@@ -672,11 +657,7 @@ export function VehicleHardware({
             </Button>
           ) : null}
           {can(Permission.TERMINAL_MANAGE) ? (
-            <Button
-              size="sm"
-              onClick={() => issue.mutate('TERMINAL')}
-              disabled={issue.isPending}
-            >
+            <Button size="sm" onClick={() => issue.mutate('TERMINAL')} disabled={issue.isPending}>
               <MonitorSmartphone className="mr-1.5 size-3.5" />
               Connect a terminal
             </Button>
@@ -738,8 +719,10 @@ export function VehicleHardware({
       {active.some((row) => ['MOBILE', 'YC06', 'ESP32_CAM'].includes(row.provider)) ? (
         <p className="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
           <Video className="size-3.5" />
-          Cameras on these devices appear under the Cameras tab, listed against{' '}
-          {registrationNumber} rather than against the device.
+          Cameras on these devices appear under the Cameras tab, listed against {
+            registrationNumber
+          }{' '}
+          rather than against the device.
         </p>
       ) : null}
 

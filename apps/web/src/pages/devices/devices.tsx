@@ -169,7 +169,10 @@ export function DevicesPage() {
     return (
       <div className="space-y-5">
         <PageHeader title="Devices" />
-        <FeatureLockedState feature="Hardware connectivity" featureKey={Feature.HARDWARE_CONNECTIVITY} />
+        <FeatureLockedState
+          feature="Hardware connectivity"
+          featureKey={Feature.HARDWARE_CONNECTIVITY}
+        />
       </div>
     );
   }
@@ -328,8 +331,8 @@ export function DevicesPage() {
                 <DialogHeader>
                   <DialogTitle>Register a device</DialogTitle>
                   <DialogDescription>
-                    VorldX Saarthi issues a secret the unit uses to authenticate. It is shown once and
-                    stored only as a hash.
+                    VorldX Saarthi issues a secret the unit uses to authenticate. It is shown once
+                    and stored only as a hash.
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-3">
