@@ -1,0 +1,50 @@
+[Unit]
+Description=Saarthi video bridge (ESP32-CAM JPEG frames to WHIP)
+Documentation=https://github.com/Muba9161/Saarthi
+# Every stream is authorised by the API and published to MediaMTX, so both
+# come first.
+After=network-online.target saarthi-api.service saarthi-video.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/saarthi/apps/video-bridge
+ExecStart=/usr/bin/node dist/main.js
+Environment=NODE_ENV=production
+# Loopback only: cameras reach it through nginx at /video-bridge/, over TLS.
+Environment=VIDEO_BRIDGE_HOST=127.0.0.1
+Environment=VIDEO_BRIDGE_PORT=8890
+Environment=VIDEO_BRIDGE_AUTHORIZE_URL=http://127.0.0.1:4000/api/v1/video-gateway/authorize
+# MediaMTX's WHIP listener on this host (saarthi-video.service).
+Environment=VIDEO_BRIDGE_WHIP_URL=http://127.0.0.1:8889
+# Installed by deploy/video-gateway.sh: ffmpeg 9 built with OpenSSL, for WHIP.
+Environment=VIDEO_BRIDGE_FFMPEG=/usr/local/bin/ffmpeg
+Restart=always
+RestartSec=5
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=saarthi-video-bridge
+
+# --- Hardening -------------------------------------------------------------
+# The bridge holds no secret (a camera brings its own publish ticket) and
+# writes nothing to disk, so it runs as a throwaway user with a read-only view
+# of the filesystem. It cannot read /opt/saarthi/.env, and needs nothing in it.
+DynamicUser=true
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictRealtime=true
+LockPersonality=true
+
+# One ffmpeg process per stream (VIDEO_BRIDGE_MAX_STREAMS, 8 by default).
+MemoryMax=2G
+LimitNOFILE=65535
+
+[Install]
+WantedBy=multi-user.target

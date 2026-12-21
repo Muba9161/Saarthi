@@ -18,6 +18,8 @@
 #define SAARTHI_API_URL "http://192.168.1.20:4000/api/v1"
 
 // The video bridge (apps/video-bridge) as this camera reaches it.
+//   Local:      "http://192.168.1.20:8890"
+//   Production: "https://vorldxsaarthi.com/video-bridge"  also set SAARTHI_ROOT_CA
 #define SAARTHI_BRIDGE_URL "http://192.168.1.20:8890"
 
 // From Saarthi → Devices → Register device, hardware family "ESP32-CAM".
