@@ -1,6 +1,7 @@
 #include "saarthi_api.h"
 
 #include <HTTPClient.h>
+#include <NetworkClientSecure.h>
 #include <WiFi.h>
 #include <esp_heap_caps.h>
 #include <mbedtls/platform.h>
@@ -64,11 +65,19 @@ HttpResult postJson(const String &path, const String &body, uint16_t timeoutMs) 
   if (WiFi.status() != WL_CONNECTED) return result;
 
   const String url = String(SAARTHI_API_URL) + path;
+  // Declared before the HTTPClient, so it outlives it.
+  NetworkClientSecure secure;
   HTTPClient http;
   bool begun;
   if (url.startsWith("https://")) {
 #ifdef SAARTHI_ROOT_CA
-    begun = http.begin(url, SAARTHI_ROOT_CA);
+    secure.setCACert(SAARTHI_ROOT_CA);
+    // HTTPClient's timeouts end at the TCP connect. A TLS handshake stalled on
+    // a weak hotspot would otherwise hold the caller for the library's default
+    // of two minutes — long enough, on the main loop, to let the camera
+    // session lapse.
+    secure.setHandshakeTimeout((timeoutMs + 999) / 1000);
+    begun = http.begin(secure, url);
 #else
     Serial.println("[api] An https:// address needs SAARTHI_ROOT_CA in config.h.");
     return result;

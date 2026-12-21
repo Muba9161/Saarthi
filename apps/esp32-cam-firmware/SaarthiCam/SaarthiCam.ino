@@ -47,10 +47,11 @@ int faultCount = 0;
 // Internal RAM is what runs out first: Wi-Fi, Bluetooth and TLS all need it,
 // and none of them can use the PSRAM the camera frames live in.
 void logMemory(const char *stage) {
-  Serial.printf("[mem] %s: internal %u free, largest block %u; PSRAM %u free\n", stage,
-                heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
+  Serial.printf("[mem] %s: internal %u free, largest block %u; PSRAM %u free; loop stack %u B unused\n",
+                stage, heap_caps_get_free_size(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
                 heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL | MALLOC_CAP_8BIT),
-                heap_caps_get_free_size(MALLOC_CAP_SPIRAM));
+                heap_caps_get_free_size(MALLOC_CAP_SPIRAM),
+                static_cast<unsigned>(uxTaskGetStackHighWaterMark(nullptr)));
 }
 
 // Names the allocation that failed, which a crash backtrace does not. The ROM
@@ -134,7 +135,8 @@ void serviceObd() {
 
 void setup() {
   Serial.begin(115200);
-  Serial.printf("\nSaarthiCam %s, device %s\n", SAARTHI_FIRMWARE_VERSION, SAARTHI_DEVICE_ID);
+  Serial.printf("\nSaarthiCam %s, device %s, CPU %u MHz\n", SAARTHI_FIRMWARE_VERSION, SAARTHI_DEVICE_ID,
+                static_cast<unsigned>(getCpuFrequencyMhz()));
 
   heap_caps_register_failed_alloc_callback(onAllocationFailed);
   // Camera, Wi-Fi, Bluetooth and TLS together need more internal RAM than the
@@ -164,6 +166,7 @@ void loop() {
       lastHeartbeatAt = millis();
       telemetry::sendHeartbeat(camera::isReady());
     }
+    stream::service();
   }
 
   serviceObd();

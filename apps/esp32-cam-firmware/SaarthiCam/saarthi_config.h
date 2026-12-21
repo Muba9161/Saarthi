@@ -11,7 +11,7 @@
 #error "SaarthiCam: copy config.example.h to config.h in the sketch folder and fill it in."
 #endif
 
-#define SAARTHI_FIRMWARE_VERSION "0.1.1"
+#define SAARTHI_FIRMWARE_VERSION "0.2.0"
 
 // Engine readings: one frame every five seconds while the OBD adapter answers.
 #define SAARTHI_TELEMETRY_INTERVAL_MS 5000
@@ -20,8 +20,14 @@
 // Stored fault codes change rarely and take the adapter a while to read.
 #define SAARTHI_FAULT_CODE_INTERVAL_MS 60000
 
-// Video frames per second sent to the bridge. Each 320x240 frame is ~10 KB, so
-// six a second is roughly 200 MB an hour of the hotspot's data.
-#define SAARTHI_VIDEO_MAX_FPS 6
-// Saarthi ends a stream session not heard from for two minutes.
-#define SAARTHI_STREAM_KEEPALIVE_MS 45000
+// The most video frames per second sent to the bridge. A GC2145's 240x176
+// frames are ~2-3 KB, so ten a second is at most ~100 MB an hour of the
+// hotspot's data; an OV2640's 640x480 frames are ~15-25 KB, up to ~900 MB.
+#define SAARTHI_VIDEO_MAX_FPS 10
+// Picture size for sensors without JPEG (GC2145), whose frames are compressed
+// here: 240x176 compresses in roughly half the time of 320x240 (FRAMESIZE_QVGA),
+// for a smoother but less detailed picture.
+#define SAARTHI_SOFTWARE_JPEG_FRAME_SIZE FRAMESIZE_HQVGA
+// Saarthi ends a stream session not heard from for two minutes. Sent from the
+// main loop, which an OBD search can hold for up to a minute, so well inside it.
+#define SAARTHI_STREAM_KEEPALIVE_MS 30000
