@@ -14,6 +14,10 @@ Preferences store;
 bool initialised = false;
 bool supported[256] = {};
 
+// How the vehicle's ECUs talk; it decides how a fault-code reply is laid out.
+enum class Bus : uint8_t { Unknown, Can, Legacy };
+Bus bus = Bus::Unknown;
+
 // Long enough for a slow protocol negotiation, short enough that a dead
 // adapter does not hold up the loop.
 constexpr uint32_t kReplyTimeoutMs = 900;
@@ -76,6 +80,14 @@ String hexOnly(const String &reply) {
     if (isxdigit(static_cast<unsigned char>(c))) out += static_cast<char>(toupper(c));
   }
   return out;
+}
+
+bool allHex(const String &text) {
+  if (text.isEmpty()) return false;
+  for (size_t i = 0; i < text.length(); ++i) {
+    if (!isxdigit(static_cast<unsigned char>(text[i]))) return false;
+  }
+  return true;
 }
 
 bool isNonAnswer(const String &reply) {
@@ -152,9 +164,24 @@ void probeSupportedPids() {
   }
 }
 
+// The protocol the adapter settled on, once a request has made it search.
+// ATDPN answers "A6" (found automatically) or "6": 1-5 are the older buses,
+// 6-9 and B-C are CAN. Anything else leaves fault codes unread.
+Bus detectBus() {
+  String reply;
+  if (!exchange("ATDPN", 0, reply)) return Bus::Unknown;
+  const String id = lettersAndDigits(reply);
+  if (id.isEmpty()) return Bus::Unknown;
+  const char protocol = id[id.length() - 1];
+  if (protocol >= '1' && protocol <= '5') return Bus::Legacy;
+  if ((protocol >= '6' && protocol <= '9') || protocol == 'B' || protocol == 'C') return Bus::Can;
+  return Bus::Unknown;
+}
+
 // Reset, then silence echo, linefeeds, spaces and headers so a reply is plain
 // hex, then let the adapter find the vehicle's protocol itself.
 bool initialiseAdapter() {
+  bus = Bus::Unknown;
   struct Step {
     const char *command;
     uint32_t settleMs;
@@ -175,14 +202,42 @@ bool initialiseAdapter() {
   }
 
   probeSupportedPids();
+  bus = detectBus();
   int count = 0;
   for (bool pid : supported) count += pid ? 1 : 0;
-  Serial.printf("[obd] Adapter ready; the vehicle answers %d PIDs\n", count);
+  Serial.printf("[obd] Adapter ready; the vehicle answers %d PIDs on %s\n", count,
+                bus == Bus::Can ? "CAN" : bus == Bus::Legacy ? "a pre-CAN bus" : "an unknown bus");
   return true;
 }
 
 uint16_t word(const uint8_t *bytes) {
   return static_cast<uint16_t>(bytes[0]) << 8 | bytes[1];
+}
+
+// The codes in one ECU's mode-03 answer ("43…"), appended to `codes`. On CAN
+// the byte after 43 says how many codes follow; the older buses send three
+// codes a line, padded with 0000.
+void decodeFaultMessage(const String &message, String *codes, int max, int &count) {
+  if (!message.startsWith("43")) return;
+  int at = 2;
+  int remaining = 3;
+  if (bus == Bus::Can) {
+    if (message.length() < 4) return;
+    remaining = static_cast<int>(strtoul(message.substring(2, 4).c_str(), nullptr, 16));
+    at = 4;
+  }
+
+  // Two bytes per code: the top two bits pick P, C, B or U.
+  const char letters[] = {'P', 'C', 'B', 'U'};
+  for (; remaining > 0 && at + 4 <= static_cast<int>(message.length()) && count < max;
+       at += 4, --remaining) {
+    const uint16_t value =
+        static_cast<uint16_t>(strtoul(message.substring(at, at + 4).c_str(), nullptr, 16));
+    if (value == 0) continue;
+    char code[6];
+    snprintf(code, sizeof(code), "%c%04X", letters[(value >> 14) & 0x03], value & 0x3FFF);
+    codes[count++] = code;
+  }
 }
 
 }  // namespace
@@ -279,22 +334,47 @@ bool readAll(Readings &out) {
 }
 
 int readFaultCodes(String *codes, int max) {
+  // Without the bus the reply cannot be split into codes safely, and a wrong
+  // code is worse than none.
+  if (bus == Bus::Unknown) return 0;
   String reply;
-  if (!exchange("03", 300, reply) || reply.isEmpty() || reply.indexOf("NO DATA") >= 0) return 0;
+  if (!exchange("03", 300, reply) || reply.isEmpty() || isNonAnswer(reply)) return 0;
 
-  String hex = hexOnly(reply);
-  if (hex.startsWith("43")) hex = hex.substring(2);
-
-  // Two bytes per code: the top two bits pick P, C, B or U.
-  const char letters[] = {'P', 'C', 'B', 'U'};
+  // exchange() turned each line break into a space and spaces are off, so each
+  // word is one line. A CAN answer too long for one frame comes as a byte count
+  // ("00A") and then numbered lines ("0:4304…", "1:…"), joined back up here.
+  // Any other word ("SEARCHING...") is the adapter talking, not the vehicle.
   int count = 0;
-  for (int i = 0; i + 4 <= static_cast<int>(hex.length()) && count < max; i += 4) {
-    const uint16_t value = static_cast<uint16_t>(strtoul(hex.substring(i, i + 4).c_str(), nullptr, 16));
-    if (value == 0) continue;
-    char code[6];
-    snprintf(code, sizeof(code), "%c%04X", letters[(value >> 14) & 0x03], value & 0x3FFF);
-    codes[count++] = code;
+  String joined;
+  int joinedBytes = 0;
+  auto flushJoined = [&]() {
+    if (joinedBytes > 0) {
+      decodeFaultMessage(joined.substring(0, joinedBytes * 2), codes, max, count);
+    }
+    joined = "";
+    joinedBytes = 0;
+  };
+
+  const int length = static_cast<int>(reply.length());
+  for (int from = 0; from < length;) {
+    int space = reply.indexOf(' ', from);
+    if (space < 0) space = length;
+    String line = reply.substring(from, space);
+    from = space + 1;
+    line.toUpperCase();
+
+    if (line.length() == 3 && allHex(line)) {
+      flushJoined();
+      joinedBytes = static_cast<int>(strtoul(line.c_str(), nullptr, 16));
+    } else if (line.length() > 2 && isxdigit(static_cast<unsigned char>(line[0])) &&
+               line[1] == ':' && allHex(line.substring(2))) {
+      if (joinedBytes > 0) joined += line.substring(2);
+    } else if (allHex(line)) {
+      flushJoined();
+      decodeFaultMessage(line, codes, max, count);
+    }
   }
+  flushJoined();
   return count;
 }
 

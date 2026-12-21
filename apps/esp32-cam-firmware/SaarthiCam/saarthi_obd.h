@@ -5,7 +5,9 @@
 /*
  * A Bluetooth Classic ELM327 OBD adapter, read the way the Saarthi Driver app
  * reads it (apps/terminal-android/core/.../telemetry/ObdSession.kt): the same
- * set-up commands, the same PIDs, the same decoding. A reading the vehicle did
+ * set-up commands, the same PIDs, the same decoding. Fault codes are the one
+ * exception: this reads the CAN count byte and multi-frame answers, which the
+ * app does not yet. A reading the vehicle did
  * not answer is left as NAN and never sent — a zero would be stored as real.
  */
 namespace obd {
