@@ -4,20 +4,11 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Bell,
   Store,
-  Building2,
-  Car,
-  ChevronsUpDown,
-  IdCard,
   LifeBuoy,
   Menu,
   PanelLeftClose,
   PanelLeftOpen,
   Radio,
-  ShieldCheck,
-  ShoppingBag,
-  Truck,
-  UserRound,
-  Users,
   Wifi,
   WifiOff,
 } from 'lucide-react';
@@ -25,9 +16,7 @@ import {
   Feature,
   OrganizationType,
   Permission,
-  ProfileAudience,
   RealtimeEvent,
-  resolveProfileAudience,
   type RoleName,
 } from '@saarthi/shared';
 import { toast } from 'sonner';
@@ -56,15 +45,8 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Sheet, SheetContent } from '@/components/ui/sheet';
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 import { AccountMenu } from './account-menu';
+import { OrganizationSwitcher } from './organization-switcher';
 import { filterSections, useNavItemVisible } from './use-nav-visibility';
 import { SplashScreen } from '@/components/common/splash';
 import { SaarthiLogo } from '@/components/common/logo';
@@ -529,100 +511,6 @@ function PlanFooter() {
         ) : null}
       </div>
     </div>
-  );
-}
-
-/**
- * The icon beside the account name, by what the account is rather than a
- * building for everybody: a Personal holder is a person, not a company.
- */
-const ACCOUNT_ICON: Record<ProfileAudience, React.ComponentType<{ className?: string }>> = {
-  [ProfileAudience.PERSONAL]: UserRound,
-  [ProfileAudience.DRIVER]: IdCard,
-  [ProfileAudience.FLEET]: Truck,
-  [ProfileAudience.MOBILITY]: Car,
-  [ProfileAudience.SUPPLIER]: Store,
-  [ProfileAudience.CUSTOMER]: ShoppingBag,
-  [ProfileAudience.ASSOCIATION]: Users,
-  [ProfileAudience.PLATFORM]: ShieldCheck,
-};
-
-function OrganizationSwitcher() {
-  const { session, switchOrganization } = useAuth();
-  const queryClient = useQueryClient();
-  const [switching, setSwitching] = React.useState(false);
-
-  const organizations = session?.organizations ?? [];
-
-  if (!session?.organization) return null;
-
-  const AccountIcon =
-    ACCOUNT_ICON[
-      resolveProfileAudience({
-        roles: session.user.roles,
-        membershipRole: session.organization.membershipRole,
-        organizationType: session.organization.type,
-        isPersonalSeat: session.organization.isPersonalSeat,
-      })
-    ] ?? Building2;
-
-  if (organizations.length <= 1) {
-    return (
-      <div className="hidden min-w-0 items-center gap-2 sm:flex">
-        <AccountIcon className="size-4 shrink-0 text-muted-foreground" />
-        <span className="truncate text-sm font-medium">{session.organization.name}</span>
-      </div>
-    );
-  }
-
-  const handleSwitch = async (organizationId: string): Promise<void> => {
-    if (organizationId === session.organization?.id) return;
-    setSwitching(true);
-    try {
-      await switchOrganization(organizationId);
-      // The cache is tenant-scoped; drop it rather than risk showing stale data.
-      queryClient.clear();
-      toast.success('Switched organization');
-    } catch {
-      toast.error('Could not switch organization');
-    } finally {
-      setSwitching(false);
-    }
-  };
-
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="sm"
-          className="min-w-0 max-w-40 gap-2 sm:max-w-56"
-          disabled={switching}
-        >
-          <AccountIcon className="size-4 shrink-0" />
-          <span className="truncate">{session.organization.name}</span>
-          <ChevronsUpDown className="size-3.5 shrink-0 opacity-60" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="start" className="w-64">
-        <DropdownMenuLabel>Your organizations</DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        {organizations.map((organization) => (
-          <DropdownMenuItem
-            key={organization.id}
-            onSelect={() => void handleSwitch(organization.id)}
-            className={cn(organization.id === session.organization?.id && 'bg-secondary')}
-          >
-            <div className="min-w-0">
-              <p className="truncate text-sm">{organization.name}</p>
-              <p className="truncate text-2xs text-muted-foreground">
-                {organization.membershipRole.replace(/_/g, ' ').toLowerCase()}
-              </p>
-            </div>
-          </DropdownMenuItem>
-        ))}
-      </DropdownMenuContent>
-    </DropdownMenu>
   );
 }
 
