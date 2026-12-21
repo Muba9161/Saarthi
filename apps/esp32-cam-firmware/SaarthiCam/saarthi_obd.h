@@ -33,7 +33,12 @@ bool connect();
 bool connected();
 void disconnect();
 
+// Connected, and the vehicle answers at least one PID. An adapter connects
+// with the ignition off too; it then only reports the battery voltage.
+bool vehicleAnswering();
+
 // One pass over everything the vehicle supports. False when the link dropped.
+// While the vehicle is not answering, asks it again every 30 s.
 bool readAll(Readings &out);
 
 // Stored fault codes (P0171, …), up to `max`. Returns how many.

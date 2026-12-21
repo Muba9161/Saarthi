@@ -27,6 +27,8 @@ namespace {
 
 constexpr uint32_t kObdRetryMinMs = 30000;
 constexpr uint32_t kObdRetryMaxMs = 180000;
+// Many older vehicles never answer the VIN request; asked again only this often.
+constexpr uint32_t kVinRetryMs = 300000;
 constexpr int kMaxFaultCodes = 20;
 constexpr size_t kPsramFromBytes = 64;
 
@@ -35,6 +37,7 @@ uint32_t lastReadingAt = 0;
 uint32_t lastFaultCodesAt = 0;
 uint32_t lastMemoryLogAt = 0;
 uint32_t lastObdAttemptAt = 0;
+uint32_t lastVinAttemptAt = 0;
 uint32_t obdRetryMs = 0;  // 0: try straight away
 
 String vin;
@@ -91,10 +94,17 @@ void serviceObd() {
       return;
     }
     obdRetryMs = 0;
-    // Cannot change while the adapter stays plugged in: once per connection.
+    vin = "";
+    lastVinAttemptAt = 0;
+    lastFaultCodesAt = 0;
+  }
+
+  // Cannot change while the adapter stays plugged in, so read once the vehicle
+  // answers — which with the ignition off at connection is only later.
+  if (vin.isEmpty() && obd::vehicleAnswering() && due(lastVinAttemptAt, kVinRetryMs)) {
+    lastVinAttemptAt = millis();
     vin = obd::readVin();
     if (vin.length() > 0) Serial.printf("[obd] VIN %s\n", vin.c_str());
-    lastFaultCodesAt = 0;
   }
 
   if (!due(lastReadingAt, SAARTHI_TELEMETRY_INTERVAL_MS)) return;

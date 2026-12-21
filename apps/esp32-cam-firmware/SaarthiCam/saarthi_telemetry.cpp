@@ -134,9 +134,17 @@ bool send(const Report &report) {
     }
   }
   const saarthi::HttpResult result = saarthi::postJson("/device-gateway/telemetry", body);
-  if (result.status >= 200 && result.status < 300) return true;
-  Serial.printf("[telemetry] Refused (%d): %s\n", result.status, result.body.c_str());
-  return false;
+  if (result.status < 200 || result.status >= 300) {
+    Serial.printf("[telemetry] Refused (%d): %s\n", result.status, result.body.c_str());
+    return false;
+  }
+  // A reading outside Saarthi's plausibility bounds is answered 200 too, with
+  // nothing stored and the reasons in the body.
+  if (result.body.indexOf("\"accepted\":0") >= 0) {
+    Serial.printf("[telemetry] Saarthi stored nothing: %s\n", result.body.c_str());
+    return false;
+  }
+  return true;
 }
 
 bool sendHeartbeat(bool cameraWorking) {
