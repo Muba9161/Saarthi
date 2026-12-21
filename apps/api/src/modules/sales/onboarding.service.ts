@@ -10,6 +10,7 @@ import {
 import { prisma } from '../../database/prisma';
 import { errors } from '../../lib/errors';
 import { config } from '../../config/env';
+import { latestReadingForVehicle } from '../telemetry/telemetry.service';
 
 /**
  * The first-vehicle demonstration, read back from the systems that already
@@ -64,7 +65,7 @@ function result(
  *
  * Read in one pass rather than a query per step: the six answers come from
  * four tables, and a Saarthi Rahi standing in a yard refreshing this screen on
- * a phone tether should cost four round trips, not eleven.
+ * a phone tether should cost a handful of round trips, not eleven.
  */
 async function gather(vehicleId: string) {
   const vehicle = await prisma.truck.findUnique({
@@ -80,7 +81,7 @@ async function gather(vehicleId: string) {
   });
   if (!vehicle) throw errors.notFound('Vehicle');
 
-  const [tracker, assignment, latestReading, terminalSession] = await Promise.all([
+  const [tracker, assignments, latestReading, terminalSession] = await Promise.all([
     /*
      * The tracker entitlement the customer paid for, fitted to this vehicle.
      *
@@ -93,11 +94,13 @@ async function gather(vehicleId: string) {
       select: { id: true, serialNumber: true, purchasedAt: true },
     }),
     /*
-     * The active telemetry device assignment — the existing vehicle-pairing
-     * record, created by the Driver App scanning the vehicle QR or by the
-     * fleet approving a terminal onto the vehicle.
+     * The active device assignments — the existing vehicle-pairing records,
+     * created by the Driver App scanning the vehicle QR or by the fleet
+     * approving a terminal onto the vehicle. All of them, newest first: a phone
+     * and an in-cab OBD unit can be paired at once, and the newest alone would
+     * hide whichever was paired first.
      */
-    prisma.deviceAssignment.findFirst({
+    prisma.deviceAssignment.findMany({
       where: { vehicleId, status: 'ACTIVE' },
       orderBy: { assignedAt: 'desc' },
       include: {
@@ -119,17 +122,13 @@ async function gather(vehicleId: string) {
         },
       },
     }),
-    prisma.telemetryReading.findFirst({
-      where: { vehicleId },
-      orderBy: { recordedAt: 'desc' },
-      select: {
-        recordedAt: true,
-        metrics: true,
-        simulatedMetrics: true,
-        latitude: true,
-        longitude: true,
-      },
-    }),
+    /*
+     * The vehicle's latest picture from every device still reporting, as the
+     * live panel shows it. The single newest row would be whichever device
+     * posted last, and the OBD step below would flip between confirmed and
+     * "no engine data" every few seconds on a vehicle with a phone beside it.
+     */
+    latestReadingForVehicle(vehicleId),
     /*
      * A driver signed on through the existing Saarthi Terminal / Driver App
      * flow. Used as corroboration for "Driver App connected" — see the note on
@@ -142,7 +141,15 @@ async function gather(vehicleId: string) {
     }),
   ]);
 
-  return { vehicle, tracker, assignment, latestReading, terminalSession };
+  return {
+    vehicle,
+    tracker,
+    assignments,
+    assignment: assignments[0] ?? null,
+    latestReading,
+    readingAt: latestReading ? new Date(latestReading.recordedAt) : null,
+    terminalSession,
+  };
 }
 
 /** Engine-side metrics. Their presence is what distinguishes OBD from a phone GPS. */
@@ -169,7 +176,7 @@ export async function readiness(
   vehicleId: string,
   organizationId?: string,
 ): Promise<OnboardingReadiness> {
-  const { vehicle, tracker, assignment, latestReading, terminalSession } =
+  const { vehicle, tracker, assignments, assignment, latestReading, readingAt, terminalSession } =
     await gather(vehicleId);
 
   /*
@@ -188,6 +195,17 @@ export async function readiness(
   const now = Date.now();
   const graceMs = config.sales.onboardingTelemetryGraceMinutes * 60_000;
   const device = assignment?.device ?? null;
+  // The Driver App among the paired devices, whichever was paired last: an OBD
+  // unit fitted after the phone must not make the app look disconnected.
+  const appDevice =
+    assignments
+      .map((paired) => paired.device)
+      .find(
+        (paired) =>
+          paired.provider === 'MOBILE' ||
+          paired.deviceType === 'VEHICLE_TERMINAL' ||
+          paired.deviceType === 'MOBILE_TEST_DEVICE',
+      ) ?? null;
 
   const builders: Record<OnboardingStep, StepBuilder> = {
     /*
@@ -243,7 +261,7 @@ export async function readiness(
      * Two independent signals, either of which is enough, because the two
      * arrangements a customer can be in look different in the data:
      *
-     *   * the paired device *is* the app — a phone or a fitted terminal, which
+     *   * a paired device *is* the app — a phone or a fitted terminal, which
      *     reports its platform and app version on its heartbeat;
      *   * a driver signed on to this vehicle through the terminal flow, which
      *     leaves a session behind.
@@ -253,20 +271,14 @@ export async function readiness(
      * an extra the owner may add later.
      */
     DRIVER_APP_CONNECTED: () => {
-      const appDevice =
-        device &&
-        (device.provider === 'MOBILE' ||
-          device.deviceType === 'VEHICLE_TERMINAL' ||
-          device.deviceType === 'MOBILE_TEST_DEVICE');
-
-      if (appDevice && device.lastHeartbeatAt) {
+      if (appDevice?.lastHeartbeatAt) {
         return result(
           'DRIVER_APP_CONNECTED',
           'CONFIRMED',
-          `${device.platform ?? 'The Saarthi app'}${
-            device.appVersion ? ` ${device.appVersion}` : ''
+          `${appDevice.platform ?? 'The Saarthi app'}${
+            appDevice.appVersion ? ` ${appDevice.appVersion}` : ''
           } last reported in.`,
-          device.lastHeartbeatAt,
+          appDevice.lastHeartbeatAt,
         );
       }
 
@@ -330,7 +342,7 @@ export async function readiness(
           `The vehicle is reporting ${engine.length} engine value${
             engine.length === 1 ? '' : 's'
           } from its OBD port.`,
-          latestReading.recordedAt,
+          readingAt,
         );
       }
 
@@ -343,10 +355,10 @@ export async function readiness(
         'PENDING',
         simulatedEngine
           ? 'Engine values are arriving from the app simulator rather than the vehicle. Connect ' +
-            "the OBD adapter to the driver's phone to read the vehicle itself."
+              "the OBD adapter to the driver's phone to read the vehicle itself."
           : 'Position is arriving but no engine data is. Check that the OBD adapter is seated in ' +
-            'the port and the ignition is on.',
-        latestReading.recordedAt,
+              'the port and the ignition is on.',
+        readingAt,
       );
     },
 
@@ -363,7 +375,7 @@ export async function readiness(
           'TELEMETRY_RECEIVED',
           'CONFIRMED',
           'Saarthi has received telemetry from this vehicle.',
-          latestReading.recordedAt,
+          readingAt,
         );
       }
 
@@ -375,7 +387,7 @@ export async function readiness(
         waiting ? 'PENDING' : device ? 'PENDING' : 'UNKNOWN',
         waiting
           ? 'Waiting for the first reading. This usually arrives within a minute of the ignition ' +
-            'being turned on.'
+              'being turned on.'
           : device
             ? 'Nothing has reached Saarthi from this vehicle yet. Check that the unit has power ' +
               'and a mobile signal.'

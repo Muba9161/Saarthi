@@ -1,7 +1,7 @@
 import {
   AlertSeverity,
+  DeviceRole,
   Feature,
-  MOBILE_DEVICE_METRICS,
   MaintenanceStatus,
   MaintenanceType,
   OPERATOR_MANAGEMENT_ROLES,
@@ -13,7 +13,7 @@ import {
   TELEMETRY_MAINTENANCE_RULES,
   TelemetryAlertStatus,
   TelemetryAlertType,
-  TelemetryMetric,
+  type TelemetryMetric,
   buildPaginationMeta,
   type Paginated,
   type TelemetryAlertListQuery,
@@ -31,6 +31,19 @@ import { assertTenantAccess, hasFeature, tenantScope } from '../../server/guards
 import type { AuthContext } from '../../auth/context';
 import { isDriverOnly } from './telemetry-access';
 import { clipsForAlerts, type SafetyClipView } from './safety-clip.service';
+import { MERGEABLE_READING, type MergeableReading, readingsByInterval } from './history-buckets';
+import {
+  LIVE_MERGE_WINDOW_MS,
+  combineDeviceCapabilities,
+  mergeLatestReadings,
+} from './multi-device';
+import {
+  PHONE_METRICS,
+  PHONE_READING_FILTER,
+  type TelemetryReadingSummary,
+  toPhoneOnlySummary,
+  toReadingSummary,
+} from './reading-summary';
 
 /**
  * Telemetry reads, alert management, rule configuration and retention.
@@ -43,149 +56,6 @@ import { clipsForAlerts, type SafetyClipView } from './safety-clip.service';
  */
 
 const telemetryLogger = logger.child({ module: 'telemetry' });
-
-export interface TelemetryReadingSummary {
-  id: string;
-  deviceId: string;
-  vehicleId: string;
-  recordedAt: string;
-  receivedAt: string;
-  /** Which values below are genuinely present. */
-  metrics: TelemetryMetric[];
-  /**
-   * Which of those values were invented rather than measured.
-   *
-   * A phone sends a real position and a simulated RPM in the same reading, so
-   * this is a subset of `metrics` rather than a flag on the whole row. A
-   * consumer that renders a value without checking this will eventually show an
-   * operator a coolant temperature a test app made up, and send a working truck
-   * to a workshop.
-   */
-  simulatedMetrics: TelemetryMetric[];
-  latitude: number | null;
-  longitude: number | null;
-  speedKph: number | null;
-  heading: number | null;
-  altitude: number | null;
-  satellites: number | null;
-  rpm: number | null;
-  engineLoad: number | null;
-  coolantTemperature: number | null;
-  intakeTemperature: number | null;
-  fuelLevel: number | null;
-  fuelRate: number | null;
-  throttlePosition: number | null;
-  batteryVoltage: number | null;
-  odometerKm: number | null;
-  accelerationX: number | null;
-  accelerationY: number | null;
-  accelerationZ: number | null;
-  harshBraking: boolean;
-  harshAcceleration: boolean;
-  suddenMovement: boolean;
-  deviceTemperature: number | null;
-  signalStrength: number | null;
-  diagnostics: { code: string; description: string | null; confirmed: boolean }[];
-  simulated: boolean;
-}
-
-type ReadingRecord = Prisma.TelemetryReadingGetPayload<{
-  include: { diagnostics: true };
-}>;
-
-function toReadingSummary(reading: ReadingRecord): TelemetryReadingSummary {
-  return {
-    id: reading.id,
-    deviceId: reading.deviceId,
-    vehicleId: reading.vehicleId,
-    recordedAt: reading.recordedAt.toISOString(),
-    receivedAt: reading.receivedAt.toISOString(),
-    metrics: reading.metrics as TelemetryMetric[],
-    simulatedMetrics: reading.simulatedMetrics as TelemetryMetric[],
-    latitude: reading.latitude,
-    longitude: reading.longitude,
-    speedKph: reading.speedKph,
-    heading: reading.heading,
-    altitude: reading.altitude,
-    satellites: reading.satellites,
-    rpm: reading.rpm,
-    engineLoad: reading.engineLoad,
-    coolantTemperature: reading.coolantTemperature,
-    intakeTemperature: reading.intakeTemperature,
-    fuelLevel: reading.fuelLevel,
-    fuelRate: reading.fuelRate,
-    throttlePosition: reading.throttlePosition,
-    batteryVoltage: reading.batteryVoltage,
-    odometerKm: reading.odometerKm,
-    accelerationX: reading.accelerationX,
-    accelerationY: reading.accelerationY,
-    accelerationZ: reading.accelerationZ,
-    harshBraking: reading.harshBraking,
-    harshAcceleration: reading.harshAcceleration,
-    suddenMovement: reading.suddenMovement,
-    deviceTemperature: reading.deviceTemperature,
-    signalStrength: reading.signalStrength,
-    diagnostics: reading.diagnostics.map((code) => ({
-      code: code.code,
-      description: code.description,
-      confirmed: code.confirmed,
-    })),
-    simulated: reading.simulated,
-  };
-}
-
-/**
- * What an account without a tracker is shown: what the driver's phone measured.
- *
- * Position, speed and motion come from the phone itself, and they describe the
- * vehicle's movement whether or not a tracker is fitted. Engine, fuel and fault
- * codes are different — a phone cannot read them, so from a phone they are
- * simulated, and reading them off the vehicle is what a tracker is bought for.
- * They are removed here rather than hidden by the UI, so no client can show them.
- */
-const PHONE_METRICS = new Set<TelemetryMetric>(MOBILE_DEVICE_METRICS);
-
-/** Readings carrying at least one figure a phone can measure. */
-const PHONE_READING_FILTER = {
-  metrics: { hasSome: MOBILE_DEVICE_METRICS },
-} satisfies Prisma.TelemetryReadingWhereInput;
-
-function toPhoneOnlySummary(summary: TelemetryReadingSummary): TelemetryReadingSummary {
-  const keep = (metric: TelemetryMetric): boolean => PHONE_METRICS.has(metric);
-  const motion = keep(TelemetryMetric.ACCELEROMETER);
-
-  return {
-    ...summary,
-    metrics: summary.metrics.filter(keep),
-    simulatedMetrics: summary.simulatedMetrics.filter(keep),
-    latitude: keep(TelemetryMetric.LOCATION) ? summary.latitude : null,
-    longitude: keep(TelemetryMetric.LOCATION) ? summary.longitude : null,
-    speedKph: keep(TelemetryMetric.SPEED) ? summary.speedKph : null,
-    heading: keep(TelemetryMetric.HEADING) ? summary.heading : null,
-    altitude: keep(TelemetryMetric.ALTITUDE) ? summary.altitude : null,
-    satellites: keep(TelemetryMetric.SATELLITES) ? summary.satellites : null,
-    rpm: keep(TelemetryMetric.RPM) ? summary.rpm : null,
-    engineLoad: keep(TelemetryMetric.ENGINE_LOAD) ? summary.engineLoad : null,
-    coolantTemperature: keep(TelemetryMetric.COOLANT_TEMPERATURE)
-      ? summary.coolantTemperature
-      : null,
-    intakeTemperature: keep(TelemetryMetric.INTAKE_TEMPERATURE) ? summary.intakeTemperature : null,
-    fuelLevel: keep(TelemetryMetric.FUEL_LEVEL) ? summary.fuelLevel : null,
-    fuelRate: keep(TelemetryMetric.FUEL_RATE) ? summary.fuelRate : null,
-    throttlePosition: keep(TelemetryMetric.THROTTLE_POSITION) ? summary.throttlePosition : null,
-    batteryVoltage: keep(TelemetryMetric.BATTERY_VOLTAGE) ? summary.batteryVoltage : null,
-    odometerKm: keep(TelemetryMetric.ODOMETER) ? summary.odometerKm : null,
-    accelerationX: motion ? summary.accelerationX : null,
-    accelerationY: motion ? summary.accelerationY : null,
-    accelerationZ: motion ? summary.accelerationZ : null,
-    harshBraking: motion && summary.harshBraking,
-    harshAcceleration: motion && summary.harshAcceleration,
-    suddenMovement: motion && summary.suddenMovement,
-    deviceTemperature: keep(TelemetryMetric.DEVICE_TEMPERATURE) ? summary.deviceTemperature : null,
-    signalStrength: keep(TelemetryMetric.SIGNAL_STRENGTH) ? summary.signalStrength : null,
-    diagnostics: keep(TelemetryMetric.DTC) ? summary.diagnostics : [],
-  };
-}
 
 /**
  * Vehicles a driver-only caller may read telemetry for: the ones they drive.
@@ -297,16 +167,60 @@ export async function latestReadingOnPlan(
  * `assertVehicleAccess` and hoping it was built correctly.
  *
  * Never expose this on a route. The route's own guard is what makes it safe.
+ *
+ * Merged from every device still reporting (`mergeLatestReadings`): a phone and
+ * an OBD unit post separate frames, and the newest row alone flipped between a
+ * frame with no engine and one with no position. One device reads as before.
  */
 export async function latestReadingForVehicle(
   vehicleId: string,
 ): Promise<TelemetryReadingSummary | null> {
-  const reading = await prisma.telemetryReading.findFirst({
+  const newest = await prisma.telemetryReading.findFirst({
     where: { vehicleId },
-    include: { diagnostics: true },
+    include: MERGEABLE_READING,
     orderBy: { recordedAt: 'desc' },
   });
-  return reading ? toReadingSummary(reading) : null;
+  if (!newest) return null;
+
+  // Other devices inside the window, one row each however fast they report.
+  const others = await prisma.telemetryReading.groupBy({
+    by: ['deviceId'],
+    where: {
+      vehicleId,
+      deviceId: { not: newest.deviceId },
+      recordedAt: { gte: new Date(newest.recordedAt.getTime() - LIVE_MERGE_WINDOW_MS) },
+    },
+  });
+  if (others.length === 0) return toReadingSummary(newest);
+
+  const theirs = await Promise.all(
+    others.map(({ deviceId }) =>
+      prisma.telemetryReading.findFirst({
+        where: { vehicleId, deviceId },
+        include: MERGEABLE_READING,
+        orderBy: { recordedAt: 'desc' },
+      }),
+    ),
+  );
+
+  return mergeRecords([
+    newest,
+    ...theirs.filter((reading): reading is MergeableReading => reading !== null),
+  ]);
+}
+
+/**
+ * Several devices' frames as one reading (`mergeLatestReadings`), with device
+ * health taken from the vehicle's designated telemetry device.
+ */
+function mergeRecords(
+  records: readonly MergeableReading[],
+  windowMs?: number,
+): TelemetryReadingSummary | null {
+  return mergeLatestReadings(records.map(toReadingSummary), {
+    windowMs,
+    healthDeviceId: records.find((record) => record.device.role === DeviceRole.TELEMETRY)?.deviceId,
+  });
 }
 
 /**
@@ -349,6 +263,25 @@ export async function telemetryHistory(
     ...(measured ? {} : PHONE_READING_FILTER),
     recordedAt: { gte: from, ...(query.to ? { lte: query.to } : {}) },
   };
+  const shown = (summary: TelemetryReadingSummary): TelemetryReadingSummary =>
+    measured ? summary : toPhoneOnlySummary(summary);
+
+  // Sampled for charts: one row per interval, chosen before paginating, each
+  // the vehicle's combined picture in it (`readingsByInterval`) — every device
+  // that reported in the interval, however long the interval is.
+  const intervalSeconds = query.intervalSeconds ?? 0;
+  if (intervalSeconds > 0) {
+    const { slots, total } = await readingsByInterval(where, from, intervalSeconds, query);
+    const windowMs = Math.max(LIVE_MERGE_WINDOW_MS, intervalSeconds * 1000);
+    return {
+      items: slots.flatMap((group) => {
+        const merged = mergeRecords(group, windowMs);
+        return merged ? [shown(merged)] : [];
+      }),
+      pagination: buildPaginationMeta(query.page, query.pageSize, total),
+      windowStart: from.toISOString(),
+    };
+  }
 
   const [total, readings] = await Promise.all([
     prisma.telemetryReading.count({ where }),
@@ -360,25 +293,8 @@ export async function telemetryHistory(
     }),
   ]);
 
-  let items = readings.map((reading) =>
-    measured ? toReadingSummary(reading) : toPhoneOnlySummary(toReadingSummary(reading)),
-  );
-
-  // Downsampling for charts: keep one reading per interval so a day of
-  // one-second data can be plotted without shipping 86,400 points.
-  if (query.intervalSeconds && query.intervalSeconds > 0) {
-    const bucketMs = query.intervalSeconds * 1000;
-    const seen = new Set<number>();
-    items = items.filter((item) => {
-      const bucket = Math.floor(new Date(item.recordedAt).getTime() / bucketMs);
-      if (seen.has(bucket)) return false;
-      seen.add(bucket);
-      return true;
-    });
-  }
-
   return {
-    items,
+    items: readings.map((reading) => shown(toReadingSummary(reading))),
     pagination: buildPaginationMeta(query.page, query.pageSize, total),
     windowStart: from.toISOString(),
   };
@@ -390,6 +306,9 @@ export async function telemetryHistory(
  * The union of metrics observed across recent readings. This is the honest
  * capability answer the dashboard uses to decide which gauges to render at all
  * — section 22 of the spec: unavailable values must not be presented as data.
+ *
+ * Across every device fitted (`combineDeviceCapabilities`), not just the first:
+ * otherwise a phone hid the fuel rate and odometer an OBD unit was sending.
  */
 export async function vehicleCapabilities(
   auth: AuthContext,
@@ -404,13 +323,14 @@ export async function vehicleCapabilities(
 }> {
   await assertVehicleAccess(auth, vehicleId);
 
-  const assignment = await prisma.deviceAssignment.findFirst({
+  const assignments = await prisma.deviceAssignment.findMany({
     where: { vehicleId, status: 'ACTIVE' },
-    // The telemetry source first, ahead of a driver phone or a camera.
+    // The telemetry source first: its status stands when no device is active.
     orderBy: { device: { role: 'asc' } },
-    include: {
+    select: {
       device: {
         select: {
+          role: true,
           status: true,
           observedMetrics: true,
           supportedMetrics: true,
@@ -421,7 +341,9 @@ export async function vehicleCapabilities(
     },
   });
 
-  if (!assignment) {
+  const devices = assignments.map((assignment) => assignment.device);
+  const combined = combineDeviceCapabilities(devices);
+  if (!combined) {
     return {
       hasDevice: false,
       deviceStatus: null,
@@ -433,19 +355,24 @@ export async function vehicleCapabilities(
   }
 
   // Narrowed like the readings themselves, so the page never offers a gauge
-  // for a figure it will not be sent.
+  // for a figure it will not be sent: without live telemetry no camera unit's
+  // readings are shown (`PHONE_READING_FILTER`), so its figures, count and last
+  // reading are left out too. Whether a device is fitted still means any device.
+  const live = hasFeature(auth, Feature.TELEMETRY_LIVE);
+  const positioning = devices.filter((device) => device.role !== DeviceRole.CAMERA);
+  const reporting = live ? combined : combineDeviceCapabilities(positioning);
   const visible = (metrics: string[]): TelemetryMetric[] =>
-    hasFeature(auth, Feature.TELEMETRY_LIVE)
+    live
       ? (metrics as TelemetryMetric[])
       : (metrics as TelemetryMetric[]).filter((metric) => PHONE_METRICS.has(metric));
 
   return {
     hasDevice: true,
-    deviceStatus: assignment.device.status,
-    observedMetrics: visible(assignment.device.observedMetrics),
-    supportedMetrics: visible(assignment.device.supportedMetrics),
-    lastReadingAt: assignment.device.lastTelemetryAt?.toISOString() ?? null,
-    readingCount: assignment.device.readingCount,
+    deviceStatus: (reporting ?? combined).deviceStatus,
+    observedMetrics: visible(reporting?.observedMetrics ?? []),
+    supportedMetrics: visible(reporting?.supportedMetrics ?? []),
+    lastReadingAt: reporting?.lastReadingAt?.toISOString() ?? null,
+    readingCount: reporting?.readingCount ?? 0,
   };
 }
 

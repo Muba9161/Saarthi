@@ -225,7 +225,7 @@ export const TERMINAL_TOOLS: AiTool[] = [
   {
     name: 'get_current_vehicle_position',
     description:
-      'Where the driver\'s current vehicle is right now, with its speed and heading. Returns availability rather than a guess when there is no recent fix.',
+      "Where the driver's current vehicle is right now, with its speed and heading. Returns availability rather than a guess when there is no recent fix.",
     input: NO_ARGS,
     permissions: [Permission.TERMINAL_READ],
     category: 'vehicle',
@@ -246,9 +246,10 @@ export const TERMINAL_TOOLS: AiTool[] = [
         );
       }
 
-      const ageSeconds = Math.round(
-        (Date.now() - new Date(reading.recordedAt).getTime()) / 1000,
-      );
+      // When the position was taken: with a phone and an OBD unit, the reading's
+      // own time is the newest device's, which may not be the one with GPS.
+      const positionAt = reading.locationRecordedAt ?? reading.recordedAt;
+      const ageSeconds = Math.round((Date.now() - new Date(positionAt).getTime()) / 1000);
 
       return result(
         {
@@ -257,7 +258,7 @@ export const TERMINAL_TOOLS: AiTool[] = [
           longitude: reading.longitude,
           speedKph: reading.speedKph,
           heading: reading.heading,
-          recordedAt: reading.recordedAt,
+          recordedAt: positionAt,
           ageSeconds,
           // A phone's GPS is a real measurement of a real vehicle, whatever
           // else in the frame is simulated. Saying so stops the model hedging
@@ -286,7 +287,7 @@ export const TERMINAL_TOOLS: AiTool[] = [
   {
     name: 'get_current_vehicle_status',
     description:
-      'Live engine and fuel readings for the driver\'s current vehicle — fuel level, coolant temperature, battery voltage, RPM and any stored trouble codes. Each value says whether it was measured or produced by the simulator; never quote a simulated value as a measurement.',
+      "Live engine and fuel readings for the driver's current vehicle — fuel level, coolant temperature, battery voltage, RPM and any stored trouble codes. Each value says whether it was measured or produced by the simulator; never quote a simulated value as a measurement.",
     input: NO_ARGS,
     permissions: [Permission.TERMINAL_READ],
     category: 'vehicle',
@@ -296,7 +297,12 @@ export const TERMINAL_TOOLS: AiTool[] = [
       const reading = await latestReadingForVehicle(assignment.vehicleId);
 
       const answers = {
-        fuelLevel: metricAnswer(reading, TelemetryMetric.FUEL_LEVEL, reading?.fuelLevel ?? null, '%'),
+        fuelLevel: metricAnswer(
+          reading,
+          TelemetryMetric.FUEL_LEVEL,
+          reading?.fuelLevel ?? null,
+          '%',
+        ),
         coolantTemperature: metricAnswer(
           reading,
           TelemetryMetric.COOLANT_TEMPERATURE,
@@ -320,9 +326,7 @@ export const TERMINAL_TOOLS: AiTool[] = [
       };
 
       const anySimulated = Object.values(answers).some((answer) => answer.simulated);
-      const partition = reading
-        ? partitionReading(reading)
-        : { measured: [], simulated: [] };
+      const partition = reading ? partitionReading(reading) : { measured: [], simulated: [] };
 
       return result(
         {
@@ -479,7 +483,7 @@ export const TERMINAL_TOOLS: AiTool[] = [
   {
     name: 'get_my_driver_status',
     description:
-      'The signed-on driver\'s own profile: name, licence class and validity, verification status, the vehicle they are assigned to and when the assignment was approved. Only ever returns the caller\'s own record.',
+      "The signed-on driver's own profile: name, licence class and validity, verification status, the vehicle they are assigned to and when the assignment was approved. Only ever returns the caller's own record.",
     input: NO_ARGS,
     permissions: [Permission.TERMINAL_READ],
     category: 'driver',
@@ -531,19 +535,10 @@ export const TERMINAL_TOOLS: AiTool[] = [
   {
     name: 'find_nearby_services',
     description:
-      'Find fuel stations, mechanics, tyre shops, truck parking, food stops, hospitals, police or weighbridges near the driver\'s current vehicle. Use the service key that matches what they asked for. Returns the distance the driver will actually cover by road, with a driving time, where routing is available — and says so when it could only give the direct distance. Never describe a direct distance as a driving distance.',
+      "Find fuel stations, mechanics, tyre shops, truck parking, food stops, hospitals, police or weighbridges near the driver's current vehicle. Use the service key that matches what they asked for. Returns the distance the driver will actually cover by road, with a driving time, where routing is available — and says so when it could only give the direct distance. Never describe a direct distance as a driving distance.",
     input: z.object({
       service: z
-        .enum([
-          'FUEL',
-          'MECHANIC',
-          'TYRE',
-          'PARKING',
-          'FOOD',
-          'HOSPITAL',
-          'POLICE',
-          'WEIGHBRIDGE',
-        ])
+        .enum(['FUEL', 'MECHANIC', 'TYRE', 'PARKING', 'FOOD', 'HOSPITAL', 'POLICE', 'WEIGHBRIDGE'])
         .describe('The kind of service the driver asked for.'),
       radiusKm: z
         .number()

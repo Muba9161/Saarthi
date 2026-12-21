@@ -8,7 +8,8 @@ import {
 import { prisma } from '../../database/prisma';
 import type { AuthContext } from '../../auth/context';
 import { resolveSubscription } from '../subscriptions/entitlements.service';
-import { latestReadingOnPlan, type TelemetryReadingSummary } from '../telemetry/telemetry.service';
+import { latestReadingOnPlan } from '../telemetry/telemetry.service';
+import type { TelemetryReadingSummary } from '../telemetry/reading-summary';
 import { coveredPath } from '../tracking/tracking.service';
 import { routePoints } from '../trips/trip.view';
 import { requireActiveShare } from './vehicle-share.service';
