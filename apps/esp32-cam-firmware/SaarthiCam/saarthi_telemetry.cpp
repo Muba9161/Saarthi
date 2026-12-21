@@ -9,13 +9,17 @@ namespace telemetry {
 
 namespace {
 
-uint64_t lastSequence = 0;
+// Saarthi refuses a sequence it has already seen, as a replay, and stores it as
+// a 32-bit integer (at most 2,147,483,647), so epoch milliseconds do not fit.
+// Seconds since 2026-01-01 stay far below that for decades and still move past
+// every reading sent before a reboot; the +1 covers two readings in one second.
+constexpr uint64_t kSequenceEpochSeconds = 1767225600;  // 2026-01-01T00:00:00Z
+uint32_t lastSequence = 0;
 
-// Saarthi refuses a sequence it has already seen, as a replay. The clock in
-// milliseconds always moves past the last reading — including the ones sent
-// before a reboot — and the +1 covers two readings in one millisecond.
-uint64_t nextSequence() {
-  const uint64_t now = saarthi::epochMillis();
+uint32_t nextSequence() {
+  const uint64_t seconds = saarthi::epochMillis() / 1000;
+  const uint32_t now =
+      seconds > kSequenceEpochSeconds ? static_cast<uint32_t>(seconds - kSequenceEpochSeconds) : 0;
   lastSequence = now > lastSequence ? now : lastSequence + 1;
   return lastSequence;
 }
@@ -83,7 +87,7 @@ bool send(const Report &report) {
   if (!hasAnyReading(report.readings) && report.faultCount == 0) return false;
 
   const String recordedAt = saarthi::isoNow();
-  const uint64_t sequence = nextSequence();
+  const uint32_t sequence = nextSequence();
   const obd::Readings &r = report.readings;
 
   String body;
