@@ -82,6 +82,13 @@ export function encoderArgs(target: PublishTarget): string[] {
     '800k',
     '-bufsize',
     '800k',
+    // x264 splits the bitrate by its frame rate. The feed declares none, so it
+    // takes the 1 ms time base for 1000 fps, gives each frame 1/1000 of the
+    // budget and encodes every one at the worst quality (QP 51, ~120 B). A
+    // nominal 10 fps (a camera's most, SAARTHI_VIDEO_MAX_FPS) gives each frame
+    // a tenth instead; the timestamps sent are still each frame's own.
+    '-x264-params',
+    'fps=10',
     '-f',
     'whip',
     // On the command line, so visible to other users of this host for the life

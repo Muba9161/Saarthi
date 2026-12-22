@@ -27,6 +27,11 @@ describe('encoderArgs', () => {
     expect(args).toContain('-an');
   });
 
+  it('budgets bits per frame for a real frame rate, not the 1 ms time base', () => {
+    expect(valueAfter('-enc_time_base:v')).toBe('1:1000');
+    expect(valueAfter('-x264-params')).toBe('fps=10');
+  });
+
   it('converts each frame to the even size and 4:2:0 that H.264 needs', () => {
     expect(valueAfter('-vf')).toBe('scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p');
   });
