@@ -1,11 +1,10 @@
 import * as React from 'react';
 import { createPortal } from 'react-dom';
 import { languageByCode } from '@saarthi/shared';
-import { AnimatePresence, motion, useReducedMotion } from '@/components/motion';
+import { useReducedMotion } from '@/components/motion';
+import { LIFT_MS } from '@/components/common/boot-splash';
 import { SplashSurface } from '@/components/common/splash';
-import type { InkArt } from '@/components/ink/ink-art.types';
-import { erasedIn, planInk } from '@/components/ink/ink-timeline';
-import { useGreetingInk } from './greeting-ink';
+import { greetingLetters } from './greeting-letters';
 import { useLocale } from './locale-context';
 
 /**
@@ -17,55 +16,36 @@ import { useLocale } from './locale-context';
  * where a flourish is unambiguously worth the time it costs — a deliberate,
  * infrequent choice, not something on the path to getting work done.
  *
- * It *is* the boot splash — `SplashSurface` from `components/common/splash` —
- * given a greeting and a logo that draws in once rather than looping. Sharing
- * the surface is the point: someone who changes language on the sign-in screen
- * would otherwise meet two unrelated interstitials back to back.
+ * It *is* the boot splash, played again with a greeting in place of the name:
+ * the disc rises, the letters come up one by one and the page lifts it away,
+ * all from the same rules in `index.html`. Someone who changes language on the
+ * sign-in screen would otherwise meet two unrelated interstitials back to back.
  *
  * The greeting is a real greeting, not the word "Welcome" translated. See
  * `LanguageDefinition.greeting` in the shared catalogue.
- *
- * It is written in with the same brush as the name on the marketing site
- * (`components/ink`), held, and then un-written back along its strokes before
- * the splash lifts. If the outlines have not loaded yet, the greeting is set as
- * text on the original timing instead.
  */
 
-/** Enter, hold, leave, for a greeting set as text. */
-const ENTER_MS = 460;
-const HOLD_MS = 1500;
-const EXIT_MS = 420;
-
-/**
- * The brushed greeting writes faster than the marketing band: this is a
- * takeover the user is waiting through, not a band they are resting on.
- */
-const INK_TRACE_S = 1;
-/** How long the finished greeting is left to be read before it un-writes. */
-const INK_HOLD_MS = 900;
-
-const EASE = [0.16, 1, 0.3, 1] as const;
+/** From the disc rising until the greeting has been read. */
+const SHOW_MS = 2700;
 
 interface Showing {
   code: string;
-  /**
-   * Decided when the splash opens and kept for its whole run, so outlines
-   * that arrive mid-splash never swap text for a drawing under the reader.
-   */
-  art: InkArt | undefined;
+  leaving: boolean;
 }
 
 export function LocaleSplash() {
   const { locale, switchNonce } = useLocale();
   const reduced = useReducedMotion();
-  const greetingInk = useGreetingInk();
 
   const [showing, setShowing] = React.useState<Showing | null>(null);
-  const [erasing, setErasing] = React.useState(false);
   /** The only part of this a screen reader receives; the splash is decorative. */
   const [announcement, setAnnouncement] = React.useState('');
 
-  const dismiss = React.useCallback(() => setShowing(null), []);
+  const remove = React.useCallback(() => setShowing(null), []);
+  const leave = React.useCallback(
+    () => setShowing((current) => (current ? { ...current, leaving: true } : null)),
+    [],
+  );
 
   React.useEffect(() => {
     // The nonce starts at zero and only a deliberate switch moves it, so this
@@ -78,47 +58,31 @@ export function LocaleSplash() {
 
     // Reduced motion gets the announcement and nothing else: a full-screen
     // takeover is exactly the kind of movement that setting asks us to skip.
-    if (reduced) return;
-
-    setErasing(false);
-    setShowing({ code: locale, art: greetingInk?.[language.greeting] });
+    if (!reduced) setShowing({ code: locale, leaving: false });
 
     // `locale` is deliberately not a dependency: the nonce already moves with
     // it, and depending on both would replay the splash when the same language
-    // is merely re-resolved. `greetingInk` is read, not watched, for the same
-    // reason — its arrival is not a language switch.
+    // is merely re-resolved.
   }, [switchNonce, reduced]);
 
-  const plan = React.useMemo(
-    () => (showing?.art ? planInk(showing.art, { traceS: INK_TRACE_S }) : null),
-    [showing],
-  );
-
-  // Text: enter, hold, leave. Ink: write, hold, un-write, then leave.
-  const visibleMs = plan
-    ? plan.written * 1000 + INK_HOLD_MS + erasedIn(plan) * 1000
-    : ENTER_MS + HOLD_MS;
-
+  const leaving = showing?.leaving ?? false;
   React.useEffect(() => {
     if (!showing) return undefined;
-
-    const [wait, step] = !plan
-      ? [ENTER_MS + HOLD_MS, dismiss]
-      : erasing
-        ? [erasedIn(plan) * 1000, dismiss]
-        : [plan.written * 1000 + INK_HOLD_MS, () => setErasing(true)];
-
-    const timer = window.setTimeout(step, wait);
+    // The timer behind the lift is a fallback: a dropped `animationend` must
+    // not strand the splash over the app.
+    const timer = leaving
+      ? window.setTimeout(remove, LIFT_MS)
+      : window.setTimeout(leave, SHOW_MS);
     return () => window.clearTimeout(timer);
-  }, [showing, plan, erasing, dismiss]);
+  }, [showing, leaving, leave, remove]);
 
-  // Any key gets you out early. A two-second takeover is short, but it is still
-  // the app refusing input, and there should always be a way past it.
+  // Any key gets you out early. This is short, but it is still the app refusing
+  // input, and there should always be a way past it.
   React.useEffect(() => {
     if (!showing) return undefined;
-    window.addEventListener('keydown', dismiss);
-    return () => window.removeEventListener('keydown', dismiss);
-  }, [showing, dismiss]);
+    window.addEventListener('keydown', leave);
+    return () => window.removeEventListener('keydown', leave);
+  }, [showing, leave]);
 
   const language = showing ? languageByCode(showing.code) : null;
 
@@ -128,43 +92,35 @@ export function LocaleSplash() {
         {announcement}
       </span>
 
-      <AnimatePresence>
-        {language ? (
-          <motion.div
-            key={language.code}
-            // Not `pointer-events-none`: the app underneath is hidden, and a
-            // click landing on a control nobody can see would be worse than a
-            // click that dismisses this.
-            onClick={dismiss}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: EXIT_MS / 1000, ease: EASE }}
-            className="fixed inset-0 z-[100]"
-            aria-hidden
-          >
-            <SplashSurface
-              greeting={language.greeting}
-              greetingLang={language.code}
-              greetingDir={language.direction}
-              {...(showing?.art && plan
-                ? { greetingInk: { art: showing.art, plan, erasing } }
-                : {})}
-              fillMs={visibleMs}
-              caption={
-                <>
-                  <span lang={language.code} dir={language.direction} className="font-medium">
-                    {language.endonym}
-                  </span>
-                  {language.endonym === language.english ? null : (
-                    <span dir="ltr"> · {language.english}</span>
-                  )}
-                </>
-              }
-            />
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {language ? (
+        <SplashSurface
+          key={language.code}
+          className="splash--cover"
+          data-leaving={leaving}
+          aria-hidden
+          // Not `pointer-events-none`: the app underneath is hidden, and a
+          // click landing on a control nobody can see would be worse than a
+          // click that dismisses this.
+          onClick={leave}
+          onAnimationEnd={({ target, currentTarget }) => {
+            if (target === currentTarget) remove();
+          }}
+          greeting={{
+            text: language.greeting,
+            letters: greetingLetters(language.greeting, language.code),
+            lang: language.code,
+            dir: language.direction,
+          }}
+          caption={
+            <>
+              <span lang={language.code} dir={language.direction}>
+                {language.endonym}
+              </span>
+              {language.endonym === language.english ? null : ` · ${language.english}`}
+            </>
+          }
+        />
+      ) : null}
     </>
   );
 

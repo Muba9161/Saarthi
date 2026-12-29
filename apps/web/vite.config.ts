@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { splashFirst } from './vite/splash-first-plugin';
 import { seoPlugin } from './vite/seo-plugin';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -100,7 +101,11 @@ export default defineConfig(({ mode, command }) => {
 
   return {
     envDir: repoRoot,
-    plugins: [react(), seoPlugin()],
+    plugins: [
+      react(),
+      seoPlugin(),
+      splashFirst('poppins-latin-700-normal'),
+    ],
     resolve: {
       alias: {
         '@': path.resolve(dirname, './src'),

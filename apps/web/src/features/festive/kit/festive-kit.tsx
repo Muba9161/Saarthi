@@ -229,8 +229,7 @@ export function FestiveGreetingCard({
 /**
  * Dress the boot splash, which is plain DOM from `index.html` and still on
  * screen while the session resolves: the garland along its top edge and the
- * wish above its caption. Its colours already follow the festival through
- * `--festive-glow-*`. Does nothing once the splash has gone.
+ * wish beneath the name. Does nothing once the splash has gone.
  */
 export function dressBootSplash(festival: FestivalKey, locale: string): void {
   const splash = document.getElementById('boot-splash');
@@ -248,8 +247,5 @@ export function dressBootSplash(festival: FestivalKey, locale: string): void {
   wish.lang = locale;
   wish.dir = textDirection(locale);
   wish.textContent = festiveGreeting(festival, locale);
-  wish.style.color = FESTIVE_KITS[festival].wishOnLight;
-  const caption = document.getElementById('boot-splash__word');
-  if (caption) splash.insertBefore(wish, caption);
-  else splash.append(wish);
+  splash.append(wish);
 }

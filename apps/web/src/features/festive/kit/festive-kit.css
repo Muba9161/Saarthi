@@ -1,7 +1,7 @@
 /*
  * The festive layer's own styles, loaded with its chunk on festival days only.
- * The always-on part (festival colours on `.festive-cta`, the boot splash glow)
- * lives in globals.css and index.html, because it must not wait for a chunk.
+ * The always-on part (festival colours on `.festive-cta`) lives in
+ * globals.css, because it must not wait for a chunk.
  */
 @import '@fontsource/ibm-plex-serif/latin-600.css';
 
@@ -18,9 +18,11 @@
 }
 
 .festive-boot-wish {
-  position: relative;
-  margin: -6px 0 0;
+  position: absolute;
+  top: calc(50% + clamp(44px, 7vw, 96px));
+  margin: 0;
   padding: 0 24px;
+  color: #fff;
   text-align: center;
   font-size: 26px;
   font-weight: 600;
