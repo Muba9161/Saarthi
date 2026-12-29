@@ -18,6 +18,7 @@ import {
   type AuthResponse,
 } from '@/lib/api-client';
 import { passkeySignIn } from '@/features/secure-access/secure-access-api';
+import { writeSignedInHint } from './signed-in-hint';
 
 /**
  * Session state for the whole client.
@@ -82,6 +83,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [session, setSession] = React.useState<SessionPayload | null>(null);
   const [status, setStatus] = React.useState<AuthContextValue['status']>('loading');
   const refreshTimer = React.useRef<number | null>(null);
+
+  React.useEffect(() => {
+    if (status !== 'loading') writeSignedInHint(status === 'authenticated');
+  }, [status]);
 
   const clearSession = React.useCallback(() => {
     setAccessToken(null);
