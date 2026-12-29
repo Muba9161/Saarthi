@@ -1,32 +1,40 @@
 # Deploying Saarthi
 
-Target: a single Contabo VPS (`31.220.93.223`) serving `vorldxsaarthi.com`.
+Target: a single Contabo VPS (`31.220.93.223`) serving every VorldX Saarthi
+website.
 
 ## Shape
 
-Everything is served from one origin, which is what the app is written for. With
-`VITE_API_URL` blank the browser calls relative `/api` and `/ws` paths, so there
-is no CORS preflight, no cross-site cookie, and the same build works from a
-phone or any other host.
+| Address | What it is | Built from | Published to |
+|---|---|---|---|
+| `vorldxsaarthi.com` | The Saarthi landing page | `apps/site` | `/var/www/saarthi/site` |
+| `vahak.vorldxsaarthi.com` `/` | The public page of Vahak | `apps/site` | `/var/www/saarthi/site` |
+| `vahak.vorldxsaarthi.com` everything else | The app | `apps/web` | `/var/www/saarthi/vahak` |
+
+Both addresses also answer `/api`, `/ws`, `/video`, `/video-bridge` and
+`/health`. A browser on Vahak calls the API on its own address, so there is no
+CORS preflight and no cross-site cookie. The released Android apps, the ESP32
+cameras and the payment webhook keep calling `vorldxsaarthi.com`.
 
 ```
-                    vorldxsaarthi.com
-                           │
-                    ┌──────▼──────┐
-                    │    nginx    │  :80 → :443, Let's Encrypt
-                    └──────┬──────┘
-        ┌──────────────────┼──────────────────┐
-        │                  │                  │
-   /  (SPA)           /api/v1/*          /ws, /ws/device
-/var/www/saarthi/web       │                  │
-                    ┌──────▼──────────────────▼──────┐
-                    │  saarthi-api.service (systemd) │
-                    │  node apps/api/dist/main.js    │
-                    │  127.0.0.1:4000, user 'saarthi'│
-                    └──────┬───────────┬─────────────┘
-                           │           │
-                  PostgreSQL 17    Redis 7      /var/lib/saarthi/storage
-                   (loopback)      (loopback)   (documents + media)
+   vorldxsaarthi.com          vahak.vorldxsaarthi.com
+           │                             │
+           └──────────────┬──────────────┘
+                   ┌──────▼──────┐
+                   │    nginx    │  :80 → :443, Let's Encrypt
+                   └──────┬──────┘
+       ┌──────────────────┼──────────────────┐
+       │                  │                  │
+  static pages        /api/v1/*         /ws, /ws/device
+ /var/www/saarthi         │                  │
+                   ┌──────▼──────────────────▼──────┐
+                   │  saarthi-api.service (systemd) │
+                   │  node apps/api/dist/main.js    │
+                   │  127.0.0.1:4000, user 'saarthi'│
+                   └──────┬───────────┬─────────────┘
+                          │           │
+                 PostgreSQL 17    Redis 7      /var/lib/saarthi/storage
+                  (loopback)      (loopback)   (documents + media)
 ```
 
 The API deliberately does not serve the SPA — see the comment in
@@ -38,7 +46,10 @@ The API deliberately does not serve the SPA — see the comment in
 |---|---|
 | `provision.sh` | One-time server setup: packages, Node, Postgres, Redis, nginx, ufw, swap. Idempotent. |
 | `deploy.sh` | Build and release. Idempotent. `--pull` fetches `origin/main` first. |
-| `nginx/vorldxsaarthi.com.conf` | TLS termination, SPA, API proxy, WebSocket upgrade, video gateway proxy. |
+| `tls.sh` | Certificates for every address, and their renewal. Idempotent. |
+| `lib/nginx.sh` | The list of product websites, and installing their nginx files. Used by both scripts. |
+| `nginx/<host>.conf` | One file per website. |
+| `nginx/snippets/` | The parts the websites share: the API proxy, TLS policy, headers, and the pages each one serves. Installed as `/etc/nginx/snippets/saarthi-*.conf`. |
 | `systemd/saarthi-api.service` | Service unit with a hardened sandbox. |
 | `video-gateway.sh` | Optional: installs the pinned MediaMTX video gateway and Docker (for the video bridge), and opens the media port. Idempotent. |
 | `systemd/saarthi-video.service` | The video gateway's unit, installed by `deploy.sh` once MediaMTX is present. |
@@ -51,19 +62,54 @@ The API deliberately does not serve the SPA — see the comment in
 SAARTHI_DB_PASSWORD='...' bash /opt/saarthi/deploy/provision.sh
 
 # 2. Put .env at /opt/saarthi/.env  (NODE_ENV=production, DEMO_MODE=false)
-#    One origin serves everything, so FRONTEND_URL and API_URL are both
-#    https://vorldxsaarthi.com. Emailed links and QR codes are built on
-#    FRONTEND_URL; the API refuses to start with it on localhost.
+#    API_URL=https://vorldxsaarthi.com
+#    FRONTEND_URL=https://vahak.vorldxsaarthi.com
+#    CORS_ORIGINS=https://vahak.vorldxsaarthi.com,https://vorldxsaarthi.com
+#    WEBAUTHN_RP_ID=vorldxsaarthi.com
+#    Emailed links and QR codes are built on FRONTEND_URL; the API refuses to
+#    start with it on localhost.
 #    Set SMTP_USER / SMTP_PASSWORD / EMAIL_FROM for password-reset email.
 
-# 3. Certificate — needs DNS already pointing here
-certbot certonly --webroot -w /var/www/certbot \
-  -d vorldxsaarthi.com -d www.vorldxsaarthi.com \
-  --agree-tos -m you@example.com --no-eff-email
-
-# 4. Build and release
+# 3. Build and release
 bash /opt/saarthi/deploy/deploy.sh
+
+# 4. Certificates, once the DNS of every address points here
+CERTBOT_EMAIL='you@example.com' bash /opt/saarthi/deploy/tls.sh
 ```
+
+## Moving the app to vahak.vorldxsaarthi.com
+
+For the server that already runs the app on `vorldxsaarthi.com`. The main
+address does not change until step 4, and nothing is deleted.
+
+```bash
+cd /opt/saarthi
+
+# 1. The new code. Not `deploy.sh --pull` this once: the script already on the
+#    server does not know the new files.
+git fetch origin && git reset --hard origin/main
+
+# 2. In .env, let the new address call the API and keep passkeys working:
+#    CORS_ORIGINS=https://vahak.vorldxsaarthi.com,https://vorldxsaarthi.com
+#    WEBAUTHN_RP_ID=vorldxsaarthi.com
+
+# 3. Certificate, then release. Check https://vahak.vorldxsaarthi.com, sign in.
+bash deploy/tls.sh
+bash deploy/deploy.sh
+
+# 4. When Vahak is right, switch the main address. In .env:
+#    SAARTHI_SITE_SPLIT=true
+#    FRONTEND_URL=https://vahak.vorldxsaarthi.com
+bash deploy/deploy.sh
+```
+
+People sign in once more on the new address, because a sign-in belongs to the
+address it was made on. Printed QR codes, referral links, live rides and
+bookmarks keep working: the main address sends them on.
+
+To go back, remove `SAARTHI_SITE_SPLIT`, put `FRONTEND_URL` back and run
+`deploy.sh`. The main address then shows the app from
+`/var/www/saarthi/web`, the last build from before the move.
 
 ## Subsequent releases
 

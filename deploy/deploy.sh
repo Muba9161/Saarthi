@@ -11,9 +11,11 @@
 set -euo pipefail
 
 APP_DIR="/opt/saarthi"
-WEB_ROOT="/var/www/saarthi/web"
 DOMAIN="${SAARTHI_DOMAIN:-vorldxsaarthi.com}"
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+# shellcheck source=lib/nginx.sh
+source "$REPO_DIR/deploy/lib/nginx.sh"
 
 log()  { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
 fail() { printf '\n\033[1;31m!!  %s\033[0m\n' "$*" >&2; exit 1; }
@@ -26,6 +28,8 @@ if [[ "${1:-}" == "--pull" ]]; then
   log "Fetching origin/main"
   git fetch --prune origin
   git reset --hard origin/main
+  # The release may have changed this script too, so the new one takes over.
+  exec bash "$APP_DIR/deploy/deploy.sh"
 fi
 echo "HEAD: $(git log --oneline -1 2>/dev/null || echo 'not a git checkout')"
 
@@ -38,13 +42,16 @@ npm ci --no-audit --fund=false
 log "Generating the Prisma client"
 npm run db:generate
 
-log "Building shared -> api -> web"
+log "Building shared -> api -> web -> site"
 # Vite's bundle is the memory-hungry step; the swapfile from provision.sh is
 # what keeps this from being OOM-killed on a smaller instance.
 NODE_OPTIONS="--max-old-space-size=3072" npm run build
 
 [[ -f apps/api/dist/main.js ]]   || fail "API build produced no dist/main.js"
 [[ -f apps/web/dist/index.html ]] || fail "Web build produced no dist/index.html"
+for page in saarthi vahak; do
+  [[ -f "apps/site/dist/$page/index.html" ]] || fail "Site build produced no dist/$page/index.html"
+done
 
 # The video bridge runs from its Docker image, built here from this checkout.
 # Only where deploy/video-gateway.sh installed the gateway and Docker.
@@ -71,41 +78,25 @@ npm run db:seed
 # serves these files directly when the browser accepts gzip, and falls back to
 # on-the-fly compression for anything without a .gz beside it.
 log "Pre-compressing static assets"
-find apps/web/dist -type f \
+find apps/web/dist apps/site/dist -type f \
   \( -name "*.js" -o -name "*.css" -o -name "*.svg" \
      -o -name "*.json" -o -name "*.html" -o -name "*.webmanifest" \) \
   -size +1k -exec gzip -9 -k -f {} +
 
-log "Publishing the SPA to ${WEB_ROOT}"
-mkdir -p "$WEB_ROOT"
+log "Publishing the app and the public websites to ${SITE_ROOT}"
+# $SITE_ROOT/web is not written any more: it keeps the last build from before
+# the app moved to its own website (see nginx/snippets/main-pages-app.conf).
+mkdir -p "$SITE_ROOT/vahak" "$SITE_ROOT/site"
 # --delete removes asset hashes from previous builds. index.html is written
 # last by rsync's default ordering, but the immutable /assets cache header means
 # a stale index would pin browsers to files that no longer exist — so the whole
 # tree is replaced in one pass.
-rsync -a --delete apps/web/dist/ "$WEB_ROOT/"
-chown -R www-data:www-data /var/www/saarthi
+rsync -a --delete apps/web/dist/ "$SITE_ROOT/vahak/"
+rsync -a --delete apps/site/dist/ "$SITE_ROOT/site/"
+chown -R www-data:www-data "$SITE_ROOT"
 
-log "Installing nginx site and systemd unit"
-# The TLS config references certificates by path, so nginx refuses to load it
-# before they exist. Until certbot has issued them, the HTTP-only bootstrap
-# config is installed instead - it serves the app and, critically, keeps the
-# ACME challenge path reachable so the certificate can be issued at all.
-# Snippets first — both site configs include them, so nginx -t fails if they
-# are not on disk before the site is enabled.
-mkdir -p /etc/nginx/snippets
-install -m 644 "$REPO_DIR/deploy/nginx/security-headers.conf" /etc/nginx/snippets/saarthi-security-headers.conf
-[[ -f "$REPO_DIR/deploy/nginx/ssl-params.conf" ]] \
-  && install -m 644 "$REPO_DIR/deploy/nginx/ssl-params.conf" /etc/nginx/snippets/saarthi-ssl.conf
-
-if [[ -f "/etc/letsencrypt/live/${DOMAIN}/fullchain.pem" ]]; then
-  echo "certificate present - installing the TLS site"
-  SITE_SRC="$REPO_DIR/deploy/nginx/${DOMAIN}.conf"
-else
-  echo "no certificate yet - installing the HTTP-only bootstrap site"
-  SITE_SRC="$REPO_DIR/deploy/nginx/bootstrap.conf"
-fi
-install -m 644 "$SITE_SRC" "/etc/nginx/sites-available/${DOMAIN}.conf"
-ln -sfn "/etc/nginx/sites-available/${DOMAIN}.conf" "/etc/nginx/sites-enabled/${DOMAIN}.conf"
+log "Installing nginx sites and systemd units"
+install_nginx_sites
 install -m 644 "$REPO_DIR/deploy/systemd/saarthi-api.service" /etc/systemd/system/saarthi-api.service
 # The video gateway is optional: only a server where deploy/video-gateway.sh
 # installed MediaMTX gets its unit, and the bridge's once Docker is there too.
