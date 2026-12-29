@@ -64,7 +64,7 @@ export async function buildApp(): Promise<FastifyInstance> {
       if (!config.isProduction && DEV_TUNNEL_ORIGIN.test(origin)) {
         return callback(null, true);
       }
-      return callback(new Error('Origin not allowed by CORS policy'), false);
+      return callback(errors.forbidden('This website is not allowed to use Saarthi.'), false);
     },
     credentials: true,
     methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
