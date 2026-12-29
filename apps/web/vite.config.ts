@@ -1,5 +1,6 @@
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
+import { publicSite } from './vite/public-site-plugin';
 import { splashFirst } from './vite/splash-first-plugin';
 import { seoPlugin } from './vite/seo-plugin';
 import path from 'node:path';
@@ -105,6 +106,7 @@ export default defineConfig(({ mode, command }) => {
       react(),
       seoPlugin(),
       splashFirst('poppins-latin-700-normal'),
+      publicSite(path.resolve(repoRoot, 'apps/site/dist')),
     ],
     resolve: {
       alias: {
