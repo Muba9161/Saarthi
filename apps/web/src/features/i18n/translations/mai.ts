@@ -170,6 +170,7 @@ export const mai: Catalogue = {
     'हम VorldX Saarthi क सेवा शर्त आ गोपनीयता नीति सँ सहमत छी।',
   'Terms of Service': 'सेवाक शर्त',
   'Privacy Policy': 'गोपनीयता नीति',
+  'Get the apps': 'ऐप्स प्राप्त करू',
   'Association name': 'संघक नाम',
   'Travel business name': 'ट्रैवल व्यवसायक नाम',
 

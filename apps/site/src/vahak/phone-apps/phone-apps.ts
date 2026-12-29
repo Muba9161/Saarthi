@@ -1,6 +1,9 @@
 import { each, image } from '../../shared/markup';
 
-/** The owner app and Humsafar, side by side, with real screens of Humsafar. */
+/** The owner app and Humsafar, side by side, each with its download, and real screens of Humsafar. */
+
+const DOWNLOAD_ICON =
+  '<svg class="download-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 17h12"/></svg>';
 
 const APPS = [
   {
@@ -8,6 +11,8 @@ const APPS = [
     audience: 'For the owner',
     name: 'Vahak owner app',
     tagline: 'The whole garage in your hand.',
+    release: '/api/v1/owner-app/public',
+    requires: 'Android 8 and later. Your phone will show it as VorldX Saarthi.',
     features: [
       { title: 'Live map', text: 'Every vehicle with its covered trail and readings' },
       { title: 'Trips', text: 'Create a trip, choose a driver, watch it finish' },
@@ -23,6 +28,8 @@ const APPS = [
     audience: 'For the person in the vehicle',
     name: 'Humsafar',
     tagline: 'The companion on the road.',
+    release: '/api/v1/driver-app/public',
+    requires: 'Android 8 and later.',
     features: [
       { title: 'Scan and go', text: 'Scan the code on the vehicle and the owner approves' },
       { title: 'Ten checks', text: 'Tyres, lights and brakes, one card at a time' },
@@ -63,9 +70,10 @@ export const PHONE_APPS = `
       </div>
       <div class="app-cards">${each(
         APPS,
-        ({ id, audience, name, tagline, features }) =>
-          `<section class="app-${id} reveal"><small>${audience}</small><h4>${name}</h4><p>${tagline}</p><ul>${each(features, ({ title, text }) => `<li><b>${title}</b><span>${text}</span></li>`)}</ul></section>`,
+        ({ id, audience, name, tagline, release, requires, features }) =>
+          `<section class="app-${id} reveal"><small>${audience}</small><h4>${name}</h4><p>${tagline}</p><ul>${each(features, ({ title, text }) => `<li><b>${title}</b><span>${text}</span></li>`)}</ul><div class="app-download" data-release="${release}"><a class="btn" href="${release}/download" download>${DOWNLOAD_ICON} Download ${name}</a><p><span data-build></span>${requires}</p></div></section>`,
       )}</div>
+      <p class="example-note">Tap Download on your Android phone. The apps come straight from us and not from the Play Store, so your phone will ask you to allow it once.</p>
       <p class="example-note">Real screens from Humsafar</p>
       <ul class="app-screens" tabindex="0" aria-label="Humsafar screens">${each(
         HUMSAFAR_SCREENS,

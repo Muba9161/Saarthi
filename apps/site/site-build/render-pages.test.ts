@@ -74,6 +74,14 @@ describe('the Vahak page', () => {
     }
   });
 
+  it('offers both phone apps to download', () => {
+    const links = [...vahak.document.querySelectorAll('#apps a[download]')];
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/api/v1/owner-app/public/download',
+      '/api/v1/driver-app/public/download',
+    ]);
+  });
+
   it('reads the same note the app writes when somebody signs in', () => {
     expect(vahak.script).toContain(`'${SIGNED_IN_HINT_KEY}'`);
   });

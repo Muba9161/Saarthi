@@ -170,6 +170,7 @@ export const kn: Catalogue = {
     'ನಾನು VorldX Saarthi ಸೇವಾ ನಿಯಮಗಳು ಮತ್ತು ಗೌಪ್ಯತಾ ನೀತಿಗೆ ಒಪ್ಪುತ್ತೇನೆ.',
   'Terms of Service': 'ಸೇವಾ ನಿಯಮಗಳು',
   'Privacy Policy': 'ಗೌಪ್ಯತಾ ನೀತಿ',
+  'Get the apps': 'ಆ್ಯಪ್‌ಗಳನ್ನು ಪಡೆಯಿರಿ',
   'Association name': 'ಸಂಘದ ಹೆಸರು',
   'Travel business name': 'ಟ್ರಾವೆಲ್ ವ್ಯವಹಾರದ ಹೆಸರು',
 

@@ -11,6 +11,7 @@ import {
   Radio,
   Plane,
   Cpu,
+  Download,
   Car,
   CreditCard,
   Gift,
@@ -878,6 +879,8 @@ export const ACCOUNT_NAVIGATION: NavSection[] = [
       // was moved onto this screen as a step of its own.
       { label: 'My profile', to: '/settings/profile', icon: UserRoundCog },
       { label: 'Verification', to: '/verification', icon: ShieldCheck },
+      // Signed-in people never see the public page, which is where the apps are offered.
+      { label: 'Get the apps', to: '/apps', icon: Download },
       /*
        * Plan, capacity, trackers and payments. The screen existed with no menu
        * entry at all — reachable only from an upgrade prompt — so somebody

@@ -170,6 +170,7 @@ export const ne: Catalogue = {
     'म VorldX Saarthi का सेवा सर्त र गोपनीयता नीतिमा सहमत छु।',
   'Terms of Service': 'सेवाका सर्तहरू',
   'Privacy Policy': 'गोपनीयता नीति',
+  'Get the apps': 'एपहरू पाउनुहोस्',
   'Association name': 'संघको नाम',
   'Travel business name': 'ट्राभल व्यवसायको नाम',
 

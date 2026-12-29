@@ -170,6 +170,7 @@ export const gu: Catalogue = {
     'હું VorldX Saarthi ની સેવા શરતો અને ગોપનીયતા નીતિ સાથે સંમત છું.',
   'Terms of Service': 'સેવાની શરતો',
   'Privacy Policy': 'ગોપનીયતા નીતિ',
+  'Get the apps': 'ઍપ્સ મેળવો',
   'Association name': 'એસોસિએશનનું નામ',
   'Travel business name': 'ટ્રાવેલ વ્યવસાયનું નામ',
 

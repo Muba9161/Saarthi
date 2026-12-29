@@ -170,6 +170,7 @@ export const or: Catalogue = {
     'ମୁଁ VorldX Saarthi ର ସେବା ସର୍ତ୍ତ ଓ ଗୋପନୀୟତା ନୀତିରେ ସହମତ।',
   'Terms of Service': 'ସେବା ସର୍ତ୍ତାବଳୀ',
   'Privacy Policy': 'ଗୋପନୀୟତା ନୀତି',
+  'Get the apps': 'ଆପ୍‌ଗୁଡ଼ିକ ପାଆନ୍ତୁ',
   'Association name': 'ସଂଘର ନାମ',
   'Travel business name': 'ଟ୍ରାଭେଲ ବ୍ୟବସାୟର ନାମ',
 

@@ -170,6 +170,7 @@ export const mr: Catalogue = {
     'मी VorldX Saarthi च्या सेवा अटी आणि गोपनीयता धोरणाशी सहमत आहे.',
   'Terms of Service': 'सेवा अटी',
   'Privacy Policy': 'गोपनीयता धोरण',
+  'Get the apps': 'ॲप्स मिळवा',
   'Association name': 'संघटनेचे नाव',
   'Travel business name': 'ट्रॅव्हल व्यवसायाचे नाव',
 

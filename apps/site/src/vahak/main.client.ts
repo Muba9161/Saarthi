@@ -6,12 +6,14 @@ import { startOpensSoon } from '../shared/shell/opens-soon.client';
 import { startSplash } from '../shared/splash/splash.client';
 import { startBirdView } from './bird-view/bird-view.client';
 import { startExampleTrip } from './example-trip/example-trip.client';
+import { startAppDownloads } from './phone-apps/phone-apps.client';
 import { startTelemetry } from './telemetry/telemetry.client';
 
 startSplash();
 startHeader();
 startOpensSoon();
 startAudienceTabs();
+startAppDownloads();
 startTelemetry();
 startBirdView();
 startExampleTrip();

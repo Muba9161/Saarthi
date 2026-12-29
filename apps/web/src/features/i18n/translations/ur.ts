@@ -170,6 +170,7 @@ export const ur: Catalogue = {
     'میں VorldX Saarthi کی سروس شرائط اور رازداری پالیسی سے متفق ہوں۔',
   'Terms of Service': 'سروس کی شرائط',
   'Privacy Policy': 'رازداری کی پالیسی',
+  'Get the apps': 'ایپس حاصل کریں',
   'Association name': 'ایسوسی ایشن کا نام',
   'Travel business name': 'ٹریول کاروبار کا نام',
 

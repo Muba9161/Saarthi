@@ -120,6 +120,7 @@ describe('business destinations and personal seats', () => {
     // requirement and a driver needs all of them.
     expect(targets).toContain('/settings/profile');
     expect(targets).toContain('/verification');
+    expect(targets).toContain('/apps');
     expect(targets).toContain('/referrals');
   });
 

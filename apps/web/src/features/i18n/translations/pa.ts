@@ -170,6 +170,7 @@ export const pa: Catalogue = {
     'ਮੈਂ VorldX Saarthi ਦੀਆਂ ਸੇਵਾ ਸ਼ਰਤਾਂ ਅਤੇ ਗੋਪਨੀਯਤਾ ਨੀਤੀ ਨਾਲ ਸਹਿਮਤ ਹਾਂ।',
   'Terms of Service': 'ਸੇਵਾ ਦੀਆਂ ਸ਼ਰਤਾਂ',
   'Privacy Policy': 'ਪਰਦੇਦਾਰੀ ਨੀਤੀ',
+  'Get the apps': 'ਐਪਾਂ ਪ੍ਰਾਪਤ ਕਰੋ',
   'Association name': 'ਐਸੋਸੀਏਸ਼ਨ ਦਾ ਨਾਮ',
   'Travel business name': 'ਟਰੈਵਲ ਕਾਰੋਬਾਰ ਦਾ ਨਾਮ',
 

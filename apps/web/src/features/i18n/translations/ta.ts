@@ -170,6 +170,7 @@ export const ta: Catalogue = {
     'VorldX Saarthi-இன் சேவை விதிமுறைகளையும் தனியுரிமைக் கொள்கையையும் ஏற்கிறேன்.',
   'Terms of Service': 'சேவை விதிமுறைகள்',
   'Privacy Policy': 'தனியுரிமைக் கொள்கை',
+  'Get the apps': 'ஆப்ஸைப் பெறுங்கள்',
   'Association name': 'சங்கத்தின் பெயர்',
   'Travel business name': 'பயண வணிகப் பெயர்',
 

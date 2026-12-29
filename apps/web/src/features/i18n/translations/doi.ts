@@ -170,6 +170,7 @@ export const doi: Catalogue = {
     'मैं VorldX Saarthi दियां सेवा शर्तां ते गोपनीयता नीति कन्नै सहमत आं।',
   'Terms of Service': 'सेवा दीयां शरतां',
   'Privacy Policy': 'निजता नीति',
+  'Get the apps': 'ऐप्प लैओ',
   'Association name': 'एसोसिएशन दा नां',
   'Travel business name': 'ट्रैवल कारोबार दा नां',
 
