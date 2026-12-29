@@ -1,12 +1,15 @@
 import { z } from 'zod';
 import { DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE } from '../api/envelope';
 
-/** Trim-then-validate string used everywhere a human types free text. */
-export const trimmedString = (min: number, max: number) =>
+/**
+ * Trim-then-validate string used everywhere a human types free text.
+ * `tooShort` replaces zod's own wording where the message is shown to a person.
+ */
+export const trimmedString = (min: number, max: number, tooShort?: string) =>
   z
     .string()
     .transform((value) => value.trim())
-    .pipe(z.string().min(min).max(max));
+    .pipe(z.string().min(min, tooShort).max(max));
 
 export const optionalTrimmedString = (max: number) =>
   z
@@ -25,16 +28,20 @@ export const emailSchema = z
   .transform((value) => value.trim().toLowerCase())
   .pipe(z.string().email('Enter a valid email address.').max(254));
 
-/** Indian mobile numbers, optionally prefixed with +91. Stored normalised. */
+/**
+ * Indian mobile numbers, optionally prefixed with +91. Stored normalised.
+ *
+ * Normalised before it is checked, not after: zod abandons the whole object
+ * when a transform follows a failed check, and a form's cross-field rules then
+ * never run while the number is wrong.
+ */
 export const phoneSchema = z
   .string()
-  .transform((value) => value.replace(/[\s()-]/g, ''))
-  .pipe(
-    z
-      .string()
-      .regex(/^(\+91)?[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number.')
-      .transform((value) => (value.startsWith('+91') ? value : `+91${value}`)),
-  );
+  .transform((value) => {
+    const digits = value.replace(/[\s()-]/g, '');
+    return /^[6-9]\d{9}$/.test(digits) ? `+91${digits}` : digits;
+  })
+  .pipe(z.string().regex(/^\+91[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number.'));
 
 export const optionalPhoneSchema = phoneSchema.optional().or(
   z.literal('').transform(() => undefined),

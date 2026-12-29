@@ -214,10 +214,12 @@ export const emailVerificationCodeSchema = z
     `Enter the ${EMAIL_VERIFICATION_CODE_LENGTH}-digit code we emailed you.`,
   );
 
+const ACCEPT_TERMS_MESSAGE = 'You must accept the terms to create an account.';
+
 export const registerSchema = z
   .object({
-    firstName: trimmedString(2, 60),
-    lastName: trimmedString(1, 60),
+    firstName: trimmedString(2, 60, 'Enter your first name, at least 2 letters.'),
+    lastName: trimmedString(1, 60, 'Enter your last name.'),
     email: emailSchema,
     /**
      * The one-time code emailed to `email` before the account is created.
@@ -319,9 +321,15 @@ export const registerSchema = z
     // A blank or whitespace-only answer is "not added", never an empty licence.
     licenseNumber: optionalTrimmedString(40).transform((value) => value || undefined),
     licenseExpiryDate: z.coerce.date().optional(),
-    acceptedTerms: z.literal(true, {
-      errorMap: () => ({ message: 'You must accept the terms to create an account.' }),
-    }),
+    /*
+     * A refined boolean rather than `z.literal(true)`. A literal that does not
+     * match abandons the whole object, so the cross-field rules below stayed
+     * silent until the terms were ticked: a business left without a name heard
+     * about it only on the last step.
+     */
+    acceptedTerms: z
+      .boolean({ errorMap: () => ({ message: ACCEPT_TERMS_MESSAGE }) })
+      .refine((accepted): accepted is true => accepted, ACCEPT_TERMS_MESSAGE),
   })
   .superRefine((value, ctx) => {
     const personal = isPersonalRegistration(value);
@@ -498,6 +506,25 @@ export const registrationEmailCodeRequestSchema = z.object({
   firstName: optionalTrimmedString(60),
 });
 export type RegistrationEmailCodeRequest = z.infer<typeof registrationEmailCodeRequestSchema>;
+
+/**
+ * Registration answers only the server can judge, asked about while the form
+ * is still being filled in. Any subset may be sent. A licence is unique within
+ * a fleet, so it is judged only together with that fleet's code.
+ */
+export const registrationCheckSchema = z.object({
+  email: emailSchema.optional(),
+  phone: phoneSchema.optional(),
+  fleetInviteCode: optionalTrimmedString(32),
+  licenseNumber: optionalTrimmedString(40),
+});
+export type RegistrationCheckInput = z.infer<typeof registrationCheckSchema>;
+export type RegistrationCheckField = keyof RegistrationCheckInput;
+
+/** Why each answer would be refused. A field that is absent is fine. */
+export interface RegistrationCheckResult {
+  problems: Partial<Record<RegistrationCheckField, string>>;
+}
 
 export const resetPasswordSchema = z.object({
   token: z.string().min(20, 'This password reset link is not valid.'),

@@ -12,6 +12,7 @@ import {
   registrationRole,
   registrationRunsVehicles,
 } from './auth';
+import { phoneSchema } from './common';
 import { addDriverLicenceSchema } from './fleet';
 
 /**
@@ -43,6 +44,46 @@ function registration(overrides: Record<string, unknown> = {}) {
 function issuePaths(result: ReturnType<typeof registerSchema.safeParse>): string[] {
   return result.success ? [] : result.error.issues.map((issue) => issue.path.join('.'));
 }
+
+describe('registration answers', () => {
+  it('judges the business name before the terms, phone and code are given', () => {
+    const early = registerSchema.safeParse(
+      registration({
+        planTier: PlanTier.BUSINESS,
+        role: RoleName.FLEET_OWNER,
+        organizationName: '',
+        phone: '98',
+        password: '',
+        emailCode: '',
+        acceptedTerms: false,
+      }),
+    );
+
+    expect(issuePaths(early)).toEqual(
+      expect.arrayContaining(['organizationName', 'phone', 'password', 'acceptedTerms']),
+    );
+  });
+
+  it('refuses a registration without the terms, and says so', () => {
+    for (const acceptedTerms of [false, undefined]) {
+      const result = registerSchema.safeParse(
+        registration({ planTier: PlanTier.PERSONAL, acceptedTerms }),
+      );
+      expect(result.error?.issues.map((issue) => issue.message)).toEqual([
+        'You must accept the terms to create an account.',
+      ]);
+    }
+  });
+
+  it('stores every way of writing one mobile number the same', () => {
+    for (const phone of ['9876543210', '+919876543210', '+91 98765 43210', '(98765) 43-210']) {
+      expect(phoneSchema.parse(phone)).toBe('+919876543210');
+    }
+    for (const phone of ['', '98765', '5876543210', '919876543210', '+9198765432101']) {
+      expect(phoneSchema.safeParse(phone).success).toBe(false);
+    }
+  });
+});
 
 describe('registration plans', () => {
   it('resolves the role each plan registers as', () => {
