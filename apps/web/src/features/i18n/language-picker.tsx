@@ -1,7 +1,5 @@
-import * as React from 'react';
-import { Check, Globe, Search } from 'lucide-react';
+import { Check, Globe } from 'lucide-react';
 import { LANGUAGE_CATALOGUE, languageByCode } from '@saarthi/shared';
-import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -13,6 +11,14 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useLocale } from './locale-context';
 import { cn } from '@/lib/utils';
+
+/** The most widely spoken first; a language not named here follows at the end. */
+const READING_ORDER = 'en hi mr gu ta te kn ml bn pa or as ur raj mai kok doi ne sa'.split(' ');
+const placeOf = (code: string): number => {
+  const place = READING_ORDER.indexOf(code.split('-')[0] ?? '');
+  return place === -1 ? READING_ORDER.length : place;
+};
+const LANGUAGES = [...LANGUAGE_CATALOGUE].sort((a, b) => placeOf(a.code) - placeOf(b.code));
 
 /**
  * Choosing a language.
@@ -30,18 +36,6 @@ import { cn } from '@/lib/utils';
  * on screens that are silently still English.
  */
 
-/** Match on either name, so both "Tamil" and "தமிழ்" find the same row. */
-function matches(query: string, code: string): boolean {
-  if (!query.trim()) return true;
-  const language = languageByCode(code);
-  const needle = query.trim().toLowerCase();
-  return (
-    language.english.toLowerCase().includes(needle) ||
-    language.endonym.toLowerCase().includes(needle) ||
-    language.code.toLowerCase().includes(needle)
-  );
-}
-
 /** The full grid, for the registration step. */
 export function LanguageGrid({
   value,
@@ -53,86 +47,65 @@ export function LanguageGrid({
   className?: string;
 }) {
   const { t } = useLocale();
-  const [query, setQuery] = React.useState('');
-
-  const shown = LANGUAGE_CATALOGUE.filter((language) => matches(query, language.code));
 
   return (
-    <div className={cn('space-y-3', className)}>
-      <div className="relative">
-        <Search
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-          aria-hidden
-        />
-        <Input
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder={t('Search')}
-          aria-label={t('Search')}
-          className="pl-9"
-        />
-      </div>
+    <div
+      role="radiogroup"
+      aria-label={t('Choose your language')}
+      className={cn('grid grid-cols-2 gap-2 sm:grid-cols-3', className)}
+    >
+      {LANGUAGES.map((language) => {
+        const selected = language.code === value;
 
-      <div
-        role="radiogroup"
-        aria-label={t('Choose your language')}
-        className="grid max-h-80 grid-cols-2 gap-2 overflow-y-auto pr-1 sm:grid-cols-3"
-      >
-        {shown.map((language) => {
-          const selected = language.code === value;
-
-          return (
-            <button
-              key={language.code}
-              type="button"
-              role="radio"
-              aria-checked={selected}
-              onClick={() => onChange(language.code)}
-              lang={language.code}
-              dir={language.direction}
-              className={cn(
-                'glass-inset relative flex flex-col items-start gap-0.5 p-3 text-left',
-                'transition-all duration-200 ease-smooth',
-                selected
-                  ? 'glass-choice-selected'
-                  : 'hover:-translate-y-0.5 hover:border-white/70 hover:bg-white/60 dark:hover:bg-white/[0.06]',
-              )}
-            >
-              {selected ? (
-                <Check className="absolute right-2 top-2 size-4 text-primary" aria-hidden />
-              ) : null}
-              <span className="text-sm font-medium">{language.endonym}</span>
-              <span className="text-2xs text-muted-foreground" dir="ltr">
-                {language.english}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-
-      {shown.length === 0 ? (
-        <p className="py-4 text-center text-sm text-muted-foreground">{t('No results')}</p>
-      ) : null}
+        return (
+          <button
+            key={language.code}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            onClick={() => onChange(language.code)}
+            lang={language.code}
+            dir={language.direction}
+            className={cn(
+              'grid min-h-[52px] place-items-center px-2 text-center text-base font-semibold transition-colors duration-200',
+              'focus-visible:ring-inset focus-visible:ring-foreground focus-visible:ring-offset-0',
+              selected ? 'bg-primary text-primary-foreground' : 'bg-secondary hover:bg-border/70',
+            )}
+          >
+            {language.endonym}
+            {/* Read in the language's own script, heard in English too. */}
+            <span className="sr-only" lang="en" dir="ltr">
+              {language.english}
+            </span>
+          </button>
+        );
+      })}
     </div>
   );
 }
 
 /** The header control, beside the theme toggle. */
-export function LanguageMenu() {
+export function LanguageMenu({ triggerClassName }: { triggerClassName?: string }) {
   const { locale, setLocale, t } = useLocale();
   const active = languageByCode(locale);
 
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label={t('Language')} title={active.endonym}>
+        <Button
+          variant="ghost"
+          size="icon-lg"
+          aria-label={t('Language')}
+          title={active.endonym}
+          className={triggerClassName}
+        >
           <Globe className="size-5" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="max-h-96 w-60 overflow-y-auto">
         <DropdownMenuLabel>{t('Choose your language')}</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {LANGUAGE_CATALOGUE.map((language) => (
+        {LANGUAGES.map((language) => (
           <DropdownMenuItem
             key={language.code}
             onSelect={() => setLocale(language.code)}
