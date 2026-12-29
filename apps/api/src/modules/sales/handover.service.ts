@@ -316,7 +316,7 @@ export async function assignToSalesman(
       title: 'A tracker was allocated to you',
       body: row.serialNumber
         ? `Tracker ${row.serialNumber} is allocated to you for delivery.`
-        : 'A Saarthi tracker is allocated to you for delivery.',
+        : 'A Vahak tracker is allocated to you for delivery.',
       priority: NotificationPriority.NORMAL,
       actionUrl: '/sales/trackers',
     });

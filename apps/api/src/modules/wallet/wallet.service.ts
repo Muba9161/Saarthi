@@ -166,7 +166,7 @@ export async function requestCashout(auth: AuthContext): Promise<WalletCashoutVi
       transferId: cashout.transferId,
       beneficiaryId,
       amount: Number(cashout.amount),
-      remarks: 'Saarthi referral rewards',
+      remarks: 'Vahak referral rewards',
     });
     await applyOutcome(cashout.id, result);
   } catch (error) {

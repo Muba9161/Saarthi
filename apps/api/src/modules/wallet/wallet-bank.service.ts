@@ -54,7 +54,7 @@ export function toBankView(row: BankRow): WalletBankAccountView {
 }
 
 const alreadyLinked = () =>
-  errors.conflict('This bank account is already linked to another Saarthi account.');
+  errors.conflict('This bank account is already linked to another Vahak account.');
 
 export async function connectBankAccount(
   auth: AuthContext,

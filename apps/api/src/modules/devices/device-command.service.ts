@@ -98,7 +98,7 @@ function validatePayload(
       // Asked for by Saarthi when an alert is raised, with a clip record to
       // receive the upload. Issued by hand there would be nothing to receive it.
       throw errors.businessRule(
-        'Event clips are requested by Saarthi when a harsh-driving alert is raised.',
+        'Event clips are requested by Vahak when a harsh-driving alert is raised.',
       );
     case DeviceCommandType.REQUEST_LOCATION:
     case DeviceCommandType.PING:
@@ -208,7 +208,7 @@ async function recordAndPush(input: {
       deviceId: device.id,
       organizationId: device.organizationId,
       eventType: DeviceEventType.COMMAND_ISSUED,
-      description: issuedById ? `${type} requested.` : `${type} requested by Saarthi.`,
+      description: issuedById ? `${type} requested.` : `${type} requested by Vahak.`,
       actorUserId: issuedById,
       metadata: { commandId: command.id, ...(payload ? { payload } : {}) } as never,
     },

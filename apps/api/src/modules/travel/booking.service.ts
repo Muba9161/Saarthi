@@ -364,7 +364,7 @@ export async function createBooking(
     throw errors.businessRule('This provider is not accepting bookings at the moment.');
   }
   if (pkg.provider.organization.verificationStatus !== 'VERIFIED') {
-    throw errors.businessRule('This provider is not yet verified on Saarthi.');
+    throw errors.businessRule('This provider is not yet verified on Vahak.');
   }
   if (pkg.provider.organizationId === customerOrganizationId) {
     throw errors.businessRule('You cannot book your own travel package.');
@@ -1391,7 +1391,7 @@ async function issueRefund(
     await recordEvent(
       booking.id,
       BookingEventType.NOTE,
-      'Automatic refund failed — Saarthi support will process it manually.',
+      'Automatic refund failed — Vahak support will process it manually.',
       actorUserId,
     );
     return 0;

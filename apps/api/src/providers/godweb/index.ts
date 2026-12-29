@@ -60,7 +60,7 @@ export function requireGodWebProvider(): GodWebProvider {
   if (!godWebProvider) {
     throw errors.providerNotConfigured(
       'godweb',
-      'GODID verification is not enabled on this environment. A Saarthi platform ' +
+      'GODID verification is not enabled on this environment. A Vahak platform ' +
         'administrator can verify this Saarthi Rahi manually in the meantime.',
     );
   }

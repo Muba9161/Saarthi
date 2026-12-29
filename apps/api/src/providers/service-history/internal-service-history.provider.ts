@@ -17,7 +17,7 @@ export class InternalServiceHistoryProvider implements ServiceHistoryProvider {
   readonly name = 'internal';
   readonly supportsRetrieval = false;
   readonly retrievalUnavailableReason =
-    'Saarthi is not connected to an external service network on this environment. ' +
+    'Vahak is not connected to an external service network on this environment. ' +
     'The history shown is what you and your team recorded, plus anything imported from an invoice.';
 
   async fetchHistory(_request: ProviderHistoryRequest): Promise<ProviderServiceHistory> {

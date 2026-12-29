@@ -646,7 +646,7 @@ async function rewardSalesperson(attributionId: string): Promise<void> {
 
     const userId = attribution.salesman.userId;
     if (!userId) {
-      referralLogger.warn({ attributionId }, 'Saarthi Rahi has no Saarthi login to pay a reward to');
+      referralLogger.warn({ attributionId }, 'Saarthi Rahi has no Vahak login to pay a reward to');
       return;
     }
 
@@ -816,7 +816,7 @@ export async function revokeAttribution(
     include: { salesman: { select: { name: true } }, organization: { select: { name: true } } },
   });
 
-  await voidHeldReward(id, 'The referral was withdrawn by Saarthi operations.');
+  await voidHeldReward(id, 'The referral was withdrawn by Vahak operations.');
 
   await recordAudit({
     action: AuditAction.REFERRAL_ATTRIBUTION_REVOKED,

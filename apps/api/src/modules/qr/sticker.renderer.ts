@@ -975,8 +975,8 @@ export async function renderStickerSvg(input: StickerInput, targetUrl: string): 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${totalW}mm" height="${totalH}mm"
   viewBox="0 0 ${totalW} ${totalH}" role="img"
-  aria-label="Saarthi ${escapeXml(preset.label)} for ${escapeXml(input.title)}">
-  <title>Saarthi ${escapeXml(preset.label)} ${EM_DASH} ${escapeXml(input.title)}</title>
+  aria-label="Vahak ${escapeXml(preset.label)} for ${escapeXml(input.title)}">
+  <title>Vahak ${escapeXml(preset.label)} ${EM_DASH} ${escapeXml(input.title)}</title>
   <defs>
     <linearGradient id="${context.fadeId}" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${BRAND.primary}"/>
@@ -1054,12 +1054,12 @@ export async function renderStickerSheetSvg(
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="210mm" height="297mm" viewBox="0 0 210 297" role="img"
-  aria-label="Saarthi sticker sheet">
-  <title>Saarthi ${escapeXml(preset.label)} sheet ${EM_DASH} ${rows * columns} up</title>
+  aria-label="Vahak sticker sheet">
+  <title>Vahak ${escapeXml(preset.label)} sheet ${EM_DASH} ${rows * columns} up</title>
   ${defs}
   <rect x="0" y="0" width="210" height="297" fill="#ffffff"/>
   ${cells.join('\n  ')}
   <text x="${margin}" y="${A4_H - 4}" font-size="2.6" fill="${BRAND.muted}"
-    font-family="Helvetica Neue, Helvetica, Arial, sans-serif">Saarthi ${EM_DASH} ${escapeXml(preset.label)} &#183; ${rows * columns} per sheet &#183; print at 100%, do not scale to fit</text>
+    font-family="Helvetica Neue, Helvetica, Arial, sans-serif">Vahak ${EM_DASH} ${escapeXml(preset.label)} &#183; ${rows * columns} per sheet &#183; print at 100%, do not scale to fit</text>
 </svg>`;
 }

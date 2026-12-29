@@ -28,7 +28,7 @@ export const HELP_TOPICS = {
     permissions: [Permission.REQUIREMENTS_CREATE],
     steps: [
       'Open My requirements and choose Post a requirement.',
-      'Pick what you need, then describe it in one line - Saarthi fills in the details it can read.',
+      'Pick what you need, then describe it in one line - Vahak fills in the details it can read.',
       'Add the pickup and delivery points, the dates, and optionally a budget.',
       'Review and post. Businesses that can serve it are notified and start bidding.',
     ],
@@ -52,7 +52,7 @@ export const HELP_TOPICS = {
     steps: [
       'Open Bid on work to see requirements your business can serve.',
       'Choose one and press Bid. Name the vehicle you are offering and your price.',
-      'For a material requirement, pick the seller listing you will source from - Saarthi ranks the best matches.',
+      'For a material requirement, pick the seller listing you will source from - Vahak ranks the best matches.',
     ],
     screen: { label: 'Bid on work', path: '/requirements/board' },
   },
@@ -72,7 +72,7 @@ export const HELP_TOPICS = {
     permissions: [Permission.MATERIALS_MANAGE],
     steps: [
       'Open Products and choose Add product.',
-      'Describe it in one line, with the price and stock if you like - Saarthi reads the rest.',
+      'Describe it in one line, with the price and stock if you like - Vahak reads the rest.',
       'Fill in anything still missing, review, and publish.',
     ],
     screen: { label: 'Add a product', path: '/supplier/materials/new' },
@@ -83,7 +83,7 @@ export const HELP_TOPICS = {
     permissions: [Permission.TRUCKS_CREATE],
     steps: [
       'Open Trucks and choose Add a truck.',
-      'Enter the registration number - Saarthi can look up the RC details for you.',
+      'Enter the registration number - Vahak can look up the RC details for you.',
       'If you are at your plan’s vehicle limit, add capacity from Billing & subscription first.',
     ],
     screen: { label: 'Trucks', path: '/fleet/trucks' },
@@ -127,7 +127,7 @@ export const HELP_TOPICS = {
     steps: [
       'Open Payouts & commission.',
       'Enter the account holder name, account number, IFSC and PAN.',
-      'Saarthi verifies it with a small test deposit. Payments reach you only once it is verified.',
+      'Vahak verifies it with a small test deposit. Payments reach you only once it is verified.',
     ],
     screen: { label: 'Payouts & commission', path: '/settings/payouts' },
   },
@@ -177,13 +177,13 @@ export const HELP_TOPICS = {
     permissions: [Permission.SOS_READ],
     steps: [
       'Open SOS incidents to see and follow emergencies.',
-      'In a real emergency, call 112 first - then use Saarthi to alert your network.',
+      'In a real emergency, call 112 first - then use Vahak to alert your network.',
     ],
     screen: { label: 'SOS incidents', path: '/sos' },
   },
   refer_and_earn: {
     title: 'Refer and earn',
-    summary: 'Invite other businesses to Saarthi',
+    summary: 'Invite other businesses to Vahak',
     permissions: [Permission.REFERRALS_CREATE],
     steps: ['Open Refer & earn and share your link.'],
     screen: { label: 'Refer & earn', path: '/referrals' },

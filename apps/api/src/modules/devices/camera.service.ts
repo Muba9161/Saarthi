@@ -312,7 +312,7 @@ export async function startLiveView(
   if (!phone && !hasFeature(auth, Feature.TELEMETRY_LIVE)) {
     throw errors.featureNotAvailable(
       Feature.TELEMETRY_LIVE,
-      'This camera is on fitted hardware, which needs a Saarthi tracker on the account.',
+      'This camera is on fitted hardware, which needs a Vahak tracker on the account.',
     );
   }
   if (phone && !(await onApprovedShift(phone.vehicleId, phone.driverId))) {
@@ -488,7 +488,7 @@ export async function startPublishing(
   }
 
   if (!camera.enabled) {
-    throw errors.businessRule('This camera has been switched off from the Saarthi dashboard.');
+    throw errors.businessRule('This camera has been switched off from the Vahak dashboard.');
   }
 
   const phone = await driverPhoneAssignment(device.id);

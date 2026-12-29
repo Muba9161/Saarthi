@@ -32,7 +32,7 @@ export const DRIVER_APP: DownloadableApp = {
 export const OWNER_APP: DownloadableApp = {
   applicationId: OWNER_APPLICATION_ID,
   fileStem: 'vorldx-saarthi',
-  missingMessage: 'No VorldX Saarthi release has been published yet.',
+  missingMessage: 'No Vahak release has been published yet.',
 };
 
 /**

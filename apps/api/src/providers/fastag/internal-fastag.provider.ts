@@ -22,7 +22,7 @@ export class InternalFastagProvider implements FastagProvider {
   readonly supportsRecharge = false;
   readonly supportsTransactions = false;
   readonly unavailableReason =
-    'Saarthi is not connected to a FASTag provider on this environment. ' +
+    'Vahak is not connected to a FASTag provider on this environment. ' +
     'Tags, balances and toll crossings are whatever you or your team recorded, ' +
     'or imported from a bank statement.';
 

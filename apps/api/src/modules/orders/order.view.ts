@@ -193,7 +193,7 @@ export async function decorate(
       customerOrganizationId: customerSide(order.customerOrganizationId),
       customerName: mayKnowCustomer
         ? (orgMap.get(order.customerOrganizationId) ?? 'Customer')
-        : 'Saarthi customer',
+        : 'Vahak customer',
       supplierOrganizationId: mayKnowSeller ? order.supplierOrganizationId : null,
       supplierName:
         mayKnowSeller && order.supplierOrganizationId

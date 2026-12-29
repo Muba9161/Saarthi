@@ -121,7 +121,7 @@ export async function summary(auth: AuthContext, baseUrl: string): Promise<Refer
     code,
     url,
     shareText:
-      'I use Saarthi to keep track of vehicles, drivers, documents and running costs in one ' +
+      'I use Vahak to keep track of vehicles, drivers, documents and running costs in one ' +
       `place. Sign up with my referral code ${code}: ${url}`,
     stats: {
       total,

@@ -17,7 +17,7 @@ export class InternalLoanProvider implements LoanProvider {
   readonly name = 'internal';
   readonly supportsRetrieval = false;
   readonly retrievalUnavailableReason =
-    'Saarthi is not connected to a finance provider on this environment. ' +
+    'Vahak is not connected to a finance provider on this environment. ' +
     'Loan details are whatever you or your team recorded, and can be updated by hand or imported from a statement.';
 
   async fetchStatement(_request: ProviderStatementRequest): Promise<ProviderLoanStatement> {

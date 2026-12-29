@@ -241,7 +241,7 @@ export async function ingest(
   const adapter = adapterFor(device.provider);
   if (!adapter) {
     await recordRejection(device, `No adapter is registered for ${device.provider}.`);
-    throw errors.internal(`Saarthi has no ingestion adapter for ${device.provider}.`);
+    throw errors.internal(`Vahak has no ingestion adapter for ${device.provider}.`);
   }
 
   let parsed;
@@ -264,7 +264,7 @@ export async function ingest(
 
   if (parsed.readings.length === 0) {
     await recordRejection(device, 'Payload produced no usable readings.');
-    throw errors.validation('The payload contained no readings Saarthi could use.');
+    throw errors.validation('The payload contained no readings Vahak could use.');
   }
 
   // --- Vehicle context ----------------------------------------------------

@@ -274,7 +274,7 @@ export async function buildAuthContext(
   if (user.status !== 'ACTIVE') {
     throw errors.forbidden(
       user.status === 'SUSPENDED'
-        ? 'Your account has been suspended. Contact Saarthi support.'
+        ? 'Your account has been suspended. Contact Vahak support.'
         : 'Your account is not active.',
     );
   }

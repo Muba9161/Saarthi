@@ -87,7 +87,7 @@ export type DeviceCaller = AuthenticatedDeviceContext | PendingEnrolmentContext;
 export function requireDeviceContext(caller: DeviceCaller): AuthenticatedDeviceContext {
   if (caller.kind !== 'DEVICE') {
     throw errors.businessRule(
-      'This device has not been paired to a vehicle yet. Scan a pairing QR from the Saarthi dashboard first.',
+      'This device has not been paired to a vehicle yet. Scan a pairing QR from the Vahak dashboard first.',
     );
   }
   return caller;
@@ -106,7 +106,7 @@ export function requireAssignedDevice(caller: DeviceCaller): AuthenticatedDevice
   const device = requireDeviceContext(caller);
   if (!device.vehicleId) {
     throw errors.businessRule(
-      'This device is not paired to a vehicle. Scan a pairing QR from Vehicle → Hardware in the Saarthi dashboard.',
+      'This device is not paired to a vehicle. Scan a pairing QR from Vehicle → Hardware in the Vahak dashboard.',
     );
   }
   return device;

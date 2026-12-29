@@ -243,7 +243,7 @@ describe('customer and seller privacy', () => {
       const order = body.data;
 
       expect(order.customerOrganizationId).toBeNull();
-      expect(order.customerName).toBe('Saarthi customer');
+      expect(order.customerName).toBe('Vahak customer');
       expect(order.destinationAddress).toBeNull();
       expect(order.destinationLatitude).toBeNull();
       expect(order.destinationLongitude).toBeNull();
@@ -462,7 +462,7 @@ describe('customer and seller privacy', () => {
       expect(trip.events).toEqual([]);
       expect(trip.allowedTransitions).toEqual([]);
       expect(trip.stops.map((stop) => stop.type)).toEqual(['ORIGIN']);
-      expect(trip.order?.customerName).toBe('Saarthi customer');
+      expect(trip.order?.customerName).toBe('Vahak customer');
       expect(trip.truck).not.toBeNull();
       expect(trip.driver?.name).toBeTruthy();
       expect(JSON.stringify(body)).not.toContain(GURUGRAM.addressLine);

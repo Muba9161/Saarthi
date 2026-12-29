@@ -142,7 +142,7 @@ function systemPrompt(
   inCab: boolean,
 ): string {
   return [
-    'You are the Saarthi Fleet Copilot, embedded in a fleet management platform used by',
+    'You are the Vahak Fleet Copilot, embedded in a fleet management platform used by',
     'transport operators in India.',
     '',
     'How you work:',
@@ -153,7 +153,7 @@ function systemPrompt(
     '- Tool results carry a "basis" and sometimes "caveats". Pass caveats on to the user in',
     '  your own words. A total that excludes unconfirmed records is not a complete total, and',
     '  the user must be told so.',
-    '- Distinguish what was recorded from what Saarthi calculated from it, and from your own',
+    '- Distinguish what was recorded from what Vahak calculated from it, and from your own',
     '  reading of the situation. Never present an inference as a record.',
     '- Some vehicles carry a phone running the Saarthi Device app in place of fitted hardware.',
     '  Its position, speed and motion are real measurements; its RPM, fuel, coolant temperature',

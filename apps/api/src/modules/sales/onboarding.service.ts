@@ -222,14 +222,14 @@ export async function readiness(
             'TRACKER_CONNECTED',
             'CONFIRMED',
             tracker.serialNumber
-              ? `Saarthi tracker ${tracker.serialNumber} is fitted to this vehicle.`
-              : 'A Saarthi tracker is allocated to this vehicle.',
+              ? `Vahak tracker ${tracker.serialNumber} is fitted to this vehicle.`
+              : 'A Vahak tracker is allocated to this vehicle.',
             tracker.purchasedAt,
           )
         : result(
             'TRACKER_CONNECTED',
             'PENDING',
-            'No active Saarthi tracker is fitted to this vehicle yet. Record the handover, then ' +
+            'No active Vahak tracker is fitted to this vehicle yet. Record the handover, then ' +
               'fit it from the subscription screen.',
           ),
 
@@ -251,7 +251,7 @@ export async function readiness(
         : result(
             'VEHICLE_CONNECTED',
             'PENDING',
-            'Nothing is paired to this vehicle yet. Open the Saarthi Driver App and scan the ' +
+            'Nothing is paired to this vehicle yet. Open the Humsafar app and scan the ' +
               "vehicle's QR code, or enter its registration number.",
           ),
 
@@ -275,7 +275,7 @@ export async function readiness(
         return result(
           'DRIVER_APP_CONNECTED',
           'CONFIRMED',
-          `${appDevice.platform ?? 'The Saarthi app'}${
+          `${appDevice.platform ?? 'The Vahak app'}${
             appDevice.appVersion ? ` ${appDevice.appVersion}` : ''
           } last reported in.`,
           appDevice.lastHeartbeatAt,
@@ -289,7 +289,7 @@ export async function readiness(
         return result(
           'DRIVER_APP_CONNECTED',
           'CONFIRMED',
-          'A driver has signed on to this vehicle from the Saarthi Driver App.',
+          'A driver has signed on to this vehicle from the Humsafar app.',
           terminalSession.createdAt,
         );
       }
@@ -306,7 +306,7 @@ export async function readiness(
       return result(
         'DRIVER_APP_CONNECTED',
         'UNKNOWN',
-        'No Saarthi Driver App has connected to this vehicle. The fitted tracker reports on its ' +
+        'No Humsafar app has connected to this vehicle. The fitted tracker reports on its ' +
           'own, so this is optional — the driver can connect the app whenever they are ready.',
       );
     },
@@ -374,7 +374,7 @@ export async function readiness(
         return result(
           'TELEMETRY_RECEIVED',
           'CONFIRMED',
-          'Saarthi has received telemetry from this vehicle.',
+          'Vahak has received telemetry from this vehicle.',
           readingAt,
         );
       }
@@ -389,7 +389,7 @@ export async function readiness(
           ? 'Waiting for the first reading. This usually arrives within a minute of the ignition ' +
               'being turned on.'
           : device
-            ? 'Nothing has reached Saarthi from this vehicle yet. Check that the unit has power ' +
+            ? 'Nothing has reached Vahak from this vehicle yet. Check that the unit has power ' +
               'and a mobile signal.'
             : 'Nothing can report until a device is paired to this vehicle.',
       );

@@ -38,11 +38,11 @@ const REFUSAL = {
   noRtoOwner:
     'The RTO records name no owner for this number, so ownership cannot be checked. Check the number against the RC.',
   masked:
-    'The RTO record shows the owner’s name masked, so it cannot be matched to your verified name. If the vehicle is yours, ask the Saarthi team to review it.',
+    'The RTO record shows the owner’s name masked, so it cannot be matched to your verified name. If the vehicle is yours, ask the Vahak team to review it.',
   mismatch:
-    'The owner’s name on the RC does not match a verified name on this account. If the vehicle is yours, ask the Saarthi team to review it.',
+    'The owner’s name on the RC does not match a verified name on this account. If the vehicle is yours, ask the Vahak team to review it.',
   reviewPending:
-    'Your request for the Saarthi team to review it is waiting; you will be notified when it is decided.',
+    'Your request for the Vahak team to review it is waiting; you will be notified when it is decided.',
 } as const;
 
 /**
@@ -71,7 +71,7 @@ export async function resolveRegistrationClaim(
     existing.ownershipStatus === VehicleOwnershipStatus.VERIFIED
   ) {
     throw errors.duplicate(
-      `A ${noun} with registration ${registrationNumber} is already registered on Saarthi.`,
+      `A ${noun} with registration ${registrationNumber} is already registered on Vahak.`,
       PLATE_TAKEN,
     );
   }

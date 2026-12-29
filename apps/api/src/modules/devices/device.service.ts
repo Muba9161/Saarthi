@@ -237,7 +237,7 @@ async function assertDeviceLimit(auth: AuthContext, organizationId: string): Pro
   if (max === 0) {
     throw errors.planLimitReached(
       'maxDevices',
-      `Add a Saarthi tracker before registering hardware — a one-time ${describeTrackerPrices()} per vehicle. ` +
+      `Add a Vahak tracker before registering hardware — a one-time ${describeTrackerPrices()} per vehicle. ` +
         'Until then the driver app is the only source of location and its figures are estimates.',
     );
   }
@@ -272,7 +272,7 @@ export async function registerDevice(
 
   if (!adapterFor(input.provider)) {
     throw errors.validation(
-      `Saarthi has no ingestion adapter for ${input.provider}. Supported providers are listed on the device form.`,
+      `Vahak has no ingestion adapter for ${input.provider}. Supported providers are listed on the device form.`,
     );
   }
 
@@ -280,7 +280,7 @@ export async function registerDevice(
     where: { deviceIdentifier: input.deviceIdentifier },
   });
   if (existing) {
-    throw errors.duplicate(`Device ${input.deviceIdentifier} is already registered on Saarthi.`, {
+    throw errors.duplicate(`Device ${input.deviceIdentifier} is already registered on Vahak.`, {
       fields: { deviceIdentifier: ['This device identifier is already registered.'] },
     });
   }

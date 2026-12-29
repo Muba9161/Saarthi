@@ -14,7 +14,7 @@ import { ResultBasis, type AiTool, type ToolResult } from './tool.types';
  */
 
 const vehicleArgs = z.object({
-  vehicleId: z.string().uuid().describe('The vehicle to look up, as a Saarthi id.'),
+  vehicleId: z.string().uuid().describe('The vehicle to look up, as a Vahak id.'),
 });
 
 function result<T>(
@@ -245,7 +245,7 @@ export const VEHICLE_TOOLS: AiTool[] = [
           { registrationNumber: vehicle.registrationNumber, known: false },
           {
             recordCount: 0,
-            caveats: ['This vehicle has never reported a position to Saarthi.'],
+            caveats: ['This vehicle has never reported a position to Vahak.'],
           },
         );
       }

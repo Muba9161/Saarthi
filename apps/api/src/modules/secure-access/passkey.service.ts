@@ -202,7 +202,7 @@ export async function registerPasskey(
 
   sendSecurityNotice(auth.user, {
     subject: 'A device was added to your account',
-    intro: `${input.label ? `"${input.label}"` : 'A new device'} can now sign in to your VorldX Saarthi account, and unlock full RC details and sensitive settings, with its fingerprint or face.`,
+    intro: `${input.label ? `"${input.label}"` : 'A new device'} can now sign in to your Vahak account, and unlock full RC details and sensitive settings, with its fingerprint or face.`,
   });
 }
 

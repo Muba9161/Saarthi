@@ -90,7 +90,7 @@ export async function enrolDevice(
 ): Promise<EnrolmentResult> {
   if (!config.device.selfEnrolmentEnabled) {
     throw errors.forbidden(
-      'Device self-enrolment is switched off on this environment. Ask a Saarthi administrator to register this unit.',
+      'Device self-enrolment is switched off on this environment. Ask a Vahak administrator to register this unit.',
     );
   }
 
@@ -111,7 +111,7 @@ export async function enrolDevice(
     // paired unit, so it is refused and the app is told to use its own secret.
     if (existing.status === 'CLAIMED') {
       throw errors.conflict(
-        'This installation is already paired to a vehicle. Sign in with the device credentials it was issued, or unpair it from the Saarthi dashboard first.',
+        'This installation is already paired to a vehicle. Sign in with the device credentials it was issued, or unpair it from the Vahak dashboard first.',
       );
     }
 
@@ -195,7 +195,7 @@ function buildResult(
     status: 'PENDING',
     expiresAt: expiresAt.toISOString(),
     nextStep:
-      'Scan the pairing QR from Vehicle → Hardware in the Saarthi dashboard to connect this device to a vehicle.',
+      'Scan the pairing QR from Vehicle → Hardware in the Vahak dashboard to connect this device to a vehicle.',
   };
 }
 

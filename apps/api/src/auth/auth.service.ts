@@ -597,7 +597,7 @@ export async function signInWithPasskey(userId: string, meta: RequestMeta) {
 function assertAccountActive(user: { status: string }): void {
   if (user.status === UserStatus.SUSPENDED || user.status === UserStatus.DISABLED) {
     throw errors.forbidden(
-      'This account is not active. Please contact Saarthi support for assistance.',
+      'This account is not active. Please contact Vahak support for assistance.',
     );
   }
 }
@@ -845,10 +845,10 @@ export async function requestPasswordReset(
     await sendEmail(
       actionEmail({
         to: user.email,
-        subject: 'Reset your VorldX Saarthi password',
+        subject: 'Reset your Vahak password',
         greeting: `Hello ${user.firstName},`,
         intro:
-          'We received a request to reset the password for your VorldX Saarthi account. ' +
+          'We received a request to reset the password for your Vahak account. ' +
           'Choose a new password with the button below.',
         actionLabel: 'Reset password',
         actionUrl: resetUrl,

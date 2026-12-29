@@ -251,7 +251,7 @@ export class Way2ApiLicenceProvider implements DrivingLicenceProvider {
     ) {
       logger.error(
         { provider: this.name, status: response.status, messageCode: code },
-        'Driving licence provider rejected the Saarthi account — check the API key, balance and entitlements',
+        'Driving licence provider rejected the Vahak account — check the API key, balance and entitlements',
       );
       throw errors.providerUnavailable(
         this.name,

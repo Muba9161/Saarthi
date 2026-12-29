@@ -111,9 +111,9 @@ function standingFor(status: SalesmanStatus, reason: string | null): string {
     case SalesmanStatus.PENDING_VERIFICATION:
       return godWebConfigured
         ? 'This GODID has not been verified against GODWeb yet. No referral link is issued and no reward is earned until it is.'
-        : 'GODID verification is not enabled on this environment, so a Saarthi platform administrator has to verify this profile before it can sell.';
+        : 'GODID verification is not enabled on this environment, so a Vahak platform administrator has to verify this profile before it can sell.';
     case SalesmanStatus.SUSPENDED:
-      return reason ?? 'This profile has been suspended by Saarthi.';
+      return reason ?? 'This profile has been suspended by Vahak.';
     case SalesmanStatus.REJECTED:
       return reason ?? 'GODWeb does not recognise this GODID.';
     default:
@@ -177,7 +177,7 @@ export async function requireSalesmanProfile(auth: AuthContext): Promise<Salesma
   const profile = await currentSalesman(auth);
   if (!profile) {
     throw errors.forbidden(
-      'Your Saarthi account is not linked to a Saarthi Rahi profile. Ask Saarthi operations to link ' +
+      'Your Vahak account is not linked to a Saarthi Rahi profile. Ask Vahak operations to link ' +
         'your GODID before using the Sales area.',
     );
   }
@@ -291,7 +291,7 @@ export async function createSalesman(
       where: { id: input.userId },
       select: { id: true },
     });
-    if (!user) throw errors.notFound('User', 'That Saarthi user account could not be found.');
+    if (!user) throw errors.notFound('User', 'That Vahak user account could not be found.');
   }
 
   let row;
@@ -312,7 +312,7 @@ export async function createSalesman(
   } catch (error) {
     if (isUniqueViolation(error)) {
       throw errors.duplicate(
-        'A Saarthi Rahi profile already exists for this GODID or Saarthi account.',
+        'A Saarthi Rahi profile already exists for this GODID or Vahak account.',
         { fields: { godId: ['A Saarthi Rahi profile already exists for this GODID.'] } },
       );
     }
@@ -373,7 +373,7 @@ export async function updateSalesman(
       where: { id: input.userId },
       select: { id: true },
     });
-    if (!user) throw errors.notFound('User', 'That Saarthi user account could not be found.');
+    if (!user) throw errors.notFound('User', 'That Vahak user account could not be found.');
   }
 
   let row;
@@ -394,7 +394,7 @@ export async function updateSalesman(
     });
   } catch (error) {
     if (isUniqueViolation(error)) {
-      throw errors.duplicate('That Saarthi account already belongs to another Saarthi Rahi profile.');
+      throw errors.duplicate('That Vahak account already belongs to another Saarthi Rahi profile.');
     }
     throw error;
   }
@@ -640,7 +640,7 @@ export async function verifyManually(
       userId: row.userId,
       type: NotificationType.SALESMAN_VERIFIED,
       title: 'Your Saarthi Rahi profile is active',
-      body: 'Saarthi operations has verified your GODID. Your referral link is ready to share.',
+      body: 'Vahak operations has verified your GODID. Your referral link is ready to share.',
       priority: NotificationPriority.NORMAL,
       actionUrl: '/sales/referrals',
     });
@@ -760,7 +760,7 @@ export async function referralShare(
     salesLogger.warn({ err: error, salesmanId: profile.id }, 'Referral QR could not be rendered');
   }
 
-  const who = profile.name ? `${profile.name} from Saarthi` : 'Saarthi';
+  const who = profile.name ? `${profile.name} from Vahak` : 'Vahak';
 
   return {
     godId: profile.godId,
@@ -769,7 +769,7 @@ export async function referralShare(
     qrDataUri,
     attributionWindowDays: config.sales.attributionWindowDays,
     shareText:
-      `${who} here. Saarthi keeps track of your vehicles, drivers, documents and running ` +
+      `${who} here. Vahak keeps track of your vehicles, drivers, documents and running ` +
       `costs in one place. Sign up here and I will help you set your first vehicle up: ${url}`,
   };
 }

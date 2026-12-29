@@ -79,7 +79,7 @@ export async function releaseAllDriversOfFleet(fleetId: string, fleetName: strin
   const drivers = await prisma.driver.findMany({ where: { organizationId: fleetId }, include: driverWithUser });
   for (const driver of drivers) {
     await releaseFromFleet(driver, {
-      title: `${fleetName} has closed its Saarthi account`,
+      title: `${fleetName} has closed its Vahak account`,
       body: 'Your trips, scores and documents are still yours. You are available for work — enter a joining code whenever a new fleet takes you on.',
     });
   }

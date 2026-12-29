@@ -150,7 +150,7 @@ export async function notifyBackhaulBooked(
   await notifyOrganization(booked.organizationId, {
     type: NotificationType.RETURN_LOAD_BOOKED,
     title: 'Backhaul booked',
-    body: `${orderReference} fills the return leg of ${booked.reference}. Saarthi's commission on this job is ${formatPercent(BACKHAUL_COMMISSION_RULE.rate * 100)} of your profit, taken from the customer's final payment.`,
+    body: `${orderReference} fills the return leg of ${booked.reference}. Vahak's commission on this job is ${formatPercent(BACKHAUL_COMMISSION_RULE.rate * 100)} of your profit, taken from the customer's final payment.`,
     priority: NotificationPriority.NORMAL,
     actionUrl: `/orders/${booked.orderId}`,
     data: { returnLoadRequestId: booked.returnLoadRequestId, orderId: booked.orderId },

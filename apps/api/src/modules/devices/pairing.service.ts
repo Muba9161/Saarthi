@@ -933,11 +933,11 @@ export async function unpairDeviceFromDashboard(
   if (!SELF_PAIRABLE_TYPES.includes(device.deviceType as DeviceType)) {
     throw errors.forbidden(
       `${device.deviceIdentifier} is fitted hardware, not an app-based device. ` +
-        'Removing it from a vehicle is done by Saarthi support so the unit stays tracked.',
+        'Removing it from a vehicle is done by Vahak support so the unit stays tracked.',
     );
   }
 
-  return unpairSelf(deviceId, reason ?? `Unpaired from the Saarthi dashboard.`);
+  return unpairSelf(deviceId, reason ?? `Unpaired from the Vahak dashboard.`);
 }
 
 export async function unpairSelf(

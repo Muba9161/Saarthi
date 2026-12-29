@@ -197,7 +197,7 @@ export async function recordBookingCosts(
   void notifyOrganization(booking.providerOrganizationId, {
     type: NotificationType.BOOKING_COMPLETED,
     title: 'Booking settled',
-    body: `${booking.reference}: Saarthi's commission is ₹${Number(commission.amount)} — 2% of your ₹${Number(commission.profitBasis)} profit.`,
+    body: `${booking.reference}: Vahak's commission is ₹${Number(commission.amount)} — 2% of your ₹${Number(commission.profitBasis)} profit.`,
     priority: NotificationPriority.NORMAL,
     actionUrl: `/travel/provider/bookings/${bookingId}`,
   });

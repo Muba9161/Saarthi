@@ -264,7 +264,7 @@ export async function findServices(input: {
       places: places.slice(0, input.limit).map((place) => toResult(place, straightLine(place))),
       roadDistancesAvailable: false,
       routingNote:
-        'Showing direct distances. Road routing is not configured on this Saarthi instance, so the drive will be longer than the figures shown.',
+        'Showing direct distances. Road routing is not configured on this Vahak instance, so the drive will be longer than the figures shown.',
     };
   }
 
@@ -398,7 +398,7 @@ export async function searchPlaces(input: {
   if (!routingProvider && !config.placeSearch.photonUrl) {
     throw errors.providerNotConfigured(
       'routing',
-      'Place search is not configured on this Saarthi instance. ' +
+      'Place search is not configured on this Vahak instance. ' +
         'Use the service categories, or ask your fleet for the coordinates.',
     );
   }
@@ -452,7 +452,7 @@ export async function routeTo(input: {
   if (!routingProvider) {
     throw errors.providerNotConfigured(
       'routing',
-      'Turn-by-turn routing is not configured on this Saarthi instance. The map still shows where you and the destination are.',
+      'Turn-by-turn routing is not configured on this Vahak instance. The map still shows where you and the destination are.',
     );
   }
 

@@ -228,7 +228,7 @@ export async function getMaterial(materialId: string): Promise<MaterialSummary> 
 async function requireSupplier(organizationId: string) {
   const supplier = await prisma.supplier.findUnique({ where: { organizationId } });
   if (!supplier) {
-    throw errors.businessRule('This organization is not registered as a seller on Saarthi.');
+    throw errors.businessRule('This organization is not registered as a seller on Vahak.');
   }
   return supplier;
 }

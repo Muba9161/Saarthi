@@ -100,7 +100,7 @@ export function assertCanBid(
 
   if (!BIDDER_TYPES_BY_SCOPE[scope].includes(type)) {
     throw errors.forbidden(
-      'This kind of offer is made by a different type of Saarthi account. ' +
+      'This kind of offer is made by a different type of Vahak account. ' +
         'Register the appropriate account type to bid on it.',
     );
   }

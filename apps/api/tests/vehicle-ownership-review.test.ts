@@ -26,7 +26,7 @@ import {
 } from './helpers';
 
 /**
- * Ownership confirmed by the Saarthi team, when the RC owner's name cannot be
+ * Ownership confirmed by the Vahak team, when the RC owner's name cannot be
  * matched automatically: a name romanised beyond the matcher, a married name, a
  * vehicle in a relative's name, no RC to hand.
  *
@@ -145,7 +145,7 @@ describe("the account's own vehicle", () => {
     const event = await prisma.truckEvent.findFirstOrThrow({
       where: { truckId: truck.id, type: 'OWNERSHIP_VERIFIED' },
     });
-    expect(event.description).toMatch(/Saarthi team/);
+    expect(event.description).toMatch(/Vahak team/);
   });
 
   it('tells the owner why when the team rejects, and lets them ask again', async () => {
@@ -235,7 +235,7 @@ describe('who may ask, and who may decide', () => {
     expect(asked.status).toBe(404);
   });
 
-  it('lets only the Saarthi team see or decide requests', async () => {
+  it('lets only the Vahak team see or decide requests', async () => {
     const truck = await holdPlate(fleet.id);
     const asked = await askForReview(owner, { vehicleId: truck.id });
 

@@ -425,7 +425,7 @@ function renderToolAnswer(
     '',
     ...lines,
     '',
-    'Every figure above came from your own Saarthi records. Nothing here is estimated.',
+    'Every figure above came from your own Vahak records. Nothing here is estimated.',
   ].join('\n');
 }
 

@@ -26,7 +26,7 @@ export function actionEmail(input: {
     '',
     input.footnote,
     '',
-    'VorldX Saarthi',
+    'Vahak',
   ].join('\n');
 
   const html = brandedEmailHtml(`            <tr><td style="font-size:16px;padding-bottom:12px;">${escapeHtml(input.greeting)}</td></tr>

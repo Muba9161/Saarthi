@@ -169,7 +169,7 @@ export async function redeemCoupon(
     const subscription = await loadSubscription(organizationId);
     if (!subscription) throw errors.businessRule('This organization has no subscription.');
     if (Number(subscription.plan.priceMonthly ?? 0) <= 0) {
-      throw errors.businessRule('Saarthi Free costs nothing, so a coupon has nothing to take off.');
+      throw errors.businessRule('Vahak Free costs nothing, so a coupon has nothing to take off.');
     }
 
     const now = Date.now();

@@ -345,7 +345,7 @@ export async function updateTruck(
       where: { registrationNumber: input.registrationNumber },
     });
     if (clash) {
-      throw errors.duplicate('This registration number is already registered on Saarthi.', {
+      throw errors.duplicate('This registration number is already registered on Vahak.', {
         fields: { registrationNumber: ['This registration number is already registered.'] },
       });
     }

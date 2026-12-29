@@ -58,7 +58,7 @@ const SHIPPABLE_APPLICATION_IDS = [
 const APP_NAMES: Record<string, string> = {
   'com.saarthi.terminal': 'Saarthi Terminal',
   'com.saarthi.driver': 'Humsafar (driver app)',
-  'com.saarthi.owner': 'VorldX Saarthi (owner app)',
+  'com.saarthi.owner': 'Vahak (owner app)',
 };
 
 /** Where release binaries live within the storage provider. */
@@ -125,7 +125,7 @@ export async function createRelease(input: {
       (id) => info.applicationId === `${id}.debug`,
     );
     throw errors.validation(
-      `That APK is ${info.applicationId}, which is not a Saarthi app. ` +
+      `That APK is ${info.applicationId}, which is not a Vahak app. ` +
         (isDebug
           ? 'It is a debug build — release builds are the only ones a device will accept.'
           : 'Check which file you selected.'),

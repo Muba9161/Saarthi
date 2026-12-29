@@ -233,11 +233,11 @@ export class HttpGodWebProvider implements GodWebProvider {
       // generic for them — nobody in the field can act on "bad API key".
       logger.error(
         { provider: this.name, status: response.status },
-        'GODWeb rejected the Saarthi API key',
+        'GODWeb rejected the Vahak API key',
       );
       throw errors.providerUnavailable(
         this.name,
-        'GODID verification is temporarily unavailable. Saarthi support has been notified.',
+        'GODID verification is temporarily unavailable. Vahak support has been notified.',
       );
     }
 
@@ -294,7 +294,7 @@ export class HttpGodWebProvider implements GodWebProvider {
     if (!salesperson) {
       throw errors.provider(
         this.name,
-        'GODWeb returned a record Saarthi could not read. This GODID has not been verified.',
+        'GODWeb returned a record Vahak could not read. This GODID has not been verified.',
       );
     }
 

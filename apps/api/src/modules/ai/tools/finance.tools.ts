@@ -62,7 +62,7 @@ export const FINANCE_TOOLS: AiTool[] = [
           {
             recordCount: 0,
             caveats: [
-              'No finance is recorded against this vehicle in Saarthi. That is not proof the vehicle is unfinanced — only that nothing was entered.',
+              'No finance is recorded against this vehicle in Vahak. That is not proof the vehicle is unfinanced — only that nothing was entered.',
             ],
           },
         );
@@ -292,7 +292,7 @@ export const FINANCE_TOOLS: AiTool[] = [
             { type: 'loan', id: loan.id, label: `${loan.lenderName} — ${loan.registrationNumber}` },
           ],
           caveats: [
-            'These are payments recorded in Saarthi. A payment made and not recorded will not appear here.',
+            'These are payments recorded in Vahak. A payment made and not recorded will not appear here.',
           ],
         },
       );

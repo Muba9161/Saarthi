@@ -851,7 +851,7 @@ describe('Requirements and bidding', () => {
         url: `/api/v1/orders/${body.data.orderId}`,
         user: supplier,
       });
-      expect(asSeller.body.data.customerName).toBe('Saarthi customer');
+      expect(asSeller.body.data.customerName).toBe('Vahak customer');
 
       // A customer following the delivery does not receive the driver's phone.
       const tripAsCustomer = await request<{ driver: { phone: string | null } | null }>({

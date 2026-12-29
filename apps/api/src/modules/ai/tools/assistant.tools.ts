@@ -82,7 +82,7 @@ export const ASSISTANT_TOOLS: AiTool[] = [
   {
     name: 'get_help_guide',
     description:
-      'How to do something in Saarthi, with the steps and a button to the right screen. Topics: ' +
+      'How to do something in Vahak, with the steps and a button to the right screen. Topics: ' +
       Object.entries(HELP_TOPICS)
         .map(([key, topic]) => `${key} (${topic.summary})`)
         .join('; ') +

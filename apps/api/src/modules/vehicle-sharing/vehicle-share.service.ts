@@ -119,8 +119,8 @@ export async function shareVehicle(
   });
   if (!recipient) {
     throw errors.notFound(
-      'Saarthi account',
-      'No Saarthi account uses that email. Ask them to sign up first, then share again.',
+      'Vahak account',
+      'No Vahak account uses that email. Ask them to sign up first, then share again.',
     );
   }
   if (recipient.id === auth.user.id) {
@@ -264,7 +264,7 @@ export async function respondToShare(
     assertShareable(share.vehicle);
     if (!(await ownerPlanAllowsSharing(share.ownerOrganizationId))) {
       throw errors.businessRule(
-        'The owner’s Saarthi plan no longer includes sharing, so this invitation cannot be accepted right now.',
+        'The owner’s Vahak plan no longer includes sharing, so this invitation cannot be accepted right now.',
       );
     }
   }

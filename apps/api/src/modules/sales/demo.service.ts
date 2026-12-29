@@ -107,7 +107,7 @@ export const DEMO_CAPABILITIES: readonly DemoCapability[] = Object.freeze([
     label: 'Vehicle health',
     route: '/telemetry/alerts',
     talkingPoint:
-      'The vehicle tells Saarthi when something is wrong — a fault code, a coolant temperature, ' +
+      'The vehicle tells Vahak when something is wrong — a fault code, a coolant temperature, ' +
       'a battery going flat — before the driver notices it.',
     needsSimulator: true,
   },
@@ -116,7 +116,7 @@ export const DEMO_CAPABILITIES: readonly DemoCapability[] = Object.freeze([
     label: 'Documents',
     route: '/fleet/documents',
     talkingPoint:
-      'Insurance, fitness, permit, PUC. Saarthi warns you before one expires, which is cheaper ' +
+      'Insurance, fitness, permit, PUC. Vahak warns you before one expires, which is cheaper ' +
       'than the fine.',
     needsSimulator: false,
   },
@@ -195,7 +195,7 @@ export function demoScript(): DemoScript {
       },
     },
     notice:
-      'Demo Mode. Nothing on these screens belongs to a real Saarthi customer, and nothing you ' +
+      'Demo Mode. Nothing on these screens belongs to a real Vahak customer, and nothing you ' +
       'do here charges anyone or changes any vehicle.',
   };
 }

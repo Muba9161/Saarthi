@@ -177,7 +177,7 @@ export async function clearHandover(
   if (row.attempts >= MAX_ATTEMPTS) {
     throw errors.handover(
       ErrorCode.HANDOVER_CODE_LOCKED,
-      'Too many wrong codes. The owner can clear it with a reason from the Saarthi app.',
+      'Too many wrong codes. The owner can clear it with a reason from the Vahak app.',
       detail({ locked: true, attemptsLeft: 0 }),
     );
   }
@@ -204,7 +204,7 @@ export async function clearHandover(
       left > 0 ? ErrorCode.HANDOVER_CODE_WRONG : ErrorCode.HANDOVER_CODE_LOCKED,
       left > 0
         ? `That code is not right. ${left} ${left === 1 ? 'try' : 'tries'} left.`
-        : 'That code is not right, and no tries are left. The owner can clear it with a reason from the Saarthi app.',
+        : 'That code is not right, and no tries are left. The owner can clear it with a reason from the Vahak app.',
       detail({ wrong: true, attemptsLeft: left }),
     );
   }

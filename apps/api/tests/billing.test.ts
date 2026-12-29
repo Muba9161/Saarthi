@@ -302,7 +302,7 @@ describe('subscription billing', () => {
         subscription: { planName: string; features: string[]; limits: { maxTrucks: number | null } } | null;
       }>({ method: 'GET', url: '/api/v1/auth/me', user: admin });
 
-      expect(body.data.subscription?.planName).toBe('Saarthi Free');
+      expect(body.data.subscription?.planName).toBe('Vahak Free');
       // The safety net holds without a plan — responders can still answer an SOS.
       expect(body.data.subscription?.features).toContain(Feature.SOS_NETWORK);
       // An association runs no vehicles, so the floor carries nothing vehicle-shaped.

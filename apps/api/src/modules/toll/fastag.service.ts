@@ -481,7 +481,7 @@ export async function recordRecharge(
     recordedOnly: !fastagProvider.supportsRecharge,
     message: fastagProvider.supportsRecharge
       ? 'Recharge recorded.'
-      : `Recorded ${formatCurrency(input.amount)} against this tag. Saarthi does not top up a FASTag — ` +
+      : `Recorded ${formatCurrency(input.amount)} against this tag. Vahak does not top up a FASTag — ` +
         'that happens at your issuing bank — so this keeps your balance and spend history in step ' +
         'with what you actually did.',
   };

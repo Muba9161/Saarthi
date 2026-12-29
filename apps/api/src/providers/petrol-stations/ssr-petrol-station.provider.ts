@@ -198,7 +198,7 @@ export class SsrPetrolStationProvider implements PetrolStationProvider {
     if (response.status === 401 || response.status === 403) {
       logger.error(
         { provider: this.name, status: response.status },
-        'Petrol station directory rejected the Saarthi credentials — check SSR_PETROL_API_KEY',
+        'Petrol station directory rejected the Vahak credentials — check SSR_PETROL_API_KEY',
       );
       throw errors.providerUnavailable(
         this.name,

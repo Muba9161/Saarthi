@@ -79,7 +79,7 @@ export const COST_TOOLS: AiTool[] = [
           caveats:
             count === 0
               ? ['No fuel records in this window. Cash fills that were never entered will not appear.']
-              : ['Covers fuel recorded in Saarthi. Unrecorded fills are invisible to this figure.'],
+              : ['Covers fuel recorded in Vahak. Unrecorded fills are invisible to this figure.'],
         },
       );
     },
@@ -263,7 +263,7 @@ export const COST_TOOLS: AiTool[] = [
             { type: 'vehicle', id: entry.truckId, label: entry.registrationNumber },
           ],
           caveats: [
-            'Revenue and cost cover what is recorded in Saarthi for this window. Cash transactions entered elsewhere are not included.',
+            'Revenue and cost cover what is recorded in Vahak for this window. Cash transactions entered elsewhere are not included.',
           ],
         },
       );
@@ -352,7 +352,7 @@ export const COST_TOOLS: AiTool[] = [
           caveats: [
             ...(tags.totals.unknownBalance > 0
               ? [
-                  `${tags.totals.unknownBalance} tag(s) have no balance on record and are excluded from the total. A balance Saarthi was never told is unknown, not zero.`,
+                  `${tags.totals.unknownBalance} tag(s) have no balance on record and are excluded from the total. A balance Vahak was never told is unknown, not zero.`,
                 ]
               : []),
             ...(!capabilities.supportsBalance
@@ -408,7 +408,7 @@ export const COST_TOOLS: AiTool[] = [
       return result(summary, {
         recordCount: summary.tollCrossings,
         caveats: [
-          'Costs cover what is recorded in Saarthi for this trip. Cash spent and never entered is invisible here.',
+          'Costs cover what is recorded in Vahak for this trip. Cash spent and never entered is invisible here.',
           ...(summary.revenue === null
             ? ['No price is recorded on this trip, so no margin can be computed.']
             : []),

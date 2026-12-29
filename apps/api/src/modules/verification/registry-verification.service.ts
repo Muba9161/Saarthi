@@ -456,7 +456,7 @@ async function verifyDriver(
   if (!dateOfBirth) {
     throw errors.validation(
       'The licensing authority verifies a licence against the holder’s date of birth, and ' +
-        'Saarthi does not hold one for this driver. Supply it to run the check.',
+        'Vahak does not hold one for this driver. Supply it to run the check.',
       { fields: { dateOfBirth: ['Enter the date of birth printed on the licence.'] } },
     );
   }

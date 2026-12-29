@@ -151,8 +151,8 @@ export async function setSecurePin(auth: AuthContext, input: SetSecurePinInput):
   sendSecurityNotice(auth.user, {
     subject: user.securePinHash ? 'Your secure PIN was changed' : 'Your secure PIN is set up',
     intro: user.securePinHash
-      ? 'The secure PIN on your VorldX Saarthi account was just changed. It unlocks full RC details and sensitive settings.'
-      : 'You just set up a secure PIN on your VorldX Saarthi account. It unlocks full RC details and sensitive settings.',
+      ? 'The secure PIN on your Vahak account was just changed. It unlocks full RC details and sensitive settings.'
+      : 'You just set up a secure PIN on your Vahak account. It unlocks full RC details and sensitive settings.',
   });
 }
 
@@ -194,7 +194,7 @@ export async function unlockWithPin(auth: AuthContext, pin: string): Promise<Dat
   if (locked) {
     sendSecurityNotice(auth.user, {
       subject: 'Your secure PIN was locked',
-      intro: `Someone entered the wrong secure PIN ${MAX_PIN_FAILURES} times on your VorldX Saarthi account, so it has been locked for 15 minutes.`,
+      intro: `Someone entered the wrong secure PIN ${MAX_PIN_FAILURES} times on your Vahak account, so it has been locked for 15 minutes.`,
     });
     throw errors.forbidden(
       'Too many wrong PINs. Your PIN is locked for 15 minutes, and we have emailed you about it.',

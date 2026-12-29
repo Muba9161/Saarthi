@@ -609,7 +609,7 @@ async function escalateIncident(
     data: {
       incidentId: incident.id,
       eventType: 'BROADCAST_STARTED',
-      description: `Broadcasting to Saarthi trucks within ${SOS_SEARCH_RADII[0] / 1000} km.`,
+      description: `Broadcasting to Vahak trucks within ${SOS_SEARCH_RADII[0] / 1000} km.`,
     },
   });
 
@@ -665,7 +665,7 @@ export async function triggerSosFromDevice(
 ): Promise<SosIncidentSummary> {
   if (!device.vehicleId) {
     throw errors.businessRule(
-      'This device is not paired to a vehicle, so Saarthi cannot tell who to alert. Pair it before raising an emergency.',
+      'This device is not paired to a vehicle, so Vahak cannot tell who to alert. Pair it before raising an emergency.',
     );
   }
 
@@ -846,7 +846,7 @@ export async function getIncident(
           driverId: responder.driverId,
           driverName: driver
             ? `${driver.user.firstName} ${driver.user.lastName}`.trim()
-            : 'Saarthi driver',
+            : 'Vahak driver',
           // The phone number is shared only once help is actually assigned.
           driverPhone:
             responder.status === SosResponderStatus.ASSIGNED ||
@@ -1060,7 +1060,7 @@ export async function respondToIncident(
         eventType: 'SOS_ASSISTANCE_PROVIDED',
         category: 'SAFETY',
         points: 6,
-        reason: 'Responded to another Saarthi driver in an emergency.',
+        reason: 'Responded to another Vahak driver in an emergency.',
         sourceType: 'SOS',
         sourceId: incidentId,
       },
@@ -1087,7 +1087,7 @@ export async function respondToIncident(
             : input.action === 'ARRIVED'
               ? 'Help has arrived'
               : 'Assistance completed',
-        body: `A Saarthi driver ${responder.distanceKm.toFixed(1)} km away responded to your SOS.`,
+        body: `A Vahak driver ${responder.distanceKm.toFixed(1)} km away responded to your SOS.`,
         priority: NotificationPriority.CRITICAL,
         actionUrl: `/driver/sos/${incidentId}`,
       });

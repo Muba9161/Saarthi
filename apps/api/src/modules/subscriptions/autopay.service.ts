@@ -264,7 +264,7 @@ export async function startAutopay(
   });
   if (!subscription) throw errors.businessRule('This organization has no subscription.');
   if (Number(subscription.plan.priceMonthly ?? 0) <= 0) {
-    throw errors.businessRule('Saarthi Free has nothing to bill, so it needs no autopay.');
+    throw errors.businessRule('Vahak Free has nothing to bill, so it needs no autopay.');
   }
   if (!RENEWABLE_STATUSES.includes(subscription.status as SubscriptionStatus)) {
     throw errors.businessRule(
@@ -451,7 +451,7 @@ export async function payPlanNow(
   });
   if (!subscription) throw errors.businessRule('This organization has no subscription.');
   if (Number(subscription.plan.priceMonthly ?? 0) <= 0) {
-    throw errors.businessRule('Saarthi Free costs nothing, so there is nothing to pay.');
+    throw errors.businessRule('Vahak Free costs nothing, so there is nothing to pay.');
   }
 
   const amount = await monthlyChargeFor(subscription);
@@ -516,7 +516,7 @@ export async function resumePendingPayment(
     organizationId,
     userId: auth.user.id,
     amount: pending.amount,
-    description: 'Saarthi extra vehicles and trackers',
+    description: 'Vahak extra vehicles and trackers',
     customer: await payer(auth),
     returnPath: '/settings/subscription',
     metadata: {
@@ -669,7 +669,7 @@ async function handleMandateEvent(event: MandateWebhookEvent): Promise<void> {
     await notifyOrganization(organizationId, {
       type: NotificationType.SUBSCRIPTION_UPDATED,
       title: 'Autopay stopped',
-      body: 'Autopay for your Saarthi subscription was cancelled. Set it up again, or pay each month from the subscription screen.',
+      body: 'Autopay for your Vahak subscription was cancelled. Set it up again, or pay each month from the subscription screen.',
       priority: NotificationPriority.NORMAL,
       actionUrl: '/settings/subscription',
       roles: OPERATOR_OWNER_ROLES,

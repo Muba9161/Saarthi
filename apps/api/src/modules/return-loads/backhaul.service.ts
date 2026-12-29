@@ -203,7 +203,7 @@ export async function onTripCompleted(tripId: string): Promise<void> {
     await notifyOrganization(trip.organizationId, {
       type: NotificationType.TRIP_COMPLETED,
       title: `${truck.registrationNumber} delivered — fill the way back`,
-      body: `Trip ${trip.reference} is complete at ${trip.destinationAddress}. Enable backhaul to see customers who need goods on the way home, with sellers near your truck. Saarthi charges ${formatPercent(BACKHAUL_COMMISSION_RULE.rate * 100)} of the profit only on a job you win.`,
+      body: `Trip ${trip.reference} is complete at ${trip.destinationAddress}. Enable backhaul to see customers who need goods on the way home, with sellers near your truck. Vahak charges ${formatPercent(BACKHAUL_COMMISSION_RULE.rate * 100)} of the profit only on a job you win.`,
       priority: NotificationPriority.HIGH,
       actionUrl: `/trips/${trip.id}`,
       data: { action: ENABLE_BACKHAUL_ACTION, tripId: trip.id },

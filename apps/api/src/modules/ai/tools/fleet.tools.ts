@@ -331,7 +331,7 @@ export const FLEET_TOOLS: AiTool[] = [
   {
     name: 'get_fleet_anomalies',
     description:
-      'Open anomalies detected by Saarthi rules: telemetry alerts, route deviations, fuel irregularities and repeated harsh driving events.',
+      'Open anomalies detected by Vahak rules: telemetry alerts, route deviations, fuel irregularities and repeated harsh driving events.',
     input: z.object({
       days: z
         .number()

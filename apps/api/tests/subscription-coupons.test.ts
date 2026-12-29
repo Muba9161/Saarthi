@@ -121,12 +121,12 @@ describe('subscription coupons', () => {
       expect((await redeem('SAARTHIFREE', manager)).status).toBe(403);
     });
 
-    it('has nothing to take off Saarthi Free', async () => {
+    it('has nothing to take off Vahak Free', async () => {
       const household = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.FREE);
       const person = await createUser({ role: RoleName.FLEET_OWNER, organizationId: household.id });
       const { status, body } = await redeem('WELCOME50', person);
       expect(status).toBe(422);
-      expect(body.error?.message).toContain('Saarthi Free');
+      expect(body.error?.message).toContain('Vahak Free');
     });
   });
 

@@ -96,7 +96,7 @@ export function requireOrganizationType(
 
     if (!types.includes(organization.type)) {
       throw errors.forbidden(
-        'This area is only available to a different type of Saarthi account. ' +
+        'This area is only available to a different type of Vahak account. ' +
           'Register the appropriate account type to use it.',
       );
     }
@@ -107,7 +107,7 @@ export function requirePlatformAdmin(): preHandlerHookHandler {
   return async function adminGuard(request: FastifyRequest, _reply: FastifyReply) {
     const auth = requireAuth(request);
     if (!auth.isPlatformAdmin) {
-      throw errors.forbidden('This area is restricted to Saarthi platform administrators.');
+      throw errors.forbidden('This area is restricted to Vahak platform administrators.');
     }
   };
 }
@@ -144,7 +144,7 @@ export function requireBusiness(message: string): preHandlerHookHandler {
 function featureDenialMessage(feature: Feature): string {
   if (isTrackerFeature(feature)) {
     return (
-      'This reads the vehicle itself, so it needs a Saarthi tracker fitted. ' +
+      'This reads the vehicle itself, so it needs a Vahak tracker fitted. ' +
       `A tracker is a one-time charge per vehicle (${describeTrackerPrices()}) — until one is fitted, ` +
       'the driver app is the only source and its figures are estimates.'
     );
@@ -154,7 +154,7 @@ function featureDenialMessage(feature: Feature): string {
   if (!tier) return 'Your current subscription does not include this capability.';
 
   const label = `${tier.charAt(0)}${tier.slice(1).toLowerCase()}`;
-  return `This is part of Saarthi ${label}. Change plan to unlock it.`;
+  return `This is part of Vahak ${label}. Change plan to unlock it.`;
 }
 
 /**

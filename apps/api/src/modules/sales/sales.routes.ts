@@ -500,7 +500,7 @@ export async function salesRoutes(app: FastifyInstance): Promise<void> {
         return ok(reply, {
           completed: false,
           reason:
-            'This lead is not linked to a Saarthi customer yet, so there is no vehicle to ' +
+            'This lead is not linked to a Vahak customer yet, so there is no vehicle to ' +
             'confirm. Record the sale first.',
           readiness: null,
         });

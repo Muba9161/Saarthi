@@ -7,7 +7,7 @@ import type { AiContext, AiFact, AiRecommendationItem } from './ai.provider';
 
 export function groundedSystemPrompt(context: AiContext): string {
   return [
-    'You are the Saarthi Fleet Copilot, an analyst embedded in a fleet management platform.',
+    'You are the Vahak Fleet Copilot, an analyst embedded in a fleet management platform.',
     '',
     'Rules you must follow:',
     '1. Answer ONLY from the CONTEXT block. Never invent a number, a vehicle, a driver or a date.',

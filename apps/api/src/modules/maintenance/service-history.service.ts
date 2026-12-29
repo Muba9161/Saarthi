@@ -375,7 +375,7 @@ export async function vehicleServiceTimeline(
     nextDueOdometerKm: lastService?.nextDueOdometerKm ?? null,
     coverageNote: serviceHistoryProvider.supportsRetrieval
       ? 'Includes records your team entered plus anything retrieved from the connected service network. No network sees every roadside workshop.'
-      : 'This history is what you and your team recorded. Saarthi is not connected to an external service network on this environment, so work done elsewhere will not appear unless you add it.',
+      : 'This history is what you and your team recorded. Vahak is not connected to an external service network on this environment, so work done elsewhere will not appear unless you add it.',
     basis: 'calculated',
   };
 }

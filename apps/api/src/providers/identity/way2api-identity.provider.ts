@@ -529,7 +529,7 @@ export class Way2ApiIdentityProvider implements IdentityVerificationProvider {
     ) {
       logger.error(
         { provider: this.name, label, status: response.status, messageCode: code },
-        `${label} provider rejected the Saarthi account — check the API key, balance and entitlements`,
+        `${label} provider rejected the Vahak account — check the API key, balance and entitlements`,
       );
       throw errors.providerUnavailable(
         this.name,

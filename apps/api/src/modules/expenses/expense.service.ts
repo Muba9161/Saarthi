@@ -78,7 +78,7 @@ export async function discardExpense(id: string): Promise<void> {
 }
 
 export const SLIP_PHOTO_REQUIRED =
-  'Saarthi needs a photograph of the slip. It is the evidence for the figures.';
+  'Vahak needs a photograph of the slip. It is the evidence for the figures.';
 
 /**
  * Attach a slip's photograph, or undo the slip if it cannot be attached: a

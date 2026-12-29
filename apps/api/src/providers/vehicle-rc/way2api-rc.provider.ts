@@ -465,7 +465,7 @@ export class Way2ApiRcProvider implements VehicleRcProvider {
           messageCode: code,
           providerMessage: providerMessage(body),
         },
-        'Vehicle RC provider rejected the Saarthi account — check the API key, balance and entitlements',
+        'Vehicle RC provider rejected the Vahak account — check the API key, balance and entitlements',
       );
       throw errors.providerUnavailable(
         this.name,
@@ -603,7 +603,7 @@ export class Way2ApiRcProvider implements VehicleRcProvider {
           { provider: this.name, size: buffer.byteLength },
           'RC document exceeded the configured size limit and was discarded',
         );
-        throw errors.pdfUnavailable('The RC document is larger than Saarthi accepts.');
+        throw errors.pdfUnavailable('The RC document is larger than Vahak accepts.');
       }
 
       const mimeType = detectMimeType(buffer);

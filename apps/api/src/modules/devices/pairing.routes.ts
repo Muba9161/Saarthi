@@ -83,7 +83,7 @@ export async function vehiclePairingRoutes(app: FastifyInstance): Promise<void> 
         !hasPermission(auth.permissions, Permission.DEVICES_ASSIGN)
       ) {
         throw errors.forbidden(
-          `Pairing a ${input.deviceType.toLowerCase().replace(/_/g, ' ')} is done by Saarthi when the unit is installed. ` +
+          `Pairing a ${input.deviceType.toLowerCase().replace(/_/g, ' ')} is done by Vahak when the unit is installed. ` +
             'You can pair a mobile test device to this vehicle yourself.',
         );
       }

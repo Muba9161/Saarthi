@@ -150,7 +150,7 @@ export const SUBSCRIPTION_TOOLS: AiTool[] = [
   {
     name: 'get_tracker_coverage',
     description:
-      'How many vehicles have a Saarthi tracker fitted and how many are running on driver-app data only. Use this before quoting an odometer, fuel figure or trip distance, so the answer can say whether it was measured or estimated.',
+      'How many vehicles have a Vahak tracker fitted and how many are running on driver-app data only. Use this before quoting an odometer, fuel figure or trip distance, so the answer can say whether it was measured or estimated.',
     input: z.object({}),
     permissions: [Permission.SUBSCRIPTION_READ],
     category: 'subscription',

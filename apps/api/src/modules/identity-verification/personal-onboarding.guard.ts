@@ -228,10 +228,10 @@ export async function assertPersonalIdentityVerified(
   const subject = action === 'vehicle' ? 'another vehicle' : 'another tracker';
 
   const message = standing.grandfathered
-    ? `Your Saarthi Personal account needs your Aadhaar verified before you can add ${subject}. ` +
+    ? `Your Vahak Personal account needs your Aadhaar verified before you can add ${subject}. ` +
       'Nothing you already run is affected - your vehicles, their tracking and their history ' +
       `carry on exactly as they are. Verify your Aadhaar at ${VERIFY_URL} and add ${subject} straight afterwards.`
-    : `Saarthi Personal is an account for you as an individual, so please verify your Aadhaar ` +
+    : `Vahak Personal is an account for you as an individual, so please verify your Aadhaar ` +
       `before adding ${subject}. It takes a minute at ${VERIFY_URL}, and you will not be asked ` +
       'for business documents.';
 

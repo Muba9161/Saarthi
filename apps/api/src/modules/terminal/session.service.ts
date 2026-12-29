@@ -300,7 +300,7 @@ async function resolveByQrToken(
   // Every refusal below reads the same from outside. A driver who could tell a
   // revoked code from a code for another fleet could map somebody else's fleet.
   if (!code || code.subjectType !== QrSubjectType.VEHICLE) {
-    throw errors.notFound('Vehicle', 'That code is not a Saarthi vehicle code.');
+    throw errors.notFound('Vehicle', 'That code is not a Vahak vehicle code.');
   }
   if (code.status !== 'ACTIVE') {
     throw errors.businessRule(
@@ -1148,7 +1148,7 @@ export async function endSession(
         status: DeviceAssignmentStatus.ENDED,
         unassignedAt: now,
         unassignedById: session.driverUserId,
-        removalReason: 'Driver signed off in the Saarthi Driver app.',
+        removalReason: 'Driver signed off in the Humsafar app.',
       },
     });
 
@@ -1209,7 +1209,7 @@ export async function authorizedSessionForTerminal(
   });
   if (!session) {
     throw errors.forbidden(
-      'No approved driver is signed in to this terminal. Scan the vehicle QR with your Saarthi account to sign on.',
+      'No approved driver is signed in to this terminal. Scan the vehicle QR with your Vahak account to sign on.',
     );
   }
   return session;

@@ -380,7 +380,7 @@ export function applyPrivacyPolicy<T extends MutableScanPayload>(
     const name = stringField(QrField.DRIVER_NAME, payload.identity.displayName);
     // An identity block with no name at all is useless, so a hidden name falls
     // back to the generic label rather than an empty string.
-    payload.identity.displayName = name.keep && name.value ? name.value : 'Saarthi driver';
+    payload.identity.displayName = name.keep && name.value ? name.value : 'Vahak driver';
 
     const photo = stringField(QrField.DRIVER_PHOTO, payload.identity.imageUrl);
     payload.identity.imageUrl = photo.keep ? photo.value : null;
@@ -389,7 +389,7 @@ export function applyPrivacyPolicy<T extends MutableScanPayload>(
   if (isVehicle) {
     const registration = stringField(QrField.VEHICLE_REGISTRATION, payload.identity.displayName);
     payload.identity.displayName =
-      registration.keep && registration.value ? registration.value : 'Saarthi vehicle';
+      registration.keep && registration.value ? registration.value : 'Vahak vehicle';
 
     const photo = stringField(QrField.VEHICLE_PHOTO, payload.identity.imageUrl);
     payload.identity.imageUrl = photo.keep ? photo.value : null;

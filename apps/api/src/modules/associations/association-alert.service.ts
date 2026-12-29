@@ -403,7 +403,7 @@ export async function routeIncidentToAssociations(incidentId: string): Promise<n
           severity === AlertSeverity.CRITICAL
             ? `Critical: ${incidentType.toLowerCase()} in ${match.district}`
             : `${incidentType.toLowerCase()} reported in ${match.district}`,
-        body: `${vehicle?.registrationNumber ?? 'A Saarthi vehicle'} needs assistance ${match.distanceKm.toFixed(1)} km away.`,
+        body: `${vehicle?.registrationNumber ?? 'A Vahak vehicle'} needs assistance ${match.distanceKm.toFixed(1)} km away.`,
         priority:
           severity === AlertSeverity.CRITICAL
             ? NotificationPriority.CRITICAL

@@ -404,7 +404,7 @@ export async function assertPlateAddable(
     throw errors.conflict(
       existing.organizationId === auth.organizationId
         ? `${registrationNumber} is already on your account.`
-        : `${registrationNumber} is already registered on Saarthi by another account. If it is yours, contact support.`,
+        : `${registrationNumber} is already registered on Vahak by another account. If it is yours, contact support.`,
     );
   }
 }

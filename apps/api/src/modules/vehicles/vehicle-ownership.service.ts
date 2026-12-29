@@ -235,7 +235,7 @@ export async function evaluateOwnership(truckId: string): Promise<VehicleOwnersh
         organizationId: truck.organizationId,
         type: 'OWNERSHIP_VERIFIED',
         description: reviewed
-          ? 'Ownership confirmed by the Saarthi team, on review.'
+          ? 'Ownership confirmed by the Vahak team, on review.'
           : 'Ownership confirmed: the RC owner matches a verified name on this account.',
       },
     }),

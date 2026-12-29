@@ -254,7 +254,7 @@ export async function decorate(trips: TripRecord[], viewer: CommunicationParty):
             materialName: trip.order.materialName,
             customerName: mayKnowCustomer
               ? (orgMap.get(trip.order.customerOrganizationId) ?? 'Customer')
-              : 'Saarthi customer',
+              : 'Vahak customer',
           }
         : null,
       originAddress: trip.originAddress,

@@ -162,7 +162,7 @@ export const DRIVER_TOOLS: AiTool[] = [
             },
           ],
           caveats: [
-            'A score is the sum of recorded events against fixed rules. It measures what Saarthi observed, not the driver.',
+            'A score is the sum of recorded events against fixed rules. It measures what Vahak observed, not the driver.',
             ...(driver.overallScore === null
               ? ['This driver has no score yet — not enough recorded activity.']
               : []),

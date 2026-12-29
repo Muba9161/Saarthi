@@ -390,7 +390,7 @@ export async function advanceLead(
 
   if (SALES_LEAD_DERIVED_STATUSES.includes(input.status)) {
     throw errors.businessRule(
-      'Saarthi sets this stage itself, from the customer’s subscription, tracker handover and ' +
+      'Vahak sets this stage itself, from the customer’s subscription, tracker handover and ' +
         'live vehicle. It cannot be set by hand.',
       { status: input.status, derived: SALES_LEAD_DERIVED_STATUSES as never },
     );
@@ -668,7 +668,7 @@ export async function syncFromCustomerState(leadId: string): Promise<SalesLeadSt
           type: SalesLeadEventType.STATUS_CHANGED,
           fromStatus: status,
           toStatus: target,
-          note: 'Set by Saarthi from the customer’s own subscription, tracker and vehicle state.',
+          note: 'Set by Vahak from the customer’s own subscription, tracker and vehicle state.',
         },
       },
     },
@@ -716,7 +716,7 @@ export async function linkLeadToOrganization(input: {
       events: {
         create: {
           type: SalesLeadEventType.CUSTOMER_LINKED,
-          note: 'This prospect registered with Saarthi.',
+          note: 'This prospect registered with Vahak.',
         },
       },
     },

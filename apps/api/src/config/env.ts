@@ -874,7 +874,7 @@ if (isProduction) {
   }
   if (raw.VIDEO_PROVIDER === 'device' && (!raw.VIDEO_GATEWAY_URL || !raw.VIDEO_GATEWAY_SECRET)) {
     throw new Error(
-      'VIDEO_PROVIDER=device requires VIDEO_GATEWAY_URL and VIDEO_GATEWAY_SECRET — otherwise Saarthi would issue camera tickets nothing can honour.',
+      'VIDEO_PROVIDER=device requires VIDEO_GATEWAY_URL and VIDEO_GATEWAY_SECRET — otherwise Vahak would issue camera tickets nothing can honour.',
     );
   }
 }
@@ -1149,7 +1149,7 @@ export const config = {
   },
 
   webAuthn: {
-    rpName: 'VorldX Saarthi',
+    rpName: 'Vahak',
     /** Unset means "the app's own host" — see `relyingParty`. */
     rpIdOverride: raw.WEBAUTHN_RP_ID || undefined,
     // Every origin the app is served from may complete a passkey ceremony.

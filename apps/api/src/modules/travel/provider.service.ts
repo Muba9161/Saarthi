@@ -309,7 +309,7 @@ export async function requireProviderProfile(auth: AuthContext): Promise<{
     );
   }
   if (profile.status === ProviderStatus.SUSPENDED) {
-    throw errors.forbidden('This provider account is suspended. Contact Saarthi support.');
+    throw errors.forbidden('This provider account is suspended. Contact Vahak support.');
   }
 
   return {

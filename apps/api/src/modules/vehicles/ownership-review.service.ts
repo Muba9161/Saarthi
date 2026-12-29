@@ -77,7 +77,7 @@ export async function requestOwnershipReview(
   const subject = await reviewSubject(auth, organizationId, input);
   if (await hasPendingOwnershipReview(organizationId, subject.registrationNumber)) {
     throw errors.conflict(
-      'A request for this vehicle is already with the Saarthi team. You will be notified when it is decided.',
+      'A request for this vehicle is already with the Vahak team. You will be notified when it is decided.',
     );
   }
 
@@ -153,7 +153,7 @@ async function reviewSubject(
     select: { organizationId: true, ownershipStatus: true },
   });
   if (!holder) {
-    throw errors.businessRule(`${registrationNumber} is not on Saarthi yet, so there is nothing to review. Add it as usual.`);
+    throw errors.businessRule(`${registrationNumber} is not on Vahak yet, so there is nothing to review. Add it as usual.`);
   }
   if (holder.organizationId === organizationId) {
     throw errors.businessRule(`${registrationNumber} is already on your account. Ask for a review from its Ownership card.`);
@@ -337,12 +337,12 @@ export async function decideOwnershipReview(
       ? row.truckId
         ? {
             title: 'Vehicle ownership confirmed',
-            body: `The Saarthi team reviewed your request: ${row.registrationNumber} is confirmed as yours.`,
+            body: `The Vahak team reviewed your request: ${row.registrationNumber} is confirmed as yours.`,
             actionUrl: `/fleet/vehicles/${row.truckId}`,
           }
         : {
             title: 'Ownership review approved',
-            body: `The Saarthi team confirmed ${row.registrationNumber} is yours. Add it again and it moves to your account.`,
+            body: `The Vahak team confirmed ${row.registrationNumber} is yours. Add it again and it moves to your account.`,
             actionUrl: '/fleet/vehicles',
           }
       : {

@@ -30,8 +30,8 @@ export async function recordNavigationHandoff(
         tripId: trip.id,
         type: 'NAVIGATION_HANDOFF',
         description: app
-          ? 'Driver is navigating with Google Maps. Saarthi keeps recording the route.'
-          : "Driver is back on Saarthi's navigation.",
+          ? 'Driver is navigating with Google Maps. Vahak keeps recording the route.'
+          : "Driver is back on Vahak's navigation.",
         metadata: { app },
       },
     }),

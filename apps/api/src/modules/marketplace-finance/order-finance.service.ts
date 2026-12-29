@@ -456,7 +456,7 @@ async function finalize(orderId: string, finalPayment: SettledPayment | null): P
   void notifyOrganization(finance.sellerOrganizationId, {
     type: NotificationType.ORDER_UPDATED,
     title: 'Order paid in full',
-    body: `${finance.order.reference} is complete. Saarthi's commission is ₹${Number(done.amount)} — ${formatPercent(Number(done.rate) * 100)} of your ₹${Number(done.profitBasis)} profit.`,
+    body: `${finance.order.reference} is complete. Vahak's commission is ₹${Number(done.amount)} — ${formatPercent(Number(done.rate) * 100)} of your ₹${Number(done.profitBasis)} profit.`,
     priority: NotificationPriority.NORMAL,
     actionUrl: `/orders/${orderId}`,
   });
@@ -626,7 +626,7 @@ export async function assertOrderStatusAllowed(orderId: string, status: OrderSta
     !CANCELLABLE_STAGES.includes(finance.stage as OrderFinanceStage)
   ) {
     throw errors.businessRule(
-      'The supplier has already been paid for this order, so it cannot simply be cancelled. Contact Saarthi support to resolve it.',
+      'The supplier has already been paid for this order, so it cannot simply be cancelled. Contact Vahak support to resolve it.',
     );
   }
 }

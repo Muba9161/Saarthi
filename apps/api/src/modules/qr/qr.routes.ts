@@ -398,8 +398,8 @@ export async function qrRoutes(app: FastifyInstance): Promise<void> {
         sendSecurityNotice(auth.user, {
           subject: enabled ? 'RC details are now shown on QR scans' : 'RC details are now hidden on QR scans',
           intro: enabled
-            ? 'You turned on RC details for QR scans on your VorldX Saarthi account. Scanning one of your vehicle stickers now shows its registration record and owner name — never a phone number or address.'
-            : 'You turned off RC details for QR scans on your VorldX Saarthi account. Scanning your vehicle stickers no longer shows their registration record.',
+            ? 'You turned on RC details for QR scans on your Vahak account. Scanning one of your vehicle stickers now shows its registration record and owner name — never a phone number or address.'
+            : 'You turned off RC details for QR scans on your Vahak account. Scanning your vehicle stickers no longer shows their registration record.',
         });
 
         return ok(reply, privacyService.describePolicy(policy));

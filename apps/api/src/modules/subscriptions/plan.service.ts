@@ -211,8 +211,8 @@ export async function selectPlan(
   if (!planAllowedForOrganizationType(input.tier, organization?.type as OrganizationType)) {
     throw errors.businessRule(
       input.tier === PlanTier.SUPPLIER
-        ? 'The Saarthi Supplier plan is for material suppliers.'
-        : 'A supplier account stays on the Saarthi Supplier plan.',
+        ? 'The Vahak Supplier plan is for material suppliers.'
+        : 'A supplier account stays on the Vahak Supplier plan.',
     );
   }
 

@@ -78,7 +78,7 @@ export interface TerminalContext {
 export function requireTerminal(caller: DeviceCaller): TerminalContext {
   if (caller.kind !== 'DEVICE') {
     throw errors.businessRule(
-      'This terminal has not been connected to a vehicle yet. Scan the pairing code from Vehicle → Hardware in the Saarthi dashboard.',
+      'This terminal has not been connected to a vehicle yet. Scan the pairing code from Vehicle → Hardware in the Vahak dashboard.',
     );
   }
   if (caller.deviceType !== DeviceType.VEHICLE_TERMINAL) {
@@ -90,7 +90,7 @@ export function requireTerminal(caller: DeviceCaller): TerminalContext {
   }
   if (!caller.vehicleId) {
     throw errors.businessRule(
-      'This terminal is not connected to a vehicle. Scan the pairing code from Vehicle → Hardware in the Saarthi dashboard.',
+      'This terminal is not connected to a vehicle. Scan the pairing code from Vehicle → Hardware in the Vahak dashboard.',
     );
   }
   if (caller.status === DeviceStatus.SUSPENDED || caller.status === DeviceStatus.RETIRED) {

@@ -732,7 +732,7 @@ describe('sales leads', () => {
     });
 
     expect(response.status).toBe(422);
-    expect(response.body.error?.message).toMatch(/Saarthi sets this stage/i);
+    expect(response.body.error?.message).toMatch(/Vahak sets this stage/i);
   });
 
   it('hides one Saarthi Rahi’s leads from another', async () => {

@@ -166,7 +166,7 @@ function unsubscribedEntitlement(organizationType: OrganizationType | null): Aut
   const limits = PLAN_LIMITS[PlanTier.FREE];
   return {
     planTier: PlanTier.FREE,
-    planName: 'Saarthi Free',
+    planName: 'Vahak Free',
     baseVehicleLimit: limits.maxTrucks,
     vehicleTopUps: 0,
     activeTrackers: 0,

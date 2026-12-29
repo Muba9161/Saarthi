@@ -293,7 +293,7 @@ export class MastersIndiaFastagProvider implements FastagProvider {
         this.log.error({ status: response.status }, 'FASTag provider sign-in failed');
         throw errors.providerNotConfigured(
           PROVIDER_NAME,
-          'Saarthi could not sign in to the FASTag service. Check the configured credentials.',
+          'Vahak could not sign in to the FASTag service. Check the configured credentials.',
         );
       }
 

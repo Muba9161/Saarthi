@@ -1,5 +1,5 @@
 /**
- * The branded frame every Saarthi email sits in.
+ * The branded frame every Vahak email sits in.
  *
  * Inline styles and a single table layout, because that is what email clients
  * render reliably. Callers pass pre-built `<tr>` rows and must escape every

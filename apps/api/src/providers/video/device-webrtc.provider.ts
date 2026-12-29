@@ -140,7 +140,7 @@ export class DeviceWebRtcVideoProvider implements VideoProvider {
   readonly supportsPlayback = false;
   readonly supportsPublishing = true;
   readonly unavailableReason =
-    'This gateway carries live video only. Recorded footage stays on the device and is not retrievable through Saarthi.';
+    'This gateway carries live video only. Recorded footage stays on the device and is not retrievable through Vahak.';
 
   private readonly gatewayUrl: string;
   private readonly secret: string;

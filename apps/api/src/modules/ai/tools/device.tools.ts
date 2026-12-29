@@ -62,7 +62,7 @@ async function loadVehicle(organizationId: string, vehicleId: string) {
 
 /** Bound every window, so one question cannot scan a year of telemetry. */
 const windowArgs = z.object({
-  vehicleId: z.string().uuid().describe('The vehicle to analyse, as a Saarthi id.'),
+  vehicleId: z.string().uuid().describe('The vehicle to analyse, as a Vahak id.'),
   hours: z
     .number()
     .int()
@@ -80,7 +80,7 @@ export const DEVICE_TOOLS: AiTool[] = [
     description:
       'List the devices fitted to a vehicle — telematics units, cameras and phones running the Saarthi Device app — with what each one is currently reporting about itself.',
     input: z.object({
-      vehicleId: z.string().uuid().describe('The vehicle to look up, as a Saarthi id.'),
+      vehicleId: z.string().uuid().describe('The vehicle to look up, as a Vahak id.'),
     }),
     permissions: [Permission.DEVICES_READ],
     feature: Feature.HARDWARE_CONNECTIVITY,
@@ -369,7 +369,7 @@ export const DEVICE_TOOLS: AiTool[] = [
         );
       }
       if (live === null && assignment.device.lastHeartbeatAt) {
-        caveats.push('Saarthi has not heard from this device recently.');
+        caveats.push('Vahak has not heard from this device recently.');
       }
 
       return result(

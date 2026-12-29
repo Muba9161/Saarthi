@@ -114,11 +114,11 @@ export async function sendRegistrationEmailCode(
       await sendEmail(
         codeEmail({
           to: email,
-          subject: `${code} is your VorldX Saarthi verification code`,
+          subject: `${code} is your Vahak verification code`,
           greeting: input.firstName ? `Hello ${input.firstName},` : 'Hello,',
           intro:
             'Use this code to confirm your email address and finish creating your ' +
-            'VorldX Saarthi account.',
+            'Vahak account.',
           code,
           footnote:
             `This code expires in ${minutes} minutes and works once. If you did not try ` +

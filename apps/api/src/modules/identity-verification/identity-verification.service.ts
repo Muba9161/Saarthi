@@ -855,7 +855,7 @@ async function assertNotVerifiedOnAnotherAccount(
 
   if (check || user || organization) {
     throw errors.conflict(
-      `This ${label} is already verified on another VorldX Saarthi account. Each ${label} can be verified on one account only — if it is yours, contact support.`,
+      `This ${label} is already verified on another Vahak account. Each ${label} can be verified on one account only — if it is yours, contact support.`,
     );
   }
 }

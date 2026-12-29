@@ -85,7 +85,7 @@ function notifyTrackersHeld(organizationId: string): void {
     type: NotificationType.SUBSCRIPTION_UPDATED,
     title: 'Verify your Aadhaar to get your trackers',
     body:
-      'Saarthi Personal asks for your own Aadhaar before hardware goes on the account, so your ' +
+      'Vahak Personal asks for your own Aadhaar before hardware goes on the account, so your ' +
       'trackers are waiting rather than bought - you have not been charged for them. Verify on ' +
       'your profile, then order them from the subscription screen.',
     priority: NotificationPriority.HIGH,
@@ -203,7 +203,7 @@ export async function provisionSignupOrder(input: {
     organizationId: input.organizationId,
     userId: input.userId,
     amount: addOns.total,
-    description: `Saarthi signup — ${input.organizationName}`,
+    description: `Vahak signup — ${input.organizationName}`,
     customer: input.customer,
     returnPath: '/settings/subscription',
     metadata: {

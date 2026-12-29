@@ -385,7 +385,7 @@ export async function listAssociations(
   query: AssociationListQuery,
 ): Promise<Paginated<AssociationSummary>> {
   if (!auth.isPlatformAdmin) {
-    throw errors.forbidden('The association directory is restricted to Saarthi platform staff.');
+    throw errors.forbidden('The association directory is restricted to Vahak platform staff.');
   }
 
   const where: Prisma.AssociationProfileWhereInput = {
@@ -439,7 +439,7 @@ export async function setAssociationVerification(
   status: VerificationStatus,
 ): Promise<AssociationSummary> {
   if (!auth.isPlatformAdmin) {
-    throw errors.forbidden('Only Saarthi platform staff can verify an association.');
+    throw errors.forbidden('Only Vahak platform staff can verify an association.');
   }
 
   const profile = await prisma.associationProfile.findUnique({ where: { id: associationId } });
