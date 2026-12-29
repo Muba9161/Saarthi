@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, LogOut, QrCode, User as UserIcon, Wallet } from 'lucide-react';
-import { canJoinReferralProgram, formatCurrency, humanizeEnum } from '@saarthi/shared';
+import { ChevronRight, LogOut, QrCode, Wallet } from 'lucide-react';
+import { canJoinReferralProgram, formatCurrency, humanizeEnum, initialsOf } from '@saarthi/shared';
 import { useAuth } from '@/features/auth/auth-context';
 import { useT } from '@/features/i18n';
 import { MediaImage } from '@/features/media/media-image';
@@ -25,16 +25,17 @@ import {
 import { useVisibleAccountNavigation } from './use-nav-visibility';
 
 /**
- * The profile photograph, or a person glyph.
+ * The profile photograph, or the person's initials on the brand colour.
  *
  * Media like any other: fetched with the session token rather than referenced
- * by address, so it cannot be an `<img src>`. No `variant` is asked for — the
+ * by address, so it cannot be an `<img src>`. No `variant` is asked for: the
  * URL mirrored onto the user already names the rendition it wants.
  */
-function UserAvatar({ className, iconClassName }: { className: string; iconClassName: string }) {
+function UserAvatar({ className }: { className: string }) {
   const { session } = useAuth();
   const t = useT();
   const user = session?.user;
+  const names = (user?.fullName ?? '').trim().split(/\s+/);
 
   return (
     <Avatar className={className}>
@@ -43,8 +44,8 @@ function UserAvatar({ className, iconClassName }: { className: string; iconClass
         alt={user?.fullName ?? t('Your profile photo')}
         className="aspect-square size-full object-cover"
         fallback={
-          <AvatarFallback>
-            <UserIcon className={iconClassName} aria-hidden />
+          <AvatarFallback className="bg-primary text-[15px] font-bold text-primary-foreground">
+            {initialsOf(names[0], names.length > 1 ? names.at(-1) : null)}
           </AvatarFallback>
         }
       />
@@ -60,8 +61,8 @@ function ProfileCard() {
   const planName = session?.subscription?.planName;
 
   return (
-    <div className="flex items-center gap-3 rounded-lg bg-gradient-to-br from-primary/10 via-primary/[0.04] to-transparent p-3 ring-1 ring-primary/10">
-      <UserAvatar className="size-12 shrink-0 ring-2 ring-background" iconClassName="size-5" />
+    <div className="flex items-center gap-3 bg-secondary p-3">
+      <UserAvatar className="size-12 shrink-0" />
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-semibold">{user?.fullName}</p>
         <p className="truncate text-xs text-muted-foreground">{user?.email}</p>
@@ -95,25 +96,17 @@ function WalletStrip({ to }: { to: string }) {
   return (
     <DropdownMenuItem
       asChild
-      // Radix highlights an item on hover as well as on keyboard focus, and the
-      // shared item style turns it muted with dark text. On this brand card that
-      // read as washed out, so the highlight is restyled for the card instead:
-      // white text kept, a touch brighter, lifted, with a thin inner edge.
-      className="mt-2 p-0 transition-[filter,box-shadow] duration-200 focus:bg-transparent focus:text-white data-[highlighted]:shadow-md data-[highlighted]:ring-1 data-[highlighted]:ring-inset data-[highlighted]:ring-white/40 data-[highlighted]:brightness-110"
+      // The shared item style turns a highlighted item muted; on this orange
+      // block the highlight is a thin inner edge and the text stays dark.
+      className="mt-2 p-0 focus:bg-primary focus:text-primary-foreground data-[highlighted]:ring-2 data-[highlighted]:ring-inset data-[highlighted]:ring-black/40"
     >
       <Link
         to={to}
-        className="group relative flex items-center gap-3 overflow-hidden rounded-lg bg-brand-gradient p-3 text-white shadow-sm"
+        className="group flex items-center gap-3 bg-primary p-3 text-primary-foreground"
       >
-        <span
-          className="pointer-events-none absolute -right-6 -top-8 size-24 rounded-full bg-white/15 blur-2xl"
-          aria-hidden
-        />
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-white/15">
-          <Wallet className="size-4" aria-hidden />
-        </span>
+        <Wallet className="size-6 shrink-0" aria-hidden />
         <span className="min-w-0 flex-1">
-          <span className="block text-2xs font-medium uppercase tracking-wider opacity-80">
+          <span className="block text-[13px] font-medium">
             Wallet balance
           </span>
           {data ? (
@@ -124,15 +117,15 @@ function WalletStrip({ to }: { to: string }) {
                 className="block text-lg font-semibold tabular-nums leading-tight"
               />
               {data.held > 0 ? (
-                <span className="block text-2xs opacity-80">
+                <span className="block text-[13px]">
                   +{formatCurrency(data.held)} unlocking soon
                 </span>
               ) : null}
             </>
           ) : wallet.isLoading ? (
-            <Skeleton className="mt-1 h-5 w-20 bg-white/25" />
+            <Skeleton className="mt-1 h-5 w-20 bg-black/15" />
           ) : (
-            <span className="block text-sm opacity-90">Open your wallet</span>
+            <span className="block text-sm">Open your wallet</span>
           )}
         </span>
         <ChevronRight
@@ -147,8 +140,8 @@ function WalletStrip({ to }: { to: string }) {
 /**
  * The profile menu in the top bar — the one home of account navigation.
  *
- * Opens on a profile card and the wallet balance; then the groups — Account, Business, Security and Legal — each shown
- * only when it has something this user can open. Items are real links, so they
+ * Opens on a profile card and the wallet balance; then the groups (Account,
+ * Business, Security and Legal), each shown only when it has something this user can open. Items are real links, so they
  * can be opened in a new tab and read as links to assistive technology, and
  * Radix supplies the keyboard model (arrow keys, type-ahead, Escape).
  *
@@ -169,8 +162,8 @@ export function AccountMenu(): React.ReactElement {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="rounded-full" aria-label={t('Account menu')}>
-          <UserAvatar className="size-8 ring-1 ring-border" iconClassName="size-4" />
+        <Button variant="ghost" size="icon-lg" aria-label={t('Account menu')}>
+          <UserAvatar className="size-11" />
         </Button>
       </DropdownMenuTrigger>
 

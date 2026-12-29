@@ -71,7 +71,7 @@ vi.mock('@/features/auth/auth-context', () => ({
   useSession: () => auth.session,
 }));
 
-const { SidebarContent } = await import('./app-shell');
+const { SideMenu } = await import('./shell/side-menu');
 const { useVisibleAccountNavigation } = await import('./use-nav-visibility');
 
 /** Every destination the profile menu offers this account. */
@@ -93,7 +93,7 @@ function renderSidebar() {
       <MemoryRouter initialEntries={['/driver']}>
         <LocaleProvider>
           <TooltipProvider>
-            <SidebarContent onToggleCollapse={() => undefined} />
+            <SideMenu onToggleCollapse={() => undefined} />
           </TooltipProvider>
         </LocaleProvider>
       </MemoryRouter>

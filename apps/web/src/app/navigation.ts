@@ -58,6 +58,8 @@ import {
  */
 export interface NavItem {
   label: string;
+  /** A shorter name for the phone's tab bar, where the full one would be cut off. */
+  tabLabel?: string;
   to: string;
   icon: ComponentType<{ className?: string }>;
   /** Any one of these permissions is enough. */
@@ -111,9 +113,16 @@ export const FLEET_NAVIGATION: NavSection[] = [
   {
     title: 'Operations',
     items: [
-      { label: 'Command centre', to: '/dashboard', icon: LayoutDashboard, end: true },
+      {
+        label: 'Command centre',
+        tabLabel: 'Centre',
+        to: '/dashboard',
+        icon: LayoutDashboard,
+        end: true,
+      },
       {
         label: 'Live map',
+        tabLabel: 'Map',
         to: '/tracking',
         icon: MapPin,
         permissions: [Permission.TRACKING_READ],
@@ -150,6 +159,7 @@ export const FLEET_NAVIGATION: NavSection[] = [
         // REQUIREMENTS_BID, so nothing became unreachable - and `/marketplace`
         // is still routed for anything linking to it directly.
         label: 'Bid on work',
+        tabLabel: 'Bids',
         to: '/requirements/board',
         icon: Gavel,
         permissions: [Permission.REQUIREMENTS_BID],
@@ -276,6 +286,7 @@ export const FLEET_NAVIGATION: NavSection[] = [
       },
       {
         label: 'Nearby services',
+        tabLabel: 'Nearby',
         to: '/nearby',
         icon: Activity,
         permissions: [Permission.NEARBY_READ],
@@ -294,6 +305,7 @@ export const FLEET_NAVIGATION: NavSection[] = [
       },
       {
         label: 'Saarthi Mitra',
+        tabLabel: 'Mitra',
         to: '/copilot',
         icon: Bot,
         permissions: [Permission.AI_USE],
@@ -326,6 +338,7 @@ export const SUPPLIER_NAVIGATION: NavSection[] = [
         // Saarthi Mitra: prepares their work for review and guides them
         // through the product. Gated by the plan like every AI surface.
         label: 'Saarthi Mitra',
+        tabLabel: 'Mitra',
         to: '/copilot',
         icon: Bot,
         permissions: [Permission.AI_USE],
@@ -361,6 +374,7 @@ export const CUSTOMER_NAVIGATION: NavSection[] = [
         // tour — rather than browsing four different catalogues and hoping one
         // of them holds what they were after.
         label: 'My requirements',
+        tabLabel: 'Needs',
         to: '/requirements',
         icon: ClipboardList,
         permissions: [Permission.REQUIREMENTS_READ],
@@ -369,6 +383,7 @@ export const CUSTOMER_NAVIGATION: NavSection[] = [
         // Saarthi Mitra: prepares their work for review and guides them
         // through the product. Gated by the plan like every AI surface.
         label: 'Saarthi Mitra',
+        tabLabel: 'Mitra',
         to: '/copilot',
         icon: Bot,
         permissions: [Permission.AI_USE],
@@ -378,12 +393,14 @@ export const CUSTOMER_NAVIGATION: NavSection[] = [
       // it, so the customer and the seller never deal directly.
       {
         label: 'My orders',
+        tabLabel: 'Orders',
         to: '/orders',
         icon: ShoppingCart,
         permissions: [Permission.ORDERS_READ],
       },
       {
         label: 'Track deliveries',
+        tabLabel: 'Track',
         to: '/tracking',
         icon: MapPin,
         permissions: [Permission.TRACKING_READ],
@@ -397,6 +414,7 @@ export const CUSTOMER_NAVIGATION: NavSection[] = [
         // for. The permission and the plan feature both gate it, so a customer
         // on a plan that does not include it still will not see it.
         label: 'Nearby services',
+        tabLabel: 'Nearby',
         to: '/nearby',
         icon: Activity,
         permissions: [Permission.NEARBY_READ],
@@ -440,6 +458,7 @@ export const ASSOCIATION_NAVIGATION: NavSection[] = [
     items: [
       {
         label: 'Emergency desk',
+        tabLabel: 'Emergency',
         to: '/association',
         icon: Siren,
         permissions: [Permission.ASSOCIATION_ALERTS_READ],
@@ -447,6 +466,7 @@ export const ASSOCIATION_NAVIGATION: NavSection[] = [
       },
       {
         label: 'Nearby services',
+        tabLabel: 'Nearby',
         to: '/nearby',
         icon: Activity,
         permissions: [Permission.NEARBY_READ],
@@ -468,9 +488,16 @@ export const MOBILITY_NAVIGATION: NavSection[] = [
   {
     title: 'Operations',
     items: [
-      { label: 'Command centre', to: '/dashboard', icon: LayoutDashboard, end: true },
+      {
+        label: 'Command centre',
+        tabLabel: 'Centre',
+        to: '/dashboard',
+        icon: LayoutDashboard,
+        end: true,
+      },
       {
         label: 'Live map',
+        tabLabel: 'Map',
         to: '/tracking',
         icon: MapPin,
         permissions: [Permission.TRACKING_READ],
@@ -493,6 +520,7 @@ export const MOBILITY_NAVIGATION: NavSection[] = [
         // rather than ask, so the operator only ever heard from the ones who
         // happened to match something already in the catalogue.
         label: 'Bid on work',
+        tabLabel: 'Bids',
         to: '/requirements/board',
         icon: Gavel,
         permissions: [Permission.REQUIREMENTS_BID],
@@ -592,6 +620,7 @@ export const MOBILITY_NAVIGATION: NavSection[] = [
       },
       {
         label: 'Nearby services',
+        tabLabel: 'Nearby',
         to: '/nearby',
         icon: Activity,
         permissions: [Permission.NEARBY_READ],
@@ -610,6 +639,7 @@ export const MOBILITY_NAVIGATION: NavSection[] = [
       },
       {
         label: 'Saarthi Mitra',
+        tabLabel: 'Mitra',
         to: '/copilot',
         icon: Bot,
         permissions: [Permission.AI_USE],
@@ -630,6 +660,7 @@ export const DRIVER_NAVIGATION: NavSection[] = [
       // back to when a request is waiting on their arrival photo.
       {
         label: 'Scan a vehicle',
+        tabLabel: 'Scan',
         to: '/driver/scan',
         icon: ScanLine,
         permissions: [Permission.TERMINAL_DRIVE],
@@ -684,6 +715,7 @@ export const OWNER_DRIVER_NAVIGATION: NavSection[] = [
       { label: 'My trip', to: '/driver', icon: Gauge, end: true },
       {
         label: 'Scan a vehicle',
+        tabLabel: 'Scan',
         to: '/driver/scan',
         icon: ScanLine,
         permissions: [Permission.TERMINAL_DRIVE],
@@ -713,6 +745,7 @@ export const SALES_NAVIGATION: NavSection[] = [
       },
       {
         label: 'My customers',
+        tabLabel: 'Customers',
         to: '/sales/customers',
         icon: Building2,
         permissions: [Permission.SALES_READ],
@@ -762,6 +795,7 @@ export const ADMIN_NAVIGATION: NavSection[] = [
       },
       {
         label: 'Verification queue',
+        tabLabel: 'Verify',
         to: '/admin/verification',
         icon: FileCheck2,
         permissions: [Permission.VERIFICATION_REVIEW],

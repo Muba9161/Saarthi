@@ -74,7 +74,7 @@ function useDebounced(value: string, delayMs: number): string {
  * the session is in. The API audits an admin entering one they are not a
  * member of.
  */
-export function OrganizationSwitcher() {
+export function OrganizationSwitcher({ className }: { className?: string }) {
   const { session, switchOrganization, isPlatformAdmin } = useAuth();
   const queryClient = useQueryClient();
   const [switching, setSwitching] = React.useState(false);
@@ -112,9 +112,8 @@ export function OrganizationSwitcher() {
 
   if (!isPlatformAdmin && organizations.length <= 1) {
     return (
-      <div className="hidden min-w-0 items-center gap-2 sm:flex">
-        <AccountIcon className="size-4 shrink-0 text-muted-foreground" />
-        <span className="truncate text-sm font-medium">{current?.name}</span>
+      <div className={cn('inline-flex h-11 min-w-0 items-center bg-secondary px-4', className)}>
+        <span className="truncate text-[15px] font-semibold">{current?.name}</span>
       </div>
     );
   }
@@ -145,9 +144,8 @@ export function OrganizationSwitcher() {
     <DropdownMenu open={open} onOpenChange={setOpen}>
       <DropdownMenuTrigger asChild>
         <Button
-          variant="ghost"
-          size="sm"
-          className="min-w-0 max-w-40 gap-2 sm:max-w-56"
+          variant="secondary"
+          className={cn('h-11 min-w-0 max-w-[260px] gap-2.5 px-3.5 text-[15px]', className)}
           disabled={switching}
         >
           <AccountIcon className="size-4 shrink-0" />
