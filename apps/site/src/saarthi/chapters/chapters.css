@@ -1,0 +1,182 @@
+#vahak {
+  --background: #fff1e8;
+  --accent: #ff6200;
+  --accent-text: #b84300;
+  --on-accent: #170900;
+  --focus: #b84300;
+}
+
+#eendhan {
+  --background: #fff7df;
+  --accent: #ffb400;
+  --accent-text: #8a5a00;
+  --on-accent: #1b1200;
+  --focus: #8a5a00;
+}
+
+#vahak .frame-picture img {
+  animation-range: entry 0% cover 22%;
+}
+
+#vahak .frame {
+  background: linear-gradient(120deg, #ffeadc, #ffc59d 60%, #ff9a57);
+}
+
+#vahak .backdrop {
+  background: linear-gradient(200deg, #ffb283, #ff8234);
+}
+
+#vahak .sphere-left {
+  --sphere-fill: linear-gradient(200deg, #ffd9bf, #ff8a45 60%, #f25600);
+}
+
+#vahak .sphere-right {
+  --sphere-fill: linear-gradient(210deg, #ffd9c0, #fff1e8 60%, #ffc7a3);
+}
+
+#vahak .sphere::before,
+#eendhan .sphere::before {
+  background: radial-gradient(closest-side, #d9762f66, transparent);
+}
+
+#vahak .frame-rail > * {
+  background: linear-gradient(#ff7a26, #f25600);
+  color: #170900;
+}
+
+#vahak .frame-rail > * + * {
+  background: #262626;
+  color: #fff;
+}
+
+#eendhan .frame {
+  background: linear-gradient(120deg, #fff6d8, #ffe08a 60%, #ffc933);
+}
+
+#eendhan .backdrop {
+  background: linear-gradient(200deg, #ffe28f, #ffc021);
+}
+
+#eendhan .sphere-left {
+  --sphere-fill: linear-gradient(200deg, #fff0bd, #ffcb45 60%, #f5a800);
+}
+
+#eendhan .sphere-right {
+  --sphere-fill: linear-gradient(210deg, #ffeeb8, #fffbee 60%, #ffe08a);
+}
+
+#eendhan .frame-rail > * {
+  background: linear-gradient(#ffca3a, #ffb000);
+  color: #1b1200;
+}
+
+#eendhan .frame-rail > * + * {
+  background: #161412;
+  color: #fff;
+}
+
+.opening .frame-picture img {
+  filter: drop-shadow(0 22px 20px #6b3a1455);
+}
+
+.opening .btn,
+.part-closing .btn {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  box-shadow: none;
+}
+
+.chapter .btn {
+  text-transform: none;
+  font-size: 16px;
+}
+
+.opening .frame-facts {
+  bottom: clamp(30px, 5vh, 60px);
+}
+
+.product-band {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: clamp(24px, 3vw, 44px) var(--page-gutter);
+  font-weight: 700;
+  font-size: clamp(24px, 3.4vw, 54px);
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.band-vahak {
+  background: #ff6200;
+  color: #170900;
+}
+
+.band-eendhan {
+  background: #ffb400;
+  color: #1b1200;
+}
+
+.product-band span {
+  font-size: 17px;
+  letter-spacing: 0;
+  font-weight: 500;
+}
+
+@keyframes picture-slide {
+  from {
+    transform: translateX(56%);
+  }
+}
+
+@keyframes word-drift {
+  from {
+    translate: 12vw 0;
+  }
+  to {
+    translate: -6vw 0;
+  }
+}
+
+@media (min-width: 821px) and (min-aspect-ratio: 1/1) {
+  .opening .frame-word {
+    top: 40%;
+  }
+
+  #vahak .frame-picture {
+    height: auto;
+    bottom: 25%;
+  }
+
+  #vahak .frame-picture img {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #vahak .frame-word {
+    top: 45%;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .opening .frame-picture img {
+      animation: picture-slide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 46%;
+    }
+
+    .opening .frame-word {
+      animation: word-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@media (max-width: 620px) {
+  .product-band {
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+}

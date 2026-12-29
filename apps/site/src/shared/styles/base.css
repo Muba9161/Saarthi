@@ -1,0 +1,203 @@
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+:root {
+  --header-height: 76px;
+  --page-gutter: clamp(16px, 4vw, 60px);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-height) + 14px);
+  background: var(--background);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  font: 400 17px/1.55 var(--body-font);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus, var(--accent));
+  outline-offset: 4px;
+}
+
+.wrap {
+  width: min(1240px, 100% - 2 * var(--page-gutter));
+  margin-inline: auto;
+  position: relative;
+}
+
+.arrow {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  transition: transform 0.45s var(--ease);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: var(--button-radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  font-size: 16px;
+  transition:
+    transform 0.45s var(--ease),
+    background 0.3s,
+    color 0.3s;
+}
+
+a:hover > .arrow {
+  transform: translate(3px, -3px);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+.actions p {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.actions p > * {
+  display: block;
+}
+
+.actions b {
+  font-weight: 600;
+}
+
+.actions p a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 600;
+}
+
+.lead {
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* Set by quiet-motion.client.ts while the element is off the screen. */
+[data-resting],
+[data-resting]::before,
+[data-resting]::after,
+[data-resting] * {
+  animation-play-state: paused !important;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0.1;
+    transform: translateY(46px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 20%;
+    }
+  }
+}
+
+@media (max-width: 400px) {
+  .btn {
+    padding-inline: 20px;
+  }
+
+  .actions b {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 300px) {
+  body {
+    font-size: 16px;
+  }
+
+  .actions b {
+    font-size: 13px;
+  }
+
+  .btn {
+    white-space: normal;
+    gap: 8px;
+    font-size: 14px;
+    padding: 8px 14px;
+    line-height: 1.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,90 @@
+.telemetry {
+  background: #1f1f1f;
+}
+
+.dashboard-photo {
+  position: relative;
+  margin-top: clamp(28px, 3.4vw, 52px);
+  overflow: clip;
+}
+
+.dashboard-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 21/9;
+  object-fit: cover;
+  object-position: 50% 38%;
+}
+
+.dashboard-photo figcaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: #ff6200;
+  color: #170900;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 8px 16px;
+}
+
+.reading-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.reading-grid li {
+  background: #2c2c2c;
+  padding: clamp(18px, 2.2vw, 34px);
+}
+
+.reading-grid span {
+  font-size: 16px;
+  color: #d0d0d0;
+}
+
+.reading-grid b {
+  display: block;
+  font-size: 17px;
+  font-weight: 500;
+  margin: 8px 0 18px;
+  white-space: nowrap;
+}
+
+.reading-grid i {
+  font-style: normal;
+  font-weight: 700;
+  font-size: clamp(38px, 5vw, 74px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.reading-grid em {
+  display: block;
+  height: 6px;
+  background:
+    linear-gradient(#ff6200, #ff6200) 0 / calc(var(--share) * 100%) 100% no-repeat,
+    #ffffff1f;
+  transition: background-size 1.2s var(--ease);
+}
+
+@media (max-width: 960px) {
+  .reading-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .dashboard-photo img {
+    aspect-ratio: 3/2;
+  }
+}
+
+@media (max-width: 300px) {
+  .reading-grid {
+    grid-template-columns: 1fr;
+  }
+}

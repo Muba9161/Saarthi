@@ -1,0 +1,234 @@
+#footer {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+  background: var(--footer-background);
+  color: var(--footer-ink);
+}
+
+.footer-main {
+  padding: clamp(54px, 6vw, 104px) var(--page-gutter) 0;
+  position: relative;
+}
+
+#footer h2 {
+  font: var(--heading-weight) clamp(38px, 6.6vw, 108px)/0.98 var(--heading-font);
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-case, none);
+  text-wrap: balance;
+  max-width: 11em;
+}
+
+.family-cards {
+  display: flex;
+  gap: 10px;
+  margin: clamp(28px, 3.6vw, 56px) 0 clamp(30px, 3.6vw, 56px);
+}
+
+.family-cards li {
+  flex: 1 1 0;
+  transition: flex-grow 0.7s var(--ease);
+}
+
+.family-cards li:hover,
+.family-cards li:focus-within {
+  flex-grow: 1.55;
+}
+
+.family-cards a {
+  display: flex;
+  flex-direction: column;
+  height: clamp(250px, 23vw, 350px);
+  padding: clamp(18px, 1.7vw, 28px);
+  border-radius: var(--radius);
+  background: var(--card-fill);
+  color: var(--card-ink);
+  font-family: 'Albert Sans', system-ui, sans-serif;
+  overflow: clip;
+}
+
+.family-cards small {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.family-cards b {
+  font-size: clamp(34px, 3.7vw, 62px);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-weight: 700;
+}
+
+.family-cards span {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+.family-cards em {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-style: normal;
+  font-size: 14px;
+  font-weight: 600;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid;
+  overflow-wrap: anywhere;
+  min-height: 44px;
+}
+
+.family-cards [data-product='saarthi'] {
+  --card-fill: linear-gradient(165deg, #c9f3ea, #5cc7b7);
+  --card-ink: #04211d;
+}
+
+.family-cards [data-product='vahak'] {
+  --card-fill: linear-gradient(165deg, #ff7a26, #f25600);
+  --card-ink: #1a0800;
+}
+
+.family-cards [data-product='eendhan'] {
+  --card-fill: linear-gradient(165deg, #ffd25a, #ffb000);
+  --card-ink: #1b1200;
+}
+
+.family-cards [data-product='yatra'] {
+  --card-fill: linear-gradient(165deg, #5aa7f3, #a9d3fb 48%, #ffd591);
+  --card-ink: #0a1636;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr 1.1fr 0.8fr;
+  gap: 30px clamp(20px, 4vw, 64px);
+  padding: clamp(28px, 3vw, 48px) 0;
+  border-top: 1px solid var(--footer-line);
+}
+
+.footer-columns p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--footer-muted);
+  max-width: 33em;
+  margin-top: 18px;
+}
+
+.footer-columns h4 {
+  font-size: 15px !important;
+  font-weight: 600;
+  color: var(--footer-muted);
+  margin-bottom: 6px;
+  letter-spacing: 0 !important;
+}
+
+.footer-columns .in-two-columns {
+  columns: 2;
+  column-gap: 24px;
+}
+
+.footer-columns li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  font-size: 16px;
+  font-weight: 500;
+  transition:
+    color 0.3s,
+    translate 0.4s var(--ease);
+}
+
+.footer-columns li a:hover {
+  color: var(--footer-accent);
+  translate: 5px 0;
+}
+
+.footer-word {
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  user-select: none;
+  font: var(--footer-word-weight, 700) var(--footer-word-size, 22vw)/0.74 var(--heading-font);
+  letter-spacing: -0.06em;
+  height: 0.76em;
+  margin-top: clamp(8px, 2vw, 30px);
+}
+
+.footer-bar {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 30px;
+  padding: 14px var(--page-gutter);
+  background: var(--footer-bar-background);
+  color: var(--footer-bar-ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.footer-bar a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .family-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .family-cards a {
+    height: clamp(210px, 40vw, 300px);
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-columns > div:first-child {
+    grid-column: 1/-1;
+  }
+}
+
+@media (max-width: 480px) {
+  .family-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .family-cards a {
+    height: auto;
+    min-height: 170px;
+  }
+
+  .family-cards b {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 620px) {
+  .footer-columns .in-two-columns {
+    columns: 1;
+  }
+}
+
+@media (max-width: 300px) {
+  .footer-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .family-cards b {
+    font-size: 36px;
+  }
+
+  #footer h2 {
+    font-size: 32px;
+  }
+}

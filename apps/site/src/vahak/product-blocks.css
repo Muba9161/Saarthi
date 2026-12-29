@@ -1,0 +1,72 @@
+.hexagon {
+  width: 21px;
+  height: 23px;
+  margin-top: 3px;
+}
+
+.part-features {
+  background: #ff6200;
+  --muted: #3c1a02;
+  --line: #17090038;
+  --accent: #170900;
+  color: #170900;
+}
+
+.feature-list li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 0 14px;
+  align-content: start;
+}
+
+.feature-list p {
+  grid-column: 2;
+}
+
+.feature-list .hexagon {
+  transition: transform 0.7s var(--ease);
+}
+
+.feature-list li:hover .hexagon {
+  transform: rotate(120deg) scale(1.2);
+}
+
+.part-features .hexagon path {
+  stroke: #170900;
+}
+
+.part-features .previous-name {
+  border-color: #170900;
+}
+
+.part-steps {
+  background: #292929;
+}
+
+.part-closing {
+  background: #ff6200;
+  color: #170900;
+}
+
+.part-closing .btn {
+  background: #170900;
+  color: #fff;
+}
+
+.part-closing .btn.btn-light {
+  background: #fff;
+  color: #170900;
+}
+
+.kit-list img {
+  aspect-ratio: 1.2;
+}
+
+.price-list > li > b {
+  line-height: 1.25;
+}
+
+.section h3,
+.page-part h3 {
+  word-spacing: 0.2em;
+}

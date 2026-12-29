@@ -1,0 +1,133 @@
+.hero .frame-picture img {
+  animation: picture-in 1.2s var(--splash-time) var(--ease) both;
+}
+
+.hero .frame-text {
+  min-height: 330px;
+}
+
+.hero .frame-text > div > * {
+  animation: slide-in 0.9s var(--delay, 0s) var(--ease) both;
+}
+
+.slide-button {
+  position: absolute;
+  bottom: 24px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+  min-height: 48px;
+}
+
+.slide-button svg {
+  width: 14px;
+  transition: transform 0.4s var(--ease);
+}
+
+#slide-previous {
+  left: clamp(18px, 3.8vw, 60px);
+}
+
+#slide-next {
+  right: calc(var(--rail) + 5vw);
+}
+
+#slide-previous:hover svg {
+  transform: translateX(-7px);
+}
+
+#slide-next:hover svg {
+  transform: translateX(7px);
+}
+
+.slide-dots {
+  position: absolute;
+  left: calc(50% - var(--rail) / 2);
+  translate: -50%;
+  bottom: 32px;
+  display: flex;
+  z-index: 5;
+}
+
+.slide-dots button {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+}
+
+.slide-dots button::after {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 9px;
+  background: #7fb9cf;
+  transition: 0.5s var(--ease);
+}
+
+.slide-dots [aria-current='true']::after {
+  width: 28px;
+  background: #2f9d90;
+}
+
+.hero .frame-word {
+  top: 35% !important;
+}
+
+.hero .frame-text .btn {
+  margin-top: 24px;
+}
+
+@keyframes picture-in {
+  from {
+    transform: translateX(40vw) scale(0.9);
+    opacity: 0;
+  }
+}
+
+@keyframes slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-34px);
+  }
+}
+
+@media (min-width: 821px) and (min-aspect-ratio: 1/1) {
+  .hero .frame-word {
+    top: 37%;
+  }
+
+  .hero .frame-picture img {
+    max-width: 88%;
+  }
+}
+
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  .frame.hero {
+    padding-bottom: 96px;
+  }
+
+  .hero .frame-text {
+    min-height: 0;
+  }
+
+  .slide-button span {
+    display: none;
+  }
+
+  #slide-previous {
+    left: 10px;
+  }
+
+  #slide-next {
+    right: calc(var(--rail) + 8px);
+  }
+
+  .hero .frame-word {
+    top: auto !important;
+  }
+}

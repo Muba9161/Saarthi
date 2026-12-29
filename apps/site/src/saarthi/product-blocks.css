@@ -1,0 +1,35 @@
+.feature-list {
+  gap: 12px;
+}
+
+.feature-list li {
+  background: var(--card);
+  border: 0;
+  border-radius: 16px;
+  padding: 24px;
+  overflow: clip;
+  transition:
+    transform 0.5s var(--ease),
+    background 0.4s;
+}
+
+.feature-list li:hover {
+  transform: translateY(-6px);
+  background: #fff;
+}
+
+.feature-list li::before {
+  height: 4px;
+  top: 0;
+}
+
+.part-pricing .price-list {
+  background: #ffffffb8;
+  border: 0;
+}
+
+@media (max-width: 620px) {
+  .feature-list {
+    grid-template-columns: 1fr;
+  }
+}

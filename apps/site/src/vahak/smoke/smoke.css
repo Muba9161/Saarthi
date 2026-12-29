@@ -1,0 +1,35 @@
+.smoke {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.smoke::before,
+.smoke::after {
+  content: '';
+  position: absolute;
+  inset: -900px;
+  background: url('../../images/vahak/smoke.webp') 0 0/900px;
+  animation: smoke-drift 70s linear infinite;
+  opacity: var(--smoke-strength, 0.55);
+}
+
+.smoke::after {
+  background-size: 1500px;
+  inset: -1500px;
+  animation: smoke-drift-slow 95s linear infinite;
+  opacity: calc(var(--smoke-strength, 0.55) * 0.9);
+}
+
+@keyframes smoke-drift {
+  to {
+    transform: translate3d(900px, -900px, 0);
+  }
+}
+
+@keyframes smoke-drift-slow {
+  to {
+    transform: translate3d(-1500px, 0, 0);
+  }
+}

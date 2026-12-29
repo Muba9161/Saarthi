@@ -1,0 +1,41 @@
+#footer {
+  --footer-background: #1c1b1b;
+  --footer-ink: #fff;
+  --footer-line: #ffffff26;
+  --footer-muted: #c4c4c4;
+  --footer-accent: #ff8a3d;
+  --footer-bar-background: #ff6200;
+  --footer-bar-ink: #170900;
+  --footer-word-size: 25vw;
+  --footer-word-weight: 800;
+}
+
+#footer .smoke {
+  --smoke-strength: 0.16;
+  z-index: -1;
+}
+
+#footer h2 {
+  word-spacing: 0.2em;
+}
+
+#footer .footer-word {
+  text-transform: uppercase;
+  color: transparent;
+  background:
+    linear-gradient(#ffffff1a, #0000),
+    url('../images/vahak/smoke.webp') 0 0/700px,
+    #8d8d8d;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: footer-word-smoke 40s linear infinite;
+}
+
+@keyframes footer-word-smoke {
+  to {
+    background-position:
+      0 0,
+      700px -700px,
+      0 0;
+  }
+}

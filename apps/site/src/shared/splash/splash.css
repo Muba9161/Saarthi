@@ -1,0 +1,24 @@
+#splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  overflow: clip;
+  animation: splash-hide 0.01s calc(var(--splash-time) + 0.75s) forwards;
+  cursor: pointer;
+}
+
+#splash.is-skipped {
+  animation-delay: 0s;
+}
+
+@keyframes splash-hide {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #splash {
+    display: none !important;
+  }
+}

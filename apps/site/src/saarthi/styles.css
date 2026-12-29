@@ -1,0 +1,19 @@
+/* Every style of the Saarthi page. Later files may change what the shared ones set. */
+@import '../shared/shell/fonts.css';
+@import './fonts/fonts.css';
+@import '../shared/styles/base.css';
+@import '../shared/product/product-blocks.css';
+@import '../shared/splash/splash.css';
+@import '../shared/shell/header.css';
+@import '../shared/shell/footer.css';
+@import '../shared/shell/opens-soon.css';
+@import './theme.css';
+@import './splash.css';
+@import './product-blocks.css';
+@import './about.css';
+@import './frame/frame.css';
+@import './hero/hero.css';
+@import './chapters/chapters.css';
+@import './yatra.css';
+@import './footer.css';
+@import './product-chooser.css';

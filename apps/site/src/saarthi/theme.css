@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light;
+  --splash-time: 1.5s;
+  --background: #e9f3f8;
+  --ink: #0b1316;
+  --muted: #465860;
+  --line: #0b131624;
+  --accent: #36a596;
+  --accent-text: #17695f;
+  --on-accent: #04211d;
+  --card: #ffffffb8;
+  --card-solid: #fff;
+  --radius: 20px;
+  --button-radius: 9px;
+  --body-font: Inter, system-ui, sans-serif;
+  --heading-font: Inter, system-ui, sans-serif;
+  --heading-weight: 700;
+  --heading-tracking: -0.045em;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --rail: clamp(52px, 7.4vw, 114px);
+  --chooser-background: #fff;
+}
+
+.btn {
+  background: linear-gradient(#8fe0d8, #55c5b6);
+  color: #06302b;
+  box-shadow: 0 14px 26px -12px #2f9d90;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.site-header {
+  --header-background: #fff;
+  --header-ink: #0b1316;
+  --header-inverse: #fff;
+  --header-line: #0b131620;
+  --header-accent: #36a596;
+  --header-on-accent: #04211d;
+}
+
+.site-header .brand em {
+  box-shadow: inset 0 0 0 1px #0b13161a;
+}
+
+@media (max-width: 420px) {
+  :root {
+    --rail: 36px;
+  }
+}
+
+@media (max-width: 300px) {
+  :root {
+    --rail: 18px;
+  }
+}

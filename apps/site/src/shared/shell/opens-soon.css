@@ -1,0 +1,83 @@
+#opens-soon {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: var(--opens-soon-background, var(--accent));
+  color: var(--opens-soon-ink, var(--on-accent));
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  text-align: center;
+  animation: opens-soon-in 0.6s var(--ease);
+}
+
+#opens-soon[hidden] {
+  display: none;
+}
+
+#opens-soon b {
+  display: block;
+  font: var(--heading-weight) clamp(26px, 5.4vw, 76px)/1.1 var(--heading-font);
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+#opens-soon i {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: currentColor;
+  margin: 24px auto;
+  width: min(420px, 70vw);
+  transform-origin: left;
+  animation: bar-grow 1.5s var(--ease);
+}
+
+#opens-soon p {
+  max-width: 33em;
+  margin: 0 auto 22px;
+  min-height: 3.2em;
+}
+
+#opens-soon .btn {
+  background: var(--opens-soon-ink, var(--on-accent));
+  color: var(--opens-soon-background, var(--accent));
+}
+
+#opens-soon small {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 17px;
+}
+
+#opens-soon .opens-soon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+#opens-soon[data-product='eendhan'] {
+  --opens-soon-background: #ffb400;
+  --opens-soon-ink: #1b1200;
+}
+
+#opens-soon[data-product='yatra'] {
+  --opens-soon-background: #1746b5;
+  --opens-soon-ink: #fff;
+}
+
+@keyframes opens-soon-in {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}

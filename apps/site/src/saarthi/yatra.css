@@ -1,0 +1,53 @@
+#yatra {
+  --accent: #1746b5;
+  --on-accent: #fff;
+  overflow: clip;
+  isolation: isolate;
+  background: linear-gradient(160deg, #5aa7f3, #a9d3fb 48%, #ffd591);
+  color: #0a1636;
+  text-align: center;
+  padding: clamp(48px, 6vw, 96px) var(--page-gutter);
+}
+
+#yatra h2 {
+  color: #fff;
+  font-size: clamp(84px, 22vw, 350px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.74;
+  margin-bottom: -0.1em;
+}
+
+#yatra img {
+  width: min(980px, 94vw);
+  margin: 0 auto;
+  position: relative;
+}
+
+#yatra .kicker {
+  font-weight: 600;
+  font-size: 19px;
+  margin-bottom: 26px;
+}
+
+#yatra .lead {
+  max-width: 34em;
+  margin: 22px auto 26px;
+  font-weight: 500;
+}
+
+@keyframes yatra-grow {
+  from {
+    transform: translateY(90px) scale(0.82);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    #yatra img {
+      animation: yatra-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}

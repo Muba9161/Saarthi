@@ -1,0 +1,116 @@
+#product-chooser {
+  border: 0;
+  margin: auto;
+  max-width: calc(100vw - 24px);
+  padding: clamp(22px, 3vw, 44px);
+  width: min(880px, 94vw);
+  border-radius: var(--radius);
+  background: var(--chooser-background, var(--background));
+  color: var(--chooser-ink, var(--ink));
+  box-shadow: 0 50px 120px #0008;
+}
+
+#product-chooser::backdrop {
+  background: #0009;
+}
+
+#product-chooser[open] {
+  animation: chooser-in 0.55s var(--ease);
+}
+
+#product-chooser h3 {
+  font: var(--heading-weight) clamp(26px, 3vw, 42px)/1.08 var(--heading-font);
+  letter-spacing: var(--heading-tracking);
+  max-width: 14em;
+  padding-right: 52px;
+  text-transform: var(--heading-case, none);
+}
+
+#product-chooser ul {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 24px 0 16px;
+}
+
+#product-chooser li {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+}
+
+#product-chooser h4 {
+  font: var(--heading-weight) clamp(32px, 3.6vw, 50px)/1 var(--heading-font);
+  letter-spacing: var(--heading-tracking);
+  text-transform: var(--heading-case, none);
+}
+
+#product-chooser .btn {
+  margin-top: 20px;
+  white-space: nowrap;
+  padding-inline: clamp(16px, 2vw, 26px);
+}
+
+#product-chooser small,
+.chooser-note {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+#product-chooser .close {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  width: 48px;
+  height: 48px;
+  font-size: 32px;
+  line-height: 1;
+}
+
+@keyframes chooser-in {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.96);
+  }
+}
+
+@media (max-width: 620px) {
+  #product-chooser ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  #product-chooser {
+    padding: 20px 16px;
+  }
+
+  #product-chooser li {
+    padding: 18px;
+  }
+
+  #product-chooser small {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 300px) {
+  #product-chooser .btn {
+    white-space: normal;
+    gap: 8px;
+    font-size: 14px;
+    padding: 8px 14px;
+    line-height: 1.25;
+  }
+
+  #product-chooser h4 {
+    font-size: 28px;
+  }
+
+  #product-chooser h3 {
+    font-size: 22px;
+  }
+}
