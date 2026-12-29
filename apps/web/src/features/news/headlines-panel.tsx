@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { ArrowUpRight, Newspaper, RotateCw } from 'lucide-react';
+import { RotateCw } from 'lucide-react';
 import {
   NewsAudience,
   relativeTimeFrom,
@@ -12,7 +12,6 @@ import { useLocale, useT } from '@/features/i18n';
 import { BentoPanel } from '@/components/common/bento';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { cn } from '@/lib/utils';
 
 /**
@@ -37,7 +36,7 @@ const AUDIENCE_LABEL: Record<NewsAudience, string> = {
 const LANGUAGE_NAME: Record<NewsLanguage, string> = { en: 'English', hi: 'हिंदी' };
 
 const STORAGE_KEY = 'saarthi.headlines.language';
-/** One column at half the board: five is what fits beside its neighbour without scrolling. */
+/** Five is what fits beside a neighbouring panel without scrolling. */
 const SHOWN = 5;
 
 /** The reader's last choice, else Hindi for a Hindi screen, else English. */
@@ -54,18 +53,8 @@ function useHeadlineLanguage(): [NewsLanguage, (language: NewsLanguage) => void]
   return [chosen ?? (locale === 'hi' ? 'hi' : 'en'), choose];
 }
 
-/**
- * A tile for a `BentoGrid`: half the board by default, in the first row, so the
- * news is read beside the page's own first tile rather than after everything.
- * `rows` lets it stand beside two stacked tiles.
- */
-export function HeadlinesPanel({
-  span = 6,
-  rows = 1,
-}: {
-  span?: 6 | 12;
-  rows?: 1 | 2;
-}): React.ReactElement {
+/** The latest headlines in the reader's choice of language, for any panel. */
+export function Headlines({ title }: { title?: string }): React.ReactElement {
   const t = useT();
   const [language, setLanguage] = useHeadlineLanguage();
 
@@ -77,85 +66,91 @@ export function HeadlinesPanel({
   });
 
   return (
-    <BentoPanel
-      span={span}
-      rows={rows}
-      title={
-        <span className="inline-flex items-center gap-2">
-          <Newspaper className="size-4 text-muted-foreground" aria-hidden />
-          <span>{t('Latest headlines')}</span>
-        </span>
-      }
-      description={
-        feed.data
-          ? t(AUDIENCE_LABEL[feed.data.audience])
-          : t('From the publishers. Opens on their site.')
-      }
-      actions={
-        <Tabs value={language} onValueChange={(value) => setLanguage(value as NewsLanguage)}>
-          <TabsList aria-label={t('Headlines language')}>
-            {(Object.keys(LANGUAGE_NAME) as NewsLanguage[]).map((code) => (
-              <TabsTrigger key={code} value={code} lang={code}>
-                {LANGUAGE_NAME[code]}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-      }
-      bodyClassName="max-h-[28rem]"
-    >
+    <>
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 pb-1 pt-3.5">
+        <div className="text-sm text-muted-foreground">
+          {title ? <h3 className="font-semibold">{title}</h3> : null}
+          <p>
+            {feed.data
+              ? t(AUDIENCE_LABEL[feed.data.audience])
+              : t('From the publishers. Opens on their site.')}
+          </p>
+        </div>
+        <div role="group" aria-label={t('Headlines language')} className="flex">
+          {(Object.keys(LANGUAGE_NAME) as NewsLanguage[]).map((code) => (
+            <button
+              key={code}
+              type="button"
+              lang={code}
+              aria-pressed={code === language}
+              onClick={() => setLanguage(code)}
+              className={cn(
+                'min-h-9 px-2.5 text-sm font-semibold transition-colors duration-200',
+                code === language
+                  ? 'bg-secondary text-foreground'
+                  : 'text-muted-foreground hover:text-foreground',
+              )}
+            >
+              {LANGUAGE_NAME[code]}
+            </button>
+          ))}
+        </div>
+      </div>
+
       {feed.isLoading ? (
         <HeadlineSkeletons />
       ) : feed.isError ? (
-        <div className="flex flex-col items-center gap-3 py-6 text-center">
-          <p className="text-sm text-muted-foreground">{t('Headlines could not be loaded.')}</p>
-          <Button
-            variant="secondary"
-            size="sm"
-            className="gap-1.5"
-            onClick={() => void feed.refetch()}
-          >
-            <RotateCw className="size-3.5" aria-hidden />
+        <div className="space-y-3 py-3">
+          <p className="text-[15px] text-muted-foreground">{t('Headlines could not be loaded.')}</p>
+          <Button variant="secondary" onClick={() => void feed.refetch()}>
+            <RotateCw aria-hidden />
             <span>{t('Try again')}</span>
           </Button>
         </div>
       ) : (feed.data?.items.length ?? 0) === 0 ? (
-        <p className="py-6 text-center text-sm text-muted-foreground">
+        <p className="py-3 text-[15px] text-muted-foreground">
           {t('No headlines right now. They refresh every half hour.')}
         </p>
       ) : (
-        <ul className="space-y-0.5" lang={language}>
+        <ul lang={language}>
           {feed.data!.items.map((item) => (
-            <li key={item.id} className="border-b border-border/60 last:border-0">
+            <li key={item.id}>
               <a
                 href={item.url}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className={cn(
-                  'group flex items-start gap-3 rounded-lg px-1 py-2.5 transition-colors',
-                  'hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                )}
+                className="group -mx-3 block px-3 py-2 transition-colors duration-200 hover:bg-secondary focus-visible:ring-inset focus-visible:ring-offset-0"
               >
-                <span className="min-w-0 flex-1">
-                  <span className="line-clamp-2 text-sm font-medium leading-snug group-hover:text-primary">
-                    {item.title}
-                  </span>
-                  <span className="mt-1 block truncate text-xs text-muted-foreground">
-                    {item.publishedAt
-                      ? `${item.sourceName} · ${relativeTimeFrom(item.publishedAt)}`
-                      : item.sourceName}
-                  </span>
+                <span className="line-clamp-2 text-[15px] font-medium leading-snug">
+                  {item.title}
                 </span>
-                <ArrowUpRight
-                  className="mt-0.5 size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary motion-reduce:transition-none motion-reduce:group-hover:transform-none"
-                  aria-hidden
-                />
+                <span className="mt-0.5 block truncate text-[13px] text-muted-foreground">
+                  {item.publishedAt
+                    ? `${item.sourceName}, ${relativeTimeFrom(item.publishedAt)}`
+                    : item.sourceName}
+                </span>
                 <span className="sr-only">{t('opens in a new tab')}</span>
               </a>
             </li>
           ))}
         </ul>
       )}
+    </>
+  );
+}
+
+/** The headlines as a tile of their own. `rows` lets it stand beside two stacked tiles. */
+export function HeadlinesPanel({
+  span = 6,
+  rows = 1,
+}: {
+  span?: 6 | 12;
+  rows?: 1 | 2;
+}): React.ReactElement {
+  const t = useT();
+  return (
+    <BentoPanel span={span} rows={rows} title={t('Latest headlines')} bodyClassName="max-h-[28rem]">
+      <Headlines />
     </BentoPanel>
   );
 }

@@ -20,12 +20,18 @@ export function placeName(address: string): string {
   return address.split(',')[0] ?? address;
 }
 
-/** "Jaipur → Gurugram", or the pickup alone when the delivery point is withheld. */
+/**
+ * "Jaipur → Gurugram", or the pickup alone when the delivery point is withheld.
+ * A screen in English may join the two with a word instead.
+ */
 export function tripRouteLabel(
   route: Pick<RouteEnds, 'originAddress' | 'destinationAddress'>,
+  joiner = '→',
 ): string {
   const from = placeName(route.originAddress);
-  return route.destinationAddress ? `${from} → ${placeName(route.destinationAddress)}` : from;
+  return route.destinationAddress
+    ? `${from} ${joiner} ${placeName(route.destinationAddress)}`
+    : from;
 }
 
 /** Map pins for the ends of a route; the delivery pin only when it is shown. */
