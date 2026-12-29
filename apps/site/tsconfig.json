@@ -7,7 +7,11 @@
     "noEmit": true,
     "declaration": false,
     "declarationMap": false,
-    "types": ["vite/client", "node"]
+    "baseUrl": ".",
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@saarthi/shared": ["../../packages/shared/src/index.ts"]
+    }
   },
   "include": ["src", "site-build", "vite.config.ts", "vitest.config.ts"]
 }
