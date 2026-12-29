@@ -116,14 +116,14 @@ export function TrackerOfferDialog({
             Connect {vehicleLabel}
           </DialogTitle>
           <DialogDescription>
-            Live telemetry reads the vehicle itself — engine, fuel, odometer and faults. Fit a Saarthi
-            tracker, or have your drivers use the Saarthi Driver App for location in the meantime.
+            Live telemetry reads the vehicle itself — engine, fuel, odometer and faults. Fit a Vahak
+            tracker, or have your drivers use the Humsafar app for location in the meantime.
           </DialogDescription>
         </DialogHeader>
 
         <section aria-labelledby="tracker-options" className="space-y-3">
           <h3 id="tracker-options" className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-            Saarthi trackers
+            Vahak trackers
           </h3>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {TRACKER_PRODUCTS.map((product) => (
@@ -150,7 +150,7 @@ export function TrackerOfferDialog({
                 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"
               >
                 <Smartphone className="size-3.5" aria-hidden />
-                Saarthi Driver App
+                Humsafar app
               </h3>
               <p className="text-xs text-muted-foreground">
                 Ask your drivers to download the app. It reports the vehicle's location from their

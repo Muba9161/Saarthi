@@ -71,7 +71,7 @@ export function VirtualRc({
             <p className="text-[15px] font-semibold">No RC on file yet</p>
             <p className="max-w-md text-sm text-muted-foreground">
               Pull the record from the RTO and it is printed here as this vehicle&rsquo;s Virtual
-              RC. Repeat views are served from Saarthi&rsquo;s cache.
+              RC. Repeat views are served from Vahak&rsquo;s cache.
             </p>
             <Button
               variant="outline"
@@ -123,7 +123,7 @@ export function VirtualRc({
             </Badge>
             {result.cached ? (
               <Badge variant="muted" size="sm">
-                From Saarthi cache
+                From Vahak cache
               </Badge>
             ) : null}
             {/* Free refreshes fetch basic details, which never replace full

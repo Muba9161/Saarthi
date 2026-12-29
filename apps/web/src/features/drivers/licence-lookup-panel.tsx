@@ -243,7 +243,7 @@ export function LicenceLookupPanel({
                 ) : null}
                 {result.cached ? (
                   <Badge variant="muted" size="sm">
-                    From Saarthi records
+                    From Vahak records
                   </Badge>
                 ) : null}
               </div>

@@ -107,13 +107,13 @@ export const or: Catalogue = {
   'Saving…': 'ସେଭ ହେଉଛି…',
 
   'Welcome back': 'ପୁଣି ସ୍ୱାଗତ',
-  'Sign in to Saarthi': 'Saarthi ରେ ସାଇନ ଇନ କରନ୍ତୁ',
+  'Sign in to Vahak': 'Vahak ରେ ସାଇନ ଇନ କରନ୍ତୁ',
   'Enter your details to reach your fleet.': 'ଆପଣଙ୍କ ଯାନବାହିନୀ ପାଖରେ ପହଞ୍ଚିବାକୁ ବିବରଣୀ ଦିଅନ୍ତୁ।',
   'Email address': 'ଇମେଲ ଠିକଣା',
   Password: 'ପାସୱାର୍ଡ',
   'Forgot password?': 'ପାସୱାର୍ଡ ଭୁଲିଗଲେ?',
   'Sign in': 'ସାଇନ ଇନ',
-  'New to Saarthi?': 'Saarthi ରେ ନୂଆ?',
+  'New to Vahak?': 'Vahak ରେ ନୂଆ?',
   'Create an account': 'ଖାତା ତିଆରି କରନ୍ତୁ',
   'Already have an account?': 'ପୂର୍ବରୁ ଖାତା ଅଛି?',
   'Back to sign in': 'ସାଇନ ଇନକୁ ଫେରନ୍ତୁ',
@@ -141,8 +141,8 @@ export const or: Catalogue = {
   Driver: 'ଚାଳକ',
 
   'Your language': 'ଆପଣଙ୍କ ଭାଷା',
-  'How Saarthi speaks to you.': 'Saarthi ଆପଣଙ୍କ ସହ କେଉଁ ଭାଷାରେ କଥା ହେବ।',
-  'Which language should Saarthi use?': 'Saarthi କେଉଁ ଭାଷା ବ୍ୟବହାର କରିବ?',
+  'How Vahak speaks to you.': 'Vahak ଆପଣଙ୍କ ସହ କେଉଁ ଭାଷାରେ କଥା ହେବ।',
+  'Which language should Vahak use?': 'Vahak କେଉଁ ଭାଷା ବ୍ୟବହାର କରିବ?',
   'You can change this later from your profile.': 'ଏହା ପରେ ଆପଣଙ୍କ ପ୍ରୋଫାଇଲରୁ ବଦଳାଇ ପାରିବେ।',
 
   'Step {current} of {total}': 'ପର୍ଯ୍ୟାୟ {current} / {total}',
@@ -173,8 +173,8 @@ export const or: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'ଏପର୍ୟନ୍ତ କୋଡ ନାହିଁ? ଏହାକୁ ଖାଲି ଛାଡ଼ନ୍ତୁ, ପରେ ଆପଣଙ୍କ ଯାନବାହିନୀରେ ଯୋଗ ଦେଇପାରିବେ।',
   'Driving licence number': 'ଡ୍ରାଇଭିଂ ଲାଇସେନ୍ସ ନମ୍ବର',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi ଏହି ସଂସ୍ଥା ତିଆରି କରେ ଏବଂ ଆପଣଙ୍କୁ ଏହାର ପ୍ରଶାସକ କରେ।',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak ଏହି ସଂସ୍ଥା ତିଆରି କରେ ଏବଂ ଆପଣଙ୍କୁ ଏହାର ପ୍ରଶାସକ କରେ।',
   'At least 10 characters, with upper case, lower case and a number.':
     'ଅନ୍ତତଃ ୧୦ଟି ଅକ୍ଷର, ଯେଉଁଥିରେ ବଡ଼ ଅକ୍ଷର, ଛୋଟ ଅକ୍ଷର ଓ ଗୋଟିଏ ଅଙ୍କ ଥିବ।',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -193,8 +193,8 @@ export const or: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'ଆମେ {email} କୁ 6 ଅଙ୍କର କୋଡ୍ ପଠାଇଛୁ। ଆକାଉଣ୍ଟ ତିଆରି ସମ୍ପୂର୍ଣ୍ଣ କରିବାକୁ ତାହା ତଳେ ଦିଅନ୍ତୁ।',
   'We will email a 6-digit code to {email}.': 'ଆମେ {email} କୁ 6 ଅଙ୍କର କୋଡ୍ ଇମେଲ୍ କରିବୁ।',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'ଏହି ଇମେଲ୍ ଠିକଣା ଆପଣଙ୍କର ବୋଲି ନିଶ୍ଚିତ କରିବାକୁ କୋଡ୍ ଦିଅନ୍ତୁ। ଏହା Saarthi କୁ ନକଲି ଆକାଉଣ୍ଟରୁ ମୁକ୍ତ ରଖେ।',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'ଏହି ଇମେଲ୍ ଠିକଣା ଆପଣଙ୍କର ବୋଲି ନିଶ୍ଚିତ କରିବାକୁ କୋଡ୍ ଦିଅନ୍ତୁ। ଏହା Vahak କୁ ନକଲି ଆକାଉଣ୍ଟରୁ ମୁକ୍ତ ରଖେ।',
   'Verification code': 'ଯାଞ୍ଚ କୋଡ୍',
   'Send code': 'କୋଡ୍ ପଠାନ୍ତୁ',
   'Resend code': 'କୋଡ୍ ପୁଣି ପଠାନ୍ତୁ',
@@ -212,8 +212,8 @@ export const or: Catalogue = {
     'ମୁଁ ଟ୍ୟାକ୍ସି, ବସ କିମ୍ବା ଟୁର ପ୍ୟାକେଜ ଚଳାଏ ଏବଂ ଯାତ୍ରୀ ଯାତ୍ରା ବିକ୍ରି କରେ।',
   'I represent a district association coordinating roadside help.':
     'ମୁଁ ରାସ୍ତାକଡ଼ ସହାୟତା ସମନ୍ୱୟ କରୁଥିବା ଏକ ଜିଲ୍ଲା ସଂଘର ପ୍ରତିନିଧି।',
-  'I drive for a fleet that already uses Saarthi.':
-    'ମୁଁ ଏପରି ଏକ ଯାନବାହିନୀ ପାଇଁ ଗାଡ଼ି ଚଳାଏ ଯିଏ ପୂର୍ବରୁ Saarthi ବ୍ୟବହାର କରୁଛି।',
+  'I drive for a fleet that already uses Vahak.':
+    'ମୁଁ ଏପରି ଏକ ଯାନବାହିନୀ ପାଇଁ ଗାଡ଼ି ଚଳାଏ ଯିଏ ପୂର୍ବରୁ Vahak ବ୍ୟବହାର କରୁଛି।',
   'One fleet command centre': 'ଗୋଟିଏ ଫ୍ଲିଟ କମାଣ୍ଡ ସେଣ୍ଟର',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ଟ୍ରକ, ଚାଳକ, ଦଲିଲ, ଅର୍ଡର ଓ ଯାତ୍ରା - ସବୁ ଗୋଟିଏ କାର୍ଯ୍ୟ ଦୃଶ୍ୟରେ।',
@@ -354,7 +354,7 @@ export const or: Catalogue = {
   'Distance covered': 'ଅତିକ୍ରମ କରିଥିବା ଦୂରତା',
   'Average speed': 'ହାରାହାରି ଗତି',
   'Top speed': 'ସର୍ବାଧିକ ଗତି',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi ସହ ଯୋଗାଯୋଗ ହୋଇପାରିଲା ନାହିଁ',
+  'Could not reach Vahak': 'Vahak ସହ ଯୋଗାଯୋଗ ହୋଇପାରିଲା ନାହିଁ',
   'Check your connection and try again.': 'ଆପଣଙ୍କ ସଂଯୋଗ ଯାଞ୍ଚ କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
   'Wait a moment and try again.': 'ଟିକେ ଅପେକ୍ଷା କରି ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ।',
   'Connection lost. Retrying…': 'ସଂଯୋଗ ବିଚ୍ଛିନ୍ନ ହେଲା। ପୁଣି ଚେଷ୍ଟା ଚାଲିଛି…',

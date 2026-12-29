@@ -509,7 +509,7 @@ export function AddLoanDialog({
           <WizardField
             label="Lender's EMI, if it differs (₹)"
             htmlFor="lender-emi"
-            hint="Lenders usually round to the rupee. Whatever you enter here is what Saarthi bills and reminds against."
+            hint="Lenders usually round to the rupee. Whatever you enter here is what Vahak bills and reminds against."
           >
             <Input
               id="lender-emi"
@@ -587,7 +587,7 @@ export function AddLoanDialog({
         <DialogHeader className={WIZARD_DIALOG_HEADER}>
           <DialogTitle>Record a loan on {registrationNumber}</DialogTitle>
           <DialogDescription>
-            VorldX Saarthi keeps the record and reminds you before each EMI. It does not contact your
+            Vahak keeps the record and reminds you before each EMI. It does not contact your
             lender or move money.
           </DialogDescription>
         </DialogHeader>

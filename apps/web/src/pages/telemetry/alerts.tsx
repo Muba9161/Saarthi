@@ -220,7 +220,7 @@ export function TelemetryAlertsPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Saarthi Connect"
+        eyebrow="Vahak Connect"
         title="Telemetry alerts"
         description="Raised from connected hardware, most serious first. Each one records what was measured and the limit it crossed, and a harsh brake or launch carries the road-camera clip around it."
       />
@@ -230,7 +230,7 @@ export function TelemetryAlertsPage() {
           <CardHeader className="pb-3">
             <SectionHeader
               title="Maintenance recommendations"
-              description="Threshold rules over recent alerts - not predictions. VorldX Saarthi will not claim to predict a failure until it has the fleet history to do so honestly."
+              description="Threshold rules over recent alerts - not predictions. Vahak will not claim to predict a failure until it has the fleet history to do so honestly."
             />
           </CardHeader>
           <CardContent className="grid grid-cols-1 gap-3 pt-0 sm:grid-cols-2">

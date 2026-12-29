@@ -302,7 +302,7 @@ function DecisionDialog({
                  the failure this warning exists to prevent. */
               <div className="rounded-md border border-warning/40 bg-warning/10 p-3 text-xs">
                 <p className="font-medium text-warning-foreground">
-                  This driver&rsquo;s profile has not been verified by Saarthi.
+                  This driver&rsquo;s profile has not been verified by Vahak.
                 </p>
                 <p className="mt-1 text-muted-foreground">
                   Their licence details are self-declared. Check the licence itself before
@@ -490,7 +490,7 @@ export default function TerminalApprovalsPage(): React.ReactElement {
           title={showAll ? 'No terminal arrivals yet' : 'Nobody is waiting'}
           description={
             showAll
-              ? 'Connect a Saarthi Terminal to a vehicle from its Hardware tab, then ask a driver to scan the vehicle QR from their Saarthi account.'
+              ? 'Connect a Saarthi Terminal to a vehicle from its Hardware tab, then ask a driver to scan the vehicle QR from their Vahak account.'
               : 'Every driver who arrived has been dealt with.'
           }
         />

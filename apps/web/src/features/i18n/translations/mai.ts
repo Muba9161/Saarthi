@@ -107,13 +107,13 @@ export const mai: Catalogue = {
   'Saving…': 'सहेजल जा रहल अछि…',
 
   'Welcome back': 'फेर स्वागत अछि',
-  'Sign in to Saarthi': 'Saarthi मे साइन इन करू',
+  'Sign in to Vahak': 'Vahak मे साइन इन करू',
   'Enter your details to reach your fleet.': 'अपन बेड़ा धरि पहुँचबाक लेल विवरण भरू।',
   'Email address': 'ईमेल पता',
   Password: 'पासवर्ड',
   'Forgot password?': 'पासवर्ड बिसरि गेलहुँ?',
   'Sign in': 'साइन इन',
-  'New to Saarthi?': 'Saarthi पर नव छी?',
+  'New to Vahak?': 'Vahak पर नव छी?',
   'Create an account': 'खाता बनाबू',
   'Already have an account?': 'पहिनहि सँ खाता अछि?',
   'Back to sign in': 'साइन इन पर घुरू',
@@ -141,8 +141,8 @@ export const mai: Catalogue = {
   Driver: 'चालक',
 
   'Your language': 'अहाँक भाषा',
-  'How Saarthi speaks to you.': 'Saarthi अहाँ सँ कोन भाषा मे बात करय।',
-  'Which language should Saarthi use?': 'Saarthi कोन भाषा प्रयोग करय?',
+  'How Vahak speaks to you.': 'Vahak अहाँ सँ कोन भाषा मे बात करय।',
+  'Which language should Vahak use?': 'Vahak कोन भाषा प्रयोग करय?',
   'You can change this later from your profile.': 'एकरा बाद मे अपन प्रोफाइल सँ बदलि सकैत छी।',
 
   'Step {current} of {total}': 'चरण {current} / {total}',
@@ -173,8 +173,8 @@ export const mai: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'अखन कोड नै अथि? हिनका खाली छोड़ि दिअ, बाद मे अपन बेड़ा सँ जुड़ि सकैत छी।',
   'Driving licence number': 'ड्राइविंग लाइसेंस नंबर',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi ई संगठन बनाबैत अछि आ अहाँकेँ एकर प्रशासक बनाबैत अछि।',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak ई संगठन बनाबैत अछि आ अहाँकेँ एकर प्रशासक बनाबैत अछि।',
   'At least 10 characters, with upper case, lower case and a number.':
     'कम सँ कम 10 अक्षर, जाहि मे पैघ अक्षर, छोट अक्षर आ एकटा अंक हो।',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -193,8 +193,8 @@ export const mai: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'हम {email} पर 6 अंकक कोड पठेलहुँ अछि। खाता बनेनाइ पूरा करबाक लेल ओकरा नीचाँ दर्ज करू।',
   'We will email a 6-digit code to {email}.': 'हम {email} पर 6 अंकक कोड ईमेल करब।',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'ई पुष्टि करबाक लेल कोड दर्ज करू जे ई ईमेल पता अहाँक अछि। एहिसँ Saarthi नकली खातासँ सुरक्षित रहैत अछि।',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'ई पुष्टि करबाक लेल कोड दर्ज करू जे ई ईमेल पता अहाँक अछि। एहिसँ Vahak नकली खातासँ सुरक्षित रहैत अछि।',
   'Verification code': 'सत्यापन कोड',
   'Send code': 'कोड पठाउ',
   'Resend code': 'कोड फेरसँ पठाउ',
@@ -211,8 +211,8 @@ export const mai: Catalogue = {
     'हम टैक्सी, बस वा टूर पैकेज चलाबैत छी आ यात्री यात्रा बेचैत छी।',
   'I represent a district association coordinating roadside help.':
     'हम एकटा जिला संघक प्रतिनिधि छी जे सड़क कातक मदद के समन्वय करैत अछि।',
-  'I drive for a fleet that already uses Saarthi.':
-    'हम एहन बेड़ा लेल गाड़ी चलाबैत छी जे पहिनहि सँ Saarthi प्रयोग करैत अछि।',
+  'I drive for a fleet that already uses Vahak.':
+    'हम एहन बेड़ा लेल गाड़ी चलाबैत छी जे पहिनहि सँ Vahak प्रयोग करैत अछि।',
   'One fleet command centre': 'एकहि फ्लीट कमांड सेंटर',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ट्रक, चालक, कागजात, ऑर्डर आ यात्रा - सभ एकहि कार्य दृश्य मे।',
@@ -353,7 +353,7 @@ export const mai: Catalogue = {
   'Distance covered': 'तय कएल दूरी',
   'Average speed': 'औसत गति',
   'Top speed': 'सभसँ बेसी गति',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi सँ नै जुड़ि सकलहुँ',
+  'Could not reach Vahak': 'Vahak सँ नै जुड़ि सकलहुँ',
   'Check your connection and try again.': 'अपन कनेक्शन जाँचू आ फेर कोशिश करू।',
   'Wait a moment and try again.': 'कनी काल रुकि कऽ फेर कोशिश करू।',
   'Connection lost. Retrying…': 'कनेक्शन टूटि गेल। फेर कोशिश भऽ रहल अछि…',

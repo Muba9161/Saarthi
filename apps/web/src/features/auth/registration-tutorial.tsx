@@ -204,7 +204,7 @@ export function RegistrationTutorialLauncher({ onOpen }: { onOpen: () => void })
         </span>
         <div className="min-w-0 space-y-0.5">
           <p className="text-sm font-semibold leading-snug">
-            {t('New here? Let Saarthi walk you through it.')}
+            {t('New here? Let Vahak walk you through it.')}
           </p>
           <p className="text-xs leading-relaxed text-muted-foreground">
             {t(
@@ -669,7 +669,7 @@ export function RegistrationTutorial({
                     <QuestionFrame
                       icon={MailCheck}
                       question="Check your inbox"
-                      help="Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi."
+                      help="Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak."
                     >
                       {/* The account is created from this screen now, so a
                           failure with no field to attach to is shown here. */}
@@ -775,7 +775,7 @@ function LanguageScreen({
   return (
     <QuestionFrame
       icon={Languages}
-      question="Which language should Saarthi use?"
+      question="Which language should Vahak use?"
       help="Everything from here on is a question, and a question is only useful in a language you read comfortably. Pick yours and the rest of this changes to it straight away."
       tip="A language marked as not translated still works - those screens stay in English until their translation lands. You can change this later from your profile."
     >

@@ -90,7 +90,7 @@ export function PayoutAccountCard({ account }: { account: PayoutAccountView }) {
       <CardHeader className="pb-3">
         <SectionHeader
           title="Payout bank account"
-          description="Customers pay through Saarthi's Cashfree checkout; your share settles here."
+          description="Customers pay through Vahak's Cashfree checkout; your share settles here."
           actions={
             <Badge variant={awaitingActivation ? 'warning' : STATUS_BADGE[account.status]}>
               {awaitingActivation ? 'Awaiting activation' : humanizeEnum(account.status)}
@@ -196,7 +196,7 @@ export function PayoutAccountCard({ account }: { account: PayoutAccountView }) {
               <div className="flex flex-col-reverse gap-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
                 <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <Lock className="size-3.5 shrink-0" />
-                  Saarthi keeps only the last four digits of the account number.
+                  Vahak keeps only the last four digits of the account number.
                 </p>
                 <div className="flex gap-2">
                   {connected ? (

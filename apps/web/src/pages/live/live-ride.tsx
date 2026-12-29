@@ -51,7 +51,7 @@ export function LiveRidePage(): React.ReactElement {
     body = (
       <LiveRideNotice
         icon={offline ? WifiOff : TriangleAlert}
-        title={offline ? t('Could not reach VorldX Saarthi') : t('Something went wrong')}
+        title={offline ? t('Could not reach Vahak') : t('Something went wrong')}
         description={
           offline ? t('Check your connection and try again.') : t('Wait a moment and try again.')
         }

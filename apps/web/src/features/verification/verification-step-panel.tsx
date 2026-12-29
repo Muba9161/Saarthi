@@ -386,7 +386,7 @@ function DocumentStep({ step }: { step: VerificationStepView }) {
       return api.post('/documents', body);
     },
     onSuccess: () => {
-      toast.success('Document uploaded', { description: 'The Saarthi team will review it.' });
+      toast.success('Document uploaded', { description: 'The Vahak team will review it.' });
       void queryClient.invalidateQueries({ queryKey: ['verification-center'] });
       void queryClient.invalidateQueries({ queryKey: ['documents'] });
     },

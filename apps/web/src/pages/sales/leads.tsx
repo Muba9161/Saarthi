@@ -157,7 +157,7 @@ export function SalesLeadsPage(): React.ReactElement {
       <PageHeader
         eyebrow="Sales"
         title="My leads"
-        description="Prospects you are working. Only you and Saarthi operations can see them."
+        description="Prospects you are working. Only you and Vahak operations can see them."
         actions={
           <Button size="sm" onClick={() => setCreating(true)} disabled={!canSell}>
             <Plus className="mr-1.5 h-4 w-4" />
@@ -229,7 +229,7 @@ export function SalesLeadsPage(): React.ReactElement {
         emptyDescription={
           overdueOnly
             ? 'Everything you owe a call is up to date.'
-            : 'Add the first prospect you visit and Saarthi will keep the pipeline for you.'
+            : 'Add the first prospect you visit and Vahak will keep the pipeline for you.'
         }
         emptyAction={
           overdueOnly ? undefined : (

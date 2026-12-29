@@ -122,7 +122,7 @@ function EnableCard({
             </h2>
             <p className="text-sm text-muted-foreground">
               See customers who need material delivered on the way home from {destination}, with
-              sellers near your truck. Saarthi takes {rate} of the profit, only on a job you win.
+              sellers near your truck. Vahak takes {rate} of the profit, only on a job you win.
             </p>
           </div>
         </div>

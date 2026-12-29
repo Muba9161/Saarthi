@@ -129,7 +129,7 @@ export function ActivatePlanPage() {
   return (
     <div className="mx-auto max-w-2xl space-y-5">
       <PageHeader
-        eyebrow="Welcome to Saarthi"
+        eyebrow="Welcome to Vahak"
         title={
           status.trialDaysLeft !== null
             ? `Your ${status.trialDaysLeft}-day free trial has started`
@@ -186,7 +186,7 @@ export function ActivatePlanPage() {
           ) : null}
           <p className="flex items-center gap-1.5 text-2xs text-muted-foreground">
             <CreditCard className="size-3.5" aria-hidden />
-            Handled by Cashfree. Saarthi never sees your card, UPI or bank details.
+            Handled by Cashfree. Vahak never sees your card, UPI or bank details.
           </p>
           {!autopayDone ? (
             <p className="text-2xs leading-relaxed text-muted-foreground">

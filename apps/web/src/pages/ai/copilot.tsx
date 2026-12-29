@@ -355,8 +355,8 @@ function Welcome({
           Hi{firstName ? ` ${firstName}` : ''}, I’m Mitra 👋
         </p>
         <p className="max-w-md text-xs text-muted-foreground sm:text-sm">
-          Your Saarthi friend. I can answer questions, prepare requirements and listings for you to
-          review, and walk you through anything in Saarthi - in English, Hindi or Hinglish.
+          Your Vahak friend. I can answer questions, prepare requirements and listings for you to
+          review, and walk you through anything in Vahak - in English, Hindi or Hinglish.
         </p>
       </div>
       <motion.div

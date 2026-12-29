@@ -418,7 +418,7 @@ export function NewOrderPage() {
 
       <PageHeader
         title="Post a transport requirement"
-        description="Tell Saarthi what needs moving; verified fleets will quote for it."
+        description="Tell Vahak what needs moving; verified fleets will quote for it."
       />
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
@@ -441,7 +441,7 @@ export function NewOrderPage() {
         <Card>
           <CardHeader className="pb-3">
             <SectionHeader
-              title="Transport VorldX Saarthi can find"
+              title="Transport Vahak can find"
               description="Ranked by distance, capacity fit, driver score and availability."
             />
           </CardHeader>

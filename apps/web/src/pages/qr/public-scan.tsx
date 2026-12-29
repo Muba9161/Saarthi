@@ -200,7 +200,7 @@ function ScanProblem({
         <div className="mt-1">
           {action ?? (
             <Button asChild variant="outline" size="sm">
-              <AuthLink view="sign-in">Sign in to VorldX Saarthi</AuthLink>
+              <AuthLink view="sign-in">Sign in to Vahak</AuthLink>
             </Button>
           )}
         </div>
@@ -237,7 +237,7 @@ export function PublicScanPage() {
         <ScanProblem
           icon={FileWarning}
           title="No code in this link"
-          description="Scan the QR code again, or type the short code printed beneath it into VorldX Saarthi."
+          description="Scan the QR code again, or type the short code printed beneath it into Vahak."
         />
       </ScanShell>
     );
@@ -281,7 +281,7 @@ export function PublicScanPage() {
         <ScanShell>
           <ScanProblem
             icon={WifiOff}
-            title="Could not reach VorldX Saarthi"
+            title="Could not reach Vahak"
             description="The code was read correctly, but this device could not contact the server. Check your connection and try again."
             action={
               <Button variant="outline" size="sm" onClick={() => void scan.refetch()}>
@@ -311,7 +311,7 @@ export function PublicScanPage() {
         <ScanProblem
           icon={FileWarning}
           title="This code could not be read"
-          description="It may have been withdrawn by the fleet that issued it, or it may never have been a VorldX Saarthi code. Sign in if you were expecting to see more."
+          description="It may have been withdrawn by the fleet that issued it, or it may never have been a Vahak code. Sign in if you were expecting to see more."
         />
       </ScanShell>
     );
@@ -412,7 +412,7 @@ export function PublicScanPage() {
             <p className="text-xs text-muted-foreground">
               <span className="font-mono">{result.rc.registrationNumber}</span>
               {result.rc.source === 'ASSIGNED_VEHICLE' ? ' · vehicle currently assigned' : ''} ·
-              from the RTO record held by Saarthi on {formatMoment(result.rc.retrievedAt)}
+              from the RTO record held by Vahak on {formatMoment(result.rc.retrievedAt)}
             </p>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -468,7 +468,7 @@ export function PublicScanPage() {
             <p className="text-xs text-muted-foreground">
               <span className="font-mono">{result.licence.licenceNumber}</span>
               {result.licence.source === 'ASSIGNED_DRIVER' ? ' · driver currently assigned' : ''} ·
-              from the RTO record held by Saarthi on {formatMoment(result.licence.retrievedAt)}
+              from the RTO record held by Vahak on {formatMoment(result.licence.retrievedAt)}
             </p>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -585,8 +585,8 @@ export function PublicScanPage() {
 
           {publicScan ? (
             <p className="text-xs text-muted-foreground">
-              Sign in to VorldX Saarthi to see contact details and live trip status, if your account
-              is entitled to them. This scan has been recorded for the fleet that issued the code.
+              Sign in to Vahak to see contact details and live trip status, if your account is
+              entitled to them. This scan has been recorded for the fleet that issued the code.
             </p>
           ) : null}
         </CardContent>

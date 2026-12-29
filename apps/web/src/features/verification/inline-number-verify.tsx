@@ -244,7 +244,7 @@ export function InlineNumberVerify({
           />
           <p className="text-xs text-muted-foreground">
             The licensing authority verifies a licence against the holder&rsquo;s date of birth, and
-            Saarthi does not hold one for this driver. It is saved to the profile once the check
+            Vahak does not hold one for this driver. It is saved to the profile once the check
             succeeds.
           </p>
         </div>

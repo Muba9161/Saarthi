@@ -34,8 +34,8 @@ export function SalesEarningsPage(): React.ReactElement {
         title="Earnings"
         description={
           data
-            ? `${formatCurrency(data.rewardAmount)} for every customer who starts a paid Saarthi plan through your link.`
-            : 'A reward for every customer who starts a paid Saarthi plan through your link.'
+            ? `${formatCurrency(data.rewardAmount)} for every customer who starts a paid Vahak plan through your link.`
+            : 'A reward for every customer who starts a paid Vahak plan through your link.'
         }
       />
 

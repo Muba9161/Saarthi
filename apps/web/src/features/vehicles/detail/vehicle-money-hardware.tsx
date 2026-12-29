@@ -44,7 +44,7 @@ export function VehicleFinance({
               <div className="space-y-4">
                 <SectionHeader
                   title="Loan &amp; finance"
-                  description="What is owed on this vehicle, when the next installment falls due, and the repayment history. VorldX Saarthi keeps the record and sends reminders; it does not move money."
+                  description="What is owed on this vehicle, when the next installment falls due, and the repayment history. Vahak keeps the record and sends reminders; it does not move money."
                 />
                 {/* Loads its own data, so finance is never fetched for a caller who cannot see it. */}
                 <LoanPanel vehicleId={vehicle.id} registrationNumber={vehicle.registrationNumber} />
@@ -81,7 +81,7 @@ export function VehicleFinance({
               <div className="space-y-4">
                 <SectionHeader
                   title="Sell this vehicle"
-                  description="List it on the VorldX Saarthi resale marketplace. Photos and a price are all that stand between a draft and a live advert."
+                  description="List it on the Vahak resale marketplace. Photos and a price are all that stand between a draft and a live advert."
                 />
                 <SellVehiclePanel
                   vehicleId={vehicle.id}

@@ -104,7 +104,7 @@ export function useVehicleOnboarding(open: boolean) {
     : !canPay
       ? 'Your plan is full. Ask the account owner to add this vehicle — it needs a paid vehicle slot.'
       : capacity.data && !capacity.data.canPurchaseTopUp
-        ? 'Your plan cannot take more vehicles. Contact Saarthi to move to a larger plan.'
+        ? 'Your plan cannot take more vehicles. Contact Vahak to move to a larger plan.'
         : null;
   const trackersOffered =
     canPay && (!coverage.data || coverage.data.ceiling === null || coverage.data.activeTrackers < coverage.data.ceiling);
@@ -291,7 +291,7 @@ export function VehicleConnectionStep({ onboarding }: { onboarding: VehicleOnboa
           <ChoiceCard
             selected={choice === 'APP'}
             onSelect={() => setChoice('APP')}
-            title="Saarthi Driver App"
+            title="Humsafar app"
             price="Free"
             note="Location from the driver's phone."
           >
@@ -341,7 +341,7 @@ export function VehicleConnectionStep({ onboarding }: { onboarding: VehicleOnboa
               </Badge>
             </div>
             <p className="text-xs text-muted-foreground">
-              The vehicle reports only while a driver has the Saarthi Driver App.
+              The vehicle reports only while a driver has the Humsafar app.
             </p>
             <DriverAppInviteList enabled={onboarding.open} />
           </section>

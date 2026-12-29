@@ -711,48 +711,49 @@ export function FleetMap({
    * automatic first framing should not, or a caller that asked for a following
    * camera loses it before the first position fix has even landed.
    */
-  const fitToContent = React.useCallback((release = true) => {
-    const map = mapRef.current;
-    if (!map) return;
+  const fitToContent = React.useCallback(
+    (release = true) => {
+      const map = mapRef.current;
+      if (!map) return;
 
-    const points: [number, number][] = [
-      ...trucks.map((truck) => [truck.longitude, truck.latitude] as [number, number]),
-      ...(routedRoute?.geometry ?? route ?? []).map(
-        (point) => [point.longitude, point.latitude] as [number, number],
-      ),
-      ...(trail ?? []).map((point) => [point.longitude, point.latitude] as [number, number]),
-      ...markers.map((marker) => [marker.longitude, marker.latitude] as [number, number]),
-      ...stations.map((station) => [station.longitude, station.latitude] as [number, number]),
-      ...(livePosition
-        ? [[livePosition.longitude, livePosition.latitude] as [number, number]]
-        : []),
-    ].filter(([lng, lat]) => Number.isFinite(lng) && Number.isFinite(lat));
+      const points: [number, number][] = [
+        ...trucks.map((truck) => [truck.longitude, truck.latitude] as [number, number]),
+        ...(routedRoute?.geometry ?? route ?? []).map(
+          (point) => [point.longitude, point.latitude] as [number, number],
+        ),
+        ...(trail ?? []).map((point) => [point.longitude, point.latitude] as [number, number]),
+        ...markers.map((marker) => [marker.longitude, marker.latitude] as [number, number]),
+        ...stations.map((station) => [station.longitude, station.latitude] as [number, number]),
+        ...(livePosition
+          ? [[livePosition.longitude, livePosition.latitude] as [number, number]]
+          : []),
+      ].filter(([lng, lat]) => Number.isFinite(lng) && Number.isFinite(lat));
 
-    if (points.length === 0) return;
-    if (release) setCameraMode('free');
+      if (points.length === 0) return;
+      if (release) setCameraMode('free');
 
-    // Framing must not silently flatten the camera. `fitBounds` derives its own
-    // camera and drops pitch/bearing to zero, which left the map looking 2D
-    // while the 3D toggle was still lit — so resolve the camera first, then
-    // ease to it with the current mode's tilt applied explicitly.
-    const camera = MAP_CAMERA[modeRef.current];
+      // Framing must not silently flatten the camera. `fitBounds` derives its own
+      // camera and drops pitch/bearing to zero, which left the map looking 2D
+      // while the 3D toggle was still lit — so resolve the camera first, then
+      // ease to it with the current mode's tilt applied explicitly.
+      const camera = MAP_CAMERA[modeRef.current];
 
-    if (points.length === 1) {
-      map.easeTo({ center: points[0]!, zoom: 12, ...camera, duration: 700 });
-      return;
-    }
+      if (points.length === 1) {
+        map.easeTo({ center: points[0]!, zoom: 12, ...camera, duration: 700 });
+        return;
+      }
 
-    const bounds = points.reduce(
-      (accumulator, point) => accumulator.extend(point),
-      new maplibregl.LngLatBounds(points[0]!, points[0]!),
-    );
+      const bounds = points.reduce(
+        (accumulator, point) => accumulator.extend(point),
+        new maplibregl.LngLatBounds(points[0]!, points[0]!),
+      );
 
-    const fitted = map.cameraForBounds(bounds as LngLatBoundsLike, {
-      padding: 72,
-      maxZoom: 13,
-      bearing: camera.bearing,
-    });
-    if (!fitted) return;
+      const fitted = map.cameraForBounds(bounds as LngLatBoundsLike, {
+        padding: 72,
+        maxZoom: 13,
+        bearing: camera.bearing,
+      });
+      if (!fitted) return;
 
     map.easeTo({
       center: fitted.center ?? points[0]!,
@@ -980,8 +981,8 @@ export function FleetMap({
           <TriangleAlert className="mx-auto mb-2 size-6 text-warning" />
           <p className="text-sm font-medium">{initError}</p>
           <p className="mt-1 text-xs text-muted-foreground">
-            The basemap is served by OpenFreeMap and needs no API key - this is usually a network
-            or WebGL problem rather than a configuration one.
+            The basemap is served by OpenFreeMap and needs no API key - this is usually a network or
+            WebGL problem rather than a configuration one.
           </p>
         </div>
       </div>

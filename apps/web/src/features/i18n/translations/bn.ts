@@ -107,13 +107,13 @@ export const bn: Catalogue = {
   'Saving…': 'সংরক্ষণ হচ্ছে…',
 
   'Welcome back': 'আবার স্বাগতম',
-  'Sign in to Saarthi': 'Saarthi-তে সাইন ইন করুন',
+  'Sign in to Vahak': 'Vahak-তে সাইন ইন করুন',
   'Enter your details to reach your fleet.': 'আপনার বহরে পৌঁছাতে বিবরণ দিন।',
   'Email address': 'ইমেল ঠিকানা',
   Password: 'পাসওয়ার্ড',
   'Forgot password?': 'পাসওয়ার্ড ভুলে গেছেন?',
   'Sign in': 'সাইন ইন',
-  'New to Saarthi?': 'Saarthi-তে নতুন?',
+  'New to Vahak?': 'Vahak-তে নতুন?',
   'Create an account': 'অ্যাকাউন্ট তৈরি করুন',
   'Already have an account?': 'আগে থেকেই অ্যাকাউন্ট আছে?',
   'Back to sign in': 'সাইন ইনে ফিরুন',
@@ -141,8 +141,8 @@ export const bn: Catalogue = {
   Driver: 'চালক',
 
   'Your language': 'আপনার ভাষা',
-  'How Saarthi speaks to you.': 'Saarthi আপনার সঙ্গে কোন ভাষায় কথা বলবে।',
-  'Which language should Saarthi use?': 'Saarthi কোন ভাষা ব্যবহার করবে?',
+  'How Vahak speaks to you.': 'Vahak আপনার সঙ্গে কোন ভাষায় কথা বলবে।',
+  'Which language should Vahak use?': 'Vahak কোন ভাষা ব্যবহার করবে?',
   'You can change this later from your profile.': 'পরে আপনার প্রোফাইল থেকে এটি বদলাতে পারবেন।',
 
   'Step {current} of {total}': 'ধাপ {current} / {total}',
@@ -173,8 +173,8 @@ export const bn: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'এখনও কোড নেই? এটি খালি রাখুন, পরে আপনার বহরে যোগ দিতে পারবেন।',
   'Driving licence number': 'ড্রাইভিং লাইসেন্স নম্বর',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi এই সংস্থাটি তৈরি করে এবং আপনাকে এর প্রশাসক করে।',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak এই সংস্থাটি তৈরি করে এবং আপনাকে এর প্রশাসক করে।',
   'At least 10 characters, with upper case, lower case and a number.':
     'অন্তত ১০টি অক্ষর, যাতে বড় হাতের, ছোট হাতের অক্ষর ও একটি সংখ্যা থাকে।',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -193,8 +193,8 @@ export const bn: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'আমরা {email}-এ ৬ সংখ্যার একটি কোড পাঠিয়েছি। অ্যাকাউন্ট তৈরি শেষ করতে নিচে সেটি লিখুন।',
   'We will email a 6-digit code to {email}.': 'আমরা {email}-এ ৬ সংখ্যার একটি কোড ইমেল করব।',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'এই ইমেল ঠিকানাটি আপনার, তা নিশ্চিত করতে কোডটি লিখুন। এতে Saarthi ভুয়া অ্যাকাউন্ট থেকে মুক্ত থাকে।',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'এই ইমেল ঠিকানাটি আপনার, তা নিশ্চিত করতে কোডটি লিখুন। এতে Vahak ভুয়া অ্যাকাউন্ট থেকে মুক্ত থাকে।',
   'Verification code': 'যাচাইকরণ কোড',
   'Send code': 'কোড পাঠান',
   'Resend code': 'আবার কোড পাঠান',
@@ -212,8 +212,8 @@ export const bn: Catalogue = {
     'আমি ট্যাক্সি, বাস বা ট্যুর প্যাকেজ চালাই এবং যাত্রীদের ভ্রমণ বিক্রি করি।',
   'I represent a district association coordinating roadside help.':
     'আমি রাস্তার পাশের সাহায্য সমন্বয়কারী একটি জেলা সমিতির প্রতিনিধি।',
-  'I drive for a fleet that already uses Saarthi.':
-    'আমি এমন একটি বহরের জন্য গাড়ি চালাই যারা আগে থেকেই Saarthi ব্যবহার করে।',
+  'I drive for a fleet that already uses Vahak.':
+    'আমি এমন একটি বহরের জন্য গাড়ি চালাই যারা আগে থেকেই Vahak ব্যবহার করে।',
   'One fleet command centre': 'একটিই ফ্লিট কমান্ড সেন্টার',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ট্রাক, চালক, নথিপত্র, অর্ডার ও ট্রিপ - সবই একটি পরিচালন দৃশ্যে।',
@@ -355,7 +355,7 @@ export const bn: Catalogue = {
   'Distance covered': 'অতিক্রান্ত দূরত্ব',
   'Average speed': 'গড় গতি',
   'Top speed': 'সর্বোচ্চ গতি',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi-এর সঙ্গে যোগাযোগ করা যায়নি',
+  'Could not reach Vahak': 'Vahak-এর সঙ্গে যোগাযোগ করা যায়নি',
   'Check your connection and try again.': 'আপনার সংযোগ দেখে আবার চেষ্টা করুন।',
   'Wait a moment and try again.': 'একটু অপেক্ষা করে আবার চেষ্টা করুন।',
   'Connection lost. Retrying…': 'সংযোগ বিচ্ছিন্ন। আবার চেষ্টা করা হচ্ছে…',

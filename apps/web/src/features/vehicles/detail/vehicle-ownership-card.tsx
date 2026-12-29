@@ -146,7 +146,7 @@ export function VehicleOwnershipCard({
         {pending && canAct ? (
           <div className="border-t border-border pt-3">
             <p className="mb-2 text-xs text-muted-foreground">
-              Still not matching? The Saarthi team can confirm it for you.
+              Still not matching? The Vahak team can confirm it for you.
             </p>
             <OwnershipReviewRequest subject={{ vehicleId }} />
           </div>

@@ -31,7 +31,7 @@ export function PayoutsPage() {
       <PageHeader
         eyebrow="Account"
         title="Payouts & commission"
-        description="Connect the bank account your marketplace payments settle into, and see the commission Saarthi takes on your profit."
+        description="Connect the bank account your marketplace payments settle into, and see the commission Vahak takes on your profit."
       />
       {account.isLoading ? (
         <LoadingState />

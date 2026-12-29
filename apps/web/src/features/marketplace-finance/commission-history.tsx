@@ -78,7 +78,7 @@ export function CommissionHistory() {
     <Card>
       <CardHeader className="pb-3">
         <SectionHeader
-          title="Saarthi commission"
+          title="Vahak commission"
           description={`${formatPercent(MARKETPLACE_COMMISSION_RULE.rate * 100)} of your profit on each completed order or trip, or ${formatPercent(BACKHAUL_COMMISSION_RULE.rate * 100)} on a job won through backhaul — never of the customer's payment, and nothing on a loss.`}
         />
       </CardHeader>

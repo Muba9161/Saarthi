@@ -33,7 +33,7 @@ export function DriverTripsPage() {
 
   return (
     <div className="space-y-5">
-      <PageHeader title="My trips" description="Every trip you have driven on Saarthi." />
+      <PageHeader title="My trips" description="Every trip you have driven on Vahak." />
       <DataTable
         columns={columns}
         rows={query.data?.items ?? (Array.isArray(query.data) ? query.data : undefined)}

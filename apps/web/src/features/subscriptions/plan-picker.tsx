@@ -84,12 +84,12 @@ export function PlanPicker({
           title="Choose a plan"
           description={
             canManage
-              ? `Your organization is on Saarthi Free, which covers no vehicles, drivers or trackers. ${
+              ? `Your organization is on Vahak Free, which covers no vehicles, drivers or trackers. ${
                   TRIAL_DAYS > 0
                     ? `Every paid plan starts with ${TRIAL_DAYS} days free - nothing is charged today.`
                     : 'A paid plan is billed from the first month.'
                 }`
-              : 'Your organization is on Saarthi Free, which covers no vehicles, drivers or trackers. Your account owner can choose a paid plan here.'
+              : 'Your organization is on Vahak Free, which covers no vehicles, drivers or trackers. Your account owner can choose a paid plan here.'
           }
         />
       </CardHeader>

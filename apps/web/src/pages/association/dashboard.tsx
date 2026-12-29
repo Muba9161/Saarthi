@@ -211,7 +211,7 @@ export function AssociationDashboardPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        eyebrow="Saarthi Safety"
+        eyebrow="Vahak Safety"
         title={profile?.name ?? 'Association desk'}
         description={
           profile
@@ -244,7 +244,7 @@ export function AssociationDashboardPage() {
           }
           description={
             unverified
-              ? 'Saarthi routes emergencies only to verified associations. Until this account is verified no alerts arrive here - deliberately: driver locations and contact numbers are not shared with unverified bodies.'
+              ? 'Vahak routes emergencies only to verified associations. Until this account is verified no alerts arrive here - deliberately: driver locations and contact numbers are not shared with unverified bodies.'
               : profile?.acceptingAlerts === false
                 ? 'Nothing is being routed to this desk. Emergencies in your area are going to the next association instead.'
                 : 'Emergencies inside your coverage area reach this desk the moment they are raised, and everyone signed in is notified.'

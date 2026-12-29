@@ -315,7 +315,7 @@ export function DevicesPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Saarthi Connect"
+        eyebrow="Vahak Connect"
         title="Devices"
         description="Telematics units, their vehicles and what each one actually reports."
         actions={
@@ -331,8 +331,8 @@ export function DevicesPage() {
                 <DialogHeader>
                   <DialogTitle>Register a device</DialogTitle>
                   <DialogDescription>
-                    VorldX Saarthi issues a secret the unit uses to authenticate. It is shown once
-                    and stored only as a hash.
+                    Vahak issues a secret the unit uses to authenticate. It is shown once and stored
+                    only as a hash.
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-3">

@@ -97,7 +97,7 @@ export function ResetPasswordPage() {
     <AuthCard>
       {isSalesmanSetup ? (
         <AuthHeading
-          eyebrow="Saarthi Sales"
+          eyebrow="Vahak Sales"
           title="Choose your password"
           description="Your GODID is verified. Set a password to finish setting up your Saarthi Rahi account."
         />

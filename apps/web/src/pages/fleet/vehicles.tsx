@@ -334,7 +334,7 @@ export function VehiclesPage() {
       <div className="space-y-6">
         <PageHeader
           title="Vehicles"
-          description="Vehicles other Saarthi accounts have shared with you — track them and log their trips, fuel and servicing."
+          description="Vehicles other Vahak accounts have shared with you — track them and log their trips, fuel and servicing."
         />
         <VehicleScopeToggle value={scope} onChange={setScope} />
         <SharedVehiclesPanel />
@@ -383,7 +383,7 @@ export function VehiclesPage() {
           <AlertTitle>Verify your Aadhaar to add another vehicle</AlertTitle>
           <AlertDescription className="space-y-2">
             <p>
-              Saarthi Personal is an account for you as an individual, so we ask for your own
+              Vahak Personal is an account for you as an individual, so we ask for your own
               Aadhaar - not business papers. Anything already on your account carries on exactly as
               it is.
             </p>

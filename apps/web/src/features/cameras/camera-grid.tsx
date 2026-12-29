@@ -196,9 +196,9 @@ export function CameraGrid({ vehicleId, registrationNumber }: CameraGridProps): 
 
       <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
         <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-        Video never passes through Saarthi. Opening a view issues a short-lived credential and the
-        stream runs from the recorder to your browser - what VorldX Saarthi keeps is the record that
-        it happened.
+        Video never passes through Vahak. Opening a view issues a short-lived credential and the
+        stream runs from the recorder to your browser - what Vahak keeps is the record that it
+        happened.
       </p>
     </div>
   );

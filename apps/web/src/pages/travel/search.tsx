@@ -107,7 +107,7 @@ function PackageCard({ pkg }: { pkg: PackageSummary }) {
             </div>
             <div className="text-right text-xs text-muted-foreground">
               <p className="truncate font-medium text-foreground">
-                {pkg.provider?.displayName ?? 'Saarthi provider'}
+                {pkg.provider?.displayName ?? 'Vahak provider'}
               </p>
               {pkg.provider?.verificationStatus === 'VERIFIED' ? (
                 <span className="inline-flex items-center gap-1 text-success">
@@ -178,9 +178,9 @@ export function TravelSearchPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Saarthi Travel"
+        eyebrow="Vahak Travel"
         title="Find a trip"
-        description="Taxis, intercity transfers and multi-day tours from verified Saarthi providers."
+        description="Taxis, intercity transfers and multi-day tours from verified Vahak providers."
       />
 
       <FilterBar>

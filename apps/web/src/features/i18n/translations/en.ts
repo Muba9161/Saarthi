@@ -128,13 +128,13 @@ export const en = {
 
   // --- Sign in --------------------------------------------------------------
   'Welcome back': 'Welcome back',
-  'Sign in to Saarthi': 'Sign in to Saarthi',
+  'Sign in to Vahak': 'Sign in to Vahak',
   'Enter your details to reach your fleet.': 'Enter your details to reach your fleet.',
   'Email address': 'Email address',
   Password: 'Password',
   'Forgot password?': 'Forgot password?',
   'Sign in': 'Sign in',
-  'New to Saarthi?': 'New to Saarthi?',
+  'New to Vahak?': 'New to Vahak?',
   'Create an account': 'Create an account',
   'Already have an account?': 'Already have an account?',
   'Back to sign in': 'Back to sign in',
@@ -164,8 +164,8 @@ export const en = {
 
   // --- Language step --------------------------------------------------------
   'Your language': 'Your language',
-  'How Saarthi speaks to you.': 'How Saarthi speaks to you.',
-  'Which language should Saarthi use?': 'Which language should Saarthi use?',
+  'How Vahak speaks to you.': 'How Vahak speaks to you.',
+  'Which language should Vahak use?': 'Which language should Vahak use?',
   'You can change this later from your profile.': 'You can change this later from your profile.',
 
   // --- Wizard chrome --------------------------------------------------------
@@ -198,8 +198,8 @@ export const en = {
   'No code yet? Leave it blank and join your fleet later.':
     'No code yet? Leave it blank and join your fleet later.',
   'Driving licence number': 'Driving licence number',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi creates this organization and makes you its administrator.',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak creates this organization and makes you its administrator.',
   'At least 10 characters, with upper case, lower case and a number.':
     'At least 10 characters, with upper case, lower case and a number.',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -219,8 +219,8 @@ export const en = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'We sent a 6-digit code to {email}. Enter it below to finish creating your account.',
   'We will email a 6-digit code to {email}.': 'We will email a 6-digit code to {email}.',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.',
   'Verification code': 'Verification code',
   'Send code': 'Send code',
   'Resend code': 'Resend code',
@@ -239,8 +239,7 @@ export const en = {
     'I run taxis, buses or tour packages and sell passenger journeys.',
   'I represent a district association coordinating roadside help.':
     'I represent a district association coordinating roadside help.',
-  'I drive for a fleet that already uses Saarthi.':
-    'I drive for a fleet that already uses Saarthi.',
+  'I drive for a fleet that already uses Vahak.': 'I drive for a fleet that already uses Vahak.',
 
   // --- The panel beside the sign-in and registration forms ------------------
   'One fleet command centre': 'One fleet command centre',
@@ -403,7 +402,7 @@ export const en = {
   'Distance covered': 'Distance covered',
   'Average speed': 'Average speed',
   'Top speed': 'Top speed',
-  'Could not reach VorldX Saarthi': 'Could not reach VorldX Saarthi',
+  'Could not reach Vahak': 'Could not reach Vahak',
   'Check your connection and try again.': 'Check your connection and try again.',
   'Wait a moment and try again.': 'Wait a moment and try again.',
   'Connection lost. Retrying…': 'Connection lost. Retrying…',

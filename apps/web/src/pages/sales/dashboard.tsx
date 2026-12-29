@@ -58,7 +58,7 @@ export function SalesDashboardPage(): React.ReactElement {
         />
         <Alert>
           <AlertDescription>
-            Your Saarthi account is not linked to a Saarthi Rahi profile yet. Saarthi operations links
+            Your Vahak account is not linked to a Saarthi Rahi profile yet. Vahak operations links
             your GODID to your account — until then there is nothing here to show.
           </AlertDescription>
         </Alert>
@@ -187,7 +187,7 @@ export function SalesDashboardPage(): React.ReactElement {
           <section className="space-y-3">
             <SectionHeader
               title="What to do next"
-              description="Assembled from your own pipeline — nothing here is a suggestion Saarthi invented."
+              description="Assembled from your own pipeline — nothing here is a suggestion Vahak invented."
             />
             <Card>
               <CardContent className="divide-y divide-border/60 p-0">

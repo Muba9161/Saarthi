@@ -306,7 +306,7 @@ function AddDriverDialog({
         <DialogHeader className={setupUrl ? undefined : WIZARD_DIALOG_HEADER}>
           <DialogTitle>Add a driver</DialogTitle>
           <DialogDescription>
-            Saarthi creates the account and issues a one-time link so the driver chooses their own
+            Vahak creates the account and issues a one-time link so the driver chooses their own
             password.
           </DialogDescription>
         </DialogHeader>

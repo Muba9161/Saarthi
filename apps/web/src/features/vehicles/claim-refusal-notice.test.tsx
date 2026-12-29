@@ -64,14 +64,14 @@ describe('claim refusal notice', () => {
     const alert = screen.getByRole('alert');
     expect(alert).toHaveTextContent('Aadhaar check does not include your name');
     expect(within(alert).getByRole('button', { name: 'Verify your PAN' })).toBeInTheDocument();
-    expect(await within(alert).findByRole('button', { name: 'Ask Saarthi to review' })).toBeInTheDocument();
+    expect(await within(alert).findByRole('button', { name: 'Ask Vahak to review' })).toBeInTheDocument();
   });
 
   it('offers only a review when the names simply do not match', async () => {
     renderNotice(MISMATCH, false);
 
     expect(screen.queryByRole('button', { name: 'Verify your PAN' })).not.toBeInTheDocument();
-    expect(await screen.findByRole('button', { name: 'Ask Saarthi to review' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Ask Vahak to review' })).toBeInTheDocument();
   });
 
   it('opens the PAN check in place, without leaving the form', async () => {
@@ -88,7 +88,7 @@ describe('claim refusal notice', () => {
     const user = userEvent.setup();
     renderNotice(MISMATCH, false);
 
-    await user.click(await screen.findByRole('button', { name: 'Ask Saarthi to review' }));
+    await user.click(await screen.findByRole('button', { name: 'Ask Vahak to review' }));
     const dialog = await screen.findByRole('dialog');
     const send = within(dialog).getByRole('button', { name: 'Send request' });
     expect(send).toBeDisabled();

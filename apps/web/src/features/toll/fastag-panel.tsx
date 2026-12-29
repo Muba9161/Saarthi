@@ -149,7 +149,7 @@ export function FastagCard({
               <p className="mt-0.5 text-xs text-muted-foreground">
                 {capabilities?.supportsBalance
                   ? 'Check with the network, or enter the balance from your issuer app.'
-                  : 'Your FASTag provider serves tag status but not the rupee balance - that sits with the issuing bank. Enter what your issuer app shows and Saarthi will track it from there.'}
+                  : 'Your FASTag provider serves tag status but not the rupee balance - that sits with the issuing bank. Enter what your issuer app shows and Vahak will track it from there.'}
               </p>
             </>
           ) : (
@@ -283,7 +283,7 @@ function BalanceDialog({
         <DialogHeader>
           <DialogTitle>Update balance - {tag.registrationNumber}</DialogTitle>
           <DialogDescription>
-            Enter what your issuer app or SMS shows. Saarthi tracks it from there and warns you
+            Enter what your issuer app or SMS shows. Vahak tracks it from there and warns you
             before the tag runs out.
           </DialogDescription>
         </DialogHeader>
@@ -309,7 +309,7 @@ function BalanceDialog({
             />
             <p className="text-2xs text-muted-foreground">
               Leave blank for now. If you are entering a reading from a few days ago, say so - a
-              tag spends by itself, and Saarthi treats an old reading as out of date rather than
+              tag spends by itself, and Vahak treats an old reading as out of date rather than
               current.
             </p>
           </div>

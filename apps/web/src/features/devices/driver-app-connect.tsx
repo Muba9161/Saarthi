@@ -30,7 +30,7 @@ const STEPS = [
   {
     icon: ScanLine,
     title: 'Driver scans this QR',
-    body: 'In the Saarthi Driver app. Their phone pairs to the vehicle and stays paired.',
+    body: 'In the Humsafar app. Their phone pairs to the vehicle and stays paired.',
   },
   {
     icon: UserCheck,
@@ -49,12 +49,12 @@ interface VehicleTrackerRow {
 const TRACKER_NOTE: Record<TrackerProduct, { icon: typeof Cpu; title: string; body: string }> = {
   [TrackerProduct.OBD_BLUETOOTH]: {
     icon: Bluetooth,
-    title: 'Saarthi OBD on this vehicle',
+    title: 'Vahak OBD on this vehicle',
     body: 'Once the driver scans, the app opens the OBD connection. Engine and fuel data then come through their phone.',
   },
   [TrackerProduct.CONNECTED_4G]: {
     icon: Radio,
-    title: 'Saarthi 4G Tracker on this vehicle',
+    title: 'Vahak 4G Tracker on this vehicle',
     body: 'The tracker reports on its own. The driver’s phone stays paired for the app, but its position is not used.',
   },
 };
@@ -89,7 +89,7 @@ export function DriverAppConnect({
     <Card>
       <CardHeader className="pb-3">
         <SectionHeader
-          title="Connect with the Saarthi Driver app"
+          title="Connect with the Humsafar app"
           description={`The assigned driver's phone reports for ${registrationNumber} during their approved shifts.`}
         />
       </CardHeader>
@@ -147,7 +147,7 @@ export function DriverAppConnect({
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed border-border p-3 text-sm">
             <span className="flex min-w-0 flex-1 items-start gap-2 text-muted-foreground">
               <Cpu className="mt-0.5 size-4 shrink-0" aria-hidden />A phone reports where the
-              vehicle is. Engine, fuel and fault codes need a Saarthi tracker -{' '}
+              vehicle is. Engine, fuel and fault codes need a Vahak tracker -{' '}
               {describeTrackerPrices()}, once per vehicle.
             </span>
             <Button size="sm" variant="outline" onClick={() => setOfferOpen(true)}>

@@ -109,7 +109,7 @@ export function BillingHistory({ enabled }: { enabled: boolean }) {
       <CardHeader className="pb-3">
         <SectionHeader
           title="Payment history"
-          description="Every payment to Saarthi and every change to your plan, newest first."
+          description="Every payment to Vahak and every change to your plan, newest first."
         />
       </CardHeader>
       <CardContent className="space-y-5 pt-0">

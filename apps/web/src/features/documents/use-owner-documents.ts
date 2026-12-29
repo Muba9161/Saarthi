@@ -97,7 +97,7 @@ export function useOwnerDocuments({
     mutationFn: () => api.post('/verification', { subjectType, subjectId: ownerId }),
     onSuccess: () => {
       toast.success('Submitted for verification', {
-        description: 'The Saarthi operations team will review it shortly.',
+        description: 'The Vahak operations team will review it shortly.',
       });
       void queryClient.invalidateQueries({ queryKey: ['verification'] });
       void queryClient.invalidateQueries({ queryKey: ['truck'] });

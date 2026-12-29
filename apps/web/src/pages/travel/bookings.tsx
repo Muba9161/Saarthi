@@ -127,7 +127,7 @@ export function TravelBookingsPage({ side = 'customer' }: { side?: 'customer' | 
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Saarthi Travel"
+        eyebrow="Vahak Travel"
         title={side === 'provider' ? 'Bookings received' : 'My travel'}
         description={
           side === 'provider'
@@ -165,7 +165,7 @@ export function TravelBookingsPage({ side = 'customer' }: { side?: 'customer' | 
           description={
             side === 'provider'
               ? 'Paid bookings appear here for you to confirm a vehicle and driver.'
-              : 'Search Saarthi Travel to book a taxi, a transfer or a multi-day tour.'
+              : 'Search Vahak Travel to book a taxi, a transfer or a multi-day tour.'
           }
           action={
             side === 'customer' ? (

@@ -63,7 +63,7 @@ const PLATFORMS: readonly Platform[] = [
     name: 'Email',
     icon: Mail,
     className: 'bg-primary/10 text-primary ring-primary/20',
-    href: ({ text }) => `mailto:?subject=${e('Join me on Saarthi')}&body=${e(text)}`,
+    href: ({ text }) => `mailto:?subject=${e('Join me on Vahak')}&body=${e(text)}`,
     sameTab: true,
   },
   {

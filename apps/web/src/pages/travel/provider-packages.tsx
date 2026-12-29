@@ -85,7 +85,7 @@ export function ProviderPackagesPage() {
     return (
       <div className="space-y-5">
         <PageHeader
-          eyebrow="Saarthi Travel"
+          eyebrow="Vahak Travel"
           title="Travel packages"
           description="Sell taxi transfers, intercity trips and multi-day tours alongside your existing business."
         />
@@ -209,7 +209,7 @@ export function ProviderPackagesPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Saarthi Travel"
+        eyebrow="Vahak Travel"
         title="Travel packages"
         description="What you offer, and how it is performing."
         actions={can(Permission.TRAVEL_PACKAGES_MANAGE) ? <CreatePackageDialog /> : undefined}
@@ -267,7 +267,7 @@ export function ProviderPackagesPage() {
         <EmptyState
           icon={Plane}
           title="No packages yet"
-          description="Publish a trip and it becomes discoverable to every Saarthi customer searching for travel."
+          description="Publish a trip and it becomes discoverable to every Vahak customer searching for travel."
           action={can(Permission.TRAVEL_PACKAGES_MANAGE) ? <CreatePackageDialog /> : undefined}
         />
       ) : (

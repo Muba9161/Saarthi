@@ -71,8 +71,8 @@ export function SourcedMaterialField({
       <div className="space-y-0.5">
         <p className="text-sm font-medium">You supply and deliver the material</p>
         <p className="text-xs leading-snug text-muted-foreground">
-          Buy it from a seller on Saarthi and quote the customer one delivered price. The customer
-          pays 30% on award and the rest after delivery; Saarthi takes {rate} of your profit. The
+          Buy it from a seller on Vahak and quote the customer one delivered price. The customer
+          pays 30% on award and the rest after delivery; Vahak takes {rate} of your profit. The
           customer never sees which seller you use.
         </p>
       </div>
@@ -163,7 +163,7 @@ export function SourcedMaterialField({
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-md bg-muted/40 p-3 text-sm sm:grid-cols-4">
           <Figure label="Material cost" value={formatCurrency(reference)} />
           <Figure label="Your profit" value={preview ? formatCurrency(preview.profitBasis) : '—'} />
-          <Figure label={`Saarthi (${rate})`} value={preview ? formatCurrency(preview.amount) : '—'} />
+          <Figure label={`Vahak (${rate})`} value={preview ? formatCurrency(preview.amount) : '—'} />
           <Figure
             label="Net profit"
             value={preview ? formatCurrency(preview.profitBasis - preview.amount) : '—'}

@@ -292,7 +292,7 @@ export function WhepPlayer({ ticket, onEnded, className }: WhepPlayerProps): Rea
  */
 export function gatewayRefusalMessage(status: number): string {
   if (status === 401 || status === 403) {
-    return 'Saarthi refused this viewing session. It may have expired - close and reopen the camera.';
+    return 'Vahak refused this viewing session. It may have expired - close and reopen the camera.';
   }
   // MediaMTX answers 404 on a path nobody is publishing to: the camera exists,
   // but no device is sending from it right now.

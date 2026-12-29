@@ -48,7 +48,7 @@ export function MaterialNeedDetails({
         idPrefix="need"
         label="What do you need?"
         placeholder="25 tons of river sand from Saharanpur to Lucknow within 3 days"
-        hint="Say it the way you would on the phone. Saarthi fills in what it can."
+        hint="Say it the way you would on the phone. Vahak fills in what it can."
         attributeErrors={errors}
         categoryError={errors.categoryId}
         textError={errors.text}

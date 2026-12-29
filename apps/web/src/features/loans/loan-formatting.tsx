@@ -60,7 +60,7 @@ export function InstallmentStatusBadge({ status }: { status: InstallmentStatus }
           </Badge>
         </TooltipTrigger>
         <TooltipContent className="max-w-xs">
-          The statement this row came from did not say whether it was paid. VorldX Saarthi will not guess
+          The statement this row came from did not say whether it was paid. Vahak will not guess
           either way, so it is counted in neither the paid nor the outstanding total.
         </TooltipContent>
       </Tooltip>

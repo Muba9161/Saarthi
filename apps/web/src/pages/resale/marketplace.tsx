@@ -260,7 +260,7 @@ export function ResaleMarketplacePage() {
       <PageHeader
         eyebrow="Marketplace"
         title="Vehicles for sale"
-        description="Used trucks and passenger vehicles listed by Saarthi operators. Odometer and condition come from platform records, not seller claims."
+        description="Used trucks and passenger vehicles listed by Vahak operators. Odometer and condition come from platform records, not seller claims."
         actions={
           pagination ? (
             <Badge variant="secondary" className="gap-1.5">
@@ -448,7 +448,7 @@ export function ResaleMarketplacePage() {
 
       <p className="flex items-start gap-2 text-xs text-muted-foreground">
         <ShieldAlert className="mt-0.5 size-3.5 shrink-0" />
-        Saarthi publishes what its own records show. Inspect any vehicle before buying - a listing
+        Vahak publishes what its own records show. Inspect any vehicle before buying - a listing
         is a starting point for a conversation, not a warranty.
       </p>
     </div>

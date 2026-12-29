@@ -104,24 +104,24 @@ export function LoginPage() {
             description={t('Enter your details to reach your fleet.')}
           />
 
-          {/* Animated in and out so a failed attempt is noticed without the
+      {/* Animated in and out so a failed attempt is noticed without the
               rest of the card jumping. */}
-          <AnimatePresence initial={false}>
-            {formError ? (
-              <motion.div
-                key="form-error"
-                initial={{ opacity: 0, height: 0, marginTop: 0 }}
-                animate={{ opacity: 1, height: 'auto', marginTop: 20 }}
-                exit={{ opacity: 0, height: 0, marginTop: 0 }}
-                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-                className="overflow-hidden"
-              >
-                <Alert variant="destructive">
-                  <AlertDescription>{formError}</AlertDescription>
-                </Alert>
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
+      <AnimatePresence initial={false}>
+        {formError ? (
+          <motion.div
+            key="form-error"
+            initial={{ opacity: 0, height: 0, marginTop: 0 }}
+            animate={{ opacity: 1, height: 'auto', marginTop: 20 }}
+            exit={{ opacity: 0, height: 0, marginTop: 0 }}
+            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+            className="overflow-hidden"
+          >
+            <Alert variant="destructive">
+              <AlertDescription>{formError}</AlertDescription>
+            </Alert>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
 
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
@@ -194,7 +194,7 @@ export function LoginPage() {
             </form>
           </Form>
 
-          {/*
+      {/*
             Fingerprint / face sign-in — shown only once a fingerprint or face
             has been added on this device under Secure PIN & fingerprint. If
             the device later cannot do it (the sensor was turned off), it stays

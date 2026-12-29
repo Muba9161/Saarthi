@@ -36,7 +36,7 @@ const ROSETTE_PATH = (() => {
   return `M${points.join(' L')}Z`;
 })();
 
-const MICRO_TEXT = 'SAARTHI VIRTUAL RC • REFERENCE COPY • NOT FOR LEGAL USE • '.repeat(14).trim();
+const MICRO_TEXT = 'VAHAK VIRTUAL RC • REFERENCE COPY • NOT FOR LEGAL USE • '.repeat(14).trim();
 
 export function PaperDecor() {
   return (
@@ -83,7 +83,7 @@ export function InkStamp({ date }: { date: string }) {
         <circle cx="80" cy="80" r="67" strokeWidth="1" />
         <circle cx="80" cy="80" r="45" strokeWidth="1.4" />
         <text fontSize="10.5" fontWeight="600" letterSpacing="1.6">
-          <textPath href={`#${id}-ring`}>FETCHED FROM THE RTO REGISTER • SAARTHI •</textPath>
+          <textPath href={`#${id}-ring`}>FETCHED FROM THE RTO REGISTER • VAHAK •</textPath>
         </text>
         <text x="80" y="77" textAnchor="middle" fontSize="15" fontWeight="600" letterSpacing="1">
           VIRTUAL

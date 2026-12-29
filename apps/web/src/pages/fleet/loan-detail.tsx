@@ -309,7 +309,7 @@ export function LoanDetailPage(): React.ReactElement {
                 {record.unknownInstallments === 1 ? '' : 's'} in this schedule has no confirmed
                 payment state.
               </span>{' '}
-              VorldX Saarthi will not assume one, so those rows are excluded from the outstanding balance
+              Vahak will not assume one, so those rows are excluded from the outstanding balance
               and from the repaid count. Record the payment against them to close the gap.
             </p>
           </CardContent>
@@ -415,7 +415,7 @@ export function LoanDetailPage(): React.ReactElement {
             <CardHeader className="pb-2">
               <SectionHeader
                 title="Payment ledger"
-                description="What Saarthi was told was paid, and when. Corrections are recorded as new entries, never by editing history."
+                description="What Vahak was told was paid, and when. Corrections are recorded as new entries, never by editing history."
               />
             </CardHeader>
             <CardContent className="px-0 pt-0">
@@ -650,7 +650,7 @@ function RecordPaymentDialog({
             Record payment{installment ? ` - installment #${installment.number}` : ''}
           </DialogTitle>
           <DialogDescription>
-            This records a payment you made elsewhere. VorldX Saarthi does not debit your account.
+            This records a payment you made elsewhere. Vahak does not debit your account.
           </DialogDescription>
         </DialogHeader>
 

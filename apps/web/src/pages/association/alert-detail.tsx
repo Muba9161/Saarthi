@@ -520,7 +520,7 @@ export function AssociationAlertDetailPage() {
                 </>
               ) : (
                 <p className="text-muted-foreground">
-                  Sealed until acknowledged. Saarthi shares a driver&rsquo;s details only with the
+                  Sealed until acknowledged. Vahak shares a driver&rsquo;s details only with the
                   association member who takes the case.
                 </p>
               )}
@@ -670,7 +670,7 @@ export function AssociationAlertDetailPage() {
                 ) : null}
 
                 <div className="space-y-2 border-t border-border pt-4">
-                  <Label htmlFor="alert-escalate">Escalate to Saarthi</Label>
+                  <Label htmlFor="alert-escalate">Escalate to Vahak</Label>
                   <Textarea
                     id="alert-escalate"
                     rows={2}
@@ -712,7 +712,7 @@ export function AssociationAlertDetailPage() {
             <CardContent className="flex items-start gap-2 py-3 text-xs text-muted-foreground">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <p>
-                Saarthi shares only what is needed to send help: location, vehicle registration and
+                Vahak shares only what is needed to send help: location, vehicle registration and
                 severity. Cargo, customer, financial and telemetry data are never included.
               </p>
             </CardContent>

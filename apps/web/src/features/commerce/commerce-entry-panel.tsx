@@ -110,8 +110,8 @@ export function CommerceEntryPanel({
               ) : (
                 <p className="text-sm text-muted-foreground">
                   {entry.failed
-                    ? 'Saarthi could not read that just now. Pick the category below.'
-                    : 'Saarthi could not tell what this is. Pick the closest category, or Other.'}
+                    ? 'Vahak could not read that just now. Pick the category below.'
+                    : 'Vahak could not tell what this is. Pick the closest category, or Other.'}
                 </p>
               )}
               {entry.confidence === 'MEDIUM' && !changing ? (

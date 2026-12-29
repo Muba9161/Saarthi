@@ -617,7 +617,7 @@ export function ProviderProfileDialog({ profile, trigger }: ProviderProfileDialo
               value={form.displayName}
               aria-invalid={Boolean(errors.displayName) || undefined}
               onChange={(event) => set('displayName', event.target.value)}
-              placeholder="Saarthi Tours & Travels"
+              placeholder="Vahak Tours & Travels"
             />
           </WizardField>
 
@@ -795,7 +795,7 @@ export function ProviderProfileDialog({ profile, trigger }: ProviderProfileDialo
             <Alert variant="warning">
               <AlertTitle>This provider account is suspended</AlertTitle>
               <AlertDescription>
-                You can keep the profile up to date, but bookings stay closed until Saarthi support
+                You can keep the profile up to date, but bookings stay closed until Vahak support
                 lifts the suspension.
               </AlertDescription>
             </Alert>

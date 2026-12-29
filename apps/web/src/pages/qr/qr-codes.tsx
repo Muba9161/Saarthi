@@ -58,7 +58,7 @@ export function QrCodesPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        eyebrow="Saarthi Connect"
+        eyebrow="Vahak Connect"
         title="QR codes"
         description="Scannable identity for vehicles and drivers - a roadside check, a gate entry or a handover, without a phone call."
         actions={

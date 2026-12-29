@@ -139,7 +139,7 @@ export function QrPrivacyPage(): React.ReactElement {
     <div className="mx-auto max-w-4xl space-y-5">
       <PageHeader
         title="QR privacy"
-        description="What a Saarthi QR code discloses, and to whom. Every rule here is enforced when the code is scanned - not in the app that displays the result."
+        description="What a Vahak QR code discloses, and to whom. Every rule here is enforced when the code is scanned - not in the app that displays the result."
         actions={
           canManage ? (
             <Button onClick={() => save.mutate()} disabled={!dirty || save.isPending}>
@@ -153,7 +153,7 @@ export function QrPrivacyPage(): React.ReactElement {
         <CardHeader className="pb-3">
           <SectionHeader
             title="Anonymous scanning"
-            description="Whether a code of yours answers someone with no VorldX Saarthi account at all."
+            description="Whether a code of yours answers someone with no Vahak account at all."
           />
         </CardHeader>
         <CardContent className="pt-0">
@@ -209,7 +209,7 @@ export function QrPrivacyPage(): React.ReactElement {
                                   </Badge>
                                 </TooltipTrigger>
                                 <TooltipContent className="max-w-xs">
-                                  This rule is set by Saarthi and cannot be loosened.{' '}
+                                  This rule is set by Vahak and cannot be loosened.{' '}
                                   {field.description}
                                 </TooltipContent>
                               </Tooltip>

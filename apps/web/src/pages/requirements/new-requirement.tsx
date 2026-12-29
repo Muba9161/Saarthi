@@ -1090,7 +1090,7 @@ export function NewRequirementPage() {
     <div className="space-y-5">
       <PageHeader
         title="Post a requirement"
-        description="Tell Saarthi what you need. The businesses that can serve it will bid for your work."
+        description="Tell Vahak what you need. The businesses that can serve it will bid for your work."
       />
 
       <FormWizard

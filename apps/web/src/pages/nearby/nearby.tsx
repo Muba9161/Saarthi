@@ -579,7 +579,7 @@ function NearbyListHeader({ places }: { places: NearbyPlaceResult[] }) {
       </p>
       <p className="text-2xs text-muted-foreground">
         {sources.has('osm') ? 'Places from OpenStreetMap contributors. ' : ''}
-        {sources.has('local') ? 'Includes Saarthi’s own corridor dataset. ' : ''}
+        {sources.has('local') ? 'Includes Vahak’s own corridor dataset. ' : ''}
         {stale ? 'The directory could not be reached, so this is the last known list.' : ''}
       </p>
     </div>

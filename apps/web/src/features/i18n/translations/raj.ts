@@ -114,13 +114,13 @@ export const raj: Catalogue = {
   'Saving…': 'सेव होय रह्यो है…',
 
   'Welcome back': 'फेरूं पधारो सा',
-  'Sign in to Saarthi': 'Saarthi में साइन इन करो',
+  'Sign in to Vahak': 'Vahak में साइन इन करो',
   'Enter your details to reach your fleet.': 'आपरै बेड़ै तांई पूगण खातर विवरण भरो।',
   'Email address': 'ईमेल पतो',
   Password: 'पासवर्ड',
   'Forgot password?': 'पासवर्ड भूलग्या?',
   'Sign in': 'साइन इन',
-  'New to Saarthi?': 'Saarthi माथै नवा हो?',
+  'New to Vahak?': 'Vahak माथै नवा हो?',
   'Create an account': 'खातो बणावो',
   'Already have an account?': 'पैलां सूं खातो है?',
   'Back to sign in': 'साइन इन पर पाछा',
@@ -148,8 +148,8 @@ export const raj: Catalogue = {
   Driver: 'ड्राइवर',
 
   'Your language': 'आपरी भासा',
-  'How Saarthi speaks to you.': 'Saarthi आप सूं किण भासा में बात करै।',
-  'Which language should Saarthi use?': 'Saarthi कुणसी भासा बरतै?',
+  'How Vahak speaks to you.': 'Vahak आप सूं किण भासा में बात करै।',
+  'Which language should Vahak use?': 'Vahak कुणसी भासा बरतै?',
   'You can change this later from your profile.': 'आप इणनै पछै आपरी प्रोफाइल सूं बदळ सको हो।',
 
   'Step {current} of {total}': 'चरण {current} / {total}',
@@ -180,8 +180,8 @@ export const raj: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'हाल कोड कोनी? इणनै खाली छोड़ो, पछै आपरै बेड़ै सूं जुड़ सको हो।',
   'Driving licence number': 'ड्राइविंग लाइसेंस नंबर',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi ओ संगठन बणावै अर आपनै इणरो प्रशासक बणावै।',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak ओ संगठन बणावै अर आपनै इणरो प्रशासक बणावै।',
   'At least 10 characters, with upper case, lower case and a number.':
     'कम सूं कम 10 अक्षर, जिणमें बड़ा अक्षर, छोटा अक्षर अर एक अंक होवै।',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -200,8 +200,8 @@ export const raj: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'म्हे {email} माथै 6 अंकां रो कोड भेज्यो है। खातो बणावणो पूरो करण सारू उणनै नीचै भरो।',
   'We will email a 6-digit code to {email}.': 'म्हे {email} माथै 6 अंकां रो कोड ईमेल करस्यां।',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'ओ ईमेल पतो आपरो है, इणरी पुष्टि सारू कोड भरो। इणसूं Saarthi नकली खातां सूं बच्यो रैवै।',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'ओ ईमेल पतो आपरो है, इणरी पुष्टि सारू कोड भरो। इणसूं Vahak नकली खातां सूं बच्यो रैवै।',
   'Verification code': 'पुष्टि कोड',
   'Send code': 'कोड भेजो',
   'Resend code': 'कोड पाछो भेजो',
@@ -219,8 +219,8 @@ export const raj: Catalogue = {
     'म्हैं टैक्सी, बस का टूर पैकेज चलावूं अर सवारियां री जातरा बेचूं।',
   'I represent a district association coordinating roadside help.':
     'म्हैं एक जिला एसोसिएशन रो प्रतिनिधि हूं जिको सड़क किनारै मदद रो तालमेल बिठावै।',
-  'I drive for a fleet that already uses Saarthi.':
-    'म्हैं इसै बेड़ै खातर गाडी चलावूं जिको पैलां सूं Saarthi बरतै।',
+  'I drive for a fleet that already uses Vahak.':
+    'म्हैं इसै बेड़ै खातर गाडी चलावूं जिको पैलां सूं Vahak बरतै।',
   'One fleet command centre': 'एक ई फ्लीट कमांड सेंटर',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ट्रक, ड्राइवर, दस्तावेज, ऑर्डर अर ट्रिप - सगळा एक ई नजारै में।',
@@ -361,7 +361,7 @@ export const raj: Catalogue = {
   'Distance covered': 'तय करी दूरी',
   'Average speed': 'औसत रफ्तार',
   'Top speed': 'सबसूं तेज रफ्तार',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi सूं जुड़ नीं सक्या',
+  'Could not reach Vahak': 'Vahak सूं जुड़ नीं सक्या',
   'Check your connection and try again.': 'आपरो कनेक्सन जांचो अर फेरूं कोसिस करो।',
   'Wait a moment and try again.': 'थोड़ी ताळ रुकनै फेरूं कोसिस करो।',
   'Connection lost. Retrying…': 'कनेक्सन टूटग्यो। फेरूं कोसिस होय रही है…',

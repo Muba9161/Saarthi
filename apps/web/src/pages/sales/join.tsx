@@ -88,7 +88,7 @@ export function SalesJoinPage() {
   return (
     <AuthCard>
       <AuthHeading
-        eyebrow="Saarthi Sales"
+        eyebrow="Vahak Sales"
         title="Join as a Saarthi Rahi"
         description="Enter your GODID. We check it with GODWeb and email you a link to set your password."
       />

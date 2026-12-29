@@ -66,7 +66,7 @@ export function OwnershipReviewRequest({
         <p role="status" className="flex items-start gap-2 text-sm text-muted-foreground">
           <Clock className="mt-0.5 size-4 shrink-0" aria-hidden />
           <span>
-            {`Your request is with the Saarthi team, sent ${relativeTimeFrom(review.createdAt)}. You will be notified when it is decided.`}
+            {`Your request is with the Vahak team, sent ${relativeTimeFrom(review.createdAt)}. You will be notified when it is decided.`}
           </span>
         </p>
       ) : review?.status === 'APPROVED' ? (
@@ -74,19 +74,19 @@ export function OwnershipReviewRequest({
           <BadgeCheck className="mt-0.5 size-4 shrink-0 text-success" aria-hidden />
           <span>
             {review.kind === 'CLAIM'
-              ? 'Approved by the Saarthi team. Add the vehicle again and it moves to your account.'
-              : 'Approved by the Saarthi team.'}
+              ? 'Approved by the Vahak team. Add the vehicle again and it moves to your account.'
+              : 'Approved by the Vahak team.'}
           </span>
         </p>
       ) : review?.status === 'REJECTED' ? (
         <div className="space-y-2">
           <p role="status" className="rounded-lg bg-warning/10 px-3 py-2 text-sm">
-            {`The Saarthi team declined your last request: ${review.decisionNote ?? 'no reason given.'}`}
+            {`The Vahak team declined your last request: ${review.decisionNote ?? 'no reason given.'}`}
           </p>
           {ask('Ask again')}
         </div>
       ) : (
-        ask('Ask Saarthi to review')
+        ask('Ask Vahak to review')
       )}
 
       <OwnershipReviewDialog
@@ -132,7 +132,7 @@ function OwnershipReviewDialog({
     },
     onSuccess: () => {
       toast.success('Request sent', {
-        description: 'The Saarthi team will review it and you will be notified.',
+        description: 'The Vahak team will review it and you will be notified.',
       });
       void queryClient.invalidateQueries({ queryKey: ['ownership-review'] });
       onSent();
@@ -148,9 +148,9 @@ function OwnershipReviewDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg">
         <DialogHeader>
-          <DialogTitle>Ask Saarthi to confirm this vehicle is yours</DialogTitle>
+          <DialogTitle>Ask Vahak to confirm this vehicle is yours</DialogTitle>
           <DialogDescription>
-            A person on the Saarthi team reads this and decides. Tell them why the automatic check
+            A person on the Vahak team reads this and decides. Tell them why the automatic check
             could not match you - for example a name spelt differently, a married name, or a
             vehicle registered to a family member.
           </DialogDescription>

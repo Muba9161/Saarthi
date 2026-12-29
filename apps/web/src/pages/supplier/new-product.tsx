@@ -137,7 +137,7 @@ export function NewProductPage() {
       <PageHeader
         eyebrow="Seller"
         title="Add a product"
-        description="Describe it in one line. Saarthi fills in what it can and asks only for what is missing."
+        description="Describe it in one line. Vahak fills in what it can and asks only for what is missing."
       />
 
       <Card>
@@ -164,7 +164,7 @@ export function NewProductPage() {
                 idPrefix="product"
                 label="What are you selling?"
                 placeholder="Teak wood 6-seater dining table ₹25,000, 5 available"
-                hint="Include the price and how many you have, if you like - Saarthi will read them."
+                hint="Include the price and how many you have, if you like - Vahak will read them."
                 attributeErrors={errors}
                 categoryError={errors.categoryId}
               />

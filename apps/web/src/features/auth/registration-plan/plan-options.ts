@@ -88,7 +88,7 @@ export interface AccountTypeChoice {
  */
 const ACCOUNT_TYPE_CHOICES: Partial<Record<PlanTier, AccountTypeChoice>> = {
   [PlanTier.FREE]: {
-    question: 'How will you use Saarthi?',
+    question: 'How will you use Vahak?',
     summary: 'How you will use it.',
     options: [
       {
@@ -109,7 +109,7 @@ const ACCOUNT_TYPE_CHOICES: Partial<Record<PlanTier, AccountTypeChoice>> = {
     question: 'What kind of business do you run?',
     // The organization type is enforced by the API, so a wrong answer here
     // cannot be corrected from the UI afterwards.
-    hint: 'This decides what Saarthi sets up for you. It cannot be changed later from here.',
+    hint: 'This decides what Vahak sets up for you. It cannot be changed later from here.',
     summary: 'Your kind of business.',
     options: [
       {

@@ -107,13 +107,13 @@ export const kok: Catalogue = {
   'Saving…': 'जतनाय करता…',
 
   'Welcome back': 'परतून येवकार',
-  'Sign in to Saarthi': 'Saarthi न सायन इन करात',
+  'Sign in to Vahak': 'Vahak न सायन इन करात',
   'Enter your details to reach your fleet.': 'तुमच्या वाहनसमूहा मेरेन पावपाक म्हायती भरात.',
   'Email address': 'ईमेल नामो',
   Password: 'पासवर्ड',
   'Forgot password?': 'पासवर्ड विसरलात?',
   'Sign in': 'सायन इन',
-  'New to Saarthi?': 'Saarthi चेर नवे आसात?',
+  'New to Vahak?': 'Vahak चेर नवे आसात?',
   'Create an account': 'खातें तयार करात',
   'Already have an account?': 'पयलीच खातें आसा?',
   'Back to sign in': 'सायन इन कडेन परतात',
@@ -141,8 +141,8 @@ export const kok: Catalogue = {
   Driver: 'चालक',
 
   'Your language': 'तुमची भास',
-  'How Saarthi speaks to you.': 'Saarthi तुमचे कडेन खंयचे भाशेन उलोवंक जाय.',
-  'Which language should Saarthi use?': 'Saarthi खंयची भास वापरपाक जाय?',
+  'How Vahak speaks to you.': 'Vahak तुमचे कडेन खंयचे भाशेन उलोवंक जाय.',
+  'Which language should Vahak use?': 'Vahak खंयची भास वापरपाक जाय?',
   'You can change this later from your profile.':
     'हें उपरांत तुमच्या प्रोफायला वयल्यान बदलूं येता.',
 
@@ -174,8 +174,8 @@ export const kok: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'आजून कोड ना? हें रिकामें सोडात, मागीर तुमच्या वाहनसमूहांत भर्ती जावं येता.',
   'Driving licence number': 'ड्रायव्हिंग परवानो क्रमांक',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi ही संस्था तयार करता आनी तुमकां तिचो प्रशासक करता.',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak ही संस्था तयार करता आनी तुमकां तिचो प्रशासक करता.',
   'At least 10 characters, with upper case, lower case and a number.':
     'उणीं १० अक्षरां, तातूंत व्हडलीं अक्षरां, ल्हान अक्षरां आनी एक आंकडो आसचो.',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -194,8 +194,8 @@ export const kok: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'आमी {email} हांगा 6 आंकड्यांचो कोड धाडला. खातें तयार करप पुराय करुंक तो सकयल घालात.',
   'We will email a 6-digit code to {email}.': 'आमी {email} हांगा 6 आंकड्यांचो कोड ईमेल करतले.',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'हें ईमेल नांव तुमचेंच हाची खात्री करुंक कोड घालात. हाका लागून Saarthi फटी खात्यां पसून सुरक्षीत उरता.',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'हें ईमेल नांव तुमचेंच हाची खात्री करुंक कोड घालात. हाका लागून Vahak फटी खात्यां पसून सुरक्षीत उरता.',
   'Verification code': 'पडताळणी कोड',
   'Send code': 'कोड धाडात',
   'Resend code': 'कोड परत धाडात',
@@ -212,8 +212,8 @@ export const kok: Catalogue = {
     'हांव टॅक्सी, बस वा टूर पॅकेज चलयतां आनी प्रवासी भोंवडी विकतां.',
   'I represent a district association coordinating roadside help.':
     'हांव रस्त्या वयल्या मदतीचें समन्वय करपी जिल्हो संघटनेचो प्रतिनिधी आसां.',
-  'I drive for a fleet that already uses Saarthi.':
-    'हांव अश्या वाहनसमूहा खातीर गाडी चलयतां जो पयलीच Saarthi वापरता.',
+  'I drive for a fleet that already uses Vahak.':
+    'हांव अश्या वाहनसमूहा खातीर गाडी चलयतां जो पयलीच Vahak वापरता.',
   'One fleet command centre': 'एकूच फ्लीट कमांड सेंटर',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ट्रक, चालक, दस्तावेज, ऑर्डर आनी प्रवास - सगळें एकाच कामाच्या नदरेंत.',
@@ -354,7 +354,7 @@ export const kok: Catalogue = {
   'Distance covered': 'पार केल्लें अंतर',
   'Average speed': 'सरासरी वेग',
   'Top speed': 'चड वेग',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi कडेन जोडूंक जायना',
+  'Could not reach Vahak': 'Vahak कडेन जोडूंक जायना',
   'Check your connection and try again.': 'तुमचें कनेक्शन तपासात आनी परतून यत्न करात.',
   'Wait a moment and try again.': 'थोडो वेळ राकून परतून यत्न करात.',
   'Connection lost. Retrying…': 'कनेक्शन तुटलें. परतून यत्न चालू आसा…',

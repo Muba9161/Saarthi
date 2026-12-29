@@ -174,7 +174,7 @@ export function SalesTrackersPage(): React.ReactElement {
         <AlertDescription className="text-xs">
           Recording a handover does not switch a tracker on or charge anybody. The customer paid
           for it on their subscription; they fit it to a vehicle from their own subscription
-          screen, then the driver connects it with the Saarthi Driver App. Saarthi marks a unit
+          screen, then the driver connects it with the Humsafar app. Vahak marks a unit
           installed on its own, from the vehicle’s device record.
         </AlertDescription>
       </Alert>
@@ -191,7 +191,7 @@ export function SalesTrackersPage(): React.ReactElement {
           {...(handovers.data?.pagination ? { pagination: handovers.data.pagination } : {})}
           onPageChange={setPage}
           emptyTitle="No trackers allocated to you"
-          emptyDescription="Saarthi operations allocates stock to you once a customer has paid for a tracker."
+          emptyDescription="Vahak operations allocates stock to you once a customer has paid for a tracker."
         />
       </section>
 

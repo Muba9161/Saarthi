@@ -79,7 +79,7 @@ export function OrderFinancePanel({ orderId, orderStatus }: { orderId: string; o
       <CardHeader className="pb-3">
         <SectionHeader
           title="Payments"
-          description="Paid through Saarthi's Cashfree checkout - each share goes straight to its owner's bank account."
+          description="Paid through Vahak's Cashfree checkout - each share goes straight to its owner's bank account."
           actions={
             data.stage === OrderFinanceStage.CANCELLED ? (
               <Badge variant="destructive">Cancelled</Badge>
@@ -331,7 +331,7 @@ function ProviderEconomics({
         <Figure label="Material cost" value={cost !== null ? formatCurrency(cost) : '—'} />
         <Figure label="Profit" value={formatCurrency(provider.profitBasis)} />
         <Figure
-          label={`Saarthi (${formatPercent(provider.commissionRate * 100)} of profit)`}
+          label={`Vahak (${formatPercent(provider.commissionRate * 100)} of profit)`}
           value={formatCurrency(provider.commissionAmount)}
         />
         <Figure label="Net profit after commission" value={formatCurrency(provider.netAfterCommission)} strong />

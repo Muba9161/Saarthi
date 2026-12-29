@@ -30,7 +30,7 @@ const COMPARISON: { label: string; values: Record<TrackerProduct, boolean | stri
     values: { [TrackerProduct.OBD_BLUETOOTH]: false, [TrackerProduct.CONNECTED_4G]: true },
   },
   {
-    label: 'Needs the driver’s phone and the Saarthi Driver App',
+    label: 'Needs the driver’s phone and the Humsafar app',
     values: { [TrackerProduct.OBD_BLUETOOTH]: true, [TrackerProduct.CONNECTED_4G]: false },
   },
   {
@@ -231,7 +231,7 @@ export function TrackerShop({
               </th>
               {products.map((product) => (
                 <th key={product.product} className="w-32 px-2 py-2 text-center font-medium sm:w-44" scope="col">
-                  {product.name.replace('Saarthi ', '')}
+                  {product.name.replace('Vahak ', '')}
                 </th>
               ))}
             </tr>
@@ -252,7 +252,7 @@ export function TrackerShop({
           </tbody>
         </table>
         <p className="border-t border-border px-4 py-2.5 text-xs text-muted-foreground">
-          The OBD tracker only reports while a driver&rsquo;s phone with the Saarthi Driver App is in
+          The OBD tracker only reports while a driver&rsquo;s phone with the Humsafar app is in
           the vehicle. The 4G tracker carries its own connection, so the vehicle keeps reporting even
           when no phone is on board.
         </p>

@@ -311,7 +311,7 @@ export function SubscriptionPage(): React.ReactElement {
     <div className="space-y-5">
       <PageHeader
         title="Subscription"
-        description="What you pay, how many vehicles it covers, and which of them Saarthi can actually measure."
+        description="What you pay, how many vehicles it covers, and which of them Vahak can actually measure."
       />
 
       {/* Development only. Said loudly rather than left implicit: with

@@ -107,13 +107,13 @@ export const mr: Catalogue = {
   'Saving…': 'जतन होत आहे…',
 
   'Welcome back': 'पुन्हा स्वागत आहे',
-  'Sign in to Saarthi': 'Saarthi मध्ये साइन इन करा',
+  'Sign in to Vahak': 'Vahak मध्ये साइन इन करा',
   'Enter your details to reach your fleet.': 'तुमच्या ताफ्यापर्यंत पोहोचण्यासाठी माहिती भरा.',
   'Email address': 'ईमेल पत्ता',
   Password: 'पासवर्ड',
   'Forgot password?': 'पासवर्ड विसरलात?',
   'Sign in': 'साइन इन',
-  'New to Saarthi?': 'Saarthi वर नवीन आहात?',
+  'New to Vahak?': 'Vahak वर नवीन आहात?',
   'Create an account': 'खाते तयार करा',
   'Already have an account?': 'आधीच खाते आहे?',
   'Back to sign in': 'साइन इनवर परत',
@@ -141,8 +141,8 @@ export const mr: Catalogue = {
   Driver: 'चालक',
 
   'Your language': 'तुमची भाषा',
-  'How Saarthi speaks to you.': 'Saarthi तुमच्याशी कोणत्या भाषेत बोलेल.',
-  'Which language should Saarthi use?': 'Saarthi कोणती भाषा वापरेल?',
+  'How Vahak speaks to you.': 'Vahak तुमच्याशी कोणत्या भाषेत बोलेल.',
+  'Which language should Vahak use?': 'Vahak कोणती भाषा वापरेल?',
   'You can change this later from your profile.': 'हे नंतर तुमच्या प्रोफाइलमधून बदलू शकता.',
 
   'Step {current} of {total}': 'टप्पा {current} / {total}',
@@ -173,8 +173,8 @@ export const mr: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'अजून कोड नाही? हे रिकामे ठेवा, नंतर तुमच्या ताफ्यात सामील होऊ शकता.',
   'Driving licence number': 'ड्रायव्हिंग परवाना क्रमांक',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi ही संस्था तयार करते आणि तुम्हाला तिचे प्रशासक बनवते.',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak ही संस्था तयार करते आणि तुम्हाला तिचे प्रशासक बनवते.',
   'At least 10 characters, with upper case, lower case and a number.':
     'किमान 10 अक्षरे, त्यात मोठी अक्षरे, लहान अक्षरे आणि एक अंक असावा.',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -193,8 +193,8 @@ export const mr: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'आम्ही {email} वर 6 अंकी कोड पाठवला आहे. खाते तयार करणे पूर्ण करण्यासाठी तो खाली टाका.',
   'We will email a 6-digit code to {email}.': 'आम्ही {email} वर 6 अंकी कोड ईमेल करू.',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'हा ईमेल पत्ता तुमचाच आहे याची खात्री करण्यासाठी कोड टाका. यामुळे Saarthi बनावट खात्यांपासून सुरक्षित राहते.',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'हा ईमेल पत्ता तुमचाच आहे याची खात्री करण्यासाठी कोड टाका. यामुळे Vahak बनावट खात्यांपासून सुरक्षित राहते.',
   'Verification code': 'सत्यापन कोड',
   'Send code': 'कोड पाठवा',
   'Resend code': 'कोड पुन्हा पाठवा',
@@ -211,8 +211,8 @@ export const mr: Catalogue = {
     'मी टॅक्सी, बस किंवा टूर पॅकेज चालवतो आणि प्रवासी सहली विकतो.',
   'I represent a district association coordinating roadside help.':
     'मी रस्त्यावरील मदतीचे समन्वय करणाऱ्या जिल्हा संघटनेचा प्रतिनिधी आहे.',
-  'I drive for a fleet that already uses Saarthi.':
-    'मी अशा ताफ्यासाठी गाडी चालवतो जो आधीच Saarthi वापरतो.',
+  'I drive for a fleet that already uses Vahak.':
+    'मी अशा ताफ्यासाठी गाडी चालवतो जो आधीच Vahak वापरतो.',
   'One fleet command centre': 'एकच फ्लीट कमांड सेंटर',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ट्रक, चालक, कागदपत्रे, ऑर्डर आणि ट्रिप - सर्व एकाच कार्यदृश्यात.',
@@ -354,7 +354,7 @@ export const mr: Catalogue = {
   'Distance covered': 'कापलेले अंतर',
   'Average speed': 'सरासरी वेग',
   'Top speed': 'कमाल वेग',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi शी संपर्क होऊ शकला नाही',
+  'Could not reach Vahak': 'Vahak शी संपर्क होऊ शकला नाही',
   'Check your connection and try again.': 'तुमचे कनेक्शन तपासा आणि पुन्हा प्रयत्न करा.',
   'Wait a moment and try again.': 'थोडा वेळ थांबून पुन्हा प्रयत्न करा.',
   'Connection lost. Retrying…': 'कनेक्शन तुटले. पुन्हा प्रयत्न सुरू आहे…',

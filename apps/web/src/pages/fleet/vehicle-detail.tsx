@@ -231,7 +231,7 @@ export function VehicleDetailPage() {
       label: 'Odometer',
       value: `${formatNumber(Math.round(vehicle.odometerKm))} km`,
       hint: lifetime
-        ? `${formatDistanceKm(lifetime.totalDistanceKm)} on Saarthi trips`
+        ? `${formatDistanceKm(lifetime.totalDistanceKm)} on Vahak trips`
         : 'As last recorded',
     },
     {

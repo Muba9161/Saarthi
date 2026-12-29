@@ -253,7 +253,7 @@ export function DriverDetailPage() {
             ) : (
               <EmptyState
                 title="Licence not added"
-                description="This driver registered without a driving licence number. It appears here once they add it in the Saarthi app."
+                description="This driver registered without a driving licence number. It appears here once they add it in the Vahak app."
               />
             )}
           </TabsContent>

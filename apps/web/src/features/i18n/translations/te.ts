@@ -107,14 +107,14 @@ export const te: Catalogue = {
   'Saving…': 'సేవ్ అవుతోంది…',
 
   'Welcome back': 'మళ్లీ స్వాగతం',
-  'Sign in to Saarthi': 'Saarthi లో సైన్ ఇన్ చేయండి',
+  'Sign in to Vahak': 'Vahak లో సైన్ ఇన్ చేయండి',
   'Enter your details to reach your fleet.':
     'మీ వాహన సముదాయాన్ని చేరుకోవడానికి వివరాలు నమోదు చేయండి.',
   'Email address': 'ఇమెయిల్ చిరునామా',
   Password: 'పాస్‌వర్డ్',
   'Forgot password?': 'పాస్‌వర్డ్ మర్చిపోయారా?',
   'Sign in': 'సైన్ ఇన్',
-  'New to Saarthi?': 'Saarthi కు కొత్తవారా?',
+  'New to Vahak?': 'Vahak కు కొత్తవారా?',
   'Create an account': 'ఖాతా సృష్టించండి',
   'Already have an account?': 'ఇప్పటికే ఖాతా ఉందా?',
   'Back to sign in': 'సైన్ ఇన్‌కు తిరిగి',
@@ -143,8 +143,8 @@ export const te: Catalogue = {
   Driver: 'డ్రైవర్',
 
   'Your language': 'మీ భాష',
-  'How Saarthi speaks to you.': 'Saarthi మీతో ఏ భాషలో మాట్లాడాలి.',
-  'Which language should Saarthi use?': 'Saarthi ఏ భాషను ఉపయోగించాలి?',
+  'How Vahak speaks to you.': 'Vahak మీతో ఏ భాషలో మాట్లాడాలి.',
+  'Which language should Vahak use?': 'Vahak ఏ భాషను ఉపయోగించాలి?',
   'You can change this later from your profile.': 'దీన్ని తర్వాత మీ ప్రొఫైల్ నుండి మార్చవచ్చు.',
 
   'Step {current} of {total}': 'దశ {current} / {total}',
@@ -175,8 +175,8 @@ export const te: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'ఇంకా కోడ్ లేదా? దీన్ని ఖాళీగా ఉంచండి, తర్వాత మీ వాహన సముదాయంలో చేరవచ్చు.',
   'Driving licence number': 'డ్రైవింగ్ లైసెన్స్ నంబర్',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi ఈ సంస్థను సృష్టించి మిమ్మల్ని దాని నిర్వాహకుడిగా చేస్తుంది.',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak ఈ సంస్థను సృష్టించి మిమ్మల్ని దాని నిర్వాహకుడిగా చేస్తుంది.',
   'At least 10 characters, with upper case, lower case and a number.':
     'కనీసం 10 అక్షరాలు, వాటిలో పెద్ద అక్షరం, చిన్న అక్షరం మరియు ఒక అంకె ఉండాలి.',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -195,8 +195,8 @@ export const te: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'మేము {email} కు 6 అంకెల కోడ్ పంపాము. ఖాతా సృష్టిని పూర్తి చేయడానికి దాన్ని కింద నమోదు చేయండి.',
   'We will email a 6-digit code to {email}.': 'మేము {email} కు 6 అంకెల కోడ్ ఇమెయిల్ చేస్తాము.',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'ఈ ఇమెయిల్ చిరునామా మీదేనని నిర్ధారించడానికి కోడ్ నమోదు చేయండి. ఇది Saarthi ని నకిలీ ఖాతాల నుండి కాపాడుతుంది.',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'ఈ ఇమెయిల్ చిరునామా మీదేనని నిర్ధారించడానికి కోడ్ నమోదు చేయండి. ఇది Vahak ని నకిలీ ఖాతాల నుండి కాపాడుతుంది.',
   'Verification code': 'ధృవీకరణ కోడ్',
   'Send code': 'కోడ్ పంపండి',
   'Resend code': 'కోడ్ మళ్లీ పంపండి',
@@ -213,8 +213,8 @@ export const te: Catalogue = {
     'నేను టాక్సీలు, బస్సులు లేదా టూర్ ప్యాకేజీలు నడుపుతాను, ప్రయాణికుల ప్రయాణాలు అమ్ముతాను.',
   'I represent a district association coordinating roadside help.':
     'రహదారి పక్క సహాయాన్ని సమన్వయం చేసే జిల్లా సంఘానికి నేను ప్రతినిధిని.',
-  'I drive for a fleet that already uses Saarthi.':
-    'ఇప్పటికే Saarthi ఉపయోగించే వాహన సముదాయం కోసం నేను నడుపుతాను.',
+  'I drive for a fleet that already uses Vahak.':
+    'ఇప్పటికే Vahak ఉపయోగించే వాహన సముదాయం కోసం నేను నడుపుతాను.',
   'One fleet command centre': 'ఒకే ఫ్లీట్ కమాండ్ సెంటర్',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ట్రక్కులు, డ్రైవర్లు, పత్రాలు, ఆర్డర్లు, ట్రిప్‌లు - అన్నీ ఒకే కార్యాచరణ దృశ్యంలో.',
@@ -355,7 +355,7 @@ export const te: Catalogue = {
   'Distance covered': 'ప్రయాణించిన దూరం',
   'Average speed': 'సగటు వేగం',
   'Top speed': 'గరిష్ఠ వేగం',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthiని చేరుకోలేకపోయాం',
+  'Could not reach Vahak': 'VorldX Saarthiని చేరుకోలేకపోయాం',
   'Check your connection and try again.': 'మీ కనెక్షన్‌ను తనిఖీ చేసి మళ్లీ ప్రయత్నించండి.',
   'Wait a moment and try again.': 'కొంచెం ఆగి మళ్లీ ప్రయత్నించండి.',
   'Connection lost. Retrying…': 'కనెక్షన్ తెగిపోయింది. మళ్లీ ప్రయత్నిస్తోంది…',

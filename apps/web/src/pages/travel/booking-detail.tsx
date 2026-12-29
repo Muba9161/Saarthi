@@ -510,7 +510,7 @@ export function TravelBookingDetailPage() {
                     Pay {formatCurrency(data.totalAmount)}
                   </Button>
                   <p className="text-2xs text-muted-foreground">
-                    You pay on the secure payment page - Saarthi never sees your card or UPI
+                    You pay on the secure payment page - Vahak never sees your card or UPI
                     details. The booking moves on once the payment is confirmed.
                   </p>
                 </>
@@ -531,7 +531,7 @@ export function TravelBookingDetailPage() {
             </CardHeader>
             <CardContent className="space-y-2 pt-0 text-sm">
               <p className="font-medium">
-                {isProvider ? data.contactName : (data.providerName ?? 'Saarthi provider')}
+                {isProvider ? data.contactName : (data.providerName ?? 'Vahak provider')}
               </p>
               {isProvider ? (
                 <Button asChild variant="secondary" className="w-full gap-1.5">
@@ -573,7 +573,7 @@ export function TravelBookingDetailPage() {
                   </p>
                   {data.driver.overallScore !== null ? (
                     <p className="text-xs text-muted-foreground">
-                      Saarthi safety score {data.driver.overallScore}/100
+                      Vahak safety score {data.driver.overallScore}/100
                     </p>
                   ) : null}
                   {data.driver.phone ? (
@@ -803,7 +803,7 @@ export function TravelBookingDetailPage() {
               <CardContent className="flex items-start gap-2 py-3 text-xs text-muted-foreground">
                 <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
                 <p>
-                  This booking runs on Saarthi trip {data.tripId.slice(0, 8)} - the same trip engine
+                  This booking runs on Vahak trip {data.tripId.slice(0, 8)} - the same trip engine
                   the freight side uses, which is why live tracking works here at all.
                 </p>
               </CardContent>

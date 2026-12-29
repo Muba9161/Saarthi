@@ -110,7 +110,7 @@ export function AdminOverviewPage() {
       <PageHeader
         eyebrow="Platform"
         title="Platform overview"
-        description="Saarthi operations across every tenant."
+        description="Vahak operations across every tenant."
       />
 
       <BentoGrid>

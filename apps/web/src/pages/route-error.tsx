@@ -62,7 +62,7 @@ export function RouteErrorPage({ error, inline = false }: { error: unknown; inli
                 Reload
               </Button>
               <Button size="sm" asChild>
-                <Link to="/">Back to Saarthi</Link>
+                <Link to="/">Back to Vahak</Link>
               </Button>
             </div>
           </AlertDescription>

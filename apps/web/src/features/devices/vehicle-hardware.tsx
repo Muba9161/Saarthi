@@ -671,8 +671,8 @@ export function VehicleHardware({
           title="No device fitted"
           description={
             canAddDevice
-              ? 'Add a device to turn a phone into a Saarthi test device for this vehicle, or wait for Saarthi to install a telematics unit.'
-              : 'No phone is paired yet. Assign a driver, then have them scan this vehicle’s QR in the Saarthi Driver app - see below.'
+              ? 'Add a device to turn a phone into a Vahak test device for this vehicle, or wait for Vahak to install a telematics unit.'
+              : 'No phone is paired yet. Assign a driver, then have them scan this vehicle’s QR in the Humsafar app - see below.'
           }
         />
       ) : (

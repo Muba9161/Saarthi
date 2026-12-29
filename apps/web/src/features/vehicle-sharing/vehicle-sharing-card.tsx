@@ -83,7 +83,7 @@ export function VehicleSharingCard({
       <CardHeader className="pb-2">
         <SectionHeader
           title="Sharing"
-          description={`Let up to ${MAX_VEHICLE_SHARES} people on Saarthi track this vehicle and add its trips, fuel and maintenance. It stays on your bill only.`}
+          description={`Let up to ${MAX_VEHICLE_SHARES} people on Vahak track this vehicle and add its trips, fuel and maintenance. It stays on your bill only.`}
           actions={<Share2 className="size-4 text-muted-foreground" aria-hidden />}
         />
       </CardHeader>
@@ -143,7 +143,7 @@ export function VehicleSharingCard({
                 }}
               >
                 <div className="flex-1 space-y-1.5">
-                  <Label htmlFor={`share-email-${vehicleId}`}>Their Saarthi email</Label>
+                  <Label htmlFor={`share-email-${vehicleId}`}>Their Vahak email</Label>
                   <Input
                     id={`share-email-${vehicleId}`}
                     type="email"

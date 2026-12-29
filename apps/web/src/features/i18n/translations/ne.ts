@@ -107,13 +107,13 @@ export const ne: Catalogue = {
   'Saving…': 'सेभ हुँदैछ…',
 
   'Welcome back': 'फेरि स्वागत छ',
-  'Sign in to Saarthi': 'Saarthi मा साइन इन गर्नुहोस्',
+  'Sign in to Vahak': 'Vahak मा साइन इन गर्नुहोस्',
   'Enter your details to reach your fleet.': 'आफ्नो बेडासम्म पुग्न विवरण भर्नुहोस्।',
   'Email address': 'इमेल ठेगाना',
   Password: 'पासवर्ड',
   'Forgot password?': 'पासवर्ड बिर्सनुभयो?',
   'Sign in': 'साइन इन',
-  'New to Saarthi?': 'Saarthi मा नयाँ हुनुहुन्छ?',
+  'New to Vahak?': 'Vahak मा नयाँ हुनुहुन्छ?',
   'Create an account': 'खाता बनाउनुहोस्',
   'Already have an account?': 'पहिले नै खाता छ?',
   'Back to sign in': 'साइन इनमा फर्कनुहोस्',
@@ -142,8 +142,8 @@ export const ne: Catalogue = {
   Driver: 'चालक',
 
   'Your language': 'तपाईंको भाषा',
-  'How Saarthi speaks to you.': 'Saarthi ले तपाईंसँग कुन भाषामा कुरा गरोस्।',
-  'Which language should Saarthi use?': 'Saarthi ले कुन भाषा प्रयोग गरोस्?',
+  'How Vahak speaks to you.': 'Vahak ले तपाईंसँग कुन भाषामा कुरा गरोस्।',
+  'Which language should Vahak use?': 'Vahak ले कुन भाषा प्रयोग गरोस्?',
   'You can change this later from your profile.': 'यो पछि आफ्नो प्रोफाइलबाट बदल्न सक्नुहुन्छ।',
 
   'Step {current} of {total}': 'चरण {current} / {total}',
@@ -174,8 +174,8 @@ export const ne: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'अझै कोड छैन? यसलाई खाली छोड्नुहोस्, पछि आफ्नो बेडामा सामेल हुन सक्नुहुन्छ।',
   'Driving licence number': 'सवारी चालक अनुमतिपत्र नम्बर',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi यो संस्था बनाउँछ र तपाईंलाई यसको प्रशासक बनाउँछ।',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak यो संस्था बनाउँछ र तपाईंलाई यसको प्रशासक बनाउँछ।',
   'At least 10 characters, with upper case, lower case and a number.':
     'कम्तीमा 10 अक्षर, जसमा ठूला अक्षर, साना अक्षर र एउटा अंक होस्।',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -194,8 +194,8 @@ export const ne: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'हामीले {email} मा ६ अङ्कको कोड पठाएका छौँ। खाता बनाउने काम पूरा गर्न त्यसलाई तल लेख्नुहोस्।',
   'We will email a 6-digit code to {email}.': 'हामी {email} मा ६ अङ्कको कोड इमेल गर्नेछौँ।',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'यो इमेल ठेगाना तपाईंकै हो भनी पुष्टि गर्न कोड लेख्नुहोस्। यसले Saarthi लाई नक्कली खाताबाट जोगाउँछ।',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'यो इमेल ठेगाना तपाईंकै हो भनी पुष्टि गर्न कोड लेख्नुहोस्। यसले Vahak लाई नक्कली खाताबाट जोगाउँछ।',
   'Verification code': 'प्रमाणीकरण कोड',
   'Send code': 'कोड पठाउनुहोस्',
   'Resend code': 'कोड फेरि पठाउनुहोस्',
@@ -212,8 +212,8 @@ export const ne: Catalogue = {
     'म ट्याक्सी, बस वा टुर प्याकेज चलाउँछु र यात्रु यात्रा बेच्छु।',
   'I represent a district association coordinating roadside help.':
     'म सडक किनाराको सहयोग समन्वय गर्ने जिल्ला संघको प्रतिनिधि हुँ।',
-  'I drive for a fleet that already uses Saarthi.':
-    'म पहिले नै Saarthi प्रयोग गर्ने बेडाका लागि गाडी चलाउँछु।',
+  'I drive for a fleet that already uses Vahak.':
+    'म पहिले नै Vahak प्रयोग गर्ने बेडाका लागि गाडी चलाउँछु।',
   'One fleet command centre': 'एउटै फ्लिट कमाण्ड सेन्टर',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ट्रक, चालक, कागजात, अर्डर र यात्रा - सबै एउटै कार्य दृश्यमा।',
@@ -354,7 +354,7 @@ export const ne: Catalogue = {
   'Distance covered': 'तय गरिएको दूरी',
   'Average speed': 'औसत गति',
   'Top speed': 'उच्चतम गति',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi सम्म पुग्न सकिएन',
+  'Could not reach Vahak': 'Vahak सम्म पुग्न सकिएन',
   'Check your connection and try again.': 'आफ्नो जडान जाँच गरी फेरि प्रयास गर्नुहोस्।',
   'Wait a moment and try again.': 'केही बेर पर्खेर फेरि प्रयास गर्नुहोस्।',
   'Connection lost. Retrying…': 'जडान टुट्यो। फेरि प्रयास गर्दै…',

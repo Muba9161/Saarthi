@@ -206,7 +206,7 @@ export function VehicleTelemetryPage() {
         <EmptyState
           icon={Cpu}
           title="No device fitted"
-          description="Fit a telematics unit to this vehicle to see engine, fuel, motion and diagnostic data. Until then Saarthi shows only phone or simulator GPS."
+          description="Fit a telematics unit to this vehicle to see engine, fuel, motion and diagnostic data. Until then Vahak shows only phone or simulator GPS."
           action={
             needsTracker ? (
               <Button onClick={() => setOfferOpen(true)}>See tracker options</Button>
@@ -244,7 +244,7 @@ export function VehicleTelemetryPage() {
                   <span className="min-w-0 flex-1">
                     Showing what the driver&apos;s phone reports - position, speed and motion - so
                     these figures are estimates. Engine, fuel and fault codes are read from the
-                    vehicle itself and need a Saarthi tracker - {describeTrackerPrices()}, once per
+                    vehicle itself and need a Vahak tracker - {describeTrackerPrices()}, once per
                     vehicle.
                   </span>
                   <Button size="sm" onClick={() => setOfferOpen(true)}>

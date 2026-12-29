@@ -106,7 +106,7 @@ const TRIP_COPY = {
   fleet: {
     title: 'Dispatch a trip',
     description:
-      'For work that did not come through Saarthi - a load agreed on the phone still needs a vehicle, a driver and tracking.',
+      'For work that did not come through Vahak - a load agreed on the phone still needs a vehicle, a driver and tracking.',
     pickup: 'Collect from',
     pickupPlaceholder: 'Yard, factory gate, mandi…',
     dropoff: 'Deliver to',
@@ -117,7 +117,7 @@ const TRIP_COPY = {
   personal: {
     title: 'Plan a trip',
     description:
-      'Where your vehicle is going, so Saarthi can follow it and count its distance and fuel.',
+      'Where your vehicle is going, so Vahak can follow it and count its distance and fuel.',
     pickup: 'From',
     pickupPlaceholder: 'Home, office, city…',
     dropoff: 'To',

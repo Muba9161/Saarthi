@@ -206,9 +206,9 @@ export function FeatureLockedState({
         <p className="mx-auto max-w-md text-sm text-muted-foreground">
           {description ??
             (needsTracker
-              ? 'This reads the vehicle itself, so it needs a Saarthi tracker fitted. No plan includes it, because without the hardware there is nothing to report.'
+              ? 'This reads the vehicle itself, so it needs a Vahak tracker fitted. No plan includes it, because without the hardware there is nothing to report.'
               : requiredPlan
-                ? `Saarthi ${requiredPlan} includes this. Change plan to unlock it.`
+                ? `Vahak ${requiredPlan} includes this. Change plan to unlock it.`
                 : 'Your current subscription does not include this capability.')}
         </p>
       </div>

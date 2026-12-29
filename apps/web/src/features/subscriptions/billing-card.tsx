@@ -100,7 +100,7 @@ export function BillingCard({
           title="Billing"
           description={
             billing.provider === 'cashfree'
-              ? 'Payments are processed by Cashfree. Saarthi never sees your card or UPI details.'
+              ? 'Payments are processed by Cashfree. Vahak never sees your card or UPI details.'
               : 'This environment uses the mock gateway - no real money moves.'
           }
         />

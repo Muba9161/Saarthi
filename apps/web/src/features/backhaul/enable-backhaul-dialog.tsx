@@ -106,10 +106,10 @@ export function EnableBackhaulDialog({
             className="space-y-1.5 rounded-lg border border-warning/40 bg-warning/10 p-3"
           >
             <h3 id="backhaul-commission" className="text-sm font-semibold">
-              Saarthi backhaul commission: {rate} of profit
+              Vahak backhaul commission: {rate} of profit
             </h3>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              On a job you win through backhaul, Saarthi takes {rate} of your profit, instead of the
+              On a job you win through backhaul, Vahak takes {rate} of your profit, instead of the
               usual {ordinary}. Profit is your price to the customer minus what you pay the seller.
               It is held back from the customer&apos;s final 70% payment. Enabling is free. Nothing
               is charged unless you win a job.
@@ -142,7 +142,7 @@ export function EnableBackhaulDialog({
               className="mt-0.5"
             />
             <label htmlFor="backhaul-agree" className="cursor-pointer text-sm leading-snug">
-              I agree to Saarthi&apos;s {rate} backhaul commission on the profit of any job I win
+              I agree to Vahak&apos;s {rate} backhaul commission on the profit of any job I win
               through backhaul.
             </label>
           </div>

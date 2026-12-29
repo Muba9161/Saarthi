@@ -523,7 +523,7 @@ export function RegisterPage() {
        */
       id: 'language',
       title: t('Your language'),
-      description: t('How Saarthi speaks to you.'),
+      description: t('How Vahak speaks to you.'),
       icon: Languages,
       fields: ['preferredLanguage'],
       content: (

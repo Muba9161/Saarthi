@@ -306,7 +306,7 @@ export function LiveReadings({
           <p className="text-xs text-muted-foreground">
             This vehicle reports <strong>{observedMetrics.length}</strong> of the{' '}
             {supportedMetricCount} metrics the device is capable of. What a device can do and what a
-            given vehicle exposes are different questions - Saarthi shows only the second.
+            given vehicle exposes are different questions - Vahak shows only the second.
           </p>
         </CardContent>
       </Card>

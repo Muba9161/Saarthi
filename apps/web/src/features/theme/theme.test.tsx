@@ -5,7 +5,7 @@ import { ThemeProvider, useTheme } from './theme-context';
 /**
  * Which theme a device gets.
  *
- * Saarthi is light on every device unless somebody chose otherwise. That is a
+ * Vahak is light on every device unless somebody chose otherwise. That is a
  * product decision rather than a technical one, so it is pinned here — the
  * one-word change from 'light' back to 'system' would otherwise be invisible
  * in review and only show up on a reviewer's machine set to dark.

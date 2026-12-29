@@ -107,13 +107,13 @@ export const as: Catalogue = {
   'Saving…': 'সংৰক্ষণ হৈ আছে…',
 
   'Welcome back': 'পুনৰ স্বাগতম',
-  'Sign in to Saarthi': 'Saarthi-ত ছাইন ইন কৰক',
+  'Sign in to Vahak': 'Vahak-ত ছাইন ইন কৰক',
   'Enter your details to reach your fleet.': 'আপোনাৰ বাহিনীলৈ যাবলৈ বিৱৰণ দিয়ক।',
   'Email address': 'ইমেইল ঠিকনা',
   Password: 'পাছৱৰ্ড',
   'Forgot password?': 'পাছৱৰ্ড পাহৰিলে?',
   'Sign in': 'ছাইন ইন',
-  'New to Saarthi?': 'Saarthi-ত নতুন?',
+  'New to Vahak?': 'Vahak-ত নতুন?',
   'Create an account': 'একাউণ্ট খোলক',
   'Already have an account?': 'ইতিমধ্যে একাউণ্ট আছে?',
   'Back to sign in': 'ছাইন ইনলৈ ঘূৰি যাওক',
@@ -141,8 +141,8 @@ export const as: Catalogue = {
   Driver: 'চালক',
 
   'Your language': 'আপোনাৰ ভাষা',
-  'How Saarthi speaks to you.': 'Saarthi আপোনাৰ সৈতে কোন ভাষাত কথা পাতিব।',
-  'Which language should Saarthi use?': 'Saarthi কোন ভাষা ব্যৱহাৰ কৰিব?',
+  'How Vahak speaks to you.': 'Vahak আপোনাৰ সৈতে কোন ভাষাত কথা পাতিব।',
+  'Which language should Vahak use?': 'Vahak কোন ভাষা ব্যৱহাৰ কৰিব?',
   'You can change this later from your profile.':
     'ইয়াক পিছত আপোনাৰ প্ৰৌফাইলৰ পৰা সলনি কৰিব পাৰিব।',
 
@@ -174,8 +174,8 @@ export const as: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'এতিযাও কোড নাই? ইযাক খালী ৰাখক, পিছত আপোনাৰ বাহিনীত যোগ দিব পাৰিব।',
   'Driving licence number': 'ড্ৰাইভিং অনুজ্ঞাপত্ৰ নম্বৰ',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi-এ এই প্ৰতিষ্ঠানটো সৃষ্টি কৰে আৰু আপোনাক ইয়াৰ প্ৰশাসক কৰে।',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak-এ এই প্ৰতিষ্ঠানটো সৃষ্টি কৰে আৰু আপোনাক ইয়াৰ প্ৰশাসক কৰে।',
   'At least 10 characters, with upper case, lower case and a number.':
     "কমেও ১০টা আখৰ, য'ত ডাঙৰ আখৰ, সৰু আখৰ আৰু এটা সংখ্যা থাকিব লাগে।",
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -194,8 +194,8 @@ export const as: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     "আমি {email}লৈ ৬ অংকৰ ক'ড পঠিয়াইছোঁ। একাউণ্ট সৃষ্টি সম্পূৰ্ণ কৰিবলৈ তলত সেইটো দিয়ক।",
   'We will email a 6-digit code to {email}.': "আমি {email}লৈ ৬ অংকৰ এটা ক'ড ইমেইল কৰিম।",
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    "এই ইমেইল ঠিকনা আপোনাৰ বুলি নিশ্চিত কৰিবলৈ ক'ডটো দিয়ক। ই Saarthi-ক ভুৱা একাউণ্টৰ পৰা মুক্ত ৰাখে।",
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    "এই ইমেইল ঠিকনা আপোনাৰ বুলি নিশ্চিত কৰিবলৈ ক'ডটো দিয়ক। ই Vahak-ক ভুৱা একাউণ্টৰ পৰা মুক্ত ৰাখে।",
   'Verification code': "সত্যাপন ক'ড",
   'Send code': "ক'ড পঠিয়াওক",
   'Resend code': "ক'ড পুনৰ পঠিয়াওক",
@@ -213,8 +213,8 @@ export const as: Catalogue = {
     'মই টেক্সি, বাছ বা টুৰ পেকেজ চলাও আৰু যাত্ৰীৰ ভ্ৰমণ বিক্ৰী কৰো।',
   'I represent a district association coordinating roadside help.':
     'মই ৰাস্তাৰ কাষৰ সহায় সমন্বয় কৰা এখন জিলা সন্থাৰ প্ৰতিনিধি।',
-  'I drive for a fleet that already uses Saarthi.':
-    'মই এনে এখন বাহিনীৰ বাবে গাড়ী চলাও যিয়ে ইতিমধ্যে Saarthi ব্যৱহাৰ কৰে।',
+  'I drive for a fleet that already uses Vahak.':
+    'মই এনে এখন বাহিনীৰ বাবে গাড়ী চলাও যিয়ে ইতিমধ্যে Vahak ব্যৱহাৰ কৰে।',
   'One fleet command centre': 'একেটাই ফ্লিট কমাণ্ড চেণ্টাৰ',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ট্ৰাক, চালক, নথিপত্ৰ, অৰ্ডাৰ আৰু ট্ৰিপ - সকলো একেটা কাৰ্যদৃশ্যত।',
@@ -355,7 +355,7 @@ export const as: Catalogue = {
   'Distance covered': 'অতিক্ৰম কৰা দূৰত্ব',
   'Average speed': 'গড় গতি',
   'Top speed': 'সৰ্বোচ্চ গতি',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthiৰ সৈতে সংযোগ কৰিব পৰা নগ’ল',
+  'Could not reach Vahak': 'VorldX Saarthiৰ সৈতে সংযোগ কৰিব পৰা নগ’ল',
   'Check your connection and try again.': 'আপোনাৰ সংযোগ পৰীক্ষা কৰি পুনৰ চেষ্টা কৰক।',
   'Wait a moment and try again.': 'অলপ অপেক্ষা কৰি পুনৰ চেষ্টা কৰক।',
   'Connection lost. Retrying…': 'সংযোগ বিচ্ছিন্ন হ’ল। পুনৰ চেষ্টা কৰি আছে…',

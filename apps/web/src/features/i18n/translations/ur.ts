@@ -107,13 +107,13 @@ export const ur: Catalogue = {
   'Saving…': 'محفوظ ہو رہا ہے…',
 
   'Welcome back': 'خوش آمدید',
-  'Sign in to Saarthi': 'Saarthi میں سائن ان کریں',
+  'Sign in to Vahak': 'Vahak میں سائن ان کریں',
   'Enter your details to reach your fleet.': 'اپنے بیڑے تک پہنچنے کے لیے تفصیلات درج کریں۔',
   'Email address': 'ای میل پتہ',
   Password: 'پاس ورڈ',
   'Forgot password?': 'پاس ورڈ بھول گئے؟',
   'Sign in': 'سائن ان',
-  'New to Saarthi?': 'Saarthi پر نئے ہیں؟',
+  'New to Vahak?': 'Vahak پر نئے ہیں؟',
   'Create an account': 'اکاؤنٹ بنائیں',
   'Already have an account?': 'پہلے سے اکاؤنٹ ہے؟',
   'Back to sign in': 'سائن ان پر واپس',
@@ -141,8 +141,8 @@ export const ur: Catalogue = {
   Driver: 'ڈرائیور',
 
   'Your language': 'آپ کی زبان',
-  'How Saarthi speaks to you.': 'Saarthi آپ سے کس زبان میں بات کرے۔',
-  'Which language should Saarthi use?': 'Saarthi کون سی زبان استعمال کرے؟',
+  'How Vahak speaks to you.': 'Vahak آپ سے کس زبان میں بات کرے۔',
+  'Which language should Vahak use?': 'Vahak کون سی زبان استعمال کرے؟',
   'You can change this later from your profile.': 'اسے بعد میں اپنی پروفائل سے بدل سکتے ہیں۔',
 
   'Step {current} of {total}': 'مرحلہ {current} / {total}',
@@ -173,8 +173,8 @@ export const ur: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'ابھی کوڈ نہیں ہے؟ اسے خالی چھوڑ دیں، بعد میں اپنے بیڑے میں شامل ہو سکتے ہیں۔',
   'Driving licence number': 'ڈرائیونگ لائسنس نمبر',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi یہ ادارہ بناتا ہے اور آپ کو اس کا منتظم بناتا ہے۔',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak یہ ادارہ بناتا ہے اور آپ کو اس کا منتظم بناتا ہے۔',
   'At least 10 characters, with upper case, lower case and a number.':
     'کم از کم ۱۰ حروف، جن میں بڑے حروف، چھوٹے حروف اور ایک ہندسہ ہو۔',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -193,8 +193,8 @@ export const ur: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'ہم نے {email} پر 6 ہندسوں کا کوڈ بھیجا ہے۔ اکاؤنٹ بنانا مکمل کرنے کے لیے اسے نیچے درج کریں۔',
   'We will email a 6-digit code to {email}.': 'ہم {email} پر 6 ہندسوں کا کوڈ ای میل کریں گے۔',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'یہ تصدیق کرنے کے لیے کوڈ درج کریں کہ یہ ای میل پتہ آپ کا ہے۔ اس سے Saarthi جعلی اکاؤنٹس سے محفوظ رہتا ہے۔',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'یہ تصدیق کرنے کے لیے کوڈ درج کریں کہ یہ ای میل پتہ آپ کا ہے۔ اس سے Vahak جعلی اکاؤنٹس سے محفوظ رہتا ہے۔',
   'Verification code': 'تصدیقی کوڈ',
   'Send code': 'کوڈ بھیجیں',
   'Resend code': 'کوڈ دوبارہ بھیجیں',
@@ -212,8 +212,8 @@ export const ur: Catalogue = {
     'میں ٹیکسی، بس یا ٹور پیکیج چلاتا ہوں اور مسافروں کے سفر بیچتا ہوں۔',
   'I represent a district association coordinating roadside help.':
     'میں سڑک کنارے مدد کا رابطہ کرنے والی ضلعی ایسوسی ایشن کا نمائندہ ہوں۔',
-  'I drive for a fleet that already uses Saarthi.':
-    'میں ایسے بیڑے کے لیے گاڑی چلاتا ہوں جو پہلے سے Saarthi استعمال کرتا ہے۔',
+  'I drive for a fleet that already uses Vahak.':
+    'میں ایسے بیڑے کے لیے گاڑی چلاتا ہوں جو پہلے سے Vahak استعمال کرتا ہے۔',
   'One fleet command centre': 'ایک ہی فلیٹ کمانڈ سینٹر',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ٹرک، ڈرائیور، دستاویزات، آرڈر اور ٹرپ - سب ایک ہی کاروباری منظر میں۔',
@@ -355,7 +355,7 @@ export const ur: Catalogue = {
   'Distance covered': 'طے کیا گیا فاصلہ',
   'Average speed': 'اوسط رفتار',
   'Top speed': 'سب سے زیادہ رفتار',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi سے رابطہ نہیں ہو سکا',
+  'Could not reach Vahak': 'Vahak سے رابطہ نہیں ہو سکا',
   'Check your connection and try again.': 'اپنا کنکشن چیک کریں اور دوبارہ کوشش کریں۔',
   'Wait a moment and try again.': 'تھوڑی دیر رک کر دوبارہ کوشش کریں۔',
   'Connection lost. Retrying…': 'کنکشن ٹوٹ گیا۔ دوبارہ کوشش ہو رہی ہے…',

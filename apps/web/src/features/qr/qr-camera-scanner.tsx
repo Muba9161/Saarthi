@@ -260,7 +260,7 @@ export function QrCameraScanner({
         <ShieldAlert />
         <AlertTitle>The camera needs a secure connection</AlertTitle>
         <AlertDescription>
-          Browsers only allow camera access over HTTPS. Open Saarthi on its https:// address, or
+          Browsers only allow camera access over HTTPS. Open Vahak on its https:// address, or
           type the code below instead.
         </AlertDescription>
       </Alert>

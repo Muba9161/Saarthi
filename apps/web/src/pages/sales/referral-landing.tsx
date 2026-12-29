@@ -83,16 +83,16 @@ export function ReferralLandingPage(): React.ReactElement {
       <div className="space-y-3">
         <p className="section-label">
           {invitedBy
-            ? `${invitedBy} invited you to Saarthi`
+            ? `${invitedBy} invited you to Vahak`
             : referral.data?.valid
-              ? 'You were invited to Saarthi'
-              : 'Welcome to Saarthi'}
+              ? 'You were invited to Vahak'
+              : 'Welcome to Vahak'}
         </p>
         <h1 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
           Your vehicles, drivers and running costs in one place.
         </h1>
         <p className="text-muted-foreground">
-          Saarthi tracks where every vehicle is, warns you before a document expires, watches the
+          Vahak tracks where every vehicle is, warns you before a document expires, watches the
           engine for faults, and shows what each vehicle actually costs to run.
         </p>
       </div>
@@ -100,7 +100,7 @@ export function ReferralLandingPage(): React.ReactElement {
       <Card>
         <CardContent className="space-y-3 pt-6">
           {[
-            'Live location for every vehicle, from the Saarthi tracker.',
+            'Live location for every vehicle, from the Vahak tracker.',
             'Insurance, fitness, permit and PUC, with a warning before each expires.',
             'Fault codes and engine health read from the vehicle itself.',
             'Fuel, tolls, servicing and EMIs, per vehicle.',
@@ -117,7 +117,7 @@ export function ReferralLandingPage(): React.ReactElement {
         <Button asChild size="lg">
           {/* Opens registration over this page, carrying the referral code. */}
           <AuthLink view="create-account" params={{ ref: code }}>
-            Create your Saarthi account
+            Create your Vahak account
             <ArrowRight className="ml-1.5 h-4 w-4" />
           </AuthLink>
         </Button>
@@ -139,8 +139,8 @@ export function ReferralLandingPage(): React.ReactElement {
         </p>
       ) : (
         <p className="text-xs text-muted-foreground">
-          You create your own account and authorise your own payment. Nobody at Saarthi will ever
-          ask you for a password, an OTP or a UPI PIN.
+          You create your own account and authorise your own payment. Nobody at Vahak will ever ask
+          you for a password, an OTP or a UPI PIN.
         </p>
       )}
     </main>

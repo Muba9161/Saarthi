@@ -101,7 +101,7 @@ function SharedVehicles() {
         <EmptyState
           icon={Share2}
           title="No vehicles shared with you"
-          description="When someone on Saarthi shares a vehicle with you, it appears here to track and log trips, fuel and servicing against."
+          description="When someone on Vahak shares a vehicle with you, it appears here to track and log trips, fuel and servicing against."
         />
       ) : (
         <section className="grid gap-3 md:grid-cols-2 xl:grid-cols-3" aria-label="Shared vehicles">

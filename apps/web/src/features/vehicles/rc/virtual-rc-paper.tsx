@@ -166,7 +166,7 @@ export function VirtualRcPaper({
           {verified ? (
             <span className="vrc-seal">
               <span className="vrc-holo" aria-hidden />
-              Saarthi verified
+              Vahak verified
             </span>
           ) : null}
         </div>

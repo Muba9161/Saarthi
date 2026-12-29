@@ -75,7 +75,7 @@ export function TerminalPairingPanel({
   const unpair = useMutation({
     mutationFn: (deviceId: string) =>
       api.post(`/fleet/vehicles/${vehicleId}/devices/${deviceId}/unpair`, {
-        reason: 'Disconnected from the Saarthi dashboard.',
+        reason: 'Disconnected from the Vahak dashboard.',
       }),
     onSuccess: async () => {
       toast.success('Terminal disconnected. You can connect another one now.');

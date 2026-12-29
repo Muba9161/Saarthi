@@ -107,13 +107,13 @@ export const kn: Catalogue = {
   'Saving…': 'ಉಳಿಸಲಾಗುತ್ತಿದೆ…',
 
   'Welcome back': 'ಮತ್ತೆ ಸ್ವಾಗತ',
-  'Sign in to Saarthi': 'Saarthi ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ',
+  'Sign in to Vahak': 'Vahak ಗೆ ಸೈನ್ ಇನ್ ಮಾಡಿ',
   'Enter your details to reach your fleet.': 'ನಿಮ್ಮ ವಾಹನ ಸಮೂಹ ತಲುಪಲು ವಿವರಗಳನ್ನು ನಮೂದಿಸಿ.',
   'Email address': 'ಇಮೇಲ್ ವಿಳಾಸ',
   Password: 'ಪಾಸ್‌ವರ್ಡ್',
   'Forgot password?': 'ಪಾಸ್‌ವರ್ಡ್ ಮರೆತಿರಾ?',
   'Sign in': 'ಸೈನ್ ಇನ್',
-  'New to Saarthi?': 'Saarthi ಗೆ ಹೊಸಬರೇ?',
+  'New to Vahak?': 'Vahak ಗೆ ಹೊಸಬರೇ?',
   'Create an account': 'ಖಾತೆ ರಚಿಸಿ',
   'Already have an account?': 'ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೇ?',
   'Back to sign in': 'ಸೈನ್ ಇನ್‌ಗೆ ಹಿಂತಿರುಗಿ',
@@ -141,8 +141,8 @@ export const kn: Catalogue = {
   Driver: 'ಚಾಲಕ',
 
   'Your language': 'ನಿಮ್ಮ ಭಾಷೆ',
-  'How Saarthi speaks to you.': 'Saarthi ನಿಮ್ಮೊಂದಿಗೆ ಯಾವ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಬೇಕು.',
-  'Which language should Saarthi use?': 'Saarthi ಯಾವ ಭಾಷೆ ಬಳಸಬೇಕು?',
+  'How Vahak speaks to you.': 'Vahak ನಿಮ್ಮೊಂದಿಗೆ ಯಾವ ಭಾಷೆಯಲ್ಲಿ ಮಾತನಾಡಬೇಕು.',
+  'Which language should Vahak use?': 'Vahak ಯಾವ ಭಾಷೆ ಬಳಸಬೇಕು?',
   'You can change this later from your profile.': 'ಇದನ್ನು ನಂತರ ನಿಮ್ಮ ಪ್ರೊಫೈಲ್‌ನಿಂದ ಬದಲಾಯಿಸಬಹುದು.',
 
   'Step {current} of {total}': 'ಹಂತ {current} / {total}',
@@ -173,8 +173,8 @@ export const kn: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'ಇನ್ನೂ ಕೋಡ್ ಇಲ್ಲವೇ? ಇದನ್ನು ಖಾಲಿ ಬಿಡಿ, ನಂತರ ನಿಮ್ಮ ವಾಹನ ಸಮೂಹಕ್ಕೆ ಸೇರಬಹುದು.',
   'Driving licence number': 'ಚಾಲನಾ ಪರವಾನಗಿ ಸಂಖ್ಯೆ',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi ಈ ಸಂಸ್ಥೆಯನ್ನು ರಚಿಸಿ ನಿಮ್ಮನ್ನು ಅದರ ನಿರ್ವಾಹಕರನ್ನಾಗಿ ಮಾಡುತ್ತದೆ.',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak ಈ ಸಂಸ್ಥೆಯನ್ನು ರಚಿಸಿ ನಿಮ್ಮನ್ನು ಅದರ ನಿರ್ವಾಹಕರನ್ನಾಗಿ ಮಾಡುತ್ತದೆ.',
   'At least 10 characters, with upper case, lower case and a number.':
     'ಕನಿಷ್ಠ 10 ಅಕ್ಷರಗಳು, ಅದರಲ್ಲಿ ದೊಡ್ಡಕ್ಷರ, ಸಣ್ಣಕ್ಷರ ಮತ್ತು ಒಂದು ಅಂಕಿ ಇರಬೇಕು.',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -193,8 +193,8 @@ export const kn: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'ನಾವು {email} ಗೆ 6 ಅಂಕಿಯ ಕೋಡ್ ಕಳುಹಿಸಿದ್ದೇವೆ. ಖಾತೆ ರಚನೆ ಪೂರ್ಣಗೊಳಿಸಲು ಅದನ್ನು ಕೆಳಗೆ ನಮೂದಿಸಿ.',
   'We will email a 6-digit code to {email}.': 'ನಾವು {email} ಗೆ 6 ಅಂಕಿಯ ಕೋಡ್ ಇಮೇಲ್ ಮಾಡುತ್ತೇವೆ.',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'ಈ ಇಮೇಲ್ ವಿಳಾಸ ನಿಮ್ಮದೇ ಎಂದು ದೃಢೀಕರಿಸಲು ಕೋಡ್ ನಮೂದಿಸಿ. ಇದು Saarthi ಯನ್ನು ನಕಲಿ ಖಾತೆಗಳಿಂದ ಮುಕ್ತವಾಗಿಡುತ್ತದೆ.',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'ಈ ಇಮೇಲ್ ವಿಳಾಸ ನಿಮ್ಮದೇ ಎಂದು ದೃಢೀಕರಿಸಲು ಕೋಡ್ ನಮೂದಿಸಿ. ಇದು Vahak ಯನ್ನು ನಕಲಿ ಖಾತೆಗಳಿಂದ ಮುಕ್ತವಾಗಿಡುತ್ತದೆ.',
   'Verification code': 'ಪರಿಶೀಲನಾ ಕೋಡ್',
   'Send code': 'ಕೋಡ್ ಕಳುಹಿಸಿ',
   'Resend code': 'ಕೋಡ್ ಮತ್ತೆ ಕಳುಹಿಸಿ',
@@ -212,8 +212,8 @@ export const kn: Catalogue = {
     'ನಾನು ಟ್ಯಾಕ್ಸಿ, ಬಸ್ ಅಥವಾ ಪ್ರವಾಸ ಪ್ಯಾಕೇಜ್ ನಡೆಸುತ್ತೇನೆ ಮತ್ತು ಪ್ರಯಾಣಿಕರ ಪ್ರಯಾಣ ಮಾರುತ್ತೇನೆ.',
   'I represent a district association coordinating roadside help.':
     'ರಸ್ತೆಬದಿ ಸಹಾಯವನ್ನು ಸಂಯೋಜಿಸುವ ಜಿಲ್ಲಾ ಸಂಘದ ಪ್ರತಿನಿಧಿ ನಾನು.',
-  'I drive for a fleet that already uses Saarthi.':
-    'ಈಗಾಗಲೇ Saarthi ಬಳಸುವ ವಾಹನ ಸಮೂಹಕ್ಕಾಗಿ ನಾನು ಚಾಲನೆ ಮಾಡುತ್ತೇನೆ.',
+  'I drive for a fleet that already uses Vahak.':
+    'ಈಗಾಗಲೇ Vahak ಬಳಸುವ ವಾಹನ ಸಮೂಹಕ್ಕಾಗಿ ನಾನು ಚಾಲನೆ ಮಾಡುತ್ತೇನೆ.',
   'One fleet command centre': 'ಒಂದೇ ಫ್ಲೀಟ್ ಕಮಾಂಡ್ ಸೆಂಟರ್',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ಟ್ರಕ್, ಚಾಲಕರು, ದಾಖಲೆಗಳು, ಆರ್ಡರ್ ಮತ್ತು ಪ್ರಯಾಣ - ಎಲ್ಲವೂ ಒಂದೇ ಕಾರ್ಯ ನೋಟದಲ್ಲಿ.',
@@ -355,7 +355,7 @@ export const kn: Catalogue = {
   'Distance covered': 'ಕ್ರಮಿಸಿದ ದೂರ',
   'Average speed': 'ಸರಾಸರಿ ವೇಗ',
   'Top speed': 'ಗರಿಷ್ಠ ವೇಗ',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
+  'Could not reach Vahak': 'Vahak ಅನ್ನು ತಲುಪಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ',
   'Check your connection and try again.': 'ನಿಮ್ಮ ಸಂಪರ್ಕವನ್ನು ಪರಿಶೀಲಿಸಿ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
   'Wait a moment and try again.': 'ಸ್ವಲ್ಪ ಕಾದು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.',
   'Connection lost. Retrying…': 'ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಲಾಗುತ್ತಿದೆ…',

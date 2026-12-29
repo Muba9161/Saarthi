@@ -69,7 +69,7 @@ export function BookingFinancePanel({
       <CardHeader className="pb-3">
         <SectionHeader
           title="Profit & commission"
-          description="Saarthi takes 2% of your profit on this trip - nothing on a loss."
+          description="Vahak takes 2% of your profit on this trip - nothing on a loss."
           actions={
             data.final ? (
               <Badge variant="success">{data.settlementStatus ? humanizeEnum(data.settlementStatus) : 'Final'}</Badge>
@@ -88,7 +88,7 @@ export function BookingFinancePanel({
             <Separator />
             <Row label="Profit" value={formatCurrency(data.profitBasis ?? 0)} />
             <Row
-              label={`Saarthi (${formatPercent(data.commissionRate * 100)} of profit)`}
+              label={`Vahak (${formatPercent(data.commissionRate * 100)} of profit)`}
               value={`− ${formatCurrency(data.commissionAmount ?? 0)}`}
               muted
             />
@@ -147,7 +147,7 @@ export function BookingFinancePanel({
             ) : null}
             <Separator />
             <Row label="Profit" value={formatCurrency(preview.profitBasis)} />
-            <Row label="Saarthi (2%)" value={`− ${formatCurrency(preview.amount)}`} muted />
+            <Row label="Vahak (2%)" value={`− ${formatCurrency(preview.amount)}`} muted />
             <Row
               label="Net profit after commission"
               value={formatCurrency(preview.profitBasis - preview.amount)}

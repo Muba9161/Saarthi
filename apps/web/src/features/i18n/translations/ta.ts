@@ -107,13 +107,13 @@ export const ta: Catalogue = {
   'Saving…': 'சேமிக்கிறது…',
 
   'Welcome back': 'மீண்டும் வரவேற்கிறோம்',
-  'Sign in to Saarthi': 'Saarthi-இல் உள்நுழையவும்',
+  'Sign in to Vahak': 'Vahak-இல் உள்நுழையவும்',
   'Enter your details to reach your fleet.': 'உங்கள் வாகனத் தொகுப்பை அணுக விவரங்களை உள்ளிடவும்.',
   'Email address': 'மின்னஞ்சல் முகவரி',
   Password: 'கடவுச்சொல்',
   'Forgot password?': 'கடவுச்சொல் மறந்துவிட்டதா?',
   'Sign in': 'உள்நுழை',
-  'New to Saarthi?': 'Saarthi-க்கு புதியவரா?',
+  'New to Vahak?': 'Vahak-க்கு புதியவரா?',
   'Create an account': 'கணக்கை உருவாக்கு',
   'Already have an account?': 'ஏற்கனவே கணக்கு உள்ளதா?',
   'Back to sign in': 'உள்நுழைவுக்குத் திரும்பு',
@@ -142,8 +142,8 @@ export const ta: Catalogue = {
   Driver: 'ஓட்டுநர்',
 
   'Your language': 'உங்கள் மொழி',
-  'How Saarthi speaks to you.': 'Saarthi உங்களிடம் எந்த மொழியில் பேசும்.',
-  'Which language should Saarthi use?': 'Saarthi எந்த மொழியைப் பயன்படுத்த வேண்டும்?',
+  'How Vahak speaks to you.': 'Vahak உங்களிடம் எந்த மொழியில் பேசும்.',
+  'Which language should Vahak use?': 'Vahak எந்த மொழியைப் பயன்படுத்த வேண்டும்?',
   'You can change this later from your profile.': 'இதைப் பின்னர் உங்கள் சுயவிவரத்தில் மாற்றலாம்.',
 
   'Step {current} of {total}': 'படி {current} / {total}',
@@ -174,8 +174,8 @@ export const ta: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'இன்னும் குறியீடு இல்லையா? இதைக் காலியாக விடுங்கள், பிறகு உங்கள் வாகனத் தொகுப்பில் இணையலாம்.',
   'Driving licence number': 'ஓட்டுநர் உரிம எண்',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi இந்த நிறுவனத்தை உருவாக்கி உங்களை அதன் நிர்வாகியாக்குகிறது.',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak இந்த நிறுவனத்தை உருவாக்கி உங்களை அதன் நிர்வாகியாக்குகிறது.',
   'At least 10 characters, with upper case, lower case and a number.':
     'குறைந்தது 10 எழுத்துகள், அதில் பெரிய எழுத்து, சிறிய எழுத்து மற்றும் ஓர் எண் இருக்க வேண்டும்.',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -195,8 +195,8 @@ export const ta: Catalogue = {
     '{email} க்கு 6 இலக்கக் குறியீட்டை அனுப்பியுள்ளோம். கணக்கை உருவாக்குவதை முடிக்க அதைக் கீழே உள்ளிடவும்.',
   'We will email a 6-digit code to {email}.':
     '{email} க்கு 6 இலக்கக் குறியீட்டை மின்னஞ்சல் செய்வோம்.',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'இந்த மின்னஞ்சல் முகவரி உங்களுடையது என்பதை உறுதிசெய்ய குறியீட்டை உள்ளிடவும். இது Saarthi-ஐப் போலிக் கணக்குகளிலிருந்து பாதுகாக்கிறது.',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'இந்த மின்னஞ்சல் முகவரி உங்களுடையது என்பதை உறுதிசெய்ய குறியீட்டை உள்ளிடவும். இது Vahak-ஐப் போலிக் கணக்குகளிலிருந்து பாதுகாக்கிறது.',
   'Verification code': 'சரிபார்ப்புக் குறியீடு',
   'Send code': 'குறியீட்டை அனுப்பு',
   'Resend code': 'குறியீட்டை மீண்டும் அனுப்பு',
@@ -215,8 +215,8 @@ export const ta: Catalogue = {
     'நான் டாக்சி, பேருந்து அல்லது சுற்றுலாத் தொகுப்புகளை இயக்கி பயணிகள் பயணங்களை விற்கிறேன்.',
   'I represent a district association coordinating roadside help.':
     'சாலையோர உதவியை ஒருங்கிணைக்கும் மாவட்டச் சங்கத்தின் பிரதிநிதி நான்.',
-  'I drive for a fleet that already uses Saarthi.':
-    'ஏற்கனவே Saarthi-ஐப் பயன்படுத்தும் வாகனத் தொகுப்புக்காக நான் ஓட்டுகிறேன்.',
+  'I drive for a fleet that already uses Vahak.':
+    'ஏற்கனவே Vahak-ஐப் பயன்படுத்தும் வாகனத் தொகுப்புக்காக நான் ஓட்டுகிறேன்.',
   'One fleet command centre': 'ஒரே கட்டுப்பாட்டு மையம்',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'லாரிகள், ஓட்டுநர்கள், ஆவணங்கள், ஆர்டர்கள், பயணங்கள் - அனைத்தும் ஒரே செயல்பாட்டுக் காட்சியில்.',
@@ -359,7 +359,7 @@ export const ta: Catalogue = {
   'Distance covered': 'கடந்த தூரம்',
   'Average speed': 'சராசரி வேகம்',
   'Top speed': 'அதிகபட்ச வேகம்',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi-ஐ அடைய முடியவில்லை',
+  'Could not reach Vahak': 'Vahak-ஐ அடைய முடியவில்லை',
   'Check your connection and try again.': 'உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.',
   'Wait a moment and try again.': 'சிறிது நேரம் காத்திருந்து மீண்டும் முயற்சிக்கவும்.',
   'Connection lost. Retrying…': 'இணைப்பு துண்டிக்கப்பட்டது. மீண்டும் முயற்சிக்கிறது…',

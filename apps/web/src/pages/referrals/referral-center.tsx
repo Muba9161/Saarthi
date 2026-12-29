@@ -47,7 +47,7 @@ function copyToClipboard(value: string, label: string): void {
 const canUseShareSheet = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
 
 function openShareSheet(summary: ReferralProgramSummary): void {
-  navigator.share({ title: 'Saarthi', text: summary.shareText }).catch((error: unknown) => {
+  navigator.share({ title: 'Vahak', text: summary.shareText }).catch((error: unknown) => {
     // Closing the sheet is a choice, not a failure.
     if (error instanceof DOMException && error.name === 'AbortError') return;
     toast.error('Could not open sharing on this device.');
@@ -116,8 +116,8 @@ export function ReferralCenterPage(): React.ReactElement {
       title="Refer & earn"
       description={
         amount
-          ? `Share Saarthi with your network. Earn ${amount} for every friend who starts a paid Saarthi trial with your code.`
-          : 'Share Saarthi with your network and earn for every friend who joins.'
+          ? `Share Vahak with your network. Earn ${amount} for every friend who starts a paid Vahak trial with your code.`
+          : 'Share Vahak with your network and earn for every friend who joins.'
       }
     />
   );
@@ -217,7 +217,7 @@ export function ReferralCenterPage(): React.ReactElement {
       <section className="space-y-3">
         <SectionHeader
           title="Referral history"
-          description="Everyone who created a Saarthi account with your code."
+          description="Everyone who created a Vahak account with your code."
         />
         <DataTable
           columns={columns}

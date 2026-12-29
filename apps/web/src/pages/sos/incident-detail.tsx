@@ -71,7 +71,7 @@ export function SosIncidentDetailPage() {
           <ShieldCheck className="size-4" />
           <AlertTitle>Peer assistance, not an emergency service</AlertTitle>
           <AlertDescription>
-            Saarthi alerts nearby drivers who may be able to help. For medical or police emergencies, call the official
+            Vahak alerts nearby drivers who may be able to help. For medical or police emergencies, call the official
             emergency numbers directly - 112 in India.
           </AlertDescription>
         </Alert>
@@ -90,7 +90,7 @@ export function SosIncidentDetailPage() {
           />
 
           <Card>
-            <CardHeader className="pb-3"><SectionHeader title={`Responders (${data.responderCount})`} description="Nearby Saarthi trucks alerted in expanding rings." /></CardHeader>
+            <CardHeader className="pb-3"><SectionHeader title={`Responders (${data.responderCount})`} description="Nearby Vahak trucks alerted in expanding rings." /></CardHeader>
             <CardContent className="space-y-2 pt-0">
               {data.responders.length === 0 ? (
                 <p className="py-4 text-center text-sm text-muted-foreground">No responders were within range.</p>

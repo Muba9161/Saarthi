@@ -84,7 +84,7 @@ export function DriverScanPage(): React.ReactElement {
       }
 
       setRejection(
-        'That is not a Saarthi vehicle code. Scan the QR on the terminal or the windscreen sticker.',
+        'That is not a Vahak vehicle code. Scan the QR on the terminal or the windscreen sticker.',
       );
     },
     [navigate],

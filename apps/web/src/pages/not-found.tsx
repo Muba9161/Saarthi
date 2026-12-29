@@ -11,7 +11,7 @@ export function NotFoundPage() {
       description="The page you are looking for does not exist, or you may not have access to it."
       action={
         <Button asChild>
-          <Link to="/">Back to Saarthi</Link>
+          <Link to="/">Back to Vahak</Link>
         </Button>
       }
       className="min-h-[60vh]"

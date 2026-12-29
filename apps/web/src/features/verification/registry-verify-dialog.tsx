@@ -140,10 +140,10 @@ export function RegistryVerifyDialog({
           </DialogTitle>
           <DialogDescription>
             {vehicle
-              ? `Checking the registration number Saarthi holds for ${subjectLabel} against the ` +
+              ? `Checking the registration number Vahak holds for ${subjectLabel} against the ` +
                 'vehicle register. Nothing is sent to you for approval - the RTO answers, and ' +
                 'that answer decides it.'
-              : `Checking the licence number Saarthi holds for ${subjectLabel} against the ` +
+              : `Checking the licence number Vahak holds for ${subjectLabel} against the ` +
                 'driving licence register. Nothing is sent for approval - the register answers, ' +
                 'and that answer decides it.'}
           </DialogDescription>
@@ -164,7 +164,7 @@ export function RegistryVerifyDialog({
               <AlertTitle>One more detail</AlertTitle>
               <AlertDescription className="text-xs leading-relaxed">
                 The licensing authority verifies a licence number against the holder&rsquo;s date
-                of birth, and Saarthi does not hold one for this driver. Enter the date printed on
+                of birth, and Vahak does not hold one for this driver. Enter the date printed on
                 the licence - it is saved to the profile once the check succeeds, so this is asked
                 only once.
               </AlertDescription>
@@ -325,7 +325,7 @@ function RegistryResult({ result }: { result: RegistryVerificationResult }) {
         ) : null}
         {result.registry.cached ? (
           <Badge variant="muted" size="sm">
-            From Saarthi records
+            From Vahak records
           </Badge>
         ) : null}
         {result.registry.providerReference ? (

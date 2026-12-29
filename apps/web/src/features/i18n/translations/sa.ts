@@ -112,13 +112,13 @@ export const sa: Catalogue = {
   'Saving…': 'रक्ष्यते…',
 
   'Welcome back': 'पुनः स्वागतम्',
-  'Sign in to Saarthi': 'Saarthi मध्ये प्रविशतु',
+  'Sign in to Vahak': 'Vahak मध्ये प्रविशतु',
   'Enter your details to reach your fleet.': 'स्वयानसमूहं प्राप्तुं विवरणं लिखतु।',
   'Email address': 'विद्युत्पत्रपता',
   Password: 'गुप्तशब्दः',
   'Forgot password?': 'गुप्तशब्दं विस्मृतवान्?',
   'Sign in': 'प्रवेशः',
-  'New to Saarthi?': 'Saarthi मध्ये नवीनः?',
+  'New to Vahak?': 'Vahak मध्ये नवीनः?',
   'Create an account': 'खातां रचयतु',
   'Already have an account?': 'पूर्वमेव खाता अस्ति?',
   'Back to sign in': 'प्रवेशं प्रति',
@@ -146,8 +146,8 @@ export const sa: Catalogue = {
   Driver: 'चालकः',
 
   'Your language': 'भवतः भाषा',
-  'How Saarthi speaks to you.': 'Saarthi कया भाषया भवता सह वदतु।',
-  'Which language should Saarthi use?': 'Saarthi कां भाषां प्रयुङ्क्ताम्?',
+  'How Vahak speaks to you.': 'Vahak कया भाषया भवता सह वदतु।',
+  'Which language should Vahak use?': 'Vahak कां भाषां प्रयुङ्क्ताम्?',
   'You can change this later from your profile.': 'एतत् पश्चात् स्वविवरणात् परिवर्तयितुं शक्नोति।',
 
   'Step {current} of {total}': 'सोपानम् {current} / {total}',
@@ -178,8 +178,8 @@ export const sa: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'सङ्केतः अद्यापि नास्ति? रिक्तं त्यजतु, अनन्तरं स्वयानसमूहे संयोक्तुं शक्यते।',
   'Driving licence number': 'चालन-अनुज्ञापत्रक्रमाङ्कः',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi एतां संस्थां रचयति भवन्तं च तस्याः प्रशासकं करोति।',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak एतां संस्थां रचयति भवन्तं च तस्याः प्रशासकं करोति।',
   'At least 10 characters, with upper case, lower case and a number.':
     'न्यूनातिन्यूनं दश अक्षराणि, तेषु बृहदक्षरं लघ्वक्षरं अङ्कश्च स्यात्।',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -198,8 +198,8 @@ export const sa: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'वयं {email} इत्यत्र षडङ्कात्मकं कूटं प्रेषितवन्तः। खातानिर्माणं समापयितुं तत् अधः लिखतु।',
   'We will email a 6-digit code to {email}.': 'वयं {email} इत्यत्र षडङ्कात्मकं कूटं प्रेषयिष्यामः।',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'अयं ईमेल-सङ्केतः भवतः एव इति पुष्टीकर्तुं कूटं लिखतु। एतेन Saarthi कृत्रिमखातेभ्यः रक्षितं भवति।',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'अयं ईमेल-सङ्केतः भवतः एव इति पुष्टीकर्तुं कूटं लिखतु। एतेन Vahak कृत्रिमखातेभ्यः रक्षितं भवति।',
   'Verification code': 'सत्यापनकूटम्',
   'Send code': 'कूटं प्रेषयतु',
   'Resend code': 'कूटं पुनः प्रेषयतु',
@@ -217,8 +217,8 @@ export const sa: Catalogue = {
     'अहं भाटकयानानि, बसयानानि यात्रासंहिताः वा चालयामि यात्रिकयात्राः च विक्रीणामि।',
   'I represent a district association coordinating roadside help.':
     'अहं मार्गपार्श्वसाहाय्यं समन्वयन्त्याः मण्डलसङ्घस्य प्रतिनिधिः अस्मि।',
-  'I drive for a fleet that already uses Saarthi.':
-    'अहं तस्य यानसमूहस्य कृते यानं चालयामि यः पूर्वमेव Saarthi प्रयुङ्क्ते।',
+  'I drive for a fleet that already uses Vahak.':
+    'अहं तस्य यानसमूहस्य कृते यानं चालयामि यः पूर्वमेव Vahak प्रयुङ्क्ते।',
   'One fleet command centre': 'एकं यानसमूह-नियन्त्रणकेन्द्रम्',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'भारयानानि चालकाः पत्राणि आदेशाः यात्राश्च - सर्वं एकस्मिन् कार्यदृश्ये।',
@@ -359,7 +359,7 @@ export const sa: Catalogue = {
   'Distance covered': 'अतिक्रान्तं दूरम्',
   'Average speed': 'मध्यमवेगः',
   'Top speed': 'अधिकतमवेगः',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi इत्यनेन सह सम्पर्कः न जातः',
+  'Could not reach Vahak': 'Vahak इत्यनेन सह सम्पर्कः न जातः',
   'Check your connection and try again.': 'स्वसम्पर्कं परीक्ष्य पुनः प्रयततु।',
   'Wait a moment and try again.': 'किञ्चित् प्रतीक्ष्य पुनः प्रयततु।',
   'Connection lost. Retrying…': 'सम्पर्कः विच्छिन्नः। पुनः प्रयत्यते…',

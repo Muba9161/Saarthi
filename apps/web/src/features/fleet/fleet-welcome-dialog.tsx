@@ -67,7 +67,7 @@ export function FleetWelcomeDialog() {
             <PartyPopper className="size-6" aria-hidden />
           </span>
           <DialogTitle className="text-xl">
-            Welcome to Saarthi{session?.organization?.name ? `, ${session.organization.name}` : ''}!
+            Welcome to Vahak{session?.organization?.name ? `, ${session.organization.name}` : ''}!
           </DialogTitle>
           <DialogDescription>
             {session?.organization?.isPersonalSeat

@@ -363,7 +363,7 @@ function AddTruckDialog({
           <DialogTitle>Add a truck</DialogTitle>
           <DialogDescription>
             {rc.asking
-              ? 'Start with the RC number - Saarthi fills in the rest from the RTO record.'
+              ? 'Start with the RC number - Vahak fills in the rest from the RTO record.'
               : rc.prefill
                 ? 'Review the details and save - the truck is verified against its RC when saved.'
                 : 'The vehicle starts unverified. Upload its RC, insurance, fitness, permit and PUC to submit it for verification.'}

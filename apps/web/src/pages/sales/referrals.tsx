@@ -136,7 +136,7 @@ export function SalesReferralsPage(): React.ReactElement {
       <PageHeader
         eyebrow="Sales"
         title="My referral link"
-        description="Share it however the customer prefers. Saarthi credits the signup to you."
+        description="Share it however the customer prefers. Vahak credits the signup to you."
       />
 
       <SalesStandingNotice
@@ -196,7 +196,7 @@ export function SalesReferralsPage(): React.ReactElement {
                   <Button asChild size="sm" variant="outline">
                     <a
                       href={`mailto:?subject=${encodeURIComponent(
-                        'Saarthi for your fleet',
+                        'Vahak for your fleet',
                       )}&body=${encodeURIComponent(link.shareText)}`}
                     >
                       <Mail className="mr-1.5 h-4 w-4" />

@@ -635,7 +635,7 @@ export function TravelPackageDetailPage() {
             <CardContent className="flex items-start gap-2 py-3 text-xs text-muted-foreground">
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" />
               <p>
-                Once the trip starts you can follow the vehicle live from your booking. Saarthi shows
+                Once the trip starts you can follow the vehicle live from your booking. Vahak shows
                 location, driver and ETA - never the vehicle&rsquo;s engine data.
               </p>
             </CardContent>

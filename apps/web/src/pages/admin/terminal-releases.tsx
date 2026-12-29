@@ -46,7 +46,7 @@ interface TerminalRelease {
 const APP_NAMES: Record<string, string> = {
   'com.saarthi.terminal': 'Terminal',
   'com.saarthi.driver': 'Humsafar (driver)',
-  'com.saarthi.owner': 'VorldX Saarthi (owner)',
+  'com.saarthi.owner': 'Vahak (owner)',
 };
 
 export function AdminTerminalReleasesPage() {
@@ -185,7 +185,7 @@ export function AdminTerminalReleasesPage() {
     <div className="space-y-5">
       <PageHeader
         title="Terminal releases"
-        description="Ship a new Saarthi Terminal, Humsafar or VorldX Saarthi build over the air."
+        description="Ship a new Saarthi Terminal, Humsafar or Vahak build over the air."
       />
 
       <Card>
@@ -208,7 +208,7 @@ export function AdminTerminalReleasesPage() {
               className="block w-full text-sm file:mr-4 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground"
             />
             <p className="text-xs text-muted-foreground">
-              A release build, signed with the Saarthi keystore. A debug APK is refused: it
+              A release build, signed with the Vahak keystore. A debug APK is refused: it
               carries the simulator and is signed with a throwaway key that no fitted terminal
               will accept.
             </p>

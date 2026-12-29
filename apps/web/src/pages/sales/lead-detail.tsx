@@ -180,7 +180,7 @@ export function SalesLeadDetailPage(): React.ReactElement {
               {row.organizationName ? (
                 <>
                   <Separator />
-                  <Field label="Saarthi customer" value={row.organizationName} />
+                  <Field label="Vahak customer" value={row.organizationName} />
                 </>
               ) : null}
               {row.closeReason ? (
@@ -262,7 +262,7 @@ function StageCard({ lead, onChanged }: { lead: LeadView; onChanged: () => void 
         <CardContent>
           <p className="text-sm text-muted-foreground">
             This lead is at {SALES_LEAD_STATUS_LABEL[lead.status]}, which is where it finishes.
-            Everything beyond this point is set by Saarthi from the customer’s own subscription,
+            Everything beyond this point is set by Vahak from the customer’s own subscription,
             tracker and vehicles.
           </p>
         </CardContent>
@@ -312,11 +312,7 @@ function StageCard({ lead, onChanged }: { lead: LeadView; onChanged: () => void 
             placeholder="Kept with the lead so the next conversation starts where this one ended."
           />
         </div>
-        <Button
-          size="sm"
-          onClick={() => advance.mutate()}
-          disabled={!status || advance.isPending}
-        >
+        <Button size="sm" onClick={() => advance.mutate()} disabled={!status || advance.isPending}>
           {advance.isPending ? 'Saving…' : 'Update stage'}
         </Button>
       </CardContent>
@@ -360,8 +356,8 @@ function AssistedSignupCard({ lead, onSent }: { lead: LeadView; onSent: () => vo
           <AlertTitle>The customer signs themselves up</AlertTitle>
           <AlertDescription>
             Never ask a customer for their password, an OTP, card details or a UPI PIN. Send them
-            the link, hand them the phone, and let them create their own account and authorise
-            their own payment. Saarthi credits the sale to you from the link.
+            the link, hand them the phone, and let them create their own account and authorise their
+            own payment. Vahak credits the sale to you from the link.
           </AlertDescription>
         </Alert>
 
@@ -437,8 +433,7 @@ function FirstVehicleCard({ lead, onCompleted }: { lead: LeadView; onCompleted: 
 
   const readiness = useQuery({
     queryKey: ['/sales/onboarding/readiness', vehicleId],
-    queryFn: () =>
-      api.get<OnboardingReadiness>('/sales/onboarding/readiness', { vehicleId }),
+    queryFn: () => api.get<OnboardingReadiness>('/sales/onboarding/readiness', { vehicleId }),
     enabled: Boolean(vehicleId),
     // Polled while the Saarthi Rahi waits for the first reading to arrive. The
     // endpoint is read-only, so this costs four SELECTs.
@@ -484,9 +479,9 @@ function FirstVehicleCard({ lead, onCompleted }: { lead: LeadView; onCompleted: 
         ) : (
           <p className="text-sm text-muted-foreground">
             Set up <strong>one</strong> vehicle with the owner watching, then show them the same
-            three steps for the rest: connect the Saarthi tracker, open the Saarthi Driver App, and
-            scan the vehicle’s QR code or type its registration number. You do not need to fit
-            every vehicle yourself.
+            three steps for the rest: connect the Vahak tracker, open the Humsafar app, and scan the
+            vehicle’s QR code or type its registration number. You do not need to fit every vehicle
+            yourself.
           </p>
         )}
 
@@ -533,8 +528,8 @@ function FirstVehicleCard({ lead, onCompleted }: { lead: LeadView; onCompleted: 
               </Button>
             ) : (
               <p className="text-xs text-muted-foreground">
-                Saarthi will let you complete this once all six are confirmed. The checks refresh
-                on their own every few seconds.
+                Vahak will let you complete this once all six are confirmed. The checks refresh on
+                their own every few seconds.
               </p>
             )}
           </>

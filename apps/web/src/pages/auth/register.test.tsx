@@ -53,7 +53,7 @@ describe('registration plan and account type', () => {
     expect(stepCount(6).length).toBeGreaterThan(0);
     await continueOn(user);
 
-    const types = await screen.findByRole('radiogroup', { name: 'How will you use Saarthi?' });
+    const types = await screen.findByRole('radiogroup', { name: 'How will you use Vahak?' });
     expect(within(types).getByRole('radio', { name: /I drive for a fleet/ })).toBeInTheDocument();
 
     // Leaving it unanswered is stopped rather than guessed.
@@ -82,7 +82,7 @@ describe('registration plan and account type', () => {
     expect(stepCount(5).length).toBeGreaterThan(0);
     await continueOn(user);
 
-    expect(await screen.findByRole('radiogroup', { name: 'How will you use Saarthi?' })).toBeInTheDocument();
+    expect(await screen.findByRole('radiogroup', { name: 'How will you use Vahak?' })).toBeInTheDocument();
     expect(screen.queryByRole('radiogroup', { name: 'Choose your plan' })).not.toBeInTheDocument();
   });
 

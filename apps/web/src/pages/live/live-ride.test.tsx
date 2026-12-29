@@ -160,7 +160,7 @@ describe('the public live-ride page', () => {
     renderPage();
 
     expect(
-      await screen.findByRole('heading', { name: 'Could not reach VorldX Saarthi' }),
+      await screen.findByRole('heading', { name: 'Could not reach Vahak' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument();
   });

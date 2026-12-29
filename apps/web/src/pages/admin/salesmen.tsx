@@ -137,7 +137,7 @@ export function AdminSalesmenPage(): React.ReactElement {
     },
     {
       key: 'account',
-      header: 'Saarthi login',
+      header: 'Vahak login',
       hideOnMobile: true,
       cell: (row) =>
         row.userId ? (
@@ -192,7 +192,7 @@ export function AdminSalesmenPage(): React.ReactElement {
       <PageHeader
         eyebrow="Platform"
         title="Saarthi Rahis"
-        description="Saarthi profiles for GODWeb identities. GODWeb owns who these people are."
+        description="Vahak profiles for GODWeb identities. GODWeb owns who these people are."
         actions={
           <div className="flex flex-wrap gap-2">
             {/* The self-service route: a Saarthi Rahi signs up with their own
@@ -223,7 +223,7 @@ export function AdminSalesmenPage(): React.ReactElement {
           <AlertTitle>GODWeb validation is not configured</AlertTitle>
           <AlertDescription className="space-y-1 text-xs">
             <p>
-              Saarthi cannot ask GODWeb whether a GODID is real on this environment, so no profile
+              Vahak cannot ask GODWeb whether a GODID is real on this environment, so no profile
               can be verified automatically. Until <code>GODWEB_BASE_URL</code> and{' '}
               <code>GODWEB_API_KEY</code> are set, a profile stays pending: it issues no referral
               link and earns no rewards.
@@ -278,7 +278,7 @@ export function AdminSalesmenPage(): React.ReactElement {
         {...(salesmen.data?.pagination ? { pagination: salesmen.data.pagination } : {})}
         onPageChange={setPage}
         emptyTitle="No Saarthi Rahi profiles yet"
-        emptyDescription="Add a GODWeb GODID to create the Saarthi profile that mirrors it."
+        emptyDescription="Add a GODWeb GODID to create the Vahak profile that mirrors it."
       />
 
       <CreateSalesmanDialog open={creating} onOpenChange={setCreating} />
@@ -341,8 +341,8 @@ function CreateSalesmanDialog({
         <DialogHeader>
           <DialogTitle>Add a Saarthi Rahi profile</DialogTitle>
           <DialogDescription>
-            For a GODID that already exists in GODWeb. This creates the Saarthi side only —
-            Saarthi never creates a GODWeb account.
+            For a GODID that already exists in GODWeb. This creates the Vahak side only —
+            Vahak never creates a GODWeb account.
           </DialogDescription>
         </DialogHeader>
 
@@ -405,7 +405,7 @@ function CreateSalesmanDialog({
             />
           </div>
           <div className="space-y-1.5">
-            <Label htmlFor="salesman-user">Saarthi user id</Label>
+            <Label htmlFor="salesman-user">Vahak user id</Label>
             <Input
               id="salesman-user"
               value={form.userId}

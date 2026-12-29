@@ -107,13 +107,13 @@ export const pa: Catalogue = {
   'Saving…': 'ਸੰਭਾਲਿਆ ਜਾ ਰਿਹਾ ਹੈ…',
 
   'Welcome back': 'ਮੁੜ ਜੀ ਆਇਆਂ ਨੂੰ',
-  'Sign in to Saarthi': 'Saarthi ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ',
+  'Sign in to Vahak': 'Vahak ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ',
   'Enter your details to reach your fleet.': 'ਆਪਣੇ ਬੇੜੇ ਤੱਕ ਪਹੁੰਚਣ ਲਈ ਵੇਰਵੇ ਭਰੋ।',
   'Email address': 'ਈਮੇਲ ਪਤਾ',
   Password: 'ਪਾਸਵਰਡ',
   'Forgot password?': 'ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?',
   'Sign in': 'ਸਾਈਨ ਇਨ',
-  'New to Saarthi?': 'Saarthi ਉੱਤੇ ਨਵੇਂ ਹੋ?',
+  'New to Vahak?': 'Vahak ਉੱਤੇ ਨਵੇਂ ਹੋ?',
   'Create an account': 'ਖਾਤਾ ਬਣਾਓ',
   'Already have an account?': 'ਪਹਿਲਾਂ ਤੋਂ ਖਾਤਾ ਹੈ?',
   'Back to sign in': 'ਸਾਈਨ ਇਨ ਉੱਤੇ ਵਾਪਸ',
@@ -142,8 +142,8 @@ export const pa: Catalogue = {
   Driver: 'ਡਰਾਈਵਰ',
 
   'Your language': 'ਤੁਹਾਡੀ ਭਾਸ਼ਾ',
-  'How Saarthi speaks to you.': 'Saarthi ਤੁਹਾਡੇ ਨਾਲ ਕਿਸ ਭਾਸ਼ਾ ਵਿੱਚ ਗੱਲ ਕਰੇ।',
-  'Which language should Saarthi use?': 'Saarthi ਕਿਹੜੀ ਭਾਸ਼ਾ ਵਰਤੇ?',
+  'How Vahak speaks to you.': 'Vahak ਤੁਹਾਡੇ ਨਾਲ ਕਿਸ ਭਾਸ਼ਾ ਵਿੱਚ ਗੱਲ ਕਰੇ।',
+  'Which language should Vahak use?': 'Vahak ਕਿਹੜੀ ਭਾਸ਼ਾ ਵਰਤੇ?',
   'You can change this later from your profile.': 'ਇਹ ਬਾਅਦ ਵਿੱਚ ਆਪਣੀ ਪ੍ਰੋਫਾਈਲ ਤੋਂ ਬਦਲ ਸਕਦੇ ਹੋ।',
 
   'Step {current} of {total}': 'ਪੜਾਅ {current} / {total}',
@@ -174,8 +174,8 @@ export const pa: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'ਹਾਲੇ ਕੋਡ ਨਹੀਂ? ਇਸਨੂੰ ਖਾਲੀ ਛੱਡੋ, ਬਾਅਦ ਵਿੱਚ ਆਪਣੇ ਬੇੜੇ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ।',
   'Driving licence number': 'ਡਰਾਈਵਿੰਗ ਲਾਇਸੰਸ ਨੰਬਰ',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi ਇਹ ਸੰਸਥਾ ਬਣਾਉਂਦਾ ਹੈ ਅਤੇ ਤੁਹਾਨੂੰ ਇਸ ਦਾ ਪ੍ਰਸ਼ਾਸਕ ਬਣਾਉਂਦਾ ਹੈ।',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak ਇਹ ਸੰਸਥਾ ਬਣਾਉਂਦਾ ਹੈ ਅਤੇ ਤੁਹਾਨੂੰ ਇਸ ਦਾ ਪ੍ਰਸ਼ਾਸਕ ਬਣਾਉਂਦਾ ਹੈ।',
   'At least 10 characters, with upper case, lower case and a number.':
     'ਘੱਟੋ-ਘੱਟ ੧੦ ਅੱਖਰ, ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਵੱਡੇ ਅੱਖਰ, ਛੋਟੇ ਅੱਖਰ ਅਤੇ ਇੱਕ ਅੰਕ ਹੋਵੇ।',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -194,8 +194,8 @@ export const pa: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     "ਅਸੀਂ {email} 'ਤੇ 6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਭੇਜਿਆ ਹੈ। ਖਾਤਾ ਬਣਾਉਣਾ ਪੂਰਾ ਕਰਨ ਲਈ ਇਸਨੂੰ ਹੇਠਾਂ ਦਰਜ ਕਰੋ।",
   'We will email a 6-digit code to {email}.': "ਅਸੀਂ {email} 'ਤੇ 6 ਅੰਕਾਂ ਦਾ ਕੋਡ ਈਮੇਲ ਕਰਾਂਗੇ।",
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'ਇਹ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਕੋਡ ਦਰਜ ਕਰੋ ਕਿ ਇਹ ਈਮੇਲ ਪਤਾ ਤੁਹਾਡਾ ਹੈ। ਇਸ ਨਾਲ Saarthi ਜਾਅਲੀ ਖਾਤਿਆਂ ਤੋਂ ਬਚਿਆ ਰਹਿੰਦਾ ਹੈ।',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'ਇਹ ਪੁਸ਼ਟੀ ਕਰਨ ਲਈ ਕੋਡ ਦਰਜ ਕਰੋ ਕਿ ਇਹ ਈਮੇਲ ਪਤਾ ਤੁਹਾਡਾ ਹੈ। ਇਸ ਨਾਲ Vahak ਜਾਅਲੀ ਖਾਤਿਆਂ ਤੋਂ ਬਚਿਆ ਰਹਿੰਦਾ ਹੈ।',
   'Verification code': 'ਪੁਸ਼ਟੀ ਕੋਡ',
   'Send code': 'ਕੋਡ ਭੇਜੋ',
   'Resend code': 'ਕੋਡ ਦੁਬਾਰਾ ਭੇਜੋ',
@@ -213,8 +213,8 @@ export const pa: Catalogue = {
     'ਮੈਂ ਟੈਕਸੀ, ਬੱਸ ਜਾਂ ਟੂਰ ਪੈਕੇਜ ਚਲਾਉਂਦਾ ਹਾਂ ਅਤੇ ਸਵਾਰੀਆਂ ਦੇ ਸਫ਼ਰ ਵੇਚਦਾ ਹਾਂ।',
   'I represent a district association coordinating roadside help.':
     'ਮੈਂ ਸੜਕ ਕਿਨਾਰੇ ਮਦਦ ਦਾ ਤਾਲਮੇਲ ਕਰਦੀ ਜ਼ਿਲ੍ਹਾ ਐਸੋਸੀਏਸ਼ਨ ਦਾ ਨੁਮਾਇੰਦਾ ਹਾਂ।',
-  'I drive for a fleet that already uses Saarthi.':
-    'ਮੈਂ ਅਜਿਹੇ ਬੇੜੇ ਲਈ ਗੱਡੀ ਚਲਾਉਂਦਾ ਹਾਂ ਜੋ ਪਹਿਲਾਂ ਤੋਂ Saarthi ਵਰਤਦਾ ਹੈ।',
+  'I drive for a fleet that already uses Vahak.':
+    'ਮੈਂ ਅਜਿਹੇ ਬੇੜੇ ਲਈ ਗੱਡੀ ਚਲਾਉਂਦਾ ਹਾਂ ਜੋ ਪਹਿਲਾਂ ਤੋਂ Vahak ਵਰਤਦਾ ਹੈ।',
   'One fleet command centre': 'ਇੱਕੋ ਫਲੀਟ ਕਮਾਂਡ ਸੈਂਟਰ',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ਟਰੱਕ, ਡਰਾਈਵਰ, ਦਸਤਾਵੇਜ਼, ਆਰਡਰ ਤੇ ਟ੍ਰਿਪ - ਸਭ ਇੱਕੋ ਕੰਮਕਾਜੀ ਨਜ਼ਾਰੇ ਵਿੱਚ।',
@@ -356,7 +356,7 @@ export const pa: Catalogue = {
   'Distance covered': 'ਤੈਅ ਕੀਤੀ ਦੂਰੀ',
   'Average speed': 'ਔਸਤ ਰਫ਼ਤਾਰ',
   'Top speed': 'ਸਭ ਤੋਂ ਤੇਜ਼ ਰਫ਼ਤਾਰ',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi ਨਾਲ ਜੁੜ ਨਹੀਂ ਸਕੇ',
+  'Could not reach Vahak': 'Vahak ਨਾਲ ਜੁੜ ਨਹੀਂ ਸਕੇ',
   'Check your connection and try again.': 'ਆਪਣਾ ਕਨੈਕਸ਼ਨ ਜਾਂਚੋ ਅਤੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
   'Wait a moment and try again.': 'ਥੋੜ੍ਹੀ ਦੇਰ ਰੁਕ ਕੇ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ।',
   'Connection lost. Retrying…': 'ਕਨੈਕਸ਼ਨ ਟੁੱਟ ਗਿਆ। ਮੁੜ ਕੋਸ਼ਿਸ਼ ਹੋ ਰਹੀ ਹੈ…',

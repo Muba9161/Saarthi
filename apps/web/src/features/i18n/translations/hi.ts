@@ -107,13 +107,13 @@ export const hi: Catalogue = {
   'Saving…': 'सहेजा जा रहा है…',
 
   'Welcome back': 'फिर से स्वागत है',
-  'Sign in to Saarthi': 'Saarthi में साइन इन करें',
+  'Sign in to Vahak': 'Vahak में साइन इन करें',
   'Enter your details to reach your fleet.': 'अपने बेड़े तक पहुँचने के लिए विवरण भरें।',
   'Email address': 'ईमेल पता',
   Password: 'पासवर्ड',
   'Forgot password?': 'पासवर्ड भूल गए?',
   'Sign in': 'साइन इन',
-  'New to Saarthi?': 'Saarthi पर नए हैं?',
+  'New to Vahak?': 'Vahak पर नए हैं?',
   'Create an account': 'खाता बनाएँ',
   'Already have an account?': 'पहले से खाता है?',
   'Back to sign in': 'साइन इन पर वापस',
@@ -141,8 +141,8 @@ export const hi: Catalogue = {
   Driver: 'ड्राइवर',
 
   'Your language': 'आपकी भाषा',
-  'How Saarthi speaks to you.': 'Saarthi आपसे किस भाषा में बात करे।',
-  'Which language should Saarthi use?': 'Saarthi कौन-सी भाषा इस्तेमाल करे?',
+  'How Vahak speaks to you.': 'Vahak आपसे किस भाषा में बात करे।',
+  'Which language should Vahak use?': 'Vahak कौन-सी भाषा इस्तेमाल करे?',
   'You can change this later from your profile.': 'इसे बाद में अपनी प्रोफ़ाइल से बदल सकते हैं।',
 
   'Step {current} of {total}': 'चरण {current} / {total}',
@@ -173,8 +173,8 @@ export const hi: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'अभी कोड नहीं है? इसे खाली छोड़ दें, बाद में अपने बेड़े से जुड़ सकते हैं।',
   'Driving licence number': 'ड्राइविंग लाइसेंस नंबर',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi यह संगठन बनाता है और आपको इसका प्रशासक बनाता है।',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak यह संगठन बनाता है और आपको इसका प्रशासक बनाता है।',
   'At least 10 characters, with upper case, lower case and a number.':
     'कम से कम 10 अक्षर, जिनमें बड़े अक्षर, छोटे अक्षर और एक अंक हो।',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -194,8 +194,8 @@ export const hi: Catalogue = {
   'We sent a 6-digit code to {email}. Enter it below to finish creating your account.':
     'हमने {email} पर 6 अंकों का कोड भेजा है। खाता बनाना पूरा करने के लिए उसे नीचे दर्ज करें।',
   'We will email a 6-digit code to {email}.': 'हम {email} पर 6 अंकों का कोड ईमेल करेंगे।',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'यह पुष्टि करने के लिए कोड दर्ज करें कि यह ईमेल पता आपका है। इससे Saarthi फ़र्ज़ी खातों से सुरक्षित रहता है।',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'यह पुष्टि करने के लिए कोड दर्ज करें कि यह ईमेल पता आपका है। इससे Vahak फ़र्ज़ी खातों से सुरक्षित रहता है।',
   'Verification code': 'सत्यापन कोड',
   'Send code': 'कोड भेजें',
   'Resend code': 'कोड दोबारा भेजें',
@@ -213,8 +213,8 @@ export const hi: Catalogue = {
     'मैं टैक्सी, बस या टूर पैकेज चलाता हूँ और यात्री यात्राएँ बेचता हूँ।',
   'I represent a district association coordinating roadside help.':
     'मैं एक जिला एसोसिएशन का प्रतिनिधि हूँ जो सड़क किनारे मदद का समन्वय करती है।',
-  'I drive for a fleet that already uses Saarthi.':
-    'मैं ऐसे बेड़े के लिए गाड़ी चलाता हूँ जो पहले से Saarthi इस्तेमाल करता है।',
+  'I drive for a fleet that already uses Vahak.':
+    'मैं ऐसे बेड़े के लिए गाड़ी चलाता हूँ जो पहले से Vahak इस्तेमाल करता है।',
   'One fleet command centre': 'एक ही फ़्लीट कमांड सेंटर',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ट्रक, ड्राइवर, दस्तावेज़, ऑर्डर और ट्रिप - सब एक ही परिचालन दृश्य में।',
@@ -355,7 +355,7 @@ export const hi: Catalogue = {
   'Distance covered': 'तय की गई दूरी',
   'Average speed': 'औसत रफ़्तार',
   'Top speed': 'सबसे तेज़ रफ़्तार',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi से जुड़ नहीं सके',
+  'Could not reach Vahak': 'Vahak से जुड़ नहीं सके',
   'Check your connection and try again.': 'अपना कनेक्शन जाँचें और फिर कोशिश करें।',
   'Wait a moment and try again.': 'थोड़ी देर रुककर फिर कोशिश करें।',
   'Connection lost. Retrying…': 'कनेक्शन टूट गया। फिर से कोशिश हो रही है…',

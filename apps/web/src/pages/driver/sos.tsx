@@ -34,7 +34,7 @@ export function DriverSosPage() {
       return api.post<{ id: string }>('/sos', { type, latitude: position.latitude, longitude: position.longitude, ...(description ? { description } : {}) });
     },
     onSuccess: (incident) => {
-      toast.success('Help is being called', { description: 'Nearby Saarthi drivers are being alerted.' });
+      toast.success('Help is being called', { description: 'Nearby Vahak drivers are being alerted.' });
       navigate(`/driver/sos/${incident.id}`);
     },
     onError: (error) => toast.error('Could not raise the SOS', { description: errorMessage(error) }),
@@ -42,12 +42,12 @@ export function DriverSosPage() {
 
   return (
     <div className="mx-auto max-w-lg space-y-5">
-      <PageHeader title="Emergency help" description="Tell us what happened. Nearby Saarthi drivers will be alerted." />
+      <PageHeader title="Emergency help" description="Tell us what happened. Nearby Vahak drivers will be alerted." />
 
       <Alert variant="destructive">
         <Phone className="size-4" />
         <AlertTitle>For a life-threatening emergency, call 112 first</AlertTitle>
-        <AlertDescription>Saarthi alerts nearby drivers who may be able to help. It does not replace emergency services.</AlertDescription>
+        <AlertDescription>Vahak alerts nearby drivers who may be able to help. It does not replace emergency services.</AlertDescription>
       </Alert>
 
       <div className="grid grid-cols-2 gap-3">

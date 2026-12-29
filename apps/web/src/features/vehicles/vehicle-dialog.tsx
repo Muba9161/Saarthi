@@ -755,7 +755,7 @@ export function VehicleDialog({
             {isEdit
               ? 'Correct this vehicle’s details. Open any step directly - only what you change is saved.'
               : rc.asking
-                ? 'Start with the RC number - Saarthi fills in the rest from the RTO record.'
+                ? 'Start with the RC number - Vahak fills in the rest from the RTO record.'
                 : 'Review the details, add a photo, and save.'}
           </DialogDescription>
         </DialogHeader>

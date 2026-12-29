@@ -58,7 +58,7 @@ export function SalesDemoPage(): React.ReactElement {
             </Badge>
           </span>
         }
-        description="Show a prospect what Saarthi does. Nothing here belongs to a real customer."
+        description="Show a prospect what Vahak does. Nothing here belongs to a real customer."
       />
 
       <Alert>
@@ -155,14 +155,14 @@ export function SalesDemoPage(): React.ReactElement {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-0.5">
-                <p className="section-label">Saarthi trackers</p>
+                <p className="section-label">Vahak trackers</p>
                 {script.pricing.trackers.map((tracker) => (
                   <p key={tracker.name} className="text-sm">
                     {tracker.name}: {formatCurrency(tracker.price)}, once per vehicle
                   </p>
                 ))}
                 <p className="text-xs text-muted-foreground">
-                  Saarthi provides the tracker. A customer cannot fit their own.
+                  Vahak provides the tracker. A customer cannot fit their own.
                 </p>
               </div>
               <div className="space-y-0.5">

@@ -163,8 +163,8 @@ export function LiveMapPage() {
       {simulatedCount > 0 ? (
         <p className="glass rounded-lg px-3 py-2 text-xs text-muted-foreground">
           {simulatedCount === all.length
-            ? 'Every position on this map is produced by the VorldX Saarthi GPS simulator, not by a device.'
-            : `${simulatedCount} of ${all.length} positions come from the VorldX Saarthi GPS simulator; the rest are from real devices.`}
+            ? 'Every position on this map is produced by the Vahak GPS simulator, not by a device.'
+            : `${simulatedCount} of ${all.length} positions come from the Vahak GPS simulator; the rest are from real devices.`}
         </p>
       ) : null}
 

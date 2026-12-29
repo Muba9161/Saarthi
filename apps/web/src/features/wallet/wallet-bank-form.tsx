@@ -110,7 +110,7 @@ export function WalletBankForm({
         <div className="flex flex-col-reverse gap-2 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
           <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Lock className="size-3.5 shrink-0" aria-hidden />
-            Verified with a ₹1 bank check. Saarthi keeps only the last four digits.
+            Verified with a ₹1 bank check. Vahak keeps only the last four digits.
           </p>
           <div className="flex gap-2">
             {onCancel ? (

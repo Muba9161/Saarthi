@@ -51,7 +51,7 @@ export function VerificationSuccessDialog({
           </DialogTitle>
           <DialogDescription>
             {complete
-              ? 'Your Saarthi verification is complete.'
+              ? 'Your Vahak verification is complete.'
               : `Your ${label} has been successfully verified.`}
           </DialogDescription>
         </DialogHeader>

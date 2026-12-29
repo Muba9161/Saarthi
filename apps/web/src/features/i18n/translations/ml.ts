@@ -107,13 +107,13 @@ export const ml: Catalogue = {
   'Saving…': 'സേവ് ചെയ്യുന്നു…',
 
   'Welcome back': 'വീണ്ടും സ്വാഗതം',
-  'Sign in to Saarthi': 'Saarthi-ൽ സൈൻ ഇൻ ചെയ്യുക',
+  'Sign in to Vahak': 'Vahak-ൽ സൈൻ ഇൻ ചെയ്യുക',
   'Enter your details to reach your fleet.': 'നിങ്ങളുടെ വാഹനനിരയിലെത്താൻ വിവരങ്ങൾ നൽകുക.',
   'Email address': 'ഇമെയിൽ വിലാസം',
   Password: 'പാസ്‌വേഡ്',
   'Forgot password?': 'പാസ്‌വേഡ് മറന്നോ?',
   'Sign in': 'സൈൻ ഇൻ',
-  'New to Saarthi?': 'Saarthi-യിൽ പുതിയ ആളാണോ?',
+  'New to Vahak?': 'Vahak-യിൽ പുതിയ ആളാണോ?',
   'Create an account': 'അക്കൗണ്ട് സൃഷ്ടിക്കുക',
   'Already have an account?': 'ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ?',
   'Back to sign in': 'സൈൻ ഇന്നിലേക്ക് മടങ്ങുക',
@@ -142,8 +142,8 @@ export const ml: Catalogue = {
   Driver: 'ഡ്രൈവർ',
 
   'Your language': 'നിങ്ങളുടെ ഭാഷ',
-  'How Saarthi speaks to you.': 'Saarthi നിങ്ങളോട് ഏത് ഭാഷയിൽ സംസാരിക്കണം.',
-  'Which language should Saarthi use?': 'Saarthi ഏത് ഭാഷ ഉപയോഗിക്കണം?',
+  'How Vahak speaks to you.': 'Vahak നിങ്ങളോട് ഏത് ഭാഷയിൽ സംസാരിക്കണം.',
+  'Which language should Vahak use?': 'Vahak ഏത് ഭാഷ ഉപയോഗിക്കണം?',
   'You can change this later from your profile.':
     'ഇത് പിന്നീട് നിങ്ങളുടെ പ്രൊഫൈലിൽ നിന്ന് മാറ്റാം.',
 
@@ -176,8 +176,8 @@ export const ml: Catalogue = {
   'No code yet? Leave it blank and join your fleet later.':
     'കോഡ് ഇനിയും ഇല്ലേ? ഇത് ശൂന്യമായി വിടുക, പിന്നീട് നിങ്ങളുടെ വാഹനനിരയിൽ ചേരാം.',
   'Driving licence number': 'ഡ്രൈവിംഗ് ലൈസൻസ് നമ്പർ',
-  'Saarthi creates this organization and makes you its administrator.':
-    'Saarthi ഈ സ്ഥാപനം സൃഷ്ടിക്കുകയും നിങ്ങളെ അതിന്റെ അഡ്മിനിസ്ട്രേറ്ററാക്കുകയും ചെയ്യുന്നു.',
+  'Vahak creates this organization and makes you its administrator.':
+    'Vahak ഈ സ്ഥാപനം സൃഷ്ടിക്കുകയും നിങ്ങളെ അതിന്റെ അഡ്മിനിസ്ട്രേറ്ററാക്കുകയും ചെയ്യുന്നു.',
   'At least 10 characters, with upper case, lower case and a number.':
     'കുറഞ്ഞത് 10 അക്ഷരങ്ങൾ, അതിൽ വലിയ അക്ഷരം, ചെറിയ അക്ഷരം, ഒരു അക്കം എന്നിവ വേണം.',
   'I agree to the VorldX Saarthi terms of service and privacy policy.':
@@ -197,8 +197,8 @@ export const ml: Catalogue = {
     '{email} എന്നതിലേക്ക് ഞങ്ങൾ 6 അക്ക കോഡ് അയച്ചു. അക്കൗണ്ട് സൃഷ്ടിക്കൽ പൂർത്തിയാക്കാൻ അത് താഴെ നൽകുക.',
   'We will email a 6-digit code to {email}.':
     '{email} എന്നതിലേക്ക് ഞങ്ങൾ 6 അക്ക കോഡ് ഇമെയിൽ ചെയ്യും.',
-  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Saarthi.':
-    'ഈ ഇമെയിൽ വിലാസം നിങ്ങളുടേതാണെന്ന് ഉറപ്പാക്കാൻ കോഡ് നൽകുക. ഇത് Saarthi-യെ വ്യാജ അക്കൗണ്ടുകളിൽ നിന്ന് സംരക്ഷിക്കുന്നു.',
+  'Enter the code to confirm this email address is yours. It keeps fake accounts out of Vahak.':
+    'ഈ ഇമെയിൽ വിലാസം നിങ്ങളുടേതാണെന്ന് ഉറപ്പാക്കാൻ കോഡ് നൽകുക. ഇത് Vahak-യെ വ്യാജ അക്കൗണ്ടുകളിൽ നിന്ന് സംരക്ഷിക്കുന്നു.',
   'Verification code': 'സ്ഥിരീകരണ കോഡ്',
   'Send code': 'കോഡ് അയയ്ക്കുക',
   'Resend code': 'കോഡ് വീണ്ടും അയയ്ക്കുക',
@@ -217,8 +217,8 @@ export const ml: Catalogue = {
     'ഞാൻ ടാക്സി, ബസ് അല്ലെങ്കിൽ ടൂർ പാക്കേജുകൾ നടത്തുകയും യാത്രക്കാരുടെ യാത്രകൾ വിൽക്കുകയും ചെയ്യുന്നു.',
   'I represent a district association coordinating roadside help.':
     'റോഡരികിലെ സഹായം ഏകോപിപ്പിക്കുന്ന ജില്ലാ അസോസിയേഷന്റെ പ്രതിനിധിയാണ് ഞാൻ.',
-  'I drive for a fleet that already uses Saarthi.':
-    'ഇതിനകം Saarthi ഉപയോഗിക്കുന്ന വാഹനനിരയ്ക്കായി ഞാൻ വണ്ടിയോടിക്കുന്നു.',
+  'I drive for a fleet that already uses Vahak.':
+    'ഇതിനകം Vahak ഉപയോഗിക്കുന്ന വാഹനനിരയ്ക്കായി ഞാൻ വണ്ടിയോടിക്കുന്നു.',
   'One fleet command centre': 'ഒരൊറ്റ ഫ്ലീറ്റ് കമാൻഡ് സെന്റർ',
   'Trucks, drivers, documents, orders and trips in a single operational view.':
     'ട്രക്കുകൾ, ഡ്രൈവർമാർ, രേഖകൾ, ഓർഡറുകൾ, യാത്രകൾ - എല്ലാം ഒരൊറ്റ പ്രവർത്തന കാഴ്ചയിൽ.',
@@ -360,7 +360,7 @@ export const ml: Catalogue = {
   'Distance covered': 'സഞ്ചരിച്ച ദൂരം',
   'Average speed': 'ശരാശരി വേഗത',
   'Top speed': 'ഉയർന്ന വേഗത',
-  'Could not reach VorldX Saarthi': 'VorldX Saarthi-യിൽ എത്താനായില്ല',
+  'Could not reach Vahak': 'Vahak-യിൽ എത്താനായില്ല',
   'Check your connection and try again.': 'നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.',
   'Wait a moment and try again.': 'അൽപ്പം കാത്തിരുന്ന് വീണ്ടും ശ്രമിക്കുക.',
   'Connection lost. Retrying…': 'കണക്ഷൻ നഷ്ടപ്പെട്ടു. വീണ്ടും ശ്രമിക്കുന്നു…',

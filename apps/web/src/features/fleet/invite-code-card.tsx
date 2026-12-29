@@ -38,7 +38,7 @@ export function useInviteCode(enabled = true) {
 }
 
 function shareMessage(organizationName: string, code: string): string {
-  return `Join ${organizationName} on Saarthi. Register as a driver at ${window.location.origin}/register and enter the joining code ${code}.`;
+  return `Join ${organizationName} on Vahak. Register as a driver at ${window.location.origin}/register and enter the joining code ${code}.`;
 }
 
 export function InviteCodeDisplay({ code, size = 'default' }: { code: string; size?: 'default' | 'lg' }) {
@@ -60,7 +60,7 @@ export function InviteCodeDisplay({ code, size = 'default' }: { code: string; si
     const text = shareMessage(organizationName, code);
     if (navigator.share) {
       try {
-        await navigator.share({ title: 'Saarthi joining code', text });
+        await navigator.share({ title: 'Vahak joining code', text });
         return;
       } catch (error) {
         // Closing the share sheet is not a failure.
