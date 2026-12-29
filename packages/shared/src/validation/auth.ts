@@ -373,7 +373,7 @@ export const registerSchema = z
         path: ['role'],
         message:
           value.role === RoleName.SUPPLIER
-            ? 'Suppliers register on the Saarthi Supplier plan.'
+            ? 'Suppliers register on the Vahak Supplier plan.'
             : 'This account type is not offered on the plan you chose.',
       });
     }

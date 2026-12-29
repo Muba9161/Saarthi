@@ -160,7 +160,7 @@ export function calculateRefund(
       explanation:
         cancelledBy === CancelledBy.PROVIDER
           ? 'The provider cancelled this booking, so the full amount including the booking fee is refunded.'
-          : 'Saarthi cancelled this booking, so the full amount including the booking fee is refunded.',
+          : 'Vahak cancelled this booking, so the full amount including the booking fee is refunded.',
     };
   }
 

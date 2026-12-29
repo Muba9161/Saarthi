@@ -76,10 +76,10 @@ export function vehicleTypeRefusal(
 
   const label = vehicleTypeDefinition(vehicleType).label.toLowerCase();
   if (context.tier === PlanTier.PERSONAL && COMMERCIAL_PASSENGER_TYPES.includes(vehicleType)) {
-    return `A ${label} is a commercial vehicle. It belongs on a Business account, not Saarthi Personal.`;
+    return `A ${label} is a commercial vehicle. It belongs on a Business account, not Vahak Personal.`;
   }
   if (context.tier === PlanTier.PERSONAL) {
-    return `A ${label} cannot be added on Saarthi Personal. Trucks belong on a Business fleet account.`;
+    return `A ${label} cannot be added on Vahak Personal. Trucks belong on a Business fleet account.`;
   }
   if (context.organizationType === OrganizationType.FLEET_OWNER) {
     return `A fleet owner account runs trucks. A ${label} belongs on a Personal or mobility account.`;

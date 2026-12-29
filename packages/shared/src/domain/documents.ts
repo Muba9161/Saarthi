@@ -238,7 +238,7 @@ export const DOCUMENT_TYPES: DocumentTypeDefinition[] = [
     requiresExpiry: false,
     description:
       'Government licence or permit for the materials you supply (for example a trade, mining or ' +
-      'dealer licence). Reviewed by the Saarthi team.',
+      'dealer licence). Reviewed by the Vahak team.',
   },
 
   // --- User ---

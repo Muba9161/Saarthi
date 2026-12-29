@@ -609,13 +609,13 @@ export function sanitizeOverrides(input: unknown): QrPrivacyOverrides {
 export function profileLabel(profile: QrPrivacyProfile): string {
   switch (profile) {
     case QrPrivacyProfile.ADMIN:
-      return 'Saarthi staff';
+      return 'Vahak staff';
     case QrPrivacyProfile.OWNER:
       return 'Fleet member';
     case QrPrivacyProfile.OPERATIONAL:
       return 'Operational partner';
     case QrPrivacyProfile.BASIC_VERIFIED:
-      return 'Verified Saarthi account';
+      return 'Verified Vahak account';
     case QrPrivacyProfile.PUBLIC:
     default:
       return 'Public scan';

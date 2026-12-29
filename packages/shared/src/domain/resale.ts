@@ -74,7 +74,7 @@ export function checkListingPublishGates(context: ListingPublishContext): GateRe
     blockers.push('A driver is still assigned to this vehicle. End the assignment first.');
   }
   if (!context.vehicleIsVerified) {
-    blockers.push('The vehicle must be verified on Saarthi before it can be listed.');
+    blockers.push('The vehicle must be verified on Vahak before it can be listed.');
   }
   if (!context.sellerOrganizationVerified) {
     blockers.push('Your organization must be verified before you can list a vehicle for sale.');
@@ -123,7 +123,7 @@ export const EVIDENCE_BLOCK_CATALOGUE: ReadonlyArray<{
   {
     block: EvidenceBlock.SERVICE_HISTORY,
     label: 'Service history',
-    description: 'Maintenance records logged on Saarthi: count, last service and total spend.',
+    description: 'Maintenance records logged on Vahak: count, last service and total spend.',
     defaultShared: true,
   },
   {
@@ -135,7 +135,7 @@ export const EVIDENCE_BLOCK_CATALOGUE: ReadonlyArray<{
   {
     block: EvidenceBlock.DISTANCE_RUN,
     label: 'Distance run',
-    description: 'Kilometres covered on Saarthi trips, alongside the odometer.',
+    description: 'Kilometres covered on Vahak trips, alongside the odometer.',
     defaultShared: true,
   },
   {
@@ -153,7 +153,7 @@ export const EVIDENCE_BLOCK_CATALOGUE: ReadonlyArray<{
   {
     block: EvidenceBlock.INCIDENT_RECORD,
     label: 'Incident record',
-    description: 'Number of emergencies raised on Saarthi involving this vehicle.',
+    description: 'Number of emergencies raised on Vahak involving this vehicle.',
     defaultShared: true,
   },
   {
@@ -218,7 +218,7 @@ export const VEHICLE_CONDITION_LABELS: Record<VehicleCondition, string> = {
 export const VISIBILITY_LABELS: Record<VehicleListingVisibility, string> = {
   [VehicleListingVisibility.ORGANIZATION]: 'My organization only',
   [VehicleListingVisibility.ASSOCIATION]: 'My truck association',
-  [VehicleListingVisibility.PLATFORM]: 'Every verified Saarthi business',
+  [VehicleListingVisibility.PLATFORM]: 'Every verified Vahak business',
 };
 
 /**

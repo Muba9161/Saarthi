@@ -118,7 +118,7 @@ export interface ProfileSection {
 const PHOTO_SECTION: ProfileSection = {
   key: 'photo',
   title: 'Photo & cover',
-  description: 'How you appear across Saarthi.',
+  description: 'How you appear across Vahak.',
   icon: 'Image',
   weight: 10,
   fields: [
@@ -203,7 +203,7 @@ const IDENTITY_SECTION: ProfileSection = {
 const CONTACT_SECTION: ProfileSection = {
   key: 'contact',
   title: 'Contact',
-  description: 'How Saarthi and your counterparties reach you.',
+  description: 'How Vahak and your counterparties reach you.',
   icon: 'Phone',
   weight: 12,
   fields: [
@@ -285,7 +285,7 @@ const ADDRESS_SECTION: ProfileSection = {
 const PREFERENCES_SECTION: ProfileSection = {
   key: 'preferences',
   title: 'Preferences',
-  description: 'Language, units and how Saarthi looks to you.',
+  description: 'Language, units and how Vahak looks to you.',
   icon: 'Settings2',
   weight: 5,
   fields: [
@@ -296,7 +296,7 @@ const PREFERENCES_SECTION: ProfileSection = {
       target: ProfileTarget.USER_PROFILE,
       column: 'preferences.locale',
       required: false,
-      help: 'Saarthi switches to this language everywhere it has a translation.',
+      help: 'Vahak switches to this language everywhere it has a translation.',
       // The same catalogue the registration form offers, so the choice made on
       // the way in is the choice shown here rather than a shorter list that
       // cannot represent it.
@@ -333,7 +333,7 @@ const PREFERENCES_SECTION: ProfileSection = {
 const VISIBILITY_SECTION: ProfileSection = {
   key: 'visibility',
   title: 'Visibility',
-  description: 'Who inside Saarthi can see your profile.',
+  description: 'Who inside Vahak can see your profile.',
   icon: 'Eye',
   weight: 4,
   fields: [
@@ -347,9 +347,9 @@ const VISIBILITY_SECTION: ProfileSection = {
       options: [
         { value: 'PRIVATE', label: 'Only me and my organization' },
         { value: 'PARTNERS', label: 'Organizations I work with' },
-        { value: 'PLATFORM', label: 'Any Saarthi account' },
+        { value: 'PLATFORM', label: 'Any Vahak account' },
       ],
-      help: 'Saarthi profiles are never visible outside the platform.',
+      help: 'Vahak profiles are never visible outside the platform.',
     },
   ],
 };
@@ -743,7 +743,7 @@ const CUSTOMER_DELIVERY_SECTION: ProfileSection = {
       target: ProfileTarget.CUSTOMER,
       column: 'latitude,longitude',
       required: true,
-      help: 'Saarthi checks this against city access rules before dispatch.',
+      help: 'Vahak checks this against city access rules before dispatch.',
       organizationScoped: true,
     },
   ],

@@ -238,7 +238,7 @@ const REQUIREMENTS: Record<ProfileAudience, readonly VerificationRequirement[]> 
       documentType: 'SUPPLIER_MATERIAL_LICENCE',
       title: 'Material licence',
       description:
-        'Upload the government licence or permit for the materials you supply. The Saarthi team reviews it.',
+        'Upload the government licence or permit for the materials you supply. The Vahak team reviews it.',
     },
   ],
   // A customer's trust comes from their requirement and order history, not

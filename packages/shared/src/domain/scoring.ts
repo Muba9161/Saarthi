@@ -120,7 +120,7 @@ export const DEFAULT_SCORING_CONFIG: ScoringConfig = {
     [ScoreEventType.SOS_ASSISTANCE_PROVIDED]: {
       category: ScoreCategory.SAFETY,
       points: 6,
-      reason: 'Driver responded to another Saarthi driver in an emergency.',
+      reason: 'Driver responded to another Vahak driver in an emergency.',
     },
     // Raised from connected-hardware telemetry rather than phone GPS. The
     // penalty is deliberately smaller than a speed violation: idling wastes

@@ -155,7 +155,7 @@ export const FEATURE_CATALOGUE: FeatureDefinition[] = [
     key: Feature.VEHICLE_SHARING,
     name: 'Vehicle sharing',
     description:
-      'Share a vehicle with up to three other Saarthi accounts, who can track it and add its trips, fuel and maintenance.',
+      'Share a vehicle with up to three other Vahak accounts, who can track it and add its trips, fuel and maintenance.',
   },
   {
     key: Feature.DRIVER_SCORING,
@@ -206,7 +206,7 @@ export const FEATURE_CATALOGUE: FeatureDefinition[] = [
   },
   {
     key: Feature.NEARBY_TRUCKS,
-    name: 'Nearby Saarthi trucks',
+    name: 'Nearby Vahak trucks',
     description: 'Privacy-aware nearby fleet discovery.',
   },
   { key: Feature.SOS_NETWORK, name: 'SOS network', description: 'Emergency responder network.' },
@@ -260,7 +260,7 @@ export const FEATURE_CATALOGUE: FeatureDefinition[] = [
   {
     key: Feature.TRAVEL_BOOKINGS,
     name: 'Travel booking',
-    description: 'Search, compare and book travel across Saarthi providers.',
+    description: 'Search, compare and book travel across Vahak providers.',
   },
   {
     key: Feature.ASSOCIATION_NETWORK,
@@ -280,7 +280,7 @@ export const FEATURE_CATALOGUE: FeatureDefinition[] = [
   {
     key: Feature.RESALE_MARKETPLACE,
     name: 'Used-vehicle marketplace',
-    description: 'Browse and buy used vehicles from other verified Saarthi operators.',
+    description: 'Browse and buy used vehicles from other verified Vahak operators.',
   },
   {
     key: Feature.RESALE_PUBLISH,
@@ -595,9 +595,9 @@ export interface PlanDefinition {
 export const PLAN_CATALOGUE: PlanDefinition[] = [
   {
     tier: PlanTier.FREE,
-    name: 'Saarthi Free',
+    name: 'Vahak Free',
     description:
-      'For everything you need Saarthi for without running a vehicle. Find what is nearby, say what you need, compare the offers and follow your order to the door.',
+      'For everything you need Vahak for without running a vehicle. Find what is nearby, say what you need, compare the offers and follow your order to the door.',
     // Zero rather than null. `null` means negotiated pricing on this
     // catalogue, and a Free plan that renders as "custom pricing" is exactly
     // the wrong answer.
@@ -607,7 +607,7 @@ export const PLAN_CATALOGUE: PlanDefinition[] = [
   },
   {
     tier: PlanTier.PERSONAL,
-    name: 'Saarthi Personal',
+    name: 'Vahak Personal',
     description:
       'For your own car, SUV, two-wheeler or other personal vehicle. Drive it yourself or hand it to a driver — a tracker is optional.',
     priceMonthly: 119,
@@ -616,7 +616,7 @@ export const PLAN_CATALOGUE: PlanDefinition[] = [
   },
   {
     tier: PlanTier.BUSINESS,
-    name: 'Saarthi Business',
+    name: 'Vahak Business',
     description:
       'For fleet owners running trucks and for tour, travel and mobility providers running passenger vehicles.',
     priceMonthly: 239,
@@ -625,7 +625,7 @@ export const PLAN_CATALOGUE: PlanDefinition[] = [
   },
   {
     tier: PlanTier.SUPPLIER,
-    name: 'Saarthi Supplier',
+    name: 'Vahak Supplier',
     description:
       'For material suppliers. Catalogue, stock, requirements and orders — no vehicle or fleet setup needed.',
     priceMonthly: 179,

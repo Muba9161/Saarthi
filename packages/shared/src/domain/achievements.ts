@@ -47,7 +47,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   {
     code: AchievementCode.FIRST_TRIP,
     name: 'First Trip',
-    description: 'Completed the first Saarthi trip.',
+    description: 'Completed the first Vahak trip.',
     criteria: 'Complete 1 trip.',
     tier: 'BRONZE',
     isEarned: (m) => m.completedTrips >= 1,
@@ -75,7 +75,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   {
     code: AchievementCode.CENTURY_TRIPS,
     name: '100 Trips',
-    description: 'Completed one hundred Saarthi trips.',
+    description: 'Completed one hundred Vahak trips.',
     criteria: 'Complete 100 trips.',
     tier: 'GOLD',
     isEarned: (m) => m.completedTrips >= 100,
@@ -134,7 +134,7 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
   {
     code: AchievementCode.LONG_HAULER,
     name: 'Long Hauler',
-    description: 'Covered serious distance on Saarthi.',
+    description: 'Covered serious distance on Vahak.',
     criteria: 'Drive 10,000 km in total.',
     tier: 'SILVER',
     isEarned: (m) => m.totalDistanceKm >= 10_000,

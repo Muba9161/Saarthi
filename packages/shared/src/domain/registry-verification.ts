@@ -225,7 +225,7 @@ export function evaluateVehicleRegistration(
           severity: 'BLOCKING',
           label: 'Record is for a different vehicle',
           detail:
-            `The registry returned a record for ${returned} while Saarthi holds ${wanted}. ` +
+            `The registry returned a record for ${returned} while Vahak holds ${wanted}. ` +
             'Correct the registration number on the vehicle before verifying it.',
         },
       ],
@@ -238,7 +238,7 @@ export function evaluateVehicleRegistration(
       severity: 'ADVISORY',
       label: 'Registration number not echoed',
       detail:
-        'The registry returned a record but did not repeat the registration number, so Saarthi ' +
+        'The registry returned a record but did not repeat the registration number, so Vahak ' +
         'could not confirm field by field that the two are the same vehicle.',
     });
   }
@@ -427,7 +427,7 @@ export function evaluateDrivingLicence(
       severity: 'ADVISORY',
       label: 'Licence number not echoed',
       detail:
-        'The registry returned a record but did not repeat the licence number, so Saarthi ' +
+        'The registry returned a record but did not repeat the licence number, so Vahak ' +
         'could not confirm field by field that the two are the same licence.',
     });
   }
@@ -460,7 +460,7 @@ export function evaluateDrivingLicence(
       severity: 'ADVISORY',
       label: 'Expiry date not on record',
       detail:
-        'The licensing authority published no expiry date for this licence, so Saarthi cannot ' +
+        'The licensing authority published no expiry date for this licence, so Vahak cannot ' +
         'track its renewal. Confirm it from the licence itself.',
     });
   } else if (rcValidity(record.validUntil, { now, expiringSoonDays }).validity === 'EXPIRING_SOON') {
@@ -489,7 +489,7 @@ export function evaluateDrivingLicence(
       severity: 'ADVISORY',
       label: 'Entitlement classes not on record',
       detail:
-        'The registry published no entitlement classes for this licence, so Saarthi cannot ' +
+        'The registry published no entitlement classes for this licence, so Vahak cannot ' +
         'confirm a commercial entitlement from it.',
     });
   } else if (record.transportValidUntil && isExpired(record.transportValidUntil, now)) {
@@ -552,9 +552,9 @@ export function invalidNumberEvaluation(
         severity: 'BLOCKING',
         label: vehicle ? 'Registration number not usable' : 'Licence number not usable',
         detail: vehicle
-          ? `Saarthi holds "${value}" for this vehicle, which is not a valid Indian ` +
+          ? `Vahak holds "${value}" for this vehicle, which is not a valid Indian ` +
             'registration number. Correct it on the vehicle, then verify.'
-          : `Saarthi holds "${value}" for this driver, which is not a valid Indian driving ` +
+          : `Vahak holds "${value}" for this driver, which is not a valid Indian driving ` +
             "licence number. Correct it on the driver's profile, then verify.",
       },
     ],

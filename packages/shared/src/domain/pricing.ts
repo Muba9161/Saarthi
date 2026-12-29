@@ -204,16 +204,16 @@ export function trackerCharge(basePrice: number): QuoteTotals {
 export const TRACKER_PRODUCTS: readonly TrackerProductDefinition[] = [
   {
     product: TrackerProduct.OBD_BLUETOOTH,
-    name: 'Saarthi OBD',
+    name: 'Vahak OBD',
     connectivity: 'Bluetooth',
     description:
-      'Plugs into the vehicle’s OBD port and reports through the Saarthi Driver App over Bluetooth.',
+      'Plugs into the vehicle’s OBD port and reports through the Humsafar app over Bluetooth.',
     priceOneTime: 599,
     price: trackerFinalPrice(599),
   },
   {
     product: TrackerProduct.CONNECTED_4G,
-    name: 'Saarthi 4G Tracker',
+    name: 'Vahak 4G Tracker',
     connectivity: '4G',
     description:
       'Carries its own 4G connection, so the vehicle reports live even when no phone is on board.',

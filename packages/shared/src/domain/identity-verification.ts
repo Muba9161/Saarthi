@@ -355,7 +355,7 @@ export interface IdentityKindDefinition {
  */
 export const AADHAAR_ONLINE_LIMITATION =
   'Aadhaar has no public standalone verification — full eKYC needs a UIDAI licence and the ' +
-  "holder's own OTP consent. Saarthi validates the number's UIDAI checksum and, when a PAN is " +
+  "holder's own OTP consent. Vahak validates the number's UIDAI checksum and, when a PAN is " +
   'supplied, confirms the two are linked with the Income Tax Department.';
 
 export const IDENTITY_KINDS: readonly IdentityKindDefinition[] = Object.freeze([

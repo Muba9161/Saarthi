@@ -197,7 +197,7 @@ export const ONBOARDING_STEP_LABEL: Record<OnboardingStep, string> = {
   DRIVER_APP_CONNECTED: 'Driver App connected',
   OBD_CONNECTED: 'OBD connected',
   TELEMETRY_RECEIVED: 'Telemetry received',
-  VISIBLE_IN_SAARTHI: 'Vehicle visible in Saarthi',
+  VISIBLE_IN_SAARTHI: 'Vehicle visible in Vahak',
 };
 
 /**
