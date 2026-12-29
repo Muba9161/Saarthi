@@ -27,14 +27,15 @@ export function codeEmail(input: {
     'Vahak',
   ].join('\n');
 
-  const html = brandedEmailHtml(`            <tr><td style="font-size:16px;padding-bottom:12px;">${escapeHtml(input.greeting)}</td></tr>
-            <tr><td style="font-size:15px;line-height:22px;color:#4a5068;padding-bottom:24px;">${escapeHtml(input.intro)}</td></tr>
+  const html =
+    brandedEmailHtml(`            <tr><td style="font-size:16px;padding-bottom:12px;">${escapeHtml(input.greeting)}</td></tr>
+            <tr><td style="font-size:15px;line-height:22px;color:#4d443e;padding-bottom:24px;">${escapeHtml(input.intro)}</td></tr>
             <tr>
               <td style="padding-bottom:24px;">
-                <div style="display:inline-block;background:#f4f5fb;border:1px solid #dfe2f2;border-radius:12px;padding:14px 24px;font-size:30px;font-weight:bold;letter-spacing:10px;color:#3b47c9;font-family:'Courier New',Courier,monospace;">${escapeHtml(input.code)}</div>
+                <div style="display:inline-block;background:#f3efec;border:1px solid #ddd5cf;border-radius:12px;padding:14px 24px;font-size:30px;font-weight:bold;letter-spacing:10px;color:#170900;font-family:'Courier New',Courier,monospace;">${escapeHtml(input.code)}</div>
               </td>
             </tr>
-            <tr><td style="font-size:13px;line-height:20px;color:#7a8099;">${escapeHtml(input.footnote)}</td></tr>`);
+            <tr><td style="font-size:13px;line-height:20px;color:#6b625c;">${escapeHtml(input.footnote)}</td></tr>`);
 
   return { to: input.to, subject: input.subject, text, html };
 }
