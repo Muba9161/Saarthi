@@ -29,7 +29,6 @@ export const pa: Catalogue = {
   Fuel: 'ਬਾਲਣ',
   Toll: 'ਟੋਲ',
   Loans: 'ਕਰਜ਼ੇ',
-  'Browse materials': 'ਸਮੱਗਰੀ ਵੇਖੋ',
   Requirements: 'ਲੋੜਾਂ',
   Materials: 'ਸਮੱਗਰੀ',
   Resale: 'ਮੁੜ-ਵਿਕਰੀ',
@@ -67,7 +66,6 @@ export const pa: Catalogue = {
   Live: 'ਲਾਈਵ',
   Offline: 'ਆਫ਼ਲਾਈਨ',
   'Account menu': 'ਖਾਤਾ ਮੀਨੂ',
-  'Profile & settings': 'ਪ੍ਰੋਫਾਈਲ ਅਤੇ ਸੈਟਿੰਗਾਂ',
   'Sign out': 'ਸਾਈਨ ਆਊਟ',
   'Expand navigation': 'ਨੈਵੀਗੇਸ਼ਨ ਵੱਡਾ ਕਰੋ',
   'Collapse navigation': 'ਨੈਵੀਗੇਸ਼ਨ ਛੋਟਾ ਕਰੋ',
@@ -119,10 +117,6 @@ export const pa: Catalogue = {
   'Back to sign in': 'ਸਾਈਨ ਇਨ ਉੱਤੇ ਵਾਪਸ',
 
   'Create your account': 'ਆਪਣਾ ਖਾਤਾ ਬਣਾਓ',
-  'Set up Saarthi for how you actually work.':
-    'ਜਿਵੇਂ ਤੁਸੀਂ ਕੰਮ ਕਰਦੇ ਹੋ, ਉਸੇ ਤਰ੍ਹਾਂ Saarthi ਸੈੱਟ ਕਰੋ।',
-  'Getting set up': 'ਸੈੱਟਅੱਪ',
-  'I am a…': 'ਮੈਂ ਹਾਂ…',
   'Account type': 'ਖਾਤੇ ਦੀ ਕਿਸਮ',
   'Your details': 'ਤੁਹਾਡੇ ਵੇਰਵੇ',
   'Your business': 'ਤੁਹਾਡਾ ਕਾਰੋਬਾਰ',
@@ -159,20 +153,14 @@ export const pa: Catalogue = {
   Organization: 'ਸੰਸਥਾ',
   'Your role': 'ਤੁਹਾਡੀ ਭੂਮਿਕਾ',
 
-  'How you will use Saarthi.': 'ਤੁਸੀਂ Saarthi ਕਿਵੇਂ ਵਰਤੋਗੇ।',
   'Who we should reach.': 'ਅਸੀਂ ਤੁਹਾਡੇ ਨਾਲ ਕਿਵੇਂ ਸੰਪਰਕ ਕਰੀਏ।',
   'Your fleet and licence.': 'ਤੁਹਾਡਾ ਬੇੜਾ ਅਤੇ ਲਾਇਸੰਸ।',
   'The organization we create for you.': 'ਅਸੀਂ ਤੁਹਾਡੇ ਲਈ ਬਣਾਵਾਂਗੇ ਉਹ ਸੰਸਥਾ।',
   'Password and terms.': 'ਪਾਸਵਰਡ ਅਤੇ ਸ਼ਰਤਾਂ।',
-  'Four short steps. Nothing is saved until the last one.':
-    'ਚਾਰ ਛੋਟੇ ਪੜਾਅ। ਆਖਰੀ ਪੜਾਅ ਤੱਕ ਕੁਝ ਵੀ ਸੰਭਾਲਿਆ ਨਹੀਂ ਜਾਂਦਾ।',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'ਇਸ ਨਾਲ ਤੈਅ ਹੁੰਦਾ ਹੈ ਕਿ Saarthi ਤੁਹਾਡੇ ਲਈ ਕੀ ਬਣਾਏਗਾ। ਇਹ ਬਾਅਦ ਵਿੱਚ ਇੱਥੋਂ ਨਹੀਂ ਬਦਲਿਆ ਜਾ ਸਕਦਾ।',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'ਇਸ ਨਾਲ ਤੈਅ ਹੁੰਦਾ ਹੈ ਕਿ Vahak ਤੁਹਾਡੇ ਲਈ ਕੀ ਬਣਾਏਗਾ। ਇਹ ਬਾਅਦ ਵਿੱਚ ਇੱਥੋਂ ਨਹੀਂ ਬਦਲਿਆ ਜਾ ਸਕਦਾ।',
   'Indian mobile number, with or without +91.': 'ਭਾਰਤੀ ਮੋਬਾਈਲ ਨੰਬਰ, +91 ਨਾਲ ਜਾਂ ਬਿਨਾਂ।',
   'Fleet invite code': 'ਬੇੜਾ ਸੱਦਾ ਕੋਡ',
-  'Ask your truck owner for this code.': 'ਇਹ ਕੋਡ ਆਪਣੇ ਟਰੱਕ ਮਾਲਕ ਤੋਂ ਲਵੋ।',
-  'No code yet? Leave it blank and join your fleet later.':
-    'ਹਾਲੇ ਕੋਡ ਨਹੀਂ? ਇਸਨੂੰ ਖਾਲੀ ਛੱਡੋ, ਬਾਅਦ ਵਿੱਚ ਆਪਣੇ ਬੇੜੇ ਵਿੱਚ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹੋ।',
   'Driving licence number': 'ਡਰਾਈਵਿੰਗ ਲਾਇਸੰਸ ਨੰਬਰ',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak ਇਹ ਸੰਸਥਾ ਬਣਾਉਂਦਾ ਹੈ ਅਤੇ ਤੁਹਾਨੂੰ ਇਸ ਦਾ ਪ੍ਰਸ਼ਾਸਕ ਬਣਾਉਂਦਾ ਹੈ।',
@@ -216,29 +204,10 @@ export const pa: Catalogue = {
   'I drive for a fleet that already uses Vahak.':
     'ਮੈਂ ਅਜਿਹੇ ਬੇੜੇ ਲਈ ਗੱਡੀ ਚਲਾਉਂਦਾ ਹਾਂ ਜੋ ਪਹਿਲਾਂ ਤੋਂ Vahak ਵਰਤਦਾ ਹੈ।',
   'One fleet command centre': 'ਇੱਕੋ ਫਲੀਟ ਕਮਾਂਡ ਸੈਂਟਰ',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'ਟਰੱਕ, ਡਰਾਈਵਰ, ਦਸਤਾਵੇਜ਼, ਆਰਡਰ ਤੇ ਟ੍ਰਿਪ - ਸਭ ਇੱਕੋ ਕੰਮਕਾਜੀ ਨਜ਼ਾਰੇ ਵਿੱਚ।',
   'Live tracking that actually moves': 'ਸੱਚਮੁੱਚ ਚੱਲਣ ਵਾਲੀ ਲਾਈਵ ਟਰੈਕਿੰਗ',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'ਰੀਅਲ-ਟਾਈਮ ਥਾਂ, ਪਹੁੰਚਣ ਦਾ ਸਮਾਂ ਤੇ ਰਾਹ ਬਦਲਣ ਦੀਆਂ ਚੇਤਾਵਨੀਆਂ, ਹੁੰਦੇ ਸਾਰ।',
   'Driver safety network': 'ਡਰਾਈਵਰ ਸੁਰੱਖਿਆ ਨੈੱਟਵਰਕ',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'ਇੱਕ ਟੈਪ ਦਾ SOS ਨੇੜਲੇ Saarthi ਟਰੱਕਾਂ ਤੱਕ ਵਧਦੇ ਘੇਰਿਆਂ ਵਿੱਚ ਪਹੁੰਚਦਾ ਹੈ।',
   'AI grounded in your data': 'ਤੁਹਾਡੇ ਆਪਣੇ ਡਾਟੇ ਉੱਤੇ ਆਧਾਰਿਤ AI',
-  'Answers built only from records your role is allowed to see.':
-    'ਜਵਾਬ ਸਿਰਫ਼ ਉਨ੍ਹਾਂ ਰਿਕਾਰਡਾਂ ਤੋਂ ਬਣਦੇ ਹਨ ਜਿਨ੍ਹਾਂ ਨੂੰ ਵੇਖਣ ਦੀ ਤੁਹਾਡੀ ਭੂਮਿਕਾ ਨੂੰ ਇਜਾਜ਼ਤ ਹੈ।',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'ਲੋਕਲ ਡਿਵੈਲਪਮੈਂਟ ਬਿਲਡ - ਨਕਲੀ GPS, ਨਕਲੀ ਭੁਗਤਾਨ, ਸਥਾਨਕ ਦਸਤਾਵੇਜ਼ ਭੰਡਾਰ।',
-  'Back to vorldxsaarthi.com': 'vorldxsaarthi.com ਉੱਤੇ ਵਾਪਸ',
-  'Loading Saarthi…': 'Saarthi ਲੋਡ ਹੋ ਰਿਹਾ ਹੈ…',
-  'Try it instantly': 'ਹੁਣੇ ਅਜ਼ਮਾਓ',
   'Platform admin': 'ਪਲੇਟਫਾਰਮ ਐਡਮਿਨ',
-  'Fleet, trips, live map, simulator': 'ਬੇੜਾ, ਟ੍ਰਿਪ, ਲਾਈਵ ਨਕਸ਼ਾ, ਸਿਮੂਲੇਟਰ',
-  'Driver app, SOS, safety score': 'ਡਰਾਈਵਰ ਐਪ, SOS, ਸੁਰੱਖਿਆ ਸਕੋਰ',
-  'Marketplace, orders, tracking': 'ਬਾਜ਼ਾਰ, ਆਰਡਰ, ਟਰੈਕਿੰਗ',
-  'Verification queue, audit log': 'ਤਸਦੀਕ ਕਤਾਰ, ਆਡਿਟ ਲਾਗ',
-  'Four demo accounts, password': 'ਚਾਰ ਡੈਮੋ ਖਾਤੇ, ਪਾਸਵਰਡ',
-  'Demo credentials filled in': 'ਡੈਮੋ ਵੇਰਵੇ ਭਰ ਦਿੱਤੇ',
   'Reset your password': 'ਆਪਣਾ ਪਾਸਵਰਡ ਰੀਸੈੱਟ ਕਰੋ',
   'Enter your email address and we will send you a reset link.':
     'ਆਪਣਾ ਈਮੇਲ ਪਤਾ ਦਿਓ, ਅਸੀਂ ਰੀਸੈੱਟ ਲਿੰਕ ਭੇਜਾਂਗੇ।',
@@ -287,7 +256,6 @@ export const pa: Catalogue = {
 
   'Live operational picture': 'ਸਿੱਧਾ ਕਾਰਜ ਚਿੱਤਰ',
   'Fleet command centre': 'ਫਲੀਟ ਕਮਾਂਡ ਸੈਂਟਰ',
-  'Your fleet at a glance': 'ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ ਤੁਹਾਡਾ ਬੇੜਾ',
   'New requirement': 'ਨਵੀਂ ਲੋੜ',
   'No organization selected': 'ਕੋਈ ਸੰਸਥਾ ਨਹੀਂ ਚੁਣੀ',
   'Your account is not linked to an organization yet.':
@@ -306,10 +274,7 @@ export const pa: Catalogue = {
   'Orders needing action': 'ਧਿਆਨ ਮੰਗਦੇ ਆਰਡਰ',
   'Loading orders…': 'ਆਰਡਰ ਲੋਡ ਹੋ ਰਹੇ ਹਨ…',
   'Open live map': 'ਲਾਈਵ ਨਕਸ਼ਾ ਖੋਲ੍ਹੋ',
-  'Documents needing attention': 'ਧਿਆਨ ਮੰਗਦੇ ਦਸਤਾਵੇਜ਼',
   'Ask the Fleet Copilot': 'ਫਲੀਟ ਕੋਪਾਇਲਟ ਨੂੰ ਪੁੱਛੋ',
-  '“What needs my attention today?” - answered from your own records.':
-    '“ਅੱਜ ਮੈਨੂੰ ਕਿਸ ਵੱਲ ਧਿਆਨ ਦੇਣਾ ਚਾਹੀਦਾ ਹੈ?” - ਤੁਹਾਡੇ ਆਪਣੇ ਰਿਕਾਰਡਾਂ ਤੋਂ ਜਵਾਬ।',
   Open: 'ਖੋਲ੍ਹੋ',
 
   // --- Password field and strength meter -----------------------------------
@@ -333,8 +298,6 @@ export const pa: Catalogue = {
   Seller: 'ਵਿਕਰੇਤਾ',
   'I sell goods of any kind and dispatch them from my own premises.':
     'ਮੈਂ ਹਰ ਕਿਸਮ ਦਾ ਸਮਾਨ ਵੇਚਦਾ ਹਾਂ ਅਤੇ ਆਪਣੀ ਥਾਂ ਤੋਂ ਭੇਜਦਾ ਹਾਂ।',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi ਬੇੜਾ ਮਾਲਕਾਂ, ਡਰਾਈਵਰਾਂ, ਵਿਕਰੇਤਾਵਾਂ ਤੇ ਗਾਹਕਾਂ ਨੂੰ ਇੱਕੋ ਪਲੇਟਫਾਰਮ ਉੱਤੇ ਜੋੜਦਾ ਹੈ - ਲੋਡ ਪਾਉਣ ਤੋਂ ਲੈ ਕੇ ਉਸ ਦੇ ਪਹੁੰਚਣ ਤੱਕ।',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'ਲਾਈਵ ਸਫ਼ਰ',
@@ -385,8 +348,6 @@ export const pa: Catalogue = {
   'Festive looks are on.': 'ਤਿਉਹਾਰੀ ਸਜਾਵਟ ਚਾਲੂ ਹੈ।',
   'Turn off': 'ਬੰਦ ਕਰੋ',
   'Hide the greeting': 'ਵਧਾਈ ਲੁਕਾਓ',
-  'The operating system for everything you move.':
-    'ਤੁਸੀਂ ਜੋ ਕੁਝ ਵੀ ਢੋਂਦੇ ਹੋ, ਉਸ ਸਭ ਲਈ ਓਪਰੇਟਿੰਗ ਸਿਸਟਮ।',
   'Latest headlines': 'ਤਾਜ਼ਾ ਸੁਰਖੀਆਂ',
   'For drivers': 'ਡਰਾਈਵਰਾਂ ਲਈ',
   'For fleet owners': 'ਬੇੜਾ ਮਾਲਕਾਂ ਲਈ',
@@ -401,4 +362,32 @@ export const pa: Catalogue = {
   'No headlines right now. They refresh every half hour.':
     'ਹੁਣ ਕੋਈ ਸੁਰਖੀ ਨਹੀਂ। ਹਰ ਅੱਧੇ ਘੰਟੇ ਨਵੀਆਂ ਆਉਂਦੀਆਂ ਹਨ।',
   'opens in a new tab': 'ਨਵੀਂ ਟੈਬ ਵਿੱਚ ਖੁੱਲ੍ਹਦਾ ਹੈ',
+
+  // The dashboard, sign in and sign up.
+  Show: 'ਦਿਖਾਓ',
+  Hide: 'ਲੁਕਾਓ',
+  Menu: 'ਮੀਨੂ',
+  'Your password': 'ਤੁਹਾਡਾ ਪਾਸਵਰਡ',
+  'Back to the website': "ਵੈੱਬਸਾਈਟ 'ਤੇ ਵਾਪਸ",
+  'Every vehicle you run, in one place': 'ਤੁਹਾਡੇ ਸਾਰੇ ਵਾਹਨ, ਇੱਕੋ ਥਾਂ',
+  'Needs you now': 'ਹੁਣ ਤੁਹਾਡਾ ਧਿਆਨ ਚਾਹੀਦਾ ਹੈ',
+  'Papers coming due': 'ਜਲਦੀ ਖਤਮ ਹੋਣ ਵਾਲੇ ਕਾਗਜ਼',
+  Expired: 'ਮਿਆਦ ਪੁੱਗੀ',
+  'Last day today': 'ਅੱਜ ਆਖਰੀ ਦਿਨ',
+  '1 day left': '1 ਦਿਨ ਬਾਕੀ',
+  'days left': 'ਦਿਨ ਬਾਕੀ',
+  'Nothing needs attention': 'ਕਿਸੇ ਚੀਜ਼ ਵੱਲ ਧਿਆਨ ਦੇਣ ਦੀ ਲੋੜ ਨਹੀਂ',
+  'Where the fleet is now': 'ਬੇੜਾ ਹੁਣ ਕਿੱਥੇ ਹੈ',
+  'Where your vehicles are now': 'ਤੁਹਾਡੇ ਵਾਹਨ ਹੁਣ ਕਿੱਥੇ ਹਨ',
+  reporting: 'ਜਾਣਕਾਰੀ ਭੇਜ ਰਹੇ ਹਨ',
+  'Counted this morning': 'ਅੱਜ ਸਵੇਰ ਦੀ ਗਿਣਤੀ',
+  'On time': 'ਸਮੇਂ ਸਿਰ',
+  'Running late': 'ਦੇਰੀ ਨਾਲ ਚੱਲ ਰਿਹਾ',
+  Arrives: 'ਪਹੁੰਚੇਗਾ',
+  'View all': 'ਸਭ ਵੇਖੋ',
+  Unassigned: 'ਸੌਂਪਿਆ ਨਹੀਂ',
+  'No driver': 'ਕੋਈ ਡਰਾਈਵਰ ਨਹੀਂ',
+  Status: 'ਸਥਿਤੀ',
+  'vs last month': 'ਪਿਛਲੇ ਮਹੀਨੇ ਦੇ ਮੁਕਾਬਲੇ',
+  'Bookings to confirm': 'ਪੁਸ਼ਟੀ ਲਈ ਬੁਕਿੰਗਾਂ',
 };

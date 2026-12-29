@@ -29,7 +29,6 @@ export const kn: Catalogue = {
   Fuel: 'ಇಂಧನ',
   Toll: 'ಟೋಲ್',
   Loans: 'ಸಾಲಗಳು',
-  'Browse materials': 'ಸಾಮಗ್ರಿ ನೋಡಿ',
   Requirements: 'ಅಗತ್ಯಗಳು',
   Materials: 'ಸಾಮಗ್ರಿ',
   Resale: 'ಮರುಮಾರಾಟ',
@@ -67,7 +66,6 @@ export const kn: Catalogue = {
   Live: 'ಲೈವ್',
   Offline: 'ಆಫ್‌ಲೈನ್',
   'Account menu': 'ಖಾತೆ ಮೆನು',
-  'Profile & settings': 'ಪ್ರೊಫೈಲ್ ಮತ್ತು ಸೆಟ್ಟಿಂಗ್‌ಗಳು',
   'Sign out': 'ಸೈನ್ ಔಟ್',
   'Expand navigation': 'ನ್ಯಾವಿಗೇಶನ್ ವಿಸ್ತರಿಸಿ',
   'Collapse navigation': 'ನ್ಯಾವಿಗೇಶನ್ ಸಂಕುಚಿಸಿ',
@@ -119,9 +117,6 @@ export const kn: Catalogue = {
   'Back to sign in': 'ಸೈನ್ ಇನ್‌ಗೆ ಹಿಂತಿರುಗಿ',
 
   'Create your account': 'ನಿಮ್ಮ ಖಾತೆ ರಚಿಸಿ',
-  'Set up Saarthi for how you actually work.': 'ನೀವು ಕೆಲಸ ಮಾಡುವ ರೀತಿಗೆ Saarthi ಹೊಂದಿಸಿ.',
-  'Getting set up': 'ಸೆಟಪ್',
-  'I am a…': 'ನಾನು ಒಬ್ಬ…',
   'Account type': 'ಖಾತೆ ಪ್ರಕಾರ',
   'Your details': 'ನಿಮ್ಮ ವಿವರಗಳು',
   'Your business': 'ನಿಮ್ಮ ವ್ಯವಹಾರ',
@@ -158,20 +153,14 @@ export const kn: Catalogue = {
   Organization: 'ಸಂಸ್ಥೆ',
   'Your role': 'ನಿಮ್ಮ ಪಾತ್ರ',
 
-  'How you will use Saarthi.': 'ನೀವು Saarthi ಅನ್ನು ಹೇಗೆ ಬಳಸುತ್ತೀರಿ.',
   'Who we should reach.': 'ನಾವು ನಿಮ್ಮನ್ನು ಹೇಗೆ ಸಂಪರ್ಕಿಸಬೇಕು.',
   'Your fleet and licence.': 'ನಿಮ್ಮ ವಾಹನ ಸಮೂಹ ಮತ್ತು ಪರವಾನಗಿ.',
   'The organization we create for you.': 'ನಾವು ನಿಮಗಾಗಿ ರಚಿಸುವ ಸಂಸ್ಥೆ.',
   'Password and terms.': 'ಪಾಸ್‌ವರ್ಡ್ ಮತ್ತು ನಿಯಮಗಳು.',
-  'Four short steps. Nothing is saved until the last one.':
-    'ನಾಲ್ಕು ಚಿಕ್ಕ ಹಂತಗಳು. ಕೊನೆಯ ಹಂತದವರೆಗೆ ಏನೂ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ.',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'Saarthi ನಿಮಗಾಗಿ ಏನನ್ನು ಹೊಂದಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಇದು ನಿರ್ಧರಿಸುತ್ತದೆ. ಇದನ್ನು ನಂತರ ಇಲ್ಲಿಂದ ಬದಲಾಯಿಸಲಾಗುವುದಿಲ್ಲ.',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'Vahak ನಿಮಗಾಗಿ ಏನನ್ನು ಹೊಂದಿಸುತ್ತದೆ ಎಂಬುದನ್ನು ಇದು ನಿರ್ಧರಿಸುತ್ತದೆ. ಇದನ್ನು ನಂತರ ಇಲ್ಲಿಂದ ಬದಲಾಯಿಸಲಾಗುವುದಿಲ್ಲ.',
   'Indian mobile number, with or without +91.': 'ಭಾರತೀಯ ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, +91 ಸಹಿತ ಅಥವಾ ರಹಿತ.',
   'Fleet invite code': 'ವಾಹನ ಸಮೂಹ ಆಹ್ವಾನ ಕೋಡ್',
-  'Ask your truck owner for this code.': 'ಈ ಕೋಡ್ ಅನ್ನು ನಿಮ್ಮ ಟ್ರಕ್ ಮಾಲೀಕರಿಂದ ಪಡೆಯಿರಿ.',
-  'No code yet? Leave it blank and join your fleet later.':
-    'ಇನ್ನೂ ಕೋಡ್ ಇಲ್ಲವೇ? ಇದನ್ನು ಖಾಲಿ ಬಿಡಿ, ನಂತರ ನಿಮ್ಮ ವಾಹನ ಸಮೂಹಕ್ಕೆ ಸೇರಬಹುದು.',
   'Driving licence number': 'ಚಾಲನಾ ಪರವಾನಗಿ ಸಂಖ್ಯೆ',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak ಈ ಸಂಸ್ಥೆಯನ್ನು ರಚಿಸಿ ನಿಮ್ಮನ್ನು ಅದರ ನಿರ್ವಾಹಕರನ್ನಾಗಿ ಮಾಡುತ್ತದೆ.',
@@ -215,29 +204,10 @@ export const kn: Catalogue = {
   'I drive for a fleet that already uses Vahak.':
     'ಈಗಾಗಲೇ Vahak ಬಳಸುವ ವಾಹನ ಸಮೂಹಕ್ಕಾಗಿ ನಾನು ಚಾಲನೆ ಮಾಡುತ್ತೇನೆ.',
   'One fleet command centre': 'ಒಂದೇ ಫ್ಲೀಟ್ ಕಮಾಂಡ್ ಸೆಂಟರ್',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'ಟ್ರಕ್, ಚಾಲಕರು, ದಾಖಲೆಗಳು, ಆರ್ಡರ್ ಮತ್ತು ಪ್ರಯಾಣ - ಎಲ್ಲವೂ ಒಂದೇ ಕಾರ್ಯ ನೋಟದಲ್ಲಿ.',
   'Live tracking that actually moves': 'ನಿಜವಾಗಿಯೂ ಚಲಿಸುವ ಲೈವ್ ಟ್ರ್ಯಾಕಿಂಗ್',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'ನೈಜ-ಸಮಯದ ಸ್ಥಳ, ತಲುಪುವ ಸಮಯ ಮತ್ತು ಮಾರ್ಗ ಬದಲಾವಣೆಯ ಎಚ್ಚರಿಕೆಗಳು, ಸಂಭವಿಸಿದ ಕೂಡಲೇ.',
   'Driver safety network': 'ಚಾಲಕ ಸುರಕ್ಷತಾ ಜಾಲ',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'ಒಂದು ಟ್ಯಾಪ್‌ನ SOS ಸಮೀಪದ Saarthi ಟ್ರಕ್‌ಗಳಿಗೆ ವಿಸ್ತರಿಸುವ ವರ್ತುಲಗಳಲ್ಲಿ ತಲುಪುತ್ತದೆ.',
   'AI grounded in your data': 'ನಿಮ್ಮದೇ ಡೇಟಾ ಆಧಾರಿತ AI',
-  'Answers built only from records your role is allowed to see.':
-    'ನಿಮ್ಮ ಪಾತ್ರಕ್ಕೆ ನೋಡಲು ಅನುಮತಿ ಇರುವ ದಾಖಲೆಗಳಿಂದ ಮಾತ್ರ ಉತ್ತರಗಳು ರೂಪುಗೊಳ್ಳುತ್ತವೆ.',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'ಲೋಕಲ್ ಡೆವಲಪ್‌ಮೆಂಟ್ ಬಿಲ್ಡ್ - ಕೃತಕ GPS, ನಕಲಿ ಪಾವತಿ, ಸ್ಥಳೀಯ ದಾಖಲೆ ಸಂಗ್ರಹ.',
-  'Back to vorldxsaarthi.com': 'vorldxsaarthi.com ಗೆ ಹಿಂತಿರುಗಿ',
-  'Loading Saarthi…': 'Saarthi ಲೋಡ್ ಆಗುತ್ತಿದೆ…',
-  'Try it instantly': 'ಈಗಲೇ ಪ್ರಯತ್ನಿಸಿ',
   'Platform admin': 'ಪ್ಲಾಟ್‌ಫಾರ್ಮ್ ನಿರ್ವಾಹಕ',
-  'Fleet, trips, live map, simulator': 'ವಾಹನ ಸಮೂಹ, ಪ್ರಯಾಣ, ಲೈವ್ ನಕ್ಷೆ, ಸಿಮ್ಯುಲೇಟರ್',
-  'Driver app, SOS, safety score': 'ಚಾಲಕ ಆ್ಯಪ್, SOS, ಸುರಕ್ಷತಾ ಸ್ಕೋರ್',
-  'Marketplace, orders, tracking': 'ಮಾರುಕಟ್ಟೆ, ಆರ್ಡರ್, ಟ್ರ್ಯಾಕಿಂಗ್',
-  'Verification queue, audit log': 'ಪರಿಶೀಲನಾ ಸಾಲು, ಆಡಿಟ್ ಲಾಗ್',
-  'Four demo accounts, password': 'ನಾಲ್ಕು ಡೆಮೊ ಖಾತೆಗಳು, ಪಾಸ್‌ವರ್ಡ್',
-  'Demo credentials filled in': 'ಡೆಮೊ ವಿವರಗಳನ್ನು ತುಂಬಲಾಗಿದೆ',
   'Reset your password': 'ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಮರುಹೊಂದಿಸಿ',
   'Enter your email address and we will send you a reset link.':
     'ನಿಮ್ಮ ಇಮೇಲ್ ವಿಳಾಸ ನೀಡಿ, ನಾವು ಮರುಹೊಂದಿಕೆ ಲಿಂಕ್ ಕಳುಹಿಸುತ್ತೇವೆ.',
@@ -286,7 +256,6 @@ export const kn: Catalogue = {
 
   'Live operational picture': 'ನೇರ ಕಾರ್ಯಾಚರಣಾ ಚಿತ್ರ',
   'Fleet command centre': 'ಫ್ಲೀಟ್ ಕಮಾಂಡ್ ಸೆಂಟರ್',
-  'Your fleet at a glance': 'ಒಂದೇ ನೋಟದಲ್ಲಿ ನಿಮ್ಮ ವಾಹನಗಳು',
   'New requirement': 'ಹೊಸ ಅಗತ್ಯ',
   'No organization selected': 'ಯಾವುದೇ ಸಂಸ್ಥೆ ಆಯ್ಕೆಯಾಗಿಲ್ಲ',
   'Your account is not linked to an organization yet.':
@@ -305,10 +274,7 @@ export const kn: Catalogue = {
   'Orders needing action': 'ಗಮನ ಬೇಕಿರುವ ಆರ್ಡರ್‌ಗಳು',
   'Loading orders…': 'ಆರ್ಡರ್‌ಗಳು ಲೋಡ್ ಆಗುತ್ತಿವೆ…',
   'Open live map': 'ಲೈವ್ ನಕ್ಷೆ ತೆರೆಯಿರಿ',
-  'Documents needing attention': 'ಗಮನ ಬೇಕಿರುವ ದಾಖಲೆಗಳು',
   'Ask the Fleet Copilot': 'ಫ್ಲೀಟ್ ಕೋಪೈಲಟ್‌ಗೆ ಕೇಳಿ',
-  '“What needs my attention today?” - answered from your own records.':
-    '“ಇಂದು ನಾನು ಯಾವುದರ ಮೇಲೆ ಗಮನ ಹರಿಸಬೇಕು?” - ನಿಮ್ಮದೇ ದಾಖಲೆಗಳಿಂದ ಉತ್ತರ.',
   Open: 'ತೆರೆಯಿರಿ',
 
   // --- Password field and strength meter -----------------------------------
@@ -332,8 +298,6 @@ export const kn: Catalogue = {
   Seller: 'ಮಾರಾಟಗಾರ',
   'I sell goods of any kind and dispatch them from my own premises.':
     'ನಾನು ಎಲ್ಲ ರೀತಿಯ ಸರಕು ಮಾರುತ್ತೇನೆ ಮತ್ತು ನನ್ನ ಸ್ಥಳದಿಂದಲೇ ಕಳುಹಿಸುತ್ತೇನೆ.',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi ವಾಹನ ಮಾಲೀಕರು, ಚಾಲಕರು, ಮಾರಾಟಗಾರರು ಮತ್ತು ಗ್ರಾಹಕರನ್ನು ಒಂದೇ ವೇದಿಕೆಯಲ್ಲಿ ಜೋಡಿಸುತ್ತದೆ - ಲೋಡ್ ಹಾಕುವುದರಿಂದ ಅದು ತಲುಪುವವರೆಗೆ.',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'ಲೈವ್ ಸವಾರಿ',
@@ -384,7 +348,6 @@ export const kn: Catalogue = {
   'Festive looks are on.': 'ಹಬ್ಬದ ಅಲಂಕಾರ ಆನ್ ಆಗಿದೆ.',
   'Turn off': 'ಆಫ್ ಮಾಡಿ',
   'Hide the greeting': 'ಶುಭಾಶಯವನ್ನು ಮರೆಮಾಡಿ',
-  'The operating system for everything you move.': 'ನೀವು ಸಾಗಿಸುವ ಎಲ್ಲದಕ್ಕೂ ಆಪರೇಟಿಂಗ್ ಸಿಸ್ಟಮ್.',
   'Latest headlines': 'ಇತ್ತೀಚಿನ ಮುಖ್ಯಾಂಶಗಳು',
   'For drivers': 'ಚಾಲಕರಿಗಾಗಿ',
   'For fleet owners': 'ವಾಹನ ಸಮೂಹ ಮಾಲೀಕರಿಗಾಗಿ',
@@ -399,4 +362,32 @@ export const kn: Catalogue = {
   'No headlines right now. They refresh every half hour.':
     'ಈಗ ಯಾವುದೇ ಮುಖ್ಯಾಂಶಗಳಿಲ್ಲ. ಪ್ರತಿ ಅರ್ಧ ಗಂಟೆಗೆ ಹೊಸವು ಬರುತ್ತವೆ.',
   'opens in a new tab': 'ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ',
+
+  // The dashboard, sign in and sign up.
+  Show: 'ತೋರಿಸಿ',
+  Hide: 'ಮರೆಮಾಡಿ',
+  Menu: 'ಮೆನು',
+  'Your password': 'ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್',
+  'Back to the website': 'ವೆಬ್‌ಸೈಟ್‌ಗೆ ಹಿಂತಿರುಗಿ',
+  'Every vehicle you run, in one place': 'ನಿಮ್ಮ ಎಲ್ಲಾ ವಾಹನಗಳು, ಒಂದೇ ಕಡೆ',
+  'Needs you now': 'ಈಗ ನಿಮ್ಮ ಗಮನ ಬೇಕು',
+  'Papers coming due': 'ಶೀಘ್ರದಲ್ಲೇ ಅವಧಿ ಮುಗಿಯುವ ದಾಖಲೆಗಳು',
+  Expired: 'ಅವಧಿ ಮುಗಿದಿದೆ',
+  'Last day today': 'ಇಂದು ಕೊನೆಯ ದಿನ',
+  '1 day left': '1 ದಿನ ಬಾಕಿ',
+  'days left': 'ದಿನ ಬಾಕಿ',
+  'Nothing needs attention': 'ಯಾವುದಕ್ಕೂ ಗಮನ ಅಗತ್ಯವಿಲ್ಲ',
+  'Where the fleet is now': 'ವಾಹನ ಸಮೂಹ ಈಗ ಎಲ್ಲಿದೆ',
+  'Where your vehicles are now': 'ನಿಮ್ಮ ವಾಹನಗಳು ಈಗ ಎಲ್ಲಿವೆ',
+  reporting: 'ಮಾಹಿತಿ ಕಳುಹಿಸುತ್ತಿವೆ',
+  'Counted this morning': 'ಇಂದು ಬೆಳಗಿನ ಎಣಿಕೆ',
+  'On time': 'ಸಮಯಕ್ಕೆ ಸರಿಯಾಗಿ',
+  'Running late': 'ತಡವಾಗಿ ಸಾಗುತ್ತಿದೆ',
+  Arrives: 'ತಲುಪುತ್ತದೆ',
+  'View all': 'ಎಲ್ಲವನ್ನೂ ನೋಡಿ',
+  Unassigned: 'ನಿಯೋಜಿಸಿಲ್ಲ',
+  'No driver': 'ಚಾಲಕರಿಲ್ಲ',
+  Status: 'ಸ್ಥಿತಿ',
+  'vs last month': 'ಕಳೆದ ತಿಂಗಳಿಗೆ ಹೋಲಿಸಿದರೆ',
+  'Bookings to confirm': 'ದೃಢೀಕರಿಸಬೇಕಾದ ಬುಕಿಂಗ್‌ಗಳು',
 };

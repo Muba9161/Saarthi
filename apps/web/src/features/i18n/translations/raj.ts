@@ -36,7 +36,6 @@ export const raj: Catalogue = {
   Fuel: 'ईंधण',
   Toll: 'टोल',
   Loans: 'लोन',
-  'Browse materials': 'सामग्री देखो',
   Requirements: 'जरूरतां',
   Materials: 'सामग्री',
   Resale: 'दुबारा बिकरी',
@@ -74,7 +73,6 @@ export const raj: Catalogue = {
   Live: 'लाइव',
   Offline: 'ऑफलाइन',
   'Account menu': 'खातै रो मेनू',
-  'Profile & settings': 'प्रोफाइल अर सेटिंग',
   'Sign out': 'साइन आउट',
   'Expand navigation': 'नेविगेशन खोलो',
   'Collapse navigation': 'नेविगेशन समेटो',
@@ -126,9 +124,6 @@ export const raj: Catalogue = {
   'Back to sign in': 'साइन इन पर पाछा',
 
   'Create your account': 'आपरो खातो बणावो',
-  'Set up Saarthi for how you actually work.': 'Saarthi नै आपरै काम रै तरीकै मुजब सेट करो।',
-  'Getting set up': 'सेटअप',
-  'I am a…': 'म्हैं हूं…',
   'Account type': 'खातै रो प्रकार',
   'Your details': 'आपरो विवरण',
   'Your business': 'आपरो धंधो',
@@ -165,20 +160,14 @@ export const raj: Catalogue = {
   Organization: 'संगठन',
   'Your role': 'आपरी भूमिका',
 
-  'How you will use Saarthi.': 'आप Saarthi नै कियां बरतोला।',
   'Who we should reach.': 'म्हे आप सूं कियां संपर्क करां।',
   'Your fleet and licence.': 'आपरो बेड़ो अर लाइसेंस।',
   'The organization we create for you.': 'जिको संगठन म्हे आपरै खातर बणावांला।',
   'Password and terms.': 'पासवर्ड अर सरतां।',
-  'Four short steps. Nothing is saved until the last one.':
-    'च्यार छोटा चरण। छेहलै चरण तांई कीं सेव कोनी होवै।',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'इण सूं तय होवै कै Saarthi आपरै खातर कांई बणावैला। इणनै पछै अठै सूं बदळ कोनी सको।',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'इण सूं तय होवै कै Vahak आपरै खातर कांई बणावैला। इणनै पछै अठै सूं बदळ कोनी सको।',
   'Indian mobile number, with or without +91.': 'भारतीय मोबाइल नंबर, +91 रै साथै का बिना।',
   'Fleet invite code': 'बेड़ै रो न्यूतो कोड',
-  'Ask your truck owner for this code.': 'ओ कोड आपरै ट्रक मालिक सूं लेवो।',
-  'No code yet? Leave it blank and join your fleet later.':
-    'हाल कोड कोनी? इणनै खाली छोड़ो, पछै आपरै बेड़ै सूं जुड़ सको हो।',
   'Driving licence number': 'ड्राइविंग लाइसेंस नंबर',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak ओ संगठन बणावै अर आपनै इणरो प्रशासक बणावै।',
@@ -222,29 +211,10 @@ export const raj: Catalogue = {
   'I drive for a fleet that already uses Vahak.':
     'म्हैं इसै बेड़ै खातर गाडी चलावूं जिको पैलां सूं Vahak बरतै।',
   'One fleet command centre': 'एक ई फ्लीट कमांड सेंटर',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'ट्रक, ड्राइवर, दस्तावेज, ऑर्डर अर ट्रिप - सगळा एक ई नजारै में।',
   'Live tracking that actually moves': 'लाइव ट्रैकिंग जिकी साचाणी चालै',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'रीयल-टाइम ठिकाणो, पूगण रो बगत अर रस्तो बदळण री चेतावणी, जियां ई होवै।',
   'Driver safety network': 'ड्राइवर सुरक्षा नेटवर्क',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'एक टैप रो SOS आखती-पाखती रा Saarthi ट्रकां तांई बधतै घेरै में पूगै।',
   'AI grounded in your data': 'आपरै खुद रै डेटा माथै टिक्योड़ो AI',
-  'Answers built only from records your role is allowed to see.':
-    'जवाब फगत उणां रिकॉर्ड सूं बणै जिका देखण री आपरी भूमिका नै इजाजत है।',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'लोकल डेवलपमेंट बिल्ड - नकली GPS, नकली भुगतान, लोकल दस्तावेज भंडार।',
-  'Back to vorldxsaarthi.com': 'vorldxsaarthi.com पर पाछा',
-  'Loading Saarthi…': 'Saarthi लोड होय रह्यो है…',
-  'Try it instantly': 'तुरत आजमावो',
   'Platform admin': 'प्लेटफॉर्म एडमिन',
-  'Fleet, trips, live map, simulator': 'बेड़ो, ट्रिप, लाइव नक्सो, सिम्युलेटर',
-  'Driver app, SOS, safety score': 'ड्राइवर ऐप, SOS, सुरक्षा स्कोर',
-  'Marketplace, orders, tracking': 'बजार, ऑर्डर, ट्रैकिंग',
-  'Verification queue, audit log': 'सत्यापन री कतार, ऑडिट लॉग',
-  'Four demo accounts, password': 'च्यार डेमो खाता, पासवर्ड',
-  'Demo credentials filled in': 'डेमो विवरण भरीजग्या',
   'Reset your password': 'आपरो पासवर्ड रीसेट करो',
   'Enter your email address and we will send you a reset link.':
     'आपरो ईमेल पतो देवो, म्हे आपनै रीसेट लिंक भेजांला।',
@@ -293,7 +263,6 @@ export const raj: Catalogue = {
 
   'Live operational picture': 'संचालन री लाइव तस्वीर',
   'Fleet command centre': 'फ्लीट कमांड सेंटर',
-  'Your fleet at a glance': 'एक नजर में आपरो बेड़ो',
   'New requirement': 'नवी जरूरत',
   'No organization selected': 'कोई संगठन चुण्यो कोनी',
   'Your account is not linked to an organization yet.':
@@ -312,10 +281,7 @@ export const raj: Catalogue = {
   'Orders needing action': 'ध्यान मांगता ऑर्डर',
   'Loading orders…': 'ऑर्डर लोड होय रह्या है…',
   'Open live map': 'लाइव नक्सो खोलो',
-  'Documents needing attention': 'ध्यान मांगता दस्तावेज',
   'Ask the Fleet Copilot': 'फ्लीट कोपायलट सूं पूछो',
-  '“What needs my attention today?” - answered from your own records.':
-    '“आज म्हनै किण माथै ध्यान देवणो है?” - आपरै खुद रै रिकॉर्ड सूं जवाब।',
   Open: 'खोलो',
 
   // --- Password field and strength meter -----------------------------------
@@ -339,8 +305,6 @@ export const raj: Catalogue = {
   Seller: 'बेचणियो',
   'I sell goods of any kind and dispatch them from my own premises.':
     'म्हैं हर तरै रो माल बेचूं अर म्हारी खुद री जगां सूं भेजूं।',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi बेड़ै रा मालिकां, ड्राइवरां, बेचणियां अर ग्राहकां नै एक ई प्लेटफॉर्म माथै जोड़ै - लोड चढावण सूं लेय’र उणरै पूगण तांई।',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'लाइव सफर',
@@ -390,8 +354,6 @@ export const raj: Catalogue = {
   'Festive looks are on.': 'तिंवार री सजावट चालू है।',
   'Turn off': 'बंद करो',
   'Hide the greeting': 'बधाई लुकाओ',
-  'The operating system for everything you move.':
-    'थे जिको कीं ले जावो, उण सगळां सारू ऑपरेटिंग सिस्टम।',
   'Latest headlines': 'ताजा सुर्खियां',
   'For drivers': 'ड्राइवरां सारू',
   'For fleet owners': 'बेड़ा मालकां सारू',
@@ -406,4 +368,32 @@ export const raj: Catalogue = {
   'No headlines right now. They refresh every half hour.':
     'अबार कोई सुर्खी कोनी। हर आधा घंटा में नुंवी आवै।',
   'opens in a new tab': 'नुंवा टैब में खुलै',
+
+  // The dashboard, sign in and sign up.
+  Show: 'दिखाओ',
+  Hide: 'लुकाओ',
+  Menu: 'मेनू',
+  'Your password': 'थारो पासवर्ड',
+  'Back to the website': 'वेबसाइट माथै पाछा',
+  'Every vehicle you run, in one place': 'थारा सगळा वाहन, एक ई ठौड़',
+  'Needs you now': 'अबार थारो ध्यान चाईजै',
+  'Papers coming due': 'बेगा खतम होवण वाळा कागद',
+  Expired: 'खतम',
+  'Last day today': 'आज छेलो दिन',
+  '1 day left': '1 दिन बाकी',
+  'days left': 'दिन बाकी',
+  'Nothing needs attention': 'किणी चीज माथै ध्यान री जरूरत कोनी',
+  'Where the fleet is now': 'बेड़ो अबार कठै है',
+  'Where your vehicles are now': 'थारा वाहन अबार कठै है',
+  reporting: 'जाणकारी भेज रैया है',
+  'Counted this morning': 'आज सुबै री गिणती',
+  'On time': 'टेम माथै',
+  'Running late': 'मोड़ो चाल रैयो है',
+  Arrives: 'पूगसी',
+  'View all': 'सगळा देखो',
+  Unassigned: 'सौंप्योड़ो कोनी',
+  'No driver': 'कोई ड्राइवर कोनी',
+  Status: 'हालत',
+  'vs last month': 'पिछलै महीनै रै मुकाबलै',
+  'Bookings to confirm': 'पक्की करण सारू बुकिंग',
 };

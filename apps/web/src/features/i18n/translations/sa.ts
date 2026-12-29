@@ -34,7 +34,6 @@ export const sa: Catalogue = {
   Fuel: 'इन्धनम्',
   Toll: 'शुल्कम्',
   Loans: 'ऋणानि',
-  'Browse materials': 'सामग्रीं पश्यतु',
   Requirements: 'आवश्यकताः',
   Materials: 'सामग्री',
   Resale: 'पुनर्विक्रयः',
@@ -72,7 +71,6 @@ export const sa: Catalogue = {
   Live: 'सजीवम्',
   Offline: 'असंयुक्तम्',
   'Account menu': 'खातासूची',
-  'Profile & settings': 'विवरणं समायोजनानि च',
   'Sign out': 'निर्गमनम्',
   'Expand navigation': 'संचरणं विस्तारयतु',
   'Collapse navigation': 'संचरणं संकोचयतु',
@@ -124,9 +122,6 @@ export const sa: Catalogue = {
   'Back to sign in': 'प्रवेशं प्रति',
 
   'Create your account': 'स्वखातां रचयतु',
-  'Set up Saarthi for how you actually work.': 'यथा भवान् कार्यं करोति तथा Saarthi समायोजयतु।',
-  'Getting set up': 'समायोजनम्',
-  'I am a…': 'अहम् अस्मि…',
   'Account type': 'खाताप्रकारः',
   'Your details': 'भवतः विवरणम्',
   'Your business': 'भवतः व्यवसायः',
@@ -163,20 +158,14 @@ export const sa: Catalogue = {
   Organization: 'संस्था',
   'Your role': 'भवतः भूमिका',
 
-  'How you will use Saarthi.': 'भवान् Saarthi कथं प्रयोक्ष्यते।',
   'Who we should reach.': 'वयं भवन्तं कथं सम्पर्कयेम।',
   'Your fleet and licence.': 'भवतः यानसमूहः अनुज्ञापत्रं च।',
   'The organization we create for you.': 'वयं भवदर्थं रचयिष्यामः या संस्था।',
   'Password and terms.': 'गुप्तशब्दः नियमाश्च।',
-  'Four short steps. Nothing is saved until the last one.':
-    'चत्वारि लघुसोपानानि। अन्तिमसोपानपर्यन्तं किमपि न रक्ष्यते।',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'अनेन निश्चीयते यत् Saarthi भवदर्थं किं रचयिष्यति। तत् पश्चात् अस्मात् स्थानात् परिवर्तयितुं न शक्यते।',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'अनेन निश्चीयते यत् Vahak भवदर्थं किं रचयिष्यति। तत् पश्चात् अस्मात् स्थानात् परिवर्तयितुं न शक्यते।',
   'Indian mobile number, with or without +91.': 'भारतीयः चलभाषक्रमाङ्कः, +91 सहितः रहितः वा।',
   'Fleet invite code': 'यानसमूह-आमन्त्रणसङ्केतः',
-  'Ask your truck owner for this code.': 'एनं सङ्केतं स्वभारयानस्वामिनः प्राप्नोतु।',
-  'No code yet? Leave it blank and join your fleet later.':
-    'सङ्केतः अद्यापि नास्ति? रिक्तं त्यजतु, अनन्तरं स्वयानसमूहे संयोक्तुं शक्यते।',
   'Driving licence number': 'चालन-अनुज्ञापत्रक्रमाङ्कः',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak एतां संस्थां रचयति भवन्तं च तस्याः प्रशासकं करोति।',
@@ -220,29 +209,10 @@ export const sa: Catalogue = {
   'I drive for a fleet that already uses Vahak.':
     'अहं तस्य यानसमूहस्य कृते यानं चालयामि यः पूर्वमेव Vahak प्रयुङ्क्ते।',
   'One fleet command centre': 'एकं यानसमूह-नियन्त्रणकेन्द्रम्',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'भारयानानि चालकाः पत्राणि आदेशाः यात्राश्च - सर्वं एकस्मिन् कार्यदृश्ये।',
   'Live tracking that actually moves': 'वस्तुतः चलत् सजीवानुसरणम्',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'तत्कालस्थानानि आगमनकालाः मार्गपरिवर्तनसूचनाश्च, यथा घटन्ते तथा।',
   'Driver safety network': 'चालकसुरक्षाजालम्',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'एकस्पर्शः SOS समीपस्थान् Saarthi भारयानान् वर्धमानवलयेषु प्राप्नोति।',
   'AI grounded in your data': 'भवतः दत्तांशाधारितं AI',
-  'Answers built only from records your role is allowed to see.':
-    'उत्तराणि केवलं तेभ्यः अभिलेखेभ्यः रच्यन्ते येषां दर्शने भवतः भूमिकायाः अनुमतिः अस्ति।',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'स्थानीयविकासनिर्माणम् - अनुकृतं GPS, कृत्रिमाः भुक्तयः, स्थानीयपत्रसञ्चयः।',
-  'Back to vorldxsaarthi.com': 'vorldxsaarthi.com प्रति प्रत्यागमनम्',
-  'Loading Saarthi…': 'Saarthi आपूर्यते…',
-  'Try it instantly': 'तत्क्षणमेव प्रयततु',
   'Platform admin': 'मञ्चप्रशासकः',
-  'Fleet, trips, live map, simulator': 'यानसमूहः, यात्राः, सजीवमानचित्रम्, अनुकारकः',
-  'Driver app, SOS, safety score': 'चालक-अनुप्रयोगः, SOS, सुरक्षा-अङ्काः',
-  'Marketplace, orders, tracking': 'विपणिः, आदेशाः, अनुसरणम्',
-  'Verification queue, audit log': 'सत्यापनपङ्क्तिः, लेखापरीक्षणपञ्जिका',
-  'Four demo accounts, password': 'चतस्रः निदर्शनखाताः, गुप्तशब्दः',
-  'Demo credentials filled in': 'निदर्शनविवरणं पूरितम्',
   'Reset your password': 'स्वगुप्तशब्दं पुनःस्थापयतु',
   'Enter your email address and we will send you a reset link.':
     'स्वविद्युत्पत्रपतां लिखतु, वयं पुनःस्थापनसम्पर्कं प्रेषयिष्यामः।',
@@ -291,7 +261,6 @@ export const sa: Catalogue = {
 
   'Live operational picture': 'सजीवं कार्यचित्रम्',
   'Fleet command centre': 'यानसमूह-नियन्त्रणकेन्द्रम्',
-  'Your fleet at a glance': 'एकदृष्ट्या भवतः यानसमूहः',
   'New requirement': 'नवीना आवश्यकता',
   'No organization selected': 'काचित् संस्था न चयनिता',
   'Your account is not linked to an organization yet.':
@@ -310,10 +279,7 @@ export const sa: Catalogue = {
   'Orders needing action': 'ध्यानापेक्षिणः आदेशाः',
   'Loading orders…': 'आदेशाः आपूर्यन्ते…',
   'Open live map': 'सजीवमानचित्रम् उद्घाटयतु',
-  'Documents needing attention': 'ध्यानापेक्षीणि पत्राणि',
   'Ask the Fleet Copilot': 'यानसमूह-सहचालकं पृच्छतु',
-  '“What needs my attention today?” - answered from your own records.':
-    '“अद्य मया कस्मिन् ध्यानं देयम्?” - भवतः स्वकीयेभ्यः अभिलेखेभ्यः एव उत्तरम्।',
   Open: 'उद्घाटयतु',
 
   // --- Password field and strength meter -----------------------------------
@@ -337,8 +303,6 @@ export const sa: Catalogue = {
   Seller: 'विक्रेता',
   'I sell goods of any kind and dispatch them from my own premises.':
     'अहं सर्वविधं वस्तु विक्रीणामि स्वस्थानात् प्रेषयामि च।',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi यानसमूहस्वामिनः चालकान् विक्रेतॄन् ग्राहकांश्च एकस्मिन् मञ्चे संयोजयति - भारस्थापनतः तस्य आगमनदर्शनपर्यन्तम्।',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'सजीवयात्रा',
@@ -388,8 +352,6 @@ export const sa: Catalogue = {
   'Festive looks are on.': 'उत्सवालङ्कारः प्रवृत्तः अस्ति।',
   'Turn off': 'निवर्तयतु',
   'Hide the greeting': 'शुभाशयं गोपयतु',
-  'The operating system for everything you move.':
-    'भवान् यत् किमपि वहति, तस्य सर्वस्य कृते सञ्चालनतन्त्रम्।',
   'Latest headlines': 'नूतनशीर्षकाणि',
   'For drivers': 'चालकेभ्यः',
   'For fleet owners': 'यानसमूहस्वामिभ्यः',
@@ -404,4 +366,32 @@ export const sa: Catalogue = {
   'No headlines right now. They refresh every half hour.':
     'इदानीं शीर्षकाणि न सन्ति। प्रत्यर्धघण्टं नूतनानि आगच्छन्ति।',
   'opens in a new tab': 'नूतने ट्याब्-मध्ये उद्घाट्यते',
+
+  // The dashboard, sign in and sign up.
+  Show: 'दर्शयतु',
+  Hide: 'गोपयतु',
+  Menu: 'सूची',
+  'Your password': 'भवतः कूटशब्दः',
+  'Back to the website': 'जालपुटं प्रति प्रत्यागच्छतु',
+  'Every vehicle you run, in one place': 'भवतः सर्वाणि वाहनानि, एकस्मिन् स्थाने',
+  'Needs you now': 'अधुना भवतः अवधानम् आवश्यकम्',
+  'Papers coming due': 'शीघ्रं समाप्यमानानि पत्राणि',
+  Expired: 'समाप्तम्',
+  'Last day today': 'अद्य अन्तिमदिनम्',
+  '1 day left': '1 दिनम् अवशिष्टम्',
+  'days left': 'दिनानि अवशिष्टानि',
+  'Nothing needs attention': 'कस्मिंश्चिदपि अवधानं नावश्यकम्',
+  'Where the fleet is now': 'वाहनसमूहः अधुना कुत्र अस्ति',
+  'Where your vehicles are now': 'भवतः वाहनानि अधुना कुत्र सन्ति',
+  reporting: 'सूचनां प्रेषयन्ति',
+  'Counted this morning': 'अद्य प्रातः गणना',
+  'On time': 'समये',
+  'Running late': 'विलम्बेन चलति',
+  Arrives: 'प्राप्स्यति',
+  'View all': 'सर्वं पश्यतु',
+  Unassigned: 'न नियोजितम्',
+  'No driver': 'चालकः नास्ति',
+  Status: 'स्थितिः',
+  'vs last month': 'गतमासस्य तुलनायाम्',
+  'Bookings to confirm': 'पुष्ट्यर्थम् आरक्षणानि',
 };

@@ -46,7 +46,6 @@ export const en = {
   Fuel: 'Fuel',
   Toll: 'Toll',
   Loans: 'Loans',
-  'Browse materials': 'Browse materials',
   Requirements: 'Requirements',
   Materials: 'Materials',
   Resale: 'Resale',
@@ -85,7 +84,6 @@ export const en = {
   Live: 'Live',
   Offline: 'Offline',
   'Account menu': 'Account menu',
-  'Profile & settings': 'Profile & settings',
   'Sign out': 'Sign out',
   'Expand navigation': 'Expand navigation',
   'Collapse navigation': 'Collapse navigation',
@@ -141,9 +139,6 @@ export const en = {
 
   // --- Registration ---------------------------------------------------------
   'Create your account': 'Create your account',
-  'Set up Saarthi for how you actually work.': 'Set up Saarthi for how you actually work.',
-  'Getting set up': 'Getting set up',
-  'I am a…': 'I am a…',
   'Account type': 'Account type',
   'Your details': 'Your details',
   'Your business': 'Your business',
@@ -183,20 +178,14 @@ export const en = {
   Organization: 'Organization',
   'Your role': 'Your role',
   // --- Registration: step descriptions and helper copy ----------------------
-  'How you will use Saarthi.': 'How you will use Saarthi.',
   'Who we should reach.': 'Who we should reach.',
   'Your fleet and licence.': 'Your fleet and licence.',
   'The organization we create for you.': 'The organization we create for you.',
   'Password and terms.': 'Password and terms.',
-  'Four short steps. Nothing is saved until the last one.':
-    'Four short steps. Nothing is saved until the last one.',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'This decides what Saarthi sets up for you. It cannot be changed later from here.',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'This decides what Vahak sets up for you. It cannot be changed later from here.',
   'Indian mobile number, with or without +91.': 'Indian mobile number, with or without +91.',
   'Fleet invite code': 'Fleet invite code',
-  'Ask your truck owner for this code.': 'Ask your truck owner for this code.',
-  'No code yet? Leave it blank and join your fleet later.':
-    'No code yet? Leave it blank and join your fleet later.',
   'Driving licence number': 'Driving licence number',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak creates this organization and makes you its administrator.',
@@ -243,31 +232,12 @@ export const en = {
 
   // --- The panel beside the sign-in and registration forms ------------------
   'One fleet command centre': 'One fleet command centre',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'Trucks, drivers, documents, orders and trips in a single operational view.',
   'Live tracking that actually moves': 'Live tracking that actually moves',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'Realtime positions, ETAs and route deviation alerts as they happen.',
   'Driver safety network': 'Driver safety network',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'One-tap SOS reaches nearby Saarthi trucks in expanding rings.',
   'AI grounded in your data': 'AI grounded in your data',
-  'Answers built only from records your role is allowed to see.':
-    'Answers built only from records your role is allowed to see.',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'Local development build - simulated GPS, mock payments, local document storage.',
-  'Back to vorldxsaarthi.com': 'Back to vorldxsaarthi.com',
-  'Loading Saarthi…': 'Loading Saarthi…',
 
   // --- Demo accounts --------------------------------------------------------
-  'Try it instantly': 'Try it instantly',
   'Platform admin': 'Platform admin',
-  'Fleet, trips, live map, simulator': 'Fleet, trips, live map, simulator',
-  'Driver app, SOS, safety score': 'Driver app, SOS, safety score',
-  'Marketplace, orders, tracking': 'Marketplace, orders, tracking',
-  'Verification queue, audit log': 'Verification queue, audit log',
-  'Four demo accounts, password': 'Four demo accounts, password',
-  'Demo credentials filled in': 'Demo credentials filled in',
 
   // --- Password reset -------------------------------------------------------
   'Reset your password': 'Reset your password',
@@ -347,7 +317,6 @@ export const en = {
   // --- Dashboard ------------------------------------------------------------
   'Live operational picture': 'Live operational picture',
   'Fleet command centre': 'Fleet command centre',
-  'Your fleet at a glance': 'Your fleet at a glance',
   'New requirement': 'New requirement',
   'No organization selected': 'No organization selected',
   'Your account is not linked to an organization yet.':
@@ -366,10 +335,7 @@ export const en = {
   'Orders needing action': 'Orders needing action',
   'Loading orders…': 'Loading orders…',
   'Open live map': 'Open live map',
-  'Documents needing attention': 'Documents needing attention',
   'Ask the Fleet Copilot': 'Ask the Fleet Copilot',
-  '“What needs my attention today?” - answered from your own records.':
-    '“What needs my attention today?” - answered from your own records.',
   Open: 'Open',
 
   // --- Smart commerce: sellers, products and categories ------------------
@@ -379,8 +345,6 @@ export const en = {
   Seller: 'Seller',
   'I sell goods of any kind and dispatch them from my own premises.':
     'I sell goods of any kind and dispatch them from my own premises.',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'Live ride',
@@ -433,7 +397,6 @@ export const en = {
   'Festive looks are on.': 'Festive looks are on.',
   'Turn off': 'Turn off',
   'Hide the greeting': 'Hide the greeting',
-  'The operating system for everything you move.': 'The operating system for everything you move.',
   'Latest headlines': 'Latest headlines',
   'For drivers': 'For drivers',
   'For fleet owners': 'For fleet owners',
@@ -448,6 +411,34 @@ export const en = {
   'No headlines right now. They refresh every half hour.':
     'No headlines right now. They refresh every half hour.',
   'opens in a new tab': 'opens in a new tab',
+
+  // The dashboard, sign in and sign up.
+  Show: 'Show',
+  Hide: 'Hide',
+  Menu: 'Menu',
+  'Your password': 'Your password',
+  'Back to the website': 'Back to the website',
+  'Every vehicle you run, in one place': 'Every vehicle you run, in one place',
+  'Needs you now': 'Needs you now',
+  'Papers coming due': 'Papers coming due',
+  Expired: 'Expired',
+  'Last day today': 'Last day today',
+  '1 day left': '1 day left',
+  'days left': 'days left',
+  'Nothing needs attention': 'Nothing needs attention',
+  'Where the fleet is now': 'Where the fleet is now',
+  'Where your vehicles are now': 'Where your vehicles are now',
+  reporting: 'reporting',
+  'Counted this morning': 'Counted this morning',
+  'On time': 'On time',
+  'Running late': 'Running late',
+  Arrives: 'Arrives',
+  'View all': 'View all',
+  Unassigned: 'Unassigned',
+  'No driver': 'No driver',
+  Status: 'Status',
+  'vs last month': 'vs last month',
+  'Bookings to confirm': 'Bookings to confirm',
 } as const;
 
 /** Every translatable string. Other locales supply a subset of these. */

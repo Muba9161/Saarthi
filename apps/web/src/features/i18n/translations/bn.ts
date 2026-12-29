@@ -29,7 +29,6 @@ export const bn: Catalogue = {
   Fuel: 'জ্বালানি',
   Toll: 'টোল',
   Loans: 'ঋণ',
-  'Browse materials': 'সামগ্রী দেখুন',
   Requirements: 'প্রয়োজনীয়তা',
   Materials: 'সামগ্রী',
   Resale: 'পুনঃবিক্রয়',
@@ -67,7 +66,6 @@ export const bn: Catalogue = {
   Live: 'লাইভ',
   Offline: 'অফলাইন',
   'Account menu': 'অ্যাকাউন্ট মেনু',
-  'Profile & settings': 'প্রোফাইল ও সেটিংস',
   'Sign out': 'সাইন আউট',
   'Expand navigation': 'নেভিগেশন বড় করুন',
   'Collapse navigation': 'নেভিগেশন ছোট করুন',
@@ -119,9 +117,6 @@ export const bn: Catalogue = {
   'Back to sign in': 'সাইন ইনে ফিরুন',
 
   'Create your account': 'আপনার অ্যাকাউন্ট তৈরি করুন',
-  'Set up Saarthi for how you actually work.': 'আপনি যেভাবে কাজ করেন, সেভাবে Saarthi সাজান।',
-  'Getting set up': 'সেটআপ',
-  'I am a…': 'আমি একজন…',
   'Account type': 'অ্যাকাউন্টের ধরন',
   'Your details': 'আপনার বিবরণ',
   'Your business': 'আপনার ব্যবসা',
@@ -158,20 +153,14 @@ export const bn: Catalogue = {
   Organization: 'সংস্থা',
   'Your role': 'আপনার ভূমিকা',
 
-  'How you will use Saarthi.': 'আপনি Saarthi কীভাবে ব্যবহার করবেন।',
   'Who we should reach.': 'আমরা আপনার সঙ্গে কীভাবে যোগাযোগ করব।',
   'Your fleet and licence.': 'আপনার বহর ও লাইসেন্স।',
   'The organization we create for you.': 'আমরা আপনার জন্য যে সংস্থা তৈরি করব।',
   'Password and terms.': 'পাসওয়ার্ড ও শর্তাবলি।',
-  'Four short steps. Nothing is saved until the last one.':
-    'চারটি ছোট ধাপ। শেষ ধাপ পর্যন্ত কিছুই সংরক্ষণ হয় না।',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'এর উপর নির্ভর করে Saarthi আপনার জন্য কী তৈরি করবে। এটি পরে এখান থেকে বদলানো যায় না।',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'এর উপর নির্ভর করে Vahak আপনার জন্য কী তৈরি করবে। এটি পরে এখান থেকে বদলানো যায় না।',
   'Indian mobile number, with or without +91.': 'ভারতীয় মোবাইল নম্বর, +91 সহ বা ছাড়া।',
   'Fleet invite code': 'বহর আমন্ত্রণ কোড',
-  'Ask your truck owner for this code.': 'এই কোডটি আপনার ট্রক মালিকের কাছ থেকে নিন।',
-  'No code yet? Leave it blank and join your fleet later.':
-    'এখনও কোড নেই? এটি খালি রাখুন, পরে আপনার বহরে যোগ দিতে পারবেন।',
   'Driving licence number': 'ড্রাইভিং লাইসেন্স নম্বর',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak এই সংস্থাটি তৈরি করে এবং আপনাকে এর প্রশাসক করে।',
@@ -215,29 +204,10 @@ export const bn: Catalogue = {
   'I drive for a fleet that already uses Vahak.':
     'আমি এমন একটি বহরের জন্য গাড়ি চালাই যারা আগে থেকেই Vahak ব্যবহার করে।',
   'One fleet command centre': 'একটিই ফ্লিট কমান্ড সেন্টার',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'ট্রাক, চালক, নথিপত্র, অর্ডার ও ট্রিপ - সবই একটি পরিচালন দৃশ্যে।',
   'Live tracking that actually moves': 'সত্যিই চলে এমন লাইভ ট্র্যাকিং',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'রিয়েল-টাইম অবস্থান, পৌঁছানোর সময় ও পথ বদলের সতর্কতা, ঘটামাত্রই।',
   'Driver safety network': 'চালক সুরক্ষা নেটওয়ার্ক',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'এক ট্যাপের SOS কাছাকাছি Saarthi ট্রাকে ক্রমবর্ধমান বলয়ে পৌঁছায়।',
   'AI grounded in your data': 'আপনার নিজের ডেটার উপর ভিত্তি করে AI',
-  'Answers built only from records your role is allowed to see.':
-    'উত্তর কেবল সেই নথি থেকে তৈরি হয় যা দেখার অনুমতি আপনার ভূমিকার আছে।',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'লোকাল ডেভেলপমেন্ট বিল্ড - কৃত্রিম GPS, নকল পেমেন্ট, স্থানীয় নথি সংরক্ষণ।',
-  'Back to vorldxsaarthi.com': 'vorldxsaarthi.com-এ ফিরে যান',
-  'Loading Saarthi…': 'Saarthi লোড হচ্ছে…',
-  'Try it instantly': 'এখনই দেখে নিন',
   'Platform admin': 'প্ল্যাটফর্ম প্রশাসক',
-  'Fleet, trips, live map, simulator': 'বহর, ট্রিপ, লাইভ ম্যাপ, সিমুলেটর',
-  'Driver app, SOS, safety score': 'চালক অ্যাপ, SOS, সুরক্ষা স্কোর',
-  'Marketplace, orders, tracking': 'বাজার, অর্ডার, ট্র্যাকিং',
-  'Verification queue, audit log': 'যাচাই সারি, অডিট লগ',
-  'Four demo accounts, password': 'চারটি ডেমো অ্যাকাউন্ট, পাসওয়ার্ড',
-  'Demo credentials filled in': 'ডেমো তথ্য ভরে দেওয়া হয়েছে',
   'Reset your password': 'আপনার পাসওয়ার্ড রিসেট করুন',
   'Enter your email address and we will send you a reset link.':
     'আপনার ইমেল ঠিকানা দিন, আমরা রিসেট লিঙ্ক পাঠাব।',
@@ -286,7 +256,6 @@ export const bn: Catalogue = {
 
   'Live operational picture': 'সরাসরি পরিচালন চিত্র',
   'Fleet command centre': 'ফ্লিট কমান্ড সেন্টার',
-  'Your fleet at a glance': 'এক নজরে আপনার বহর',
   'New requirement': 'নতুন প্রয়োজন',
   'No organization selected': 'কোনও সংস্থা নির্বাচিত নয়',
   'Your account is not linked to an organization yet.':
@@ -305,10 +274,7 @@ export const bn: Catalogue = {
   'Orders needing action': 'নজর প্রয়োজন এমন অর্ডার',
   'Loading orders…': 'অর্ডার লোড হচ্ছে…',
   'Open live map': 'লাইভ ম্যাপ খুলুন',
-  'Documents needing attention': 'নজর প্রয়োজন এমন নথি',
   'Ask the Fleet Copilot': 'ফ্লিট কোপাইলটকে জিজ্ঞাসা করুন',
-  '“What needs my attention today?” - answered from your own records.':
-    '“আজ আমার কীসে নজর দেওয়া দরকার?” - আপনার নিজের নথি থেকেই উত্তর।',
   Open: 'খুলুন',
 
   // --- Password field and strength meter -----------------------------------
@@ -332,8 +298,6 @@ export const bn: Catalogue = {
   Seller: 'বিক্রেতা',
   'I sell goods of any kind and dispatch them from my own premises.':
     'আমি সব ধরনের পণ্য বিক্রি করি এবং নিজের জায়গা থেকে পাঠাই।',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi বহর মালিক, চালক, বিক্রেতা ও গ্রাহককে একই প্ল্যাটফর্মে যুক্ত করে - লোড দেওয়া থেকে তা পৌঁছানো দেখা পর্যন্ত।',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'লাইভ রাইড',
@@ -384,8 +348,6 @@ export const bn: Catalogue = {
   'Festive looks are on.': 'উৎসবের সাজ চালু আছে।',
   'Turn off': 'বন্ধ করুন',
   'Hide the greeting': 'শুভেচ্ছা লুকান',
-  'The operating system for everything you move.':
-    'আপনি যা কিছু পরিবহণ করেন, তার সবকিছুর অপারেটিং সিস্টেম।',
   'Latest headlines': 'সর্বশেষ শিরোনাম',
   'For drivers': 'চালকদের জন্য',
   'For fleet owners': 'বহর মালিকদের জন্য',
@@ -400,4 +362,32 @@ export const bn: Catalogue = {
   'No headlines right now. They refresh every half hour.':
     'এখন কোনো শিরোনাম নেই। প্রতি আধ ঘণ্টায় নতুন আসে।',
   'opens in a new tab': 'নতুন ট্যাবে খোলে',
+
+  // The dashboard, sign in and sign up.
+  Show: 'দেখান',
+  Hide: 'লুকান',
+  Menu: 'মেনু',
+  'Your password': 'আপনার পাসওয়ার্ড',
+  'Back to the website': 'ওয়েবসাইটে ফিরে যান',
+  'Every vehicle you run, in one place': 'আপনার সব গাড়ি, এক জায়গায়',
+  'Needs you now': 'এখন আপনার নজর দরকার',
+  'Papers coming due': 'শীঘ্রই মেয়াদ শেষ হবে এমন কাগজপত্র',
+  Expired: 'মেয়াদ শেষ',
+  'Last day today': 'আজ শেষ দিন',
+  '1 day left': '1 দিন বাকি',
+  'days left': 'দিন বাকি',
+  'Nothing needs attention': 'কোনো কিছুতে নজর দেওয়ার দরকার নেই',
+  'Where the fleet is now': 'গাড়ির বহর এখন কোথায়',
+  'Where your vehicles are now': 'আপনার গাড়িগুলি এখন কোথায়',
+  reporting: 'তথ্য পাঠাচ্ছে',
+  'Counted this morning': 'আজ সকালের হিসাব',
+  'On time': 'সময়মতো',
+  'Running late': 'দেরিতে চলছে',
+  Arrives: 'পৌঁছাবে',
+  'View all': 'সব দেখুন',
+  Unassigned: 'বরাদ্দ করা হয়নি',
+  'No driver': 'চালক নেই',
+  Status: 'অবস্থা',
+  'vs last month': 'গত মাসের তুলনায়',
+  'Bookings to confirm': 'নিশ্চিত করার বুকিং',
 };

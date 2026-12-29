@@ -29,7 +29,6 @@ export const kok: Catalogue = {
   Fuel: 'इंधन',
   Toll: 'टोल',
   Loans: 'रीण',
-  'Browse materials': 'सामग्री पळयात',
   Requirements: 'गरजो',
   Materials: 'सामग्री',
   Resale: 'परतून विक्री',
@@ -67,7 +66,6 @@ export const kok: Catalogue = {
   Live: 'लायव्ह',
   Offline: 'ऑफलायन',
   'Account menu': 'खातें मेनू',
-  'Profile & settings': 'प्रोफायल आनी सेटिंग',
   'Sign out': 'सायन आवट',
   'Expand navigation': 'नॅव्हिगेशन व्हड करात',
   'Collapse navigation': 'नॅव्हिगेशन ल्हान करात',
@@ -119,9 +117,6 @@ export const kok: Catalogue = {
   'Back to sign in': 'सायन इन कडेन परतात',
 
   'Create your account': 'तुमचें खातें तयार करात',
-  'Set up Saarthi for how you actually work.': 'तुमी जशें काम करतात तशें Saarthi सेट करात.',
-  'Getting set up': 'सेटअप',
-  'I am a…': 'हांव आसां…',
   'Account type': 'खात्याचो प्रकार',
   'Your details': 'तुमची म्हायती',
   'Your business': 'तुमचो वेवसाय',
@@ -159,20 +154,14 @@ export const kok: Catalogue = {
   Organization: 'संस्था',
   'Your role': 'तुमची भुमिका',
 
-  'How you will use Saarthi.': 'तुमी Saarthi कशें वापरतले.',
   'Who we should reach.': 'आमी तुमकां कशें संपर्क करचें.',
   'Your fleet and licence.': 'तुमचो वाहनसमूह आनी परवानो.',
   'The organization we create for you.': 'आमी तुमचे खातीर तयार करपी संस्था.',
   'Password and terms.': 'पासवर्ड आनी अटी.',
-  'Four short steps. Nothing is saved until the last one.':
-    'चार ल्हान पावलां. निमाण्या पावला मेरेन कांयच जतनाय जायना.',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'हातूंतल्यान Saarthi तुमचे खातीर कितें तयार करतलें तें थारता. हें उपरांत हांगा थावन बदलूंक जायना.',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'हातूंतल्यान Vahak तुमचे खातीर कितें तयार करतलें तें थारता. हें उपरांत हांगा थावन बदलूंक जायना.',
   'Indian mobile number, with or without +91.': 'भारतीय मोबायल क्रमांक, +91 सयत वा बगर.',
   'Fleet invite code': 'वाहनसमूह आमंत्रण कोड',
-  'Ask your truck owner for this code.': 'हो कोड तुमच्या ट्रक मालका कडेन मागात.',
-  'No code yet? Leave it blank and join your fleet later.':
-    'आजून कोड ना? हें रिकामें सोडात, मागीर तुमच्या वाहनसमूहांत भर्ती जावं येता.',
   'Driving licence number': 'ड्रायव्हिंग परवानो क्रमांक',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak ही संस्था तयार करता आनी तुमकां तिचो प्रशासक करता.',
@@ -215,29 +204,10 @@ export const kok: Catalogue = {
   'I drive for a fleet that already uses Vahak.':
     'हांव अश्या वाहनसमूहा खातीर गाडी चलयतां जो पयलीच Vahak वापरता.',
   'One fleet command centre': 'एकूच फ्लीट कमांड सेंटर',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'ट्रक, चालक, दस्तावेज, ऑर्डर आनी प्रवास - सगळें एकाच कामाच्या नदरेंत.',
   'Live tracking that actually moves': 'खरेंच हालपी लायव्ह ट्रॅकिंग',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'रियल-टायम सुवात, पावपाचो वेळ आनी वाट बदल्ल्याच्यो सुचोवण्यो, घडटकच.',
   'Driver safety network': 'चालक सुरक्षा नेटवर्क',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'एका टॅपाचो SOS लागसारच्या Saarthi ट्रकां मेरेन वाडपी घेऱ्यांनी पावता.',
   'AI grounded in your data': 'तुमच्याच डेटा चेर आदारीत AI',
-  'Answers built only from records your role is allowed to see.':
-    'जाप फकत त्या नोंदी वयल्यान तयार जाता जियो पळोवपाची तुमच्या भुमिकेक परवानगी आसा.',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'लोकल डेव्हलपमेंट बिल्ड - नकली GPS, नकली पेमेंट, थळावी दस्तावेज सांठवण.',
-  'Back to vorldxsaarthi.com': 'vorldxsaarthi.com चेर परत',
-  'Loading Saarthi…': 'Saarthi लोड जाता…',
-  'Try it instantly': 'तेच घडये वापरून पळयात',
   'Platform admin': 'प्लॅटफॉर्म प्रशासक',
-  'Fleet, trips, live map, simulator': 'वाहनसमूह, प्रवास, लायव्ह नकाशो, सिम्युलेटर',
-  'Driver app, SOS, safety score': 'चालक अ‍ॅप, SOS, सुरक्षा स्कोर',
-  'Marketplace, orders, tracking': 'बाजार, ऑर्डर, ट्रॅकिंग',
-  'Verification queue, audit log': 'पडताळणी रांग, ऑडिट लॉग',
-  'Four demo accounts, password': 'चार डेमो खातीं, पासवर्ड',
-  'Demo credentials filled in': 'डेमो तपशील भरले',
   'Reset your password': 'तुमचो पासवर्ड रिसेट करात',
   'Enter your email address and we will send you a reset link.':
     'तुमचो ईमेल नामो दियात, आमी रिसेट लिंक धाडटले.',
@@ -286,7 +256,6 @@ export const kok: Catalogue = {
 
   'Live operational picture': 'थेट कामाचें चित्र',
   'Fleet command centre': 'फ्लीट कमांड सेंटर',
-  'Your fleet at a glance': 'एका नदरेंत तुमचीं वाहनां',
   'New requirement': 'नवी गरज',
   'No organization selected': 'कोणतीच संस्था वेंचिल्ली ना',
   'Your account is not linked to an organization yet.':
@@ -305,10 +274,7 @@ export const kok: Catalogue = {
   'Orders needing action': 'लक्ष जाय आशिल्ले ऑर्डर',
   'Loading orders…': 'ऑर्डर लोड जातात…',
   'Open live map': 'लायव्ह नकाशो उगडात',
-  'Documents needing attention': 'लक्ष जाय आशिल्ले दस्तावेज',
   'Ask the Fleet Copilot': 'फ्लीट कोपायलटाक विचारात',
-  '“What needs my attention today?” - answered from your own records.':
-    '“आयज हांवें कसल्या कडेन लक्ष दिवचें?” - तुमच्याच नोंदी थावन जाप.',
   Open: 'उगडात',
 
   // --- Password field and strength meter -----------------------------------
@@ -332,8 +298,6 @@ export const kok: Catalogue = {
   Seller: 'विकणदार',
   'I sell goods of any kind and dispatch them from my own premises.':
     'हांव सगळ्या तरेचो माल विकतां आनी म्हज्या सुवातेर थावन धाडटां.',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi वाहनसमूह मालक, चालक, विकणदार आनी गिरायकांक एकाच मंचा चेर जोडता - लोड घालपा थावन तो पावता मेरेन.',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'लायव्ह प्रवास',
@@ -383,8 +347,6 @@ export const kok: Catalogue = {
   'Festive looks are on.': 'परबेची सजावट चालू आसा.',
   'Turn off': 'बंद करात',
   'Hide the greeting': 'परबी लिपयात',
-  'The operating system for everything you move.':
-    'तुमी जें कितें व्हरतात, ताचे खातीर ऑपरेटिंग सिस्टम.',
   'Latest headlines': 'नवीन मथाळीं',
   'For drivers': 'चालकां खातीर',
   'For fleet owners': 'वाहनसमूह मालकां खातीर',
@@ -399,4 +361,32 @@ export const kok: Catalogue = {
   'No headlines right now. They refresh every half hour.':
     'आतां मथाळीं नात. दर अर्द्या वरान नवीं येतात.',
   'opens in a new tab': 'नव्या टॅबांत उगडटा',
+
+  // The dashboard, sign in and sign up.
+  Show: 'दाखयात',
+  Hide: 'लिपयात',
+  Menu: 'मेनू',
+  'Your password': 'तुमचो पासवर्ड',
+  'Back to the website': 'वेबसायटीचेर परत',
+  'Every vehicle you run, in one place': 'तुमचीं सगळीं वाहनां, एकाच सुवातेर',
+  'Needs you now': 'आतां तुमचें लक्ष जाय',
+  'Papers coming due': 'बेगीन सोंपपी कागदां',
+  Expired: 'सोंपलें',
+  'Last day today': 'आयज निमाणो दीस',
+  '1 day left': '1 दीस उरला',
+  'days left': 'दीस उरल्यात',
+  'Nothing needs attention': 'कसल्याकूच लक्ष दिवपाची गरज ना',
+  'Where the fleet is now': 'ताफो आतां खंय आसा',
+  'Where your vehicles are now': 'तुमचीं वाहनां आतां खंय आसात',
+  reporting: 'म्हायती धाडटात',
+  'Counted this morning': 'आयज सकाळची मेजणी',
+  'On time': 'वेळार',
+  'Running late': 'कळाव जाला',
+  Arrives: 'पावतलें',
+  'View all': 'सगळें पळयात',
+  Unassigned: 'नेमूंक ना',
+  'No driver': 'चालक ना',
+  Status: 'स्थिती',
+  'vs last month': 'फाटल्या म्हयन्याच्या तुळेंत',
+  'Bookings to confirm': 'खात्री करपाचीं बुकिंगां',
 };

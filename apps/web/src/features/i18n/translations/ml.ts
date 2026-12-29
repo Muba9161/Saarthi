@@ -29,7 +29,6 @@ export const ml: Catalogue = {
   Fuel: 'ഇന്ധനം',
   Toll: 'ടോൾ',
   Loans: 'വായ്പകൾ',
-  'Browse materials': 'സാമഗ്രികൾ കാണുക',
   Requirements: 'ആവശ്യങ്ങൾ',
   Materials: 'സാമഗ്രികൾ',
   Resale: 'പുനർവിൽപ്പന',
@@ -67,7 +66,6 @@ export const ml: Catalogue = {
   Live: 'ലൈവ്',
   Offline: 'ഓഫ്‌ലൈൻ',
   'Account menu': 'അക്കൗണ്ട് മെനു',
-  'Profile & settings': 'പ്രൊഫൈലും ക്രമീകരണങ്ങളും',
   'Sign out': 'സൈൻ ഔട്ട്',
   'Expand navigation': 'നാവിഗേഷൻ വലുതാക്കുക',
   'Collapse navigation': 'നാവിഗേഷൻ ചെറുതാക്കുക',
@@ -119,10 +117,6 @@ export const ml: Catalogue = {
   'Back to sign in': 'സൈൻ ഇന്നിലേക്ക് മടങ്ങുക',
 
   'Create your account': 'നിങ്ങളുടെ അക്കൗണ്ട് സൃഷ്ടിക്കുക',
-  'Set up Saarthi for how you actually work.':
-    'നിങ്ങൾ ജോലി ചെയ്യുന്ന രീതിക്ക് അനുസരിച്ച് Saarthi ക്രമീകരിക്കുക.',
-  'Getting set up': 'സജ്ജീകരണം',
-  'I am a…': 'ഞാൻ ഒരു…',
   'Account type': 'അക്കൗണ്ട് തരം',
   'Your details': 'നിങ്ങളുടെ വിവരങ്ങൾ',
   'Your business': 'നിങ്ങളുടെ ബിസിനസ്',
@@ -160,21 +154,15 @@ export const ml: Catalogue = {
   Organization: 'സ്ഥാപനം',
   'Your role': 'നിങ്ങളുടെ റോൾ',
 
-  'How you will use Saarthi.': 'നിങ്ങൾ Saarthi എങ്ങനെ ഉപയോഗിക്കും.',
   'Who we should reach.': 'ഞങ്ങൾ നിങ്ങളെ എങ്ങനെ ബന്ധപ്പെടണം.',
   'Your fleet and licence.': 'നിങ്ങളുടെ വാഹനനിരയും ലൈസൻസും.',
   'The organization we create for you.': 'ഞങ്ങൾ നിങ്ങൾക്കായി സൃഷ്ടിക്കുന്ന സ്ഥാപനം.',
   'Password and terms.': 'പാസ്‌വേഡും നിബന്ധനകളും.',
-  'Four short steps. Nothing is saved until the last one.':
-    'നാല് ചെറിയ ഘട്ടങ്ങൾ. അവസാന ഘട്ടം വരെ ഒന്നും സേവ് ചെയ്യപ്പെടുന്നില്ല.',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'Saarthi നിങ്ങൾക്കായി എന്ത് ഒരുക്കുമെന്ന് ഇത് നിശ്ചയിക്കുന്നു. ഇത് പിന്നീട് ഇവിടെ നിന്ന് മാറ്റാൻ കഴിയില്ല.',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'Vahak നിങ്ങൾക്കായി എന്ത് ഒരുക്കുമെന്ന് ഇത് നിശ്ചയിക്കുന്നു. ഇത് പിന്നീട് ഇവിടെ നിന്ന് മാറ്റാൻ കഴിയില്ല.',
   'Indian mobile number, with or without +91.':
     'ഇന്ത്യൻ മൊബൈൽ നമ്പർ, +91 സഹിതം അല്ലെങ്കിൽ ഇല്ലാതെ.',
   'Fleet invite code': 'വാഹനനിര ക്ഷണ കോഡ്',
-  'Ask your truck owner for this code.': 'ഈ കോഡ് നിങ്ങളുടെ ട്രക്ക് ഉടമയിൽ നിന്ന് വാങ്ങുക.',
-  'No code yet? Leave it blank and join your fleet later.':
-    'കോഡ് ഇനിയും ഇല്ലേ? ഇത് ശൂന്യമായി വിടുക, പിന്നീട് നിങ്ങളുടെ വാഹനനിരയിൽ ചേരാം.',
   'Driving licence number': 'ഡ്രൈവിംഗ് ലൈസൻസ് നമ്പർ',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak ഈ സ്ഥാപനം സൃഷ്ടിക്കുകയും നിങ്ങളെ അതിന്റെ അഡ്മിനിസ്ട്രേറ്ററാക്കുകയും ചെയ്യുന്നു.',
@@ -220,29 +208,10 @@ export const ml: Catalogue = {
   'I drive for a fleet that already uses Vahak.':
     'ഇതിനകം Vahak ഉപയോഗിക്കുന്ന വാഹനനിരയ്ക്കായി ഞാൻ വണ്ടിയോടിക്കുന്നു.',
   'One fleet command centre': 'ഒരൊറ്റ ഫ്ലീറ്റ് കമാൻഡ് സെന്റർ',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'ട്രക്കുകൾ, ഡ്രൈവർമാർ, രേഖകൾ, ഓർഡറുകൾ, യാത്രകൾ - എല്ലാം ഒരൊറ്റ പ്രവർത്തന കാഴ്ചയിൽ.',
   'Live tracking that actually moves': 'ശരിക്കും നീങ്ങുന്ന ലൈവ് ട്രാക്കിംഗ്',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'തത്സമയ സ്ഥാനം, എത്തുന്ന സമയം, വഴി മാറിയതിന്റെ മുന്നറിയിപ്പ് - സംഭവിക്കുമ്പോൾ തന്നെ.',
   'Driver safety network': 'ഡ്രൈവർ സുരക്ഷാ ശൃംഖല',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'ഒരു ടാപ്പിന്റെ SOS അടുത്തുള്ള Saarthi ട്രക്കുകളിൽ വികസിക്കുന്ന വളയങ്ങളിലൂടെ എത്തുന്നു.',
   'AI grounded in your data': 'നിങ്ങളുടെ സ്വന്തം ഡാറ്റയെ അടിസ്ഥാനമാക്കിയ AI',
-  'Answers built only from records your role is allowed to see.':
-    'നിങ്ങളുടെ റോളിന് കാണാൻ അനുമതിയുള്ള രേഖകളിൽ നിന്ന് മാത്രമാണ് ഉത്തരങ്ങൾ ഉണ്ടാകുന്നത്.',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'ലോക്കൽ ഡെവലപ്‌മെന്റ് ബിൽഡ് - കൃത്രിമ GPS, വ്യാജ പേയ്‌മെന്റ്, പ്രാദേശിക രേഖാ സംഭരണം.',
-  'Back to vorldxsaarthi.com': 'vorldxsaarthi.com-ലേക്ക് മടങ്ങുക',
-  'Loading Saarthi…': 'Saarthi ലോഡ് ചെയ്യുന്നു…',
-  'Try it instantly': 'ഉടനെ പരീക്ഷിക്കൂ',
   'Platform admin': 'പ്ലാറ്റ്‌ഫോം അഡ്മിൻ',
-  'Fleet, trips, live map, simulator': 'വാഹനനിര, യാത്രകൾ, ലൈവ് മാപ്പ്, സിമുലേറ്റർ',
-  'Driver app, SOS, safety score': 'ഡ്രൈവർ ആപ്പ്, SOS, സുരക്ഷാ സ്കോർ',
-  'Marketplace, orders, tracking': 'വിപണി, ഓർഡറുകൾ, ട്രാക്കിംഗ്',
-  'Verification queue, audit log': 'പരിശോധനാ ക്യൂ, ഓഡിറ്റ് ലോഗ്',
-  'Four demo accounts, password': 'നാല് ഡെമോ അക്കൗണ്ടുകൾ, പാസ്‌വേഡ്',
-  'Demo credentials filled in': 'ഡെമോ വിവരങ്ങൾ പൂരിപ്പിച്ചു',
   'Reset your password': 'നിങ്ങളുടെ പാസ്‌വേഡ് പുനഃസജ്ജമാക്കുക',
   'Enter your email address and we will send you a reset link.':
     'നിങ്ങളുടെ ഇമെയിൽ വിലാസം നൽകൂ, ഞങ്ങൾ പുനഃസജ്ജീകരണ ലിങ്ക് അയക്കാം.',
@@ -291,7 +260,6 @@ export const ml: Catalogue = {
 
   'Live operational picture': 'തത്സമയ പ്രവർത്തന ചിത്രം',
   'Fleet command centre': 'ഫ്ലീറ്റ് കമാൻഡ് സെന്റർ',
-  'Your fleet at a glance': 'ഒറ്റനോട്ടത്തിൽ നിങ്ങളുടെ വാഹനങ്ങൾ',
   'New requirement': 'പുതിയ ആവശ്യം',
   'No organization selected': 'സ്ഥാപനം തിരഞ്ഞെടുത്തിട്ടില്ല',
   'Your account is not linked to an organization yet.':
@@ -310,10 +278,7 @@ export const ml: Catalogue = {
   'Orders needing action': 'ശ്രദ്ധ വേണ്ട ഓർഡറുകൾ',
   'Loading orders…': 'ഓർഡറുകൾ ലോഡ് ചെയ്യുന്നു…',
   'Open live map': 'ലൈവ് മാപ്പ് തുറക്കുക',
-  'Documents needing attention': 'ശ്രദ്ധ വേണ്ട രേഖകൾ',
   'Ask the Fleet Copilot': 'ഫ്ലീറ്റ് കോപൈലറ്റിനോട് ചോദിക്കുക',
-  '“What needs my attention today?” - answered from your own records.':
-    '“ഇന്ന് ഞാൻ എന്തിൽ ശ്രദ്ധിക്കണം?” - നിങ്ങളുടെ സ്വന്തം രേഖകളിൽ നിന്നുതന്നെ ഉത്തരം.',
   Open: 'തുറക്കുക',
 
   // --- Password field and strength meter -----------------------------------
@@ -337,8 +302,6 @@ export const ml: Catalogue = {
   Seller: 'വിൽപ്പനക്കാരൻ',
   'I sell goods of any kind and dispatch them from my own premises.':
     'ഞാൻ എല്ലാത്തരം സാധനങ്ങളും വിൽക്കുകയും എന്റെ സ്ഥലത്തുനിന്ന് അയക്കുകയും ചെയ്യുന്നു.',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi വാഹന ഉടമകളെയും ഡ്രൈവർമാരെയും വിൽപ്പനക്കാരെയും ഉപഭോക്താക്കളെയും ഒരേ പ്ലാറ്റ്‌ഫോമിൽ ബന്ധിപ്പിക്കുന്നു - ലോഡ് ഇടുന്നത് മുതൽ അത് എത്തുന്നത് കാണുന്നത് വരെ.',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'ലൈവ് യാത്ര',
@@ -389,8 +352,6 @@ export const ml: Catalogue = {
   'Festive looks are on.': 'ഉത്സവ അലങ്കാരം ഓണാണ്.',
   'Turn off': 'ഓഫ് ചെയ്യുക',
   'Hide the greeting': 'ആശംസ മറയ്ക്കുക',
-  'The operating system for everything you move.':
-    'നിങ്ങൾ കൊണ്ടുപോകുന്ന എല്ലാത്തിനുമുള്ള ഓപ്പറേറ്റിംഗ് സിസ്റ്റം.',
   'Latest headlines': 'പുതിയ തലക്കെട്ടുകൾ',
   'For drivers': 'ഡ്രൈവർമാർക്ക്',
   'For fleet owners': 'വാഹനനിര ഉടമകൾക്ക്',
@@ -405,4 +366,32 @@ export const ml: Catalogue = {
   'No headlines right now. They refresh every half hour.':
     'ഇപ്പോൾ തലക്കെട്ടുകളൊന്നുമില്ല. ഓരോ അര മണിക്കൂറിലും പുതിയവ വരും.',
   'opens in a new tab': 'പുതിയ ടാബിൽ തുറക്കും',
+
+  // The dashboard, sign in and sign up.
+  Show: 'കാണിക്കുക',
+  Hide: 'മറയ്ക്കുക',
+  Menu: 'മെനു',
+  'Your password': 'നിങ്ങളുടെ പാസ്‌വേഡ്',
+  'Back to the website': 'വെബ്സൈറ്റിലേക്ക് മടങ്ങുക',
+  'Every vehicle you run, in one place': 'നിങ്ങളുടെ എല്ലാ വാഹനങ്ങളും, ഒരിടത്ത്',
+  'Needs you now': 'ഇപ്പോൾ നിങ്ങളുടെ ശ്രദ്ധ വേണം',
+  'Papers coming due': 'ഉടൻ കാലാവധി തീരുന്ന രേഖകൾ',
+  Expired: 'കാലാവധി കഴിഞ്ഞു',
+  'Last day today': 'ഇന്ന് അവസാന ദിവസം',
+  '1 day left': '1 ദിവസം ബാക്കി',
+  'days left': 'ദിവസം ബാക്കി',
+  'Nothing needs attention': 'ഒന്നിനും ശ്രദ്ധ ആവശ്യമില്ല',
+  'Where the fleet is now': 'വാഹനനിര ഇപ്പോൾ എവിടെ',
+  'Where your vehicles are now': 'നിങ്ങളുടെ വാഹനങ്ങൾ ഇപ്പോൾ എവിടെ',
+  reporting: 'വിവരം അയയ്ക്കുന്നു',
+  'Counted this morning': 'ഇന്ന് രാവിലത്തെ കണക്ക്',
+  'On time': 'കൃത്യസമയത്ത്',
+  'Running late': 'വൈകി ഓടുന്നു',
+  Arrives: 'എത്തും',
+  'View all': 'എല്ലാം കാണുക',
+  Unassigned: 'നിയോഗിച്ചിട്ടില്ല',
+  'No driver': 'ഡ്രൈവർ ഇല്ല',
+  Status: 'നില',
+  'vs last month': 'കഴിഞ്ഞ മാസത്തെ അപേക്ഷിച്ച്',
+  'Bookings to confirm': 'സ്ഥിരീകരിക്കാനുള്ള ബുക്കിംഗുകൾ',
 };

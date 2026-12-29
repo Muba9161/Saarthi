@@ -29,7 +29,6 @@ export const te: Catalogue = {
   Fuel: 'ఇంధనం',
   Toll: 'టోల్',
   Loans: 'రుణాలు',
-  'Browse materials': 'సామగ్రి చూడండి',
   Requirements: 'అవసరాలు',
   Materials: 'సామగ్రి',
   Resale: 'పునఃవిక్రయం',
@@ -67,7 +66,6 @@ export const te: Catalogue = {
   Live: 'లైవ్',
   Offline: 'ఆఫ్‌లైన్',
   'Account menu': 'ఖాతా మెనూ',
-  'Profile & settings': 'ప్రొఫైల్ & సెట్టింగ్‌లు',
   'Sign out': 'సైన్ అవుట్',
   'Expand navigation': 'నావిగేషన్ విస్తరించు',
   'Collapse navigation': 'నావిగేషన్ కుదించు',
@@ -120,10 +118,6 @@ export const te: Catalogue = {
   'Back to sign in': 'సైన్ ఇన్‌కు తిరిగి',
 
   'Create your account': 'మీ ఖాతాను సృష్టించండి',
-  'Set up Saarthi for how you actually work.':
-    'మీరు పని చేసే విధానానికి తగ్గట్టు Saarthi ను సెట్ చేయండి.',
-  'Getting set up': 'సెటప్',
-  'I am a…': 'నేను ఒక…',
   'Account type': 'ఖాతా రకం',
   'Your details': 'మీ వివరాలు',
   'Your business': 'మీ వ్యాపారం',
@@ -160,20 +154,14 @@ export const te: Catalogue = {
   Organization: 'సంస్థ',
   'Your role': 'మీ పాత్ర',
 
-  'How you will use Saarthi.': 'మీరు Saarthi ను ఎలా ఉపయోగిస్తారు.',
   'Who we should reach.': 'మేము మిమ్మల్ని ఎలా సంప్రదించాలి.',
   'Your fleet and licence.': 'మీ వాహన సముదాయం మరియు లైసెన్స్.',
   'The organization we create for you.': 'మేము మీ కోసం సృష్టించే సంస్థ.',
   'Password and terms.': 'పాస్‌వర్డ్ మరియు నిబంధనలు.',
-  'Four short steps. Nothing is saved until the last one.':
-    'నాలుగు చిన్న దశలు. చివరి దశ వరకు ఏదీ సేవ్ కాదు.',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'Saarthi మీ కోసం ఏమి ఏర్పాటు చేస్తుందో ఇది నిర్ణయిస్తుంది. దీన్ని తర్వాత ఇక్కడ నుండి మార్చలేరు.',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'Vahak మీ కోసం ఏమి ఏర్పాటు చేస్తుందో ఇది నిర్ణయిస్తుంది. దీన్ని తర్వాత ఇక్కడ నుండి మార్చలేరు.',
   'Indian mobile number, with or without +91.': 'భారతీయ మొబైల్ నంబర్, +91 తో లేదా లేకుండా.',
   'Fleet invite code': 'వాహన సముదాయ ఆహ్వాన కోడ్',
-  'Ask your truck owner for this code.': 'ఈ కోడ్‌ను మీ ట్రక్ యజమాని నుండి తీసుకోండి.',
-  'No code yet? Leave it blank and join your fleet later.':
-    'ఇంకా కోడ్ లేదా? దీన్ని ఖాళీగా ఉంచండి, తర్వాత మీ వాహన సముదాయంలో చేరవచ్చు.',
   'Driving licence number': 'డ్రైవింగ్ లైసెన్స్ నంబర్',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak ఈ సంస్థను సృష్టించి మిమ్మల్ని దాని నిర్వాహకుడిగా చేస్తుంది.',
@@ -216,29 +204,10 @@ export const te: Catalogue = {
   'I drive for a fleet that already uses Vahak.':
     'ఇప్పటికే Vahak ఉపయోగించే వాహన సముదాయం కోసం నేను నడుపుతాను.',
   'One fleet command centre': 'ఒకే ఫ్లీట్ కమాండ్ సెంటర్',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'ట్రక్కులు, డ్రైవర్లు, పత్రాలు, ఆర్డర్లు, ట్రిప్‌లు - అన్నీ ఒకే కార్యాచరణ దృశ్యంలో.',
   'Live tracking that actually moves': 'నిజంగా కదిలే లైవ్ ట్రాకింగ్',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'రియల్-టైమ్ స్థానం, చేరుకునే సమయం, మార్గం మారిన హెచ్చరికలు - జరిగిన వెంటనే.',
   'Driver safety network': 'డ్రైవర్ భద్రతా నెట్‌వర్క్',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'ఒక ట్యాప్ SOS సమీపంలోని Saarthi ట్రక్కులకు విస్తరిస్తున్న వలయాలలో చేరుతుంది.',
   'AI grounded in your data': 'మీ స్వంత డేటాపై ఆధారపడిన AI',
-  'Answers built only from records your role is allowed to see.':
-    'మీ పాత్రకు చూడటానికి అనుమతి ఉన్న రికార్డుల నుండి మాత్రమే సమాధానాలు తయారవుతాయి.',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'లోకల్ డెవలప్‌మెంట్ బిల్డ్ - కృత్రిమ GPS, నకిలీ చెల్లింపులు, స్థానిక పత్ర నిల్వ.',
-  'Back to vorldxsaarthi.com': 'vorldxsaarthi.com కు తిరిగి',
-  'Loading Saarthi…': 'Saarthi లోడ్ అవుతోంది…',
-  'Try it instantly': 'వెంటనే ప్రయత్నించండి',
   'Platform admin': 'ప్లాట్‌ఫారమ్ నిర్వాహకుడు',
-  'Fleet, trips, live map, simulator': 'వాహన సముదాయం, ట్రిప్‌లు, లైవ్ మ్యాప్, సిమ్యులేటర్',
-  'Driver app, SOS, safety score': 'డ్రైవర్ యాప్, SOS, భద్రతా స్కోర్',
-  'Marketplace, orders, tracking': 'మార్కెట్, ఆర్డర్లు, ట్రాకింగ్',
-  'Verification queue, audit log': 'ధృవీకరణ వరుస, ఆడిట్ లాగ్',
-  'Four demo accounts, password': 'నాలుగు డెమో ఖాతాలు, పాస్‌వర్డ్',
-  'Demo credentials filled in': 'డెమో వివరాలు నింపబడ్డాయి',
   'Reset your password': 'మీ పాస్‌వర్డ్ రీసెట్ చేయండి',
   'Enter your email address and we will send you a reset link.':
     'మీ ఇమెయిల్ చిరునామా ఇవ్వండి, మేము రీసెట్ లింక్ పంపుతాము.',
@@ -287,7 +256,6 @@ export const te: Catalogue = {
 
   'Live operational picture': 'ప్రత్యక్ష కార్యాచరణ చిత్రం',
   'Fleet command centre': 'ఫ్లీట్ కమాండ్ సెంటర్',
-  'Your fleet at a glance': 'ఒక్క చూపులో మీ వాహనాలు',
   'New requirement': 'కొత్త అవసరం',
   'No organization selected': 'ఏ సంస్థా ఎంపిక కాలేదు',
   'Your account is not linked to an organization yet.':
@@ -306,10 +274,7 @@ export const te: Catalogue = {
   'Orders needing action': 'శ్రద్ధ అవసరమైన ఆర్డర్లు',
   'Loading orders…': 'ఆర్డర్లు లోడ్ అవుతున్నాయి…',
   'Open live map': 'లైవ్ మ్యాప్ తెరవండి',
-  'Documents needing attention': 'శ్రద్ధ అవసరమైన పత్రాలు',
   'Ask the Fleet Copilot': 'ఫ్లీట్ కోపైలట్‌ను అడగండి',
-  '“What needs my attention today?” - answered from your own records.':
-    '“ఈ రోజు నేను దేనిపై దృష్టి పెట్టాలి?” - మీ సొంత రికార్డుల నుండే సమాధానం.',
   Open: 'తెరవండి',
 
   // --- Password field and strength meter -----------------------------------
@@ -333,8 +298,6 @@ export const te: Catalogue = {
   Seller: 'విక్రేత',
   'I sell goods of any kind and dispatch them from my own premises.':
     'నేను అన్ని రకాల సరుకు అమ్ముతాను, నా స్వంత స్థలం నుండి పంపుతాను.',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi వాహన యజమానులు, డ్రైవర్లు, విక్రేతలు, కస్టమర్లను ఒకే వేదికపై కలుపుతుంది - లోడ్ పెట్టడం నుండి అది చేరుకోవడం చూసే వరకు.',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'లైవ్ ప్రయాణం',
@@ -384,7 +347,6 @@ export const te: Catalogue = {
   'Festive looks are on.': 'పండుగ అలంకరణ ఆన్‌లో ఉంది.',
   'Turn off': 'ఆఫ్ చేయండి',
   'Hide the greeting': 'శుభాకాంక్షను దాచు',
-  'The operating system for everything you move.': 'మీరు తరలించే ప్రతిదానికీ ఆపరేటింగ్ సిస్టమ్.',
   'Latest headlines': 'తాజా ముఖ్యాంశాలు',
   'For drivers': 'డ్రైవర్ల కోసం',
   'For fleet owners': 'వాహన సముదాయ యజమానుల కోసం',
@@ -399,4 +361,32 @@ export const te: Catalogue = {
   'No headlines right now. They refresh every half hour.':
     'ప్రస్తుతం ముఖ్యాంశాలు లేవు. ప్రతి అరగంటకు కొత్తవి వస్తాయి.',
   'opens in a new tab': 'కొత్త ట్యాబ్‌లో తెరుచుకుంటుంది',
+
+  // The dashboard, sign in and sign up.
+  Show: 'చూపించు',
+  Hide: 'దాచు',
+  Menu: 'మెనూ',
+  'Your password': 'మీ పాస్‌వర్డ్',
+  'Back to the website': 'వెబ్‌సైట్‌కు తిరిగి',
+  'Every vehicle you run, in one place': 'మీ అన్ని వాహనాలు, ఒకే చోట',
+  'Needs you now': 'ఇప్పుడు మీ దృష్టి కావాలి',
+  'Papers coming due': 'త్వరలో గడువు ముగిసే పత్రాలు',
+  Expired: 'గడువు ముగిసింది',
+  'Last day today': 'ఈరోజే చివరి రోజు',
+  '1 day left': '1 రోజు మిగిలింది',
+  'days left': 'రోజులు మిగిలాయి',
+  'Nothing needs attention': 'దేనికీ శ్రద్ధ అవసరం లేదు',
+  'Where the fleet is now': 'వాహనాల సమూహం ఇప్పుడు ఎక్కడ ఉంది',
+  'Where your vehicles are now': 'మీ వాహనాలు ఇప్పుడు ఎక్కడ ఉన్నాయి',
+  reporting: 'సమాచారం పంపుతున్నాయి',
+  'Counted this morning': 'ఈ ఉదయం లెక్క',
+  'On time': 'సమయానికి',
+  'Running late': 'ఆలస్యంగా నడుస్తోంది',
+  Arrives: 'చేరుకుంటుంది',
+  'View all': 'అన్నీ చూడండి',
+  Unassigned: 'కేటాయించలేదు',
+  'No driver': 'డ్రైవర్ లేరు',
+  Status: 'స్థితి',
+  'vs last month': 'గత నెలతో పోలిస్తే',
+  'Bookings to confirm': 'నిర్ధారించాల్సిన బుకింగ్‌లు',
 };

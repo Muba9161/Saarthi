@@ -29,7 +29,6 @@ export const mr: Catalogue = {
   Fuel: 'इंधन',
   Toll: 'टोल',
   Loans: 'कर्ज',
-  'Browse materials': 'साहित्य पहा',
   Requirements: 'आवश्यकता',
   Materials: 'साहित्य',
   Resale: 'पुनर्विक्री',
@@ -67,7 +66,6 @@ export const mr: Catalogue = {
   Live: 'लाइव्ह',
   Offline: 'ऑफलाइन',
   'Account menu': 'खाते मेनू',
-  'Profile & settings': 'प्रोफाइल आणि सेटिंग्ज',
   'Sign out': 'साइन आउट',
   'Expand navigation': 'नेव्हिगेशन मोठे करा',
   'Collapse navigation': 'नेव्हिगेशन लहान करा',
@@ -119,9 +117,6 @@ export const mr: Catalogue = {
   'Back to sign in': 'साइन इनवर परत',
 
   'Create your account': 'तुमचे खाते तयार करा',
-  'Set up Saarthi for how you actually work.': 'तुम्ही जसे काम करता तसे Saarthi सेट करा.',
-  'Getting set up': 'सेटअप',
-  'I am a…': 'मी आहे…',
   'Account type': 'खात्याचा प्रकार',
   'Your details': 'तुमची माहिती',
   'Your business': 'तुमचा व्यवसाय',
@@ -158,20 +153,14 @@ export const mr: Catalogue = {
   Organization: 'संस्था',
   'Your role': 'तुमची भूमिका',
 
-  'How you will use Saarthi.': 'तुम्ही Saarthi कसे वापराल.',
   'Who we should reach.': 'आम्ही तुमच्याशी कसा संपर्क साधावा.',
   'Your fleet and licence.': 'तुमचा ताफा आणि परवाना.',
   'The organization we create for you.': 'आम्ही तुमच्यासाठी तयार करणारी संस्था.',
   'Password and terms.': 'पासवर्ड आणि अटी.',
-  'Four short steps. Nothing is saved until the last one.':
-    'चार छोटे टप्पे. शेवटच्या टप्प्यापर्यंत काहीही जतन होत नाही.',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'यावरून Saarthi तुमच्यासाठी काय तयार करेल हे ठरते. हे नंतर इथून बदलता येत नाही.',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'यावरून Vahak तुमच्यासाठी काय तयार करेल हे ठरते. हे नंतर इथून बदलता येत नाही.',
   'Indian mobile number, with or without +91.': 'भारतीय मोबाइल नंबर, +91 सह किंवा त्याशिवाय.',
   'Fleet invite code': 'ताफा आमंत्रण कोड',
-  'Ask your truck owner for this code.': 'हा कोड तुमच्या ट्रक मालकाकडून घ्या.',
-  'No code yet? Leave it blank and join your fleet later.':
-    'अजून कोड नाही? हे रिकामे ठेवा, नंतर तुमच्या ताफ्यात सामील होऊ शकता.',
   'Driving licence number': 'ड्रायव्हिंग परवाना क्रमांक',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak ही संस्था तयार करते आणि तुम्हाला तिचे प्रशासक बनवते.',
@@ -214,29 +203,10 @@ export const mr: Catalogue = {
   'I drive for a fleet that already uses Vahak.':
     'मी अशा ताफ्यासाठी गाडी चालवतो जो आधीच Vahak वापरतो.',
   'One fleet command centre': 'एकच फ्लीट कमांड सेंटर',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'ट्रक, चालक, कागदपत्रे, ऑर्डर आणि ट्रिप - सर्व एकाच कार्यदृश्यात.',
   'Live tracking that actually moves': 'खरोखर हलणारे लाइव्ह ट्रॅकिंग',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'रिअल-टाइम स्थान, पोहोचण्याची वेळ आणि मार्ग बदलाच्या सूचना, घडताक्षणी.',
   'Driver safety network': 'चालक सुरक्षा नेटवर्क',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'एका टॅपचा SOS जवळपासच्या Saarthi ट्रकांपर्यंत वाढत्या टप्प्यांत पोहोचतो.',
   'AI grounded in your data': 'तुमच्याच डेटावर आधारित AI',
-  'Answers built only from records your role is allowed to see.':
-    'उत्तरे फक्त त्या नोंदींवरून बनतात ज्या पाहण्याची तुमच्या भूमिकेला परवानगी आहे.',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'लोकल डेव्हलपमेंट बिल्ड - कृत्रिम GPS, बनावट पेमेंट, स्थानिक कागदपत्र साठवण.',
-  'Back to vorldxsaarthi.com': 'vorldxsaarthi.com वर परत',
-  'Loading Saarthi…': 'Saarthi लोड होत आहे…',
-  'Try it instantly': 'लगेच वापरून पहा',
   'Platform admin': 'प्लॅटफॉर्म प्रशासक',
-  'Fleet, trips, live map, simulator': 'ताफा, ट्रिप, लाइव्ह नकाशा, सिम्युलेटर',
-  'Driver app, SOS, safety score': 'चालक अ‍ॅप, SOS, सुरक्षा स्कोअर',
-  'Marketplace, orders, tracking': 'बाजारपेठ, ऑर्डर, ट्रॅकिंग',
-  'Verification queue, audit log': 'पडताळणी रांग, ऑडिट लॉग',
-  'Four demo accounts, password': 'चार डेमो खाती, पासवर्ड',
-  'Demo credentials filled in': 'डेमो तपशील भरले',
   'Reset your password': 'तुमचा पासवर्ड रीसेट करा',
   'Enter your email address and we will send you a reset link.':
     'तुमचा ईमेल पत्ता द्या, आम्ही रीसेट लिंक पाठवू.',
@@ -285,7 +255,6 @@ export const mr: Catalogue = {
 
   'Live operational picture': 'थेट कार्य चित्र',
   'Fleet command centre': 'फ्लीट कमांड सेंटर',
-  'Your fleet at a glance': 'एका नजरेत तुमचा ताफा',
   'New requirement': 'नवी आवश्यकता',
   'No organization selected': 'कोणतीही संस्था निवडलेली नाही',
   'Your account is not linked to an organization yet.':
@@ -304,10 +273,7 @@ export const mr: Catalogue = {
   'Orders needing action': 'लक्ष हवे असलेले ऑर्डर',
   'Loading orders…': 'ऑर्डर लोड होत आहेत…',
   'Open live map': 'लाइव्ह नकाशा उघडा',
-  'Documents needing attention': 'लक्ष हवी असलेली कागदपत्रे',
   'Ask the Fleet Copilot': 'फ्लीट कोपायलटला विचारा',
-  '“What needs my attention today?” - answered from your own records.':
-    '“आज मला कशाकडे लक्ष द्यावे लागेल?” - तुमच्याच नोंदींतून उत्तर.',
   Open: 'उघडा',
 
   // --- Password field and strength meter -----------------------------------
@@ -331,8 +297,6 @@ export const mr: Catalogue = {
   Seller: 'विक्रेता',
   'I sell goods of any kind and dispatch them from my own premises.':
     'मी सर्व प्रकारचा माल विकतो आणि माझ्या जागेवरून पाठवतो.',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi ताफा मालक, चालक, विक्रेते आणि ग्राहक यांना एकाच व्यासपीठावर जोडते - लोड टाकण्यापासून तो पोहोचेपर्यंत.',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'लाइव्ह राइड',
@@ -383,8 +347,6 @@ export const mr: Catalogue = {
   'Festive looks are on.': 'सणाची सजावट सुरू आहे.',
   'Turn off': 'बंद करा',
   'Hide the greeting': 'शुभेच्छा लपवा',
-  'The operating system for everything you move.':
-    'तुम्ही जे काही वाहून नेता, त्या सगळ्यासाठी ऑपरेटिंग सिस्टम.',
   'Latest headlines': 'ताज्या बातम्या',
   'For drivers': 'चालकांसाठी',
   'For fleet owners': 'ताफा मालकांसाठी',
@@ -399,4 +361,32 @@ export const mr: Catalogue = {
   'No headlines right now. They refresh every half hour.':
     'सध्या कोणत्याही बातम्या नाहीत. दर अर्ध्या तासाने नव्या येतात.',
   'opens in a new tab': 'नवीन टॅबमध्ये उघडते',
+
+  // The dashboard, sign in and sign up.
+  Show: 'दाखवा',
+  Hide: 'लपवा',
+  Menu: 'मेनू',
+  'Your password': 'तुमचा पासवर्ड',
+  'Back to the website': 'वेबसाइटवर परत',
+  'Every vehicle you run, in one place': 'तुमची सर्व वाहने, एकाच ठिकाणी',
+  'Needs you now': 'आता तुमचे लक्ष हवे',
+  'Papers coming due': 'लवकर संपणारी कागदपत्रे',
+  Expired: 'कालबाह्य',
+  'Last day today': 'आज शेवटचा दिवस',
+  '1 day left': '1 दिवस बाकी',
+  'days left': 'दिवस बाकी',
+  'Nothing needs attention': 'कशाकडेही लक्ष देण्याची गरज नाही',
+  'Where the fleet is now': 'ताफा आता कुठे आहे',
+  'Where your vehicles are now': 'तुमची वाहने आता कुठे आहेत',
+  reporting: 'माहिती पाठवत आहेत',
+  'Counted this morning': 'आज सकाळची मोजणी',
+  'On time': 'वेळेवर',
+  'Running late': 'उशिरा चालू आहे',
+  Arrives: 'पोहोचेल',
+  'View all': 'सर्व पहा',
+  Unassigned: 'नेमलेले नाही',
+  'No driver': 'चालक नाही',
+  Status: 'स्थिती',
+  'vs last month': 'मागील महिन्याच्या तुलनेत',
+  'Bookings to confirm': 'पुष्टीसाठी बुकिंग',
 };

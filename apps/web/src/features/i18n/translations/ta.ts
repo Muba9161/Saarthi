@@ -29,7 +29,6 @@ export const ta: Catalogue = {
   Fuel: 'எரிபொருள்',
   Toll: 'சுங்கம்',
   Loans: 'கடன்கள்',
-  'Browse materials': 'பொருட்களைப் பார்க்க',
   Requirements: 'தேவைகள்',
   Materials: 'பொருட்கள்',
   Resale: 'மறுவிற்பனை',
@@ -67,7 +66,6 @@ export const ta: Catalogue = {
   Live: 'நேரடி',
   Offline: 'ஆஃப்லைன்',
   'Account menu': 'கணக்கு மெனு',
-  'Profile & settings': 'சுயவிவரம் & அமைப்புகள்',
   'Sign out': 'வெளியேறு',
   'Expand navigation': 'வழிசெலுத்தலை விரிவாக்கு',
   'Collapse navigation': 'வழிசெலுத்தலைச் சுருக்கு',
@@ -119,10 +117,6 @@ export const ta: Catalogue = {
   'Back to sign in': 'உள்நுழைவுக்குத் திரும்பு',
 
   'Create your account': 'உங்கள் கணக்கை உருவாக்குங்கள்',
-  'Set up Saarthi for how you actually work.':
-    'நீங்கள் வேலை செய்யும் விதத்திற்கேற்ப Saarthi-ஐ அமைக்கவும்.',
-  'Getting set up': 'அமைவு',
-  'I am a…': 'நான் ஒரு…',
   'Account type': 'கணக்கு வகை',
   'Your details': 'உங்கள் விவரங்கள்',
   'Your business': 'உங்கள் வணிகம்',
@@ -159,20 +153,14 @@ export const ta: Catalogue = {
   Organization: 'நிறுவனம்',
   'Your role': 'உங்கள் பங்கு',
 
-  'How you will use Saarthi.': 'நீங்கள் Saarthi-ஐ எப்படிப் பயன்படுத்துவீர்கள்.',
   'Who we should reach.': 'நாங்கள் உங்களை எப்படித் தொடர்பு கொள்வது.',
   'Your fleet and licence.': 'உங்கள் வாகனத் தொகுப்பும் உரிமமும்.',
   'The organization we create for you.': 'உங்களுக்காக நாங்கள் உருவாக்கும் நிறுவனம்.',
   'Password and terms.': 'கடவுச்சொல்லும் விதிமுறைகளும்.',
-  'Four short steps. Nothing is saved until the last one.':
-    'நான்கு சிறு படிகள். கடைசிப் படி வரை எதுவும் சேமிக்கப்படாது.',
-  'This decides what Saarthi sets up for you. It cannot be changed later from here.':
-    'Saarthi உங்களுக்கு எதை அமைக்கும் என்பதை இது தீர்மானிக்கிறது. இதை பின்னர் இங்கிருந்து மாற்ற முடியாது.',
+  'This decides what Vahak sets up for you. It cannot be changed later from here.':
+    'Vahak உங்களுக்கு எதை அமைக்கும் என்பதை இது தீர்மானிக்கிறது. இதை பின்னர் இங்கிருந்து மாற்ற முடியாது.',
   'Indian mobile number, with or without +91.': 'இந்திய கைபேசி எண், +91 உடன் அல்லது இல்லாமல்.',
   'Fleet invite code': 'வாகனத் தொகுப்பு அழைப்புக் குறியீடு',
-  'Ask your truck owner for this code.': 'இந்தக் குறியீட்டை உங்கள் லாரி உரிமையாளரிடம் கேளுங்கள்.',
-  'No code yet? Leave it blank and join your fleet later.':
-    'இன்னும் குறியீடு இல்லையா? இதைக் காலியாக விடுங்கள், பிறகு உங்கள் வாகனத் தொகுப்பில் இணையலாம்.',
   'Driving licence number': 'ஓட்டுநர் உரிம எண்',
   'Vahak creates this organization and makes you its administrator.':
     'Vahak இந்த நிறுவனத்தை உருவாக்கி உங்களை அதன் நிர்வாகியாக்குகிறது.',
@@ -218,29 +206,10 @@ export const ta: Catalogue = {
   'I drive for a fleet that already uses Vahak.':
     'ஏற்கனவே Vahak-ஐப் பயன்படுத்தும் வாகனத் தொகுப்புக்காக நான் ஓட்டுகிறேன்.',
   'One fleet command centre': 'ஒரே கட்டுப்பாட்டு மையம்',
-  'Trucks, drivers, documents, orders and trips in a single operational view.':
-    'லாரிகள், ஓட்டுநர்கள், ஆவணங்கள், ஆர்டர்கள், பயணங்கள் - அனைத்தும் ஒரே செயல்பாட்டுக் காட்சியில்.',
   'Live tracking that actually moves': 'உண்மையிலேயே நகரும் நேரடிக் கண்காணிப்பு',
-  'Realtime positions, ETAs and route deviation alerts as they happen.':
-    'நிகழ்நேர இருப்பிடம், வரும் நேரம், வழி மாறியதற்கான எச்சரிக்கை - நிகழும்போதே.',
   'Driver safety network': 'ஓட்டுநர் பாதுகாப்பு வலையமைப்பு',
-  'One-tap SOS reaches nearby Saarthi trucks in expanding rings.':
-    'ஒரு தட்டு SOS அருகிலுள்ள Saarthi லாரிகளை விரியும் வட்டங்களில் சென்றடைகிறது.',
   'AI grounded in your data': 'உங்கள் தரவின் அடிப்படையிலான AI',
-  'Answers built only from records your role is allowed to see.':
-    'உங்கள் பணிக்குப் பார்க்க அனுமதிக்கப்பட்ட பதிவுகளிலிருந்து மட்டுமே பதில்கள் உருவாகின்றன.',
-  'Local development build - simulated GPS, mock payments, local document storage.':
-    'உள்ளூர் மேம்பாட்டுப் பதிப்பு - போலி GPS, போலிப் பணப்பரிமாற்றம், உள்ளூர் ஆவணச் சேமிப்பு.',
-  'Back to vorldxsaarthi.com': 'vorldxsaarthi.com-க்குத் திரும்பு',
-  'Loading Saarthi…': 'Saarthi ஏற்றப்படுகிறது…',
-  'Try it instantly': 'உடனே முயற்சி செய்யுங்கள்',
   'Platform admin': 'தள நிர்வாகி',
-  'Fleet, trips, live map, simulator': 'வாகனத் தொகுப்பு, பயணங்கள், நேரடி வரைபடம், உருவகப்படுத்தி',
-  'Driver app, SOS, safety score': 'ஓட்டுநர் செயலி, SOS, பாதுகாப்பு மதிப்பெண்',
-  'Marketplace, orders, tracking': 'சந்தை, ஆர்டர்கள், கண்காணிப்பு',
-  'Verification queue, audit log': 'சரிபார்ப்பு வரிசை, தணிக்கைப் பதிவு',
-  'Four demo accounts, password': 'நான்கு டெமோ கணக்குகள், கடவுச்சொல்',
-  'Demo credentials filled in': 'டெமோ விவரங்கள் நிரப்பப்பட்டன',
   'Reset your password': 'உங்கள் கடவுச்சொல்லை மீட்டமைக்கவும்',
   'Enter your email address and we will send you a reset link.':
     'உங்கள் மின்னஞ்சல் முகவரியை உள்ளிடுங்கள், மீட்டமைப்பு இணைப்பை அனுப்புவோம்.',
@@ -289,7 +258,6 @@ export const ta: Catalogue = {
 
   'Live operational picture': 'நேரடி செயல்பாட்டுக் காட்சி',
   'Fleet command centre': 'கட்டுப்பாட்டு மையம்',
-  'Your fleet at a glance': 'ஒரே பார்வையில் உங்கள் வாகனங்கள்',
   'New requirement': 'புதிய தேவை',
   'No organization selected': 'நிறுவனம் தேர்ந்தெடுக்கப்படவில்லை',
   'Your account is not linked to an organization yet.':
@@ -308,10 +276,7 @@ export const ta: Catalogue = {
   'Orders needing action': 'கவனம் தேவைப்படும் ஆர்டர்கள்',
   'Loading orders…': 'ஆர்டர்கள் ஏற்றப்படுகின்றன…',
   'Open live map': 'நேரடி வரைபடத்தைத் திற',
-  'Documents needing attention': 'கவனம் தேவைப்படும் ஆவணங்கள்',
   'Ask the Fleet Copilot': 'ஃப்ளீட் கோபைலட்டிடம் கேளுங்கள்',
-  '“What needs my attention today?” - answered from your own records.':
-    '“இன்று நான் எதில் கவனம் செலுத்த வேண்டும்?” - உங்கள் சொந்தப் பதிவுகளிலிருந்தே பதில்.',
   Open: 'திற',
 
   // --- Password field and strength meter -----------------------------------
@@ -335,8 +300,6 @@ export const ta: Catalogue = {
   Seller: 'விற்பனையாளர்',
   'I sell goods of any kind and dispatch them from my own premises.':
     'நான் எல்லா வகைப் பொருட்களையும் விற்று, என் இடத்திலிருந்தே அனுப்புகிறேன்.',
-  'Saarthi connects fleet owners, drivers, sellers and customers on one platform - from posting a load to watching it arrive.':
-    'Saarthi வாகன உரிமையாளர்கள், ஓட்டுநர்கள், விற்பனையாளர்கள், வாடிக்கையாளர்களை ஒரே தளத்தில் இணைக்கிறது - சரக்கு இடுவதிலிருந்து அது வந்து சேரும் வரை.',
 
   // --- Live ride: the public "Share my ride" link family open ---------------
   'Live ride': 'நேரடி பயணம்',
@@ -389,8 +352,6 @@ export const ta: Catalogue = {
   'Festive looks are on.': 'பண்டிகை அலங்காரம் இயக்கத்தில் உள்ளது.',
   'Turn off': 'அணை',
   'Hide the greeting': 'வாழ்த்தை மறை',
-  'The operating system for everything you move.':
-    'நீங்கள் கொண்டு செல்லும் அனைத்திற்குமான இயக்க அமைப்பு.',
   'Latest headlines': 'சமீபத்திய தலைப்புச் செய்திகள்',
   'For drivers': 'ஓட்டுநர்களுக்கு',
   'For fleet owners': 'வாகனத் தொகுப்பு உரிமையாளர்களுக்கு',
@@ -406,4 +367,32 @@ export const ta: Catalogue = {
   'No headlines right now. They refresh every half hour.':
     'இப்போது தலைப்புச் செய்திகள் இல்லை. ஒவ்வொரு அரை மணி நேரத்திலும் புதியவை வரும்.',
   'opens in a new tab': 'புதிய தாவலில் திறக்கும்',
+
+  // The dashboard, sign in and sign up.
+  Show: 'காட்டு',
+  Hide: 'மறை',
+  Menu: 'மெனு',
+  'Your password': 'உங்கள் கடவுச்சொல்',
+  'Back to the website': 'இணையதளத்திற்குத் திரும்பு',
+  'Every vehicle you run, in one place': 'உங்கள் எல்லா வாகனங்களும், ஒரே இடத்தில்',
+  'Needs you now': 'இப்போது உங்கள் கவனம் தேவை',
+  'Papers coming due': 'விரைவில் காலாவதியாகும் ஆவணங்கள்',
+  Expired: 'காலாவதியானது',
+  'Last day today': 'இன்று கடைசி நாள்',
+  '1 day left': '1 நாள் மீதம்',
+  'days left': 'நாட்கள் மீதம்',
+  'Nothing needs attention': 'எதற்கும் கவனம் தேவையில்லை',
+  'Where the fleet is now': 'வாகனக் குழு இப்போது எங்கே',
+  'Where your vehicles are now': 'உங்கள் வாகனங்கள் இப்போது எங்கே',
+  reporting: 'தகவல் அனுப்புகின்றன',
+  'Counted this morning': 'இன்று காலை கணக்கு',
+  'On time': 'சரியான நேரத்தில்',
+  'Running late': 'தாமதமாக இயங்குகிறது',
+  Arrives: 'வந்து சேரும்',
+  'View all': 'அனைத்தையும் பார்',
+  Unassigned: 'ஒதுக்கப்படவில்லை',
+  'No driver': 'ஓட்டுநர் இல்லை',
+  Status: 'நிலை',
+  'vs last month': 'கடந்த மாதத்துடன் ஒப்பிட',
+  'Bookings to confirm': 'உறுதிப்படுத்த வேண்டிய முன்பதிவுகள்',
 };
