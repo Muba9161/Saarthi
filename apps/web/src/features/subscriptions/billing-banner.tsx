@@ -119,10 +119,10 @@ function Banner({
         floating
           ? [
               // Phone and tablet: a card resting just above the tab bar.
-              'fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 rounded-xl border bg-background/95 p-3 text-xs shadow-lg backdrop-blur',
+              'fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-40 border bg-card p-3 text-xs shadow-lg',
               'animate-in fade-in slide-in-from-bottom-4',
               // Desktop: back to a slim strip under the header.
-              'lg:static lg:z-auto lg:rounded-none lg:border-x-0 lg:border-t-0 lg:bg-primary/[0.06] lg:px-8 lg:py-2.5 lg:text-sm lg:shadow-none lg:backdrop-blur-none lg:animate-none',
+              'lg:static lg:z-auto lg:rounded-none lg:border-x-0 lg:border-t-0 lg:bg-primary/[0.06] lg:px-8 lg:py-2.5 lg:text-sm lg:shadow-none lg:animate-none',
             ]
           : 'border-b px-4 py-2.5 sm:px-6 lg:px-8',
       )}

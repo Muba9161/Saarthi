@@ -18,6 +18,11 @@ import { StatCard } from './stat-card';
  * that — a snapshot would happily record the lie.
  */
 
+/** The drawing's own height, so these hold whatever size the design gives it. */
+function plotHeight(container: HTMLElement): number {
+  return Number(container.querySelector('svg')?.getAttribute('viewBox')?.split(' ')[3]);
+}
+
 const points = [
   { label: '1 Jan', value: 4 },
   { label: '2 Jan', value: 0 },
@@ -82,7 +87,7 @@ describe('MiniArea', () => {
     const commands = container.querySelector('path[stroke]')?.getAttribute('d') ?? '';
     const ys = [...commands.matchAll(/[ML][\d.]+,([\d.]+)/g)].map((match) => Number(match[1]));
     expect(new Set(ys).size).toBe(1);
-    expect(ys[0]).toBeGreaterThan(40);
+    expect(ys[0]).toBeGreaterThan(plotHeight(container) * 0.9);
   });
 
   it('pins a percentage series to a 0-100 scale, not to its own maximum', () => {
@@ -133,7 +138,7 @@ describe('MiniBars', () => {
     const heights = [...container.querySelectorAll('rect')].map((rect) =>
       Number(rect.getAttribute('height')),
     );
-    expect(Math.max(...heights)).toBeGreaterThan(30);
+    expect(Math.max(...heights)).toBeGreaterThan(plotHeight(container) * 0.8);
   });
 });
 

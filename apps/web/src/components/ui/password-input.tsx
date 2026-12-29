@@ -1,5 +1,4 @@
 import * as React from 'react';
-import { Eye, EyeOff } from 'lucide-react';
 import { Input, type InputProps } from '@/components/ui/input';
 import { useT } from '@/features/i18n';
 import { cn } from '@/lib/utils';
@@ -14,7 +13,7 @@ import { cn } from '@/lib/utils';
  * field in Saarthi behaves identically.
  *
  * The toggle is `tabIndex={-1}`: tabbing out of a password field should reach
- * the submit button, not an eye icon. It stays reachable by pointer and by
+ * the submit button, not this. It stays reachable by pointer and by
  * screen readers, which is who it is for.
  */
 export type PasswordInputProps = Omit<InputProps, 'type'>;
@@ -31,7 +30,7 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
           {...props}
           ref={ref}
           type={revealed ? 'text' : 'password'}
-          className={cn('pr-10', className)}
+          className={cn('pr-[78px]', className)}
         />
         <button
           type="button"
@@ -39,15 +38,9 @@ const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
           onClick={() => setRevealed((current) => !current)}
           aria-pressed={revealed}
           aria-label={label}
-          title={label}
-          className={cn(
-            'absolute right-1 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md',
-            'text-muted-foreground transition-colors',
-            'hover:bg-foreground/5 hover:text-foreground dark:hover:bg-white/10',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-          )}
+          className="absolute inset-y-1 right-1 px-3 text-sm font-semibold focus-visible:ring-offset-0"
         >
-          {revealed ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+          {revealed ? t('Hide') : t('Show')}
         </button>
       </div>
     );

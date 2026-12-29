@@ -13,7 +13,7 @@ import { cn } from '@/lib/utils';
  *
  * Hand-rolled SVG rather than recharts. Recharts earns its weight on the
  * analytics screens, where axes, legends and shared tooltips matter; at
- * 84 x 44 it brings a wrapper, a resize observer and a popover tooltip per
+ * this size it brings a wrapper, a resize observer and a popover tooltip per
  * card, and a command centre renders eight of them above the fold. These draw
  * one path from a memoised point list and read colour straight from the theme
  * tokens, so light and dark need no second palette.
@@ -52,8 +52,10 @@ export type MiniChartSpec =
   /** A share of a whole, as a ring. */
   | { kind: 'gauge'; percent: number; caption?: string };
 
-const WIDTH = 84;
-const HEIGHT = 44;
+const WIDTH = 120;
+const HEIGHT = 36;
+/** The drawing stretches to this box; on a phone, to the whole cell. */
+const PLOT_CLASS = 'block h-9 w-[clamp(76px,7.4vw,120px)] overflow-visible max-[520px]:w-full';
 
 /**
  * Whether a spec has anything to draw at all.
@@ -114,7 +116,26 @@ function ChartTip({ text, xPercent }: { text: string; xPercent: number }) {
 }
 
 /**
- * Filled line chart.
+ * A round mark on a line. A dot rather than a circle: a line with no length
+ * and round ends keeps its shape however the drawing is stretched.
+ */
+function Dot({ at, tone }: { at: { x: number; y: number }; tone: ChartTone }) {
+  const point = `M${at.x},${at.y}h0`;
+  return (
+    <g fill="none" strokeLinecap="round">
+      <path
+        d={point}
+        stroke="hsl(var(--card))"
+        strokeWidth={11}
+        vectorEffect="non-scaling-stroke"
+      />
+      <path d={point} stroke={toneColor(tone)} strokeWidth={7} vectorEffect="non-scaling-stroke" />
+    </g>
+  );
+}
+
+/**
+ * Line chart.
  *
  * The baseline is the series minimum floored at zero, so a fortnight that
  * never dips to nothing still reads as a level line rather than a fake climb
@@ -138,7 +159,6 @@ export function MiniArea({
 }) {
   const reduced = useReducedMotion();
   const [active, setActive] = React.useState<number | null>(null);
-  const gradientId = React.useId();
 
   const geometry = React.useMemo(() => {
     if (points.length === 0) return null;
@@ -167,9 +187,8 @@ export function MiniArea({
           `${index === 0 ? 'M' : 'L'}${coordinate.x.toFixed(2)},${coordinate.y.toFixed(2)}`,
       )
       .join(' ');
-    const area = `${line} L${WIDTH},${HEIGHT} L0,${HEIGHT} Z`;
 
-    return { coordinates, line, area, last: coordinates[coordinates.length - 1] };
+    return { coordinates, line, last: coordinates[coordinates.length - 1] };
   }, [points, domainMax]);
 
   if (!geometry || !geometry.last) return null;
@@ -194,25 +213,17 @@ export function MiniArea({
         preserveAspectRatio="none"
         role="img"
         aria-label={ariaLabel ?? `Trend: ${points.map(describe).join(', ')}`}
-        className="block h-11 w-[84px] overflow-visible"
+        className={PLOT_CLASS}
         onPointerMove={(event) =>
           setActive(pointIndexAt(event.clientX, event.currentTarget, points.length))
         }
         onPointerLeave={() => setActive(null)}
       >
-        <defs>
-          <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={toneColor(tone, 0.35)} />
-            <stop offset="100%" stopColor={toneColor(tone, 0)} />
-          </linearGradient>
-        </defs>
-
-        <path d={geometry.area} fill={`url(#${gradientId})`} />
         <path
           d={geometry.line}
           fill="none"
           stroke={toneColor(tone)}
-          strokeWidth={1.75}
+          strokeWidth={2}
           strokeLinecap="round"
           strokeLinejoin="round"
           vectorEffect="non-scaling-stroke"
@@ -220,15 +231,7 @@ export function MiniArea({
         />
 
         {/* The head of the series — where the metric stands today. */}
-        <circle
-          cx={geometry.last.x}
-          cy={geometry.last.y}
-          r={2}
-          fill={toneColor(tone)}
-          stroke="hsl(var(--card))"
-          strokeWidth={1.25}
-          vectorEffect="non-scaling-stroke"
-        />
+        <Dot at={geometry.last} tone={tone} />
 
         {activeCoordinate ? (
           <>
@@ -241,15 +244,7 @@ export function MiniArea({
               strokeWidth={1}
               vectorEffect="non-scaling-stroke"
             />
-            <circle
-              cx={activeCoordinate.x}
-              cy={activeCoordinate.y}
-              r={2.5}
-              fill={toneColor(tone)}
-              stroke="hsl(var(--card))"
-              strokeWidth={1.5}
-              vectorEffect="non-scaling-stroke"
-            />
+            <Dot at={activeCoordinate} tone={tone} />
           </>
         ) : null}
       </svg>
@@ -317,7 +312,7 @@ export function MiniBars({
         preserveAspectRatio="none"
         role="img"
         aria-label={ariaLabel ?? `Trend: ${points.map(describe).join(', ')}`}
-        className="block h-11 w-[84px] overflow-visible"
+        className={PLOT_CLASS}
         onPointerMove={(event) =>
           setActive(pointIndexAt(event.clientX, event.currentTarget, points.length))
         }

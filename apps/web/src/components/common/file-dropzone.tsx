@@ -187,11 +187,9 @@ export function FileDropzone({
           'transition-all duration-200 ease-smooth',
           compact ? 'gap-3 px-4 py-3' : 'flex-col gap-2 px-4 py-6',
           dragging
-            ? 'border-primary bg-primary/[0.07] text-primary shadow-glow'
-            : 'border-border-strong/70 bg-white/40 text-muted-foreground dark:bg-white/[0.03]',
-          !locked &&
-            !dragging &&
-            'hover:border-primary/60 hover:bg-white/60 hover:text-primary dark:hover:bg-white/[0.06]',
+            ? 'border-primary bg-primary/[0.07] text-primary'
+            : 'border-border-strong bg-secondary/40 text-muted-foreground',
+          !locked && !dragging && 'hover:border-primary hover:bg-secondary hover:text-primary',
           locked && 'cursor-not-allowed opacity-60',
           className,
         )}
@@ -395,8 +393,8 @@ export function ImageDropField({
             'border-2 border-dashed text-center transition-all duration-200 ease-smooth',
             aspect,
             dragging
-              ? 'border-primary bg-primary/[0.07] text-primary shadow-glow'
-              : 'border-border-strong/70 bg-white/40 text-muted-foreground dark:bg-white/[0.03]',
+              ? 'border-primary bg-primary/[0.07] text-primary'
+              : 'border-border-strong bg-secondary/40 text-muted-foreground',
             filled && !dragging && 'border-solid border-border/70 bg-muted',
             !locked &&
               !dragging &&
@@ -427,7 +425,7 @@ export function ImageDropField({
             opens the picker anyway, so nothing is hidden behind the hover.
           */}
           {filled && !busy ? (
-            <span className="absolute inset-0 hidden flex-col items-center justify-center gap-1 bg-background/70 text-foreground backdrop-blur-[1px] group-hover:flex">
+            <span className="absolute inset-0 hidden flex-col items-center justify-center gap-1 bg-background/70 text-foreground group-hover:flex">
               <Icon className="size-5" />
               <span className="text-xs font-semibold uppercase tracking-wide">Replace</span>
             </span>
@@ -442,7 +440,7 @@ export function ImageDropField({
           ) : null}
 
           {busy ? (
-            <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/70 backdrop-blur-[1px]">
+            <span className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background/70">
               <Loader2 className="size-5 animate-spin text-primary" aria-hidden />
               <span className="text-xs font-medium">{busyLabel}</span>
             </span>
@@ -549,8 +547,8 @@ export function ImageCircleField({
             'group relative flex size-24 items-center justify-center overflow-hidden rounded-full',
             'border-2 border-dashed transition-all duration-200 ease-smooth',
             dragging
-              ? 'scale-105 border-primary bg-primary/[0.08] text-primary shadow-glow'
-              : 'border-border-strong/70 bg-white/40 text-muted-foreground dark:bg-white/[0.03]',
+              ? 'scale-105 border-primary bg-primary/[0.08] text-primary'
+              : 'border-border-strong bg-secondary/40 text-muted-foreground',
             (preview || existing) &&
               !dragging &&
               'border-solid border-white/70 dark:border-white/15',
@@ -573,7 +571,7 @@ export function ImageCircleField({
           {/* Only a hover affordance: a tap on a touch screen opens the picker
               anyway, so nothing is hidden behind the hover. */}
           {preview || existing ? (
-            <span className="absolute inset-0 hidden items-center justify-center bg-background/70 text-2xs font-semibold uppercase tracking-wide text-foreground backdrop-blur-[1px] group-hover:flex">
+            <span className="absolute inset-0 hidden items-center justify-center bg-background/70 text-2xs font-semibold uppercase tracking-wide text-foreground group-hover:flex">
               Change
             </span>
           ) : null}
@@ -637,7 +635,7 @@ export function RemoveButton({
       title={label}
       className={cn(
         'absolute right-1.5 top-1.5 z-10 flex size-6 items-center justify-center rounded-full',
-        'border border-white/50 bg-background/85 text-muted-foreground shadow-sm backdrop-blur-sm',
+        'border border-border bg-card text-muted-foreground',
         'transition-all duration-150 ease-smooth',
         'hover:scale-110 hover:border-destructive/50 hover:bg-destructive hover:text-destructive-foreground',
         'focus-visible:opacity-100 disabled:cursor-not-allowed disabled:opacity-50',

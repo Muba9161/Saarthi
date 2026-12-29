@@ -4,30 +4,22 @@ import { ArrowRight } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { Stagger, StaggerItem } from '@/components/motion';
+import { AnimatedNumber, Stagger, StaggerItem } from '@/components/motion';
 import { SectionHeader } from '@/components/common/page-header';
-import { StatCard } from '@/components/common/stat-card';
+import { MiniChart, hasPlottableData, type MiniChartSpec } from '@/components/common/mini-chart';
 import { cn } from '@/lib/utils';
 
 /**
  * The dashboard grid.
  *
- * Every board in the product used to be a stack of full-width rows: four
- * tiles, then a map, then two panels. It reads as a list of sections rather
- * than as one picture, and it wastes the widest screens — a 1600px row holding
- * a single list is mostly empty.
+ * Twelve columns, so a tile claims the area its content deserves: the live map
+ * is worth two thirds of the board, a queue of things needing attention a
+ * narrow column beside it. Twelve columns rather than a masonry library: an
+ * operator needs the same tile in the same place every morning, and measured
+ * reflow is what makes a board feel unstable while it loads.
  *
- * This is the arrangement the reference boards use instead. A twelve-column
- * grid on desktop lets a tile claim the area its content deserves: the live
- * map is worth half the board and two rows tall, a queue of things needing
- * attention is worth a narrow full-height column beside it, and a metric is
- * worth a quarter row. Below `lg` it collapses to a single column in source
- * order, because on anything narrower the only useful arrangement is the order
- * of importance, which is the order these are written in.
- *
- * Twelve columns rather than a masonry library: the layouts here are known at
- * build time, an operator needs the same tile in the same place every morning,
- * and measured reflow is what makes a board feel unstable while it loads.
+ * On a phone every tile takes the full width, in source order, which is the
+ * order of importance.
  */
 export function BentoGrid({
   children,
@@ -36,39 +28,31 @@ export function BentoGrid({
   children: React.ReactNode;
   className?: string;
 }) {
-  return (
-    <div
-      className={cn(
-        // One column until the twelve arrive.
-        //
-        // There used to be a two-column band between `sm` and `lg`. It looked
-        // like a compromise and behaved like one: a tile asking for eight of
-        // twelve columns got half of a 700px screen, and a row whose spans did
-        // not happen to pair up left a hole beside the odd tile out. Below
-        // `lg` the content column is under 700px anyway, which is one useful
-        // column of dashboard, so that is what it now is.
-        'grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5',
-        // Rows share a height so a tile spanning two of them lines up with the
-        // pair beside it. `auto` would let a tall neighbour stretch the row.
-        'lg:auto-rows-[minmax(0,auto)]',
-        className,
-      )}
-    >
-      {children}
-    </div>
-  );
+  return <div className={cn('grid grid-cols-12 content-start gap-3.5', className)}>{children}</div>;
 }
 
 /** How much of the twelve columns a tile claims on a wide screen. */
-type Span = 3 | 4 | 6 | 8 | 9 | 12;
+type Span = 3 | 4 | 5 | 6 | 8 | 9 | 12;
 
 const COL: Record<Span, string> = {
   3: 'lg:col-span-3',
   4: 'lg:col-span-4',
+  5: 'lg:col-span-5',
   6: 'lg:col-span-6',
   8: 'lg:col-span-8',
   9: 'lg:col-span-9',
   12: 'lg:col-span-12',
+};
+
+/** The same spans, waiting for a screen wide enough for three panels in a row. */
+const WIDE_COL: Record<Span, string> = {
+  3: 'min-[1241px]:col-span-3',
+  4: 'min-[1241px]:col-span-4',
+  5: 'min-[1241px]:col-span-5',
+  6: 'min-[1241px]:col-span-6',
+  8: 'min-[1241px]:col-span-8',
+  9: 'min-[1241px]:col-span-9',
+  12: '',
 };
 
 const ROW: Record<number, string> = {
@@ -77,27 +61,37 @@ const ROW: Record<number, string> = {
   3: 'lg:row-span-3',
 };
 
+interface TilePlace {
+  span?: Span;
+  /**
+   * What it claims on a tablet or a small laptop, where `span` would be too
+   * narrow. Without it, `span` applies from 1024px.
+   */
+  medium?: 6 | 12;
+  rows?: 1 | 2 | 3;
+  className?: string;
+}
+
 /**
  * A cell in the grid.
  *
- * `plain` skips the surface, for a tile that already brings its own panel —
- * a `StatCard`, say, which is a card in its own right. Wrapping one in
- * another card gives it a double edge.
+ * `plain` skips the surface, for a tile that already brings its own panel.
+ * Wrapping one in another card gives it a double edge.
  */
 export function BentoTile({
   span = 6,
+  medium,
   rows = 1,
   plain = false,
   className,
   children,
-}: {
-  span?: Span;
-  rows?: 1 | 2 | 3;
-  plain?: boolean;
-  className?: string;
-  children: React.ReactNode;
-}) {
-  const position = cn(COL[span], ROW[rows], 'min-w-0');
+}: TilePlace & { plain?: boolean; children: React.ReactNode }) {
+  const position = cn(
+    'col-span-12 min-w-0',
+    medium === 6 && 'min-[761px]:col-span-6',
+    medium ? WIDE_COL[span] : COL[span],
+    ROW[rows],
+  );
 
   if (plain) return <div className={cn(position, className)}>{children}</div>;
 
@@ -108,94 +102,90 @@ export function BentoTile({
   );
 }
 
+/** The line a panel opens with: what it is, and the way to all of it. */
+export function PanelHeader({
+  title,
+  description,
+  actions,
+}: {
+  title: React.ReactNode;
+  description?: React.ReactNode;
+  actions?: React.ReactNode;
+}) {
+  return (
+    <div className="flex min-h-14 shrink-0 items-center justify-between gap-3 px-[18px] py-2">
+      <SectionHeader
+        className="w-full items-center"
+        title={title}
+        {...(description ? { description } : {})}
+        {...(actions ? { actions } : {})}
+      />
+    </div>
+  );
+}
+
+/** "View all", "Open live map": the way out of a panel. */
+export function PanelLink({ to, children }: { to: string; children: React.ReactNode }) {
+  return (
+    <Link
+      to={to}
+      className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline"
+    >
+      {children}
+    </Link>
+  );
+}
+
 /**
- * A titled panel inside a tile — the common case.
+ * A titled panel inside a tile, the common case.
  *
- * The header keeps its own padding and the body scrolls, so a tile spanning
- * two rows shows a long list without pushing the grid taller than the row it
- * was given.
+ * The header keeps its own padding and the body scrolls, so a tile given a
+ * height shows a long list without pushing the grid taller.
  */
 export function BentoPanel({
   title,
   description,
   actions,
-  span = 6,
-  rows = 1,
   bodyClassName,
-  className,
   children,
-}: {
+  ...place
+}: TilePlace & {
   title: React.ReactNode;
   description?: React.ReactNode;
   actions?: React.ReactNode;
-  span?: Span;
-  rows?: 1 | 2 | 3;
   bodyClassName?: string;
-  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <BentoTile span={span} rows={rows} className={className}>
-      <div className="shrink-0 px-5 pb-3 pt-5">
-        <SectionHeader
-          title={title}
-          {...(description ? { description } : {})}
-          {...(actions ? { actions } : {})}
-        />
-      </div>
-      <div className={cn('min-h-0 flex-1 overflow-y-auto px-5 pb-5', bodyClassName)}>
+    <BentoTile {...place}>
+      <PanelHeader title={title} description={description} actions={actions} />
+      <div className={cn('min-h-0 flex-1 overflow-y-auto px-[18px] pb-[18px]', bodyClassName)}>
         {children}
       </div>
     </BentoTile>
   );
 }
 
-// ---------------------------------------------------------------------------
-// The tiles the reference boards are actually built from.
-//
-// A dashboard used to be assembled from whatever card happened to be nearest:
-// eight metric panels, a brief panel, a chip row and five more panels, each one
-// drawing its own edge and its own shadow. Fifteen floating planes is not a
-// hierarchy — it is a list, and the eye has nothing to land on first.
-//
-// These four cover every arrangement the boards need. A board is then a hero,
-// one metric tile and a handful of panels whose rows are quiet enough that the
-// panel edge is the only line on the screen.
-// ---------------------------------------------------------------------------
-
 /**
- * How many figures sit across the strip.
- *
- * These are viewport breakpoints, not container ones, so a metric tile belongs
- * at `span={12}` — the full content width — where the two line up. The ladder
- * is the one the old free-standing metric row used, and it is a ladder rather
- * than a fixed count because a cell holds a label, a figure and an 84px
- * sparkline: below about 240px the label wraps to three lines and the figure
- * breaks mid-number. One column on a phone is not a fallback, it is the only
- * arrangement that fits.
+ * How many figures sit across the strip: two on anything up to a small laptop,
+ * then the count asked for. A cell holds a label, a figure and a line, and
+ * below about 240px those stop fitting side by side.
  */
 const METRIC_COLUMNS: Record<2 | 3 | 4, string> = {
-  2: 'grid-cols-1 sm:grid-cols-2',
-  3: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-3',
-  4: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4',
+  2: '',
+  3: 'min-[1241px]:grid-cols-3',
+  4: 'min-[1241px]:grid-cols-4',
 };
 
 /**
- * One tile holding a row of figures, divided by hairlines rather than by air.
- *
- * Each cell is a `StatCard` in its bare mode, so a figure reads identically
- * whether it is shown here or on a card of its own — same animation, same
- * series, same tones. Only the surface differs.
+ * One tile holding a band of figures, divided by hairlines.
  *
  * The negative margins are what let a ragged final row work: every cell draws a
  * right and bottom hairline, and the grid is pulled one pixel past the tile's
- * clipped edge so the outermost of those lines lands outside it. Five metrics
- * in a four-column grid therefore leave a clean empty cell rather than a stripe
- * of border colour.
+ * clipped edge so the outermost of those lines lands outside it.
  *
- * Keep this at `span={12}`. The cell count comes from viewport breakpoints, so
- * a narrower tile would be told to draw four columns in two thirds of the room
- * they need.
+ * Keep this at `span={12}`: the cell count comes from the screen's width, so a
+ * narrower tile would be told to draw more columns than it has room for.
  */
 export function BentoMetrics({
   span = 12,
@@ -216,13 +206,9 @@ export function BentoMetrics({
       <Stagger
         delay={delay}
         className={cn(
-          // `flex-1` so the cells fill the tile rather than leaving a band of
-          // empty panel under them: this tile usually sits beside a hero that
-          // is half as tall again, and grid distributes the spare height
-          // across its auto rows.
-          '-mb-px -mr-px grid flex-1',
+          '-mb-px -mr-px grid flex-1 grid-cols-1 min-[301px]:grid-cols-2',
           METRIC_COLUMNS[columns],
-          '[&>*]:min-w-0 [&>*]:border-b [&>*]:border-r [&>*]:border-border/60',
+          '[&>*]:min-w-0 [&>*]:border-b [&>*]:border-r [&>*]:border-border',
         )}
       >
         {children}
@@ -231,14 +217,107 @@ export function BentoMetrics({
   );
 }
 
-/** A figure inside a `BentoMetrics` tile. Takes everything `StatCard` takes. */
-export function BentoMetric(props: Omit<React.ComponentProps<typeof StatCard>, 'bare'>) {
+/** A figure inside a `BentoMetrics` tile, with the fortnight behind it. */
+export function BentoMetric({
+  label,
+  icon: Icon,
+  value,
+  numericValue,
+  format,
+  hint,
+  chart,
+  trend,
+  tone = 'default',
+  live,
+  onClick,
+}: {
+  label: string;
+  icon?: React.ComponentType<{ className?: string }>;
+  /** Drawn as it is when `numericValue` is not supplied. */
+  value?: React.ReactNode;
+  /** Supply this (with `format`) to animate the figure. */
+  numericValue?: number;
+  format?: (value: number) => string;
+  hint?: React.ReactNode;
+  /**
+   * Never synthesised: the series comes from the same answer as the figure, so
+   * the line and the number cannot disagree.
+   */
+  chart?: MiniChartSpec;
+  /** Percentage change against the comparison period. */
+  trend?: { value: number; label: string };
+  tone?: 'default' | 'success' | 'warning' | 'destructive' | 'info' | 'accent';
+  /** Shows a pulsing dot: the figure is updating in real time. */
+  live?: boolean;
+  onClick?: () => void;
+}) {
+  const Cell = onClick ? 'button' : 'div';
+
   return (
     <StaggerItem className="h-full">
-      <StatCard {...props} bare />
+      <Cell
+        {...(onClick ? { type: 'button' as const, onClick } : {})}
+        className={cn(
+          'flex h-full w-full flex-col justify-between gap-1 bg-card p-3.5 text-left text-[15px] min-[521px]:px-[18px] min-[521px]:py-4',
+          onClick && 'transition-colors duration-200 hover:bg-secondary',
+          'focus-visible:ring-inset focus-visible:ring-offset-0',
+        )}
+      >
+        <span className="flex items-center gap-2 font-medium leading-normal text-muted-foreground">
+          {Icon ? <Icon className="size-[17px] shrink-0" /> : null}
+          {label}
+          {live ? <span className="live-dot" aria-label="Updating live" /> : null}
+        </span>
+        <span className="flex w-full items-end justify-between gap-2.5 max-[520px]:flex-col max-[520px]:items-start max-[520px]:gap-1">
+          <span
+            className={cn(
+              'tabular min-w-0 whitespace-nowrap text-[clamp(24px,2vw,32px)] font-bold leading-[1.15] tracking-[-0.05em]',
+              METRIC_TONES[tone],
+            )}
+          >
+            {numericValue !== undefined ? (
+              <AnimatedNumber value={numericValue} {...(format ? { format } : {})} />
+            ) : (
+              value
+            )}
+          </span>
+          {chart && hasPlottableData(chart) ? (
+            <span className="shrink-0 max-[520px]:w-full">
+              <MiniChart spec={chart} tone="default" />
+            </span>
+          ) : null}
+        </span>
+        <span className="block min-h-[21px] text-sm text-muted-foreground">
+          {hint}
+          {trend ? (
+            <span
+              className={cn(
+                'ml-2 font-semibold',
+                Math.abs(trend.value) < 0.5
+                  ? 'text-muted-foreground'
+                  : trend.value > 0
+                    ? 'text-success'
+                    : 'text-destructive',
+              )}
+            >
+              {trend.value > 0 ? '+' : ''}
+              {trend.value.toFixed(Math.abs(trend.value) < 10 ? 1 : 0)}% {trend.label}
+            </span>
+          ) : null}
+        </span>
+      </Cell>
     </StaggerItem>
   );
 }
+
+const METRIC_TONES = {
+  default: '',
+  success: 'text-success',
+  warning: 'text-warning',
+  destructive: 'text-destructive',
+  info: 'text-info',
+  accent: 'text-accent',
+} as const;
 
 /**
  * The board's opening tile: what this account is here to do, and the control
@@ -286,10 +365,10 @@ export function BentoHero({
 }) {
   return (
     <BentoTile span={span} plain className={className}>
-      <Card variant="gradient" className="flex h-full flex-col gap-4 rounded-xl p-5">
+      <Card variant="gradient" className="flex h-full flex-col gap-4 p-[18px]">
         <div className="space-y-1.5">
           {eyebrow ? <p className="section-label">{eyebrow}</p> : null}
-          <h2 className="text-lg font-semibold tracking-[-0.02em]">{title}</h2>
+          <h2 className="text-xl font-bold tracking-[-0.03em]">{title}</h2>
           {description ? (
             <p className="text-sm leading-relaxed text-muted-foreground">{description}</p>
           ) : null}
@@ -315,12 +394,11 @@ export function BentoHero({
                 placeholder={lookup.placeholder}
                 value={lookup.value}
                 onChange={(event) => lookup.onChange(event.target.value)}
-                className="h-12 rounded-full bg-card/90 pl-4 pr-14"
+                className="h-12 pl-4 pr-14"
               />
               <Button
                 type="submit"
                 size="icon"
-                shape="pill"
                 className="absolute right-1 top-1 size-10"
                 loading={lookup.pending ?? false}
                 disabled={lookup.value.trim().length === 0}
@@ -341,22 +419,19 @@ export function BentoHero({
 }
 
 const ROW_TONES = {
-  default: 'bg-primary/10 text-primary ring-primary/15',
-  success: 'bg-success/12 text-success ring-success/20',
-  warning: 'bg-warning/14 text-warning ring-warning/20',
-  destructive: 'bg-destructive/12 text-destructive ring-destructive/20',
-  info: 'bg-info/12 text-info ring-info/20',
-  accent: 'bg-accent/14 text-accent ring-accent/20',
-  muted: 'bg-muted text-muted-foreground ring-border',
+  default: 'text-muted-foreground',
+  success: 'text-success',
+  warning: 'text-warning',
+  destructive: 'text-destructive',
+  info: 'text-info',
+  accent: 'text-accent',
+  muted: 'text-muted-foreground',
 } as const;
 
 /**
- * A line in a panel's list.
- *
- * Deliberately borderless. A panel holding five bordered rows is six nested
- * rectangles, which is most of what made these boards read as a filing
- * cabinet. The row here is carried by a tinted glyph on the left and a status
- * on the right, and the only drawn edge on the screen is the panel's own.
+ * A line in a panel's list: what it is about, what it says, and where it
+ * stands. Borderless, because the only edge drawn on a board is the panel's
+ * own; the row lights up under the pointer, past the panel's text on each side.
  */
 export function BentoRow({
   to,
@@ -375,37 +450,46 @@ export function BentoRow({
   tone?: keyof typeof ROW_TONES;
   title: React.ReactNode;
   subtitle?: React.ReactNode;
-  /** Status, figure or both — whatever the row is answering. */
+  /** Status, figure or both: whatever the row is answering. */
   trailing?: React.ReactNode;
   className?: string;
 }) {
   const inner = (
     <>
       {Icon ? (
-        <span
-          className={cn(
-            'grid size-9 shrink-0 place-items-center rounded-xl ring-1',
-            ROW_TONES[tone],
-          )}
-        >
-          <Icon className="size-4" />
+        <span className={cn('grid size-10 place-items-center bg-secondary', ROW_TONES[tone])}>
+          <Icon className="size-5" />
         </span>
       ) : null}
-      <span className="min-w-0 flex-1 text-left">
-        <span className="block truncate text-sm font-medium">{title}</span>
+      <span className="min-w-0 text-left">
+        <span className="block text-[15px] font-semibold leading-[1.3] [overflow-wrap:anywhere]">
+          {title}
+        </span>
         {subtitle ? (
-          <span className="mt-0.5 block truncate text-xs text-muted-foreground">{subtitle}</span>
+          <span className="mt-0.5 block text-sm leading-[1.35] text-muted-foreground [overflow-wrap:anywhere]">
+            {subtitle}
+          </span>
         ) : null}
       </span>
       {trailing ? (
-        <span className="flex shrink-0 items-center gap-2 text-right">{trailing}</span>
+        <span
+          className={cn(
+            'flex items-center gap-2 text-right',
+            Icon && 'max-[520px]:col-start-2 max-[520px]:-mt-1',
+          )}
+        >
+          {trailing}
+        </span>
       ) : null}
     </>
   );
 
   const shell = cn(
-    'flex w-full items-center gap-3 rounded-xl px-2.5 py-2 transition-colors',
-    to !== undefined || onClick !== undefined ? 'hover:bg-muted/60' : undefined,
+    '-mx-3 grid w-[calc(100%+1.5rem)] items-center gap-3 px-3 py-2.5 transition-colors duration-200',
+    Icon ? 'grid-cols-[40px_1fr_auto] max-[520px]:grid-cols-[40px_1fr]' : 'grid-cols-[1fr_auto]',
+    to !== undefined || onClick !== undefined
+      ? 'hover:bg-secondary focus-visible:ring-inset focus-visible:ring-offset-0'
+      : undefined,
     className,
   );
 

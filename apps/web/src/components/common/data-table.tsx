@@ -97,7 +97,7 @@ export function DataTable<T>({
 
   if (isLoading && !rows) {
     return (
-      <div className={cn('glass-panel glass-sheen overflow-hidden rounded-2xl', className)}>
+      <div className={cn('glass-panel overflow-hidden', className)}>
         <TableSkeleton columns={Math.min(columns.length, 6)} />
       </div>
     );
@@ -116,10 +116,7 @@ export function DataTable<T>({
   return (
     <div className={cn('space-y-4', className)}>
       <div
-        className={cn(
-          'glass-panel glass-sheen overflow-hidden rounded-2xl',
-          isLoading && 'opacity-60 transition-opacity',
-        )}
+        className={cn('glass-panel overflow-hidden', isLoading && 'opacity-60 transition-opacity')}
       >
         <Table>
           <TableHeader>

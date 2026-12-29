@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
   [
-    'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-medium',
+    'relative inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold',
     'transition-all duration-200 ease-smooth',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
     'disabled:pointer-events-none disabled:opacity-50',
@@ -17,25 +17,23 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default:
-          'bg-primary text-primary-foreground shadow-sm hover:bg-primary/92 hover:shadow-glow',
+          'bg-primary text-primary-foreground hover:bg-primary/85',
         destructive:
-          'bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/92 hover:shadow-glow-danger',
-        // A hairline ring rather than a border, so an outline button sits on
-        // the page the same way a panel does.
+          'bg-destructive text-destructive-foreground hover:bg-destructive/85',
         outline:
-          'bg-card shadow-sm ring-1 ring-border hover:bg-muted/60 hover:ring-border-strong',
+          'bg-card ring-1 ring-inset ring-border-strong hover:bg-foreground hover:text-background hover:ring-foreground',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/70',
         ghost: 'hover:bg-muted hover:text-foreground',
         link: 'text-primary underline-offset-4 hover:underline',
-        accent: 'bg-accent text-accent-foreground shadow-sm hover:bg-accent/92',
-        success: 'bg-success text-success-foreground shadow-sm hover:bg-success/92',
-        // Frosted — for controls floating over a map or imagery.
-        glass: 'glass text-foreground hover:bg-card',
-        // The logo's sweep. White rather than `primary-foreground`: the fill is
-        // the fixed artwork colour in both themes, and dark mode's foreground
-        // for the (lighter) primary is near-black.
-        gradient:
-          'bg-brand-gradient text-white shadow-sm hover:shadow-glow-brand hover:brightness-110',
+        accent: 'bg-accent text-accent-foreground hover:bg-accent/85',
+        success: 'bg-success text-success-foreground hover:bg-success/85',
+        // For controls floating over a map or imagery.
+        glass: 'glass text-foreground hover:bg-muted',
+        // An outlined control on the dark bar and dark bands, in either theme.
+        stage: 'border border-white/15 text-white hover:bg-white hover:text-[#170900]',
+        // The one action a page is for. Same orange as `default`, and it rises
+        // a little under the pointer, like the buttons of the public website.
+        gradient: 'bg-primary text-primary-foreground hover:-translate-y-0.5',
       },
       size: {
         // One step taller than before. The reference language buys its calm
@@ -44,7 +42,8 @@ const buttonVariants = cva(
         default: 'h-10 px-4 py-2',
         sm: 'h-9 rounded-md px-3 text-xs',
         lg: 'h-11 px-6',
-        xl: 'h-14 rounded-xl px-8 text-base',
+        xl: 'h-[54px] px-7 text-base',
+        bar: 'h-[46px] px-3 text-[15px] sm:px-5',
         icon: 'size-10',
         'icon-sm': 'size-9 rounded-md',
         'icon-lg': 'size-11',
@@ -59,6 +58,10 @@ const buttonVariants = cva(
         pill: 'rounded-full',
       },
     },
+    compoundVariants: [
+      // Beside an orange button of the same size, the outline is drawn in ink.
+      { variant: 'outline', size: 'xl', className: 'ring-[1.5px] ring-foreground' },
+    ],
     defaultVariants: { variant: 'default', size: 'default', shape: 'default' },
   },
 );

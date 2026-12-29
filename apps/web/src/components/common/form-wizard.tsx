@@ -5,6 +5,7 @@ import { StepRail, StepStrip, type StepDescriptor, type StepStatus } from '@/com
 import { AnimatePresence, motion, useReducedMotion } from '@/components/motion';
 import { useT } from '@/features/i18n';
 import { cn } from '@/lib/utils';
+import { WizardPageHeader } from './wizard-page-header';
 
 /**
  * A long form, broken into named steps.
@@ -76,8 +77,12 @@ export interface FormWizardProps {
    * first that fails.
    */
   allowJumpAhead?: boolean;
-  /** `strip` keeps the horizontal layout at every width — for narrow dialogs. */
-  variant?: 'rail' | 'strip';
+  /**
+   * `strip` keeps the horizontal layout at every width, for narrow dialogs.
+   * `page` is for a wizard that is the whole page: each step's title is the
+   * page's heading and there is no panel around it.
+   */
+  variant?: 'rail' | 'strip' | 'page';
   className?: string;
   /** Extra classes on the step panel, e.g. a max height. */
   panelClassName?: string;
@@ -222,7 +227,6 @@ export function FormWizard({
       for (let position = 0; position < steps.length; position += 1) {
         const candidate = steps[position];
         if (position === safeIndex || !candidate) continue;
-        // eslint-disable-next-line no-await-in-loop -- stop at the first failure
         const stepOk = await onValidateStep(candidate, position);
         if (!stepOk) {
           moveTo(position);
@@ -247,6 +251,43 @@ export function FormWizard({
   };
 
   if (!step) return null;
+
+  if (variant === 'page') {
+    return (
+      <form onSubmit={handleSubmit} noValidate className={className}>
+        <WizardPageHeader title={title} steps={steps} current={safeIndex} statusOf={statusOf} />
+
+        <StepPanel
+          stepId={step.id}
+          direction={direction}
+          reduced={Boolean(reduced)}
+          className={panelClassName}
+          contentClassName="auth-fields space-y-5 p-0 pt-5 sm:p-0 sm:pt-5"
+        >
+          {step.content}
+        </StepPanel>
+
+        {aside ? <div className="mt-5">{aside}</div> : null}
+
+        <div className="mt-[26px] grid grid-cols-[auto_1fr] gap-3">
+          {/* Holds its place on the first step, so Continue never moves. */}
+          <Button
+            type="button"
+            variant="outline"
+            size="xl"
+            onClick={goBack}
+            disabled={submitting || checking}
+            className={cn(safeIndex === 0 && 'invisible')}
+          >
+            {backText}
+          </Button>
+          <Button type="submit" variant="gradient" size="xl" loading={submitting || checking}>
+            <span>{isLast ? submitText : nextText}</span>
+          </Button>
+        </div>
+      </form>
+    );
+  }
 
   return (
     <form onSubmit={handleSubmit} noValidate className={cn('wizard-shell', className)}>
@@ -279,7 +320,7 @@ export function FormWizard({
           {/* --- Strip (narrow, or the strip variant) --------------------- */}
           <div
             className={cn(
-              'shrink-0 border-b border-white/40 p-4 dark:border-white/[0.06] sm:px-6',
+              'shrink-0 border-b border-border p-4 sm:px-6',
               variant === 'rail' && 'lg:hidden',
             )}
           >
@@ -307,7 +348,7 @@ export function FormWizard({
           ) : null}
 
           {/* --- Footer ---------------------------------------------------- */}
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-white/40 p-4 dark:border-white/[0.06] sm:px-6">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border p-4 sm:px-6">
             <div className="flex items-center gap-2">
               {footerStart}
               {safeIndex > 0 ? (
@@ -355,12 +396,15 @@ function StepPanel({
   direction,
   reduced,
   className,
+  contentClassName,
   children,
 }: {
   stepId: string;
   direction: number;
   reduced: boolean;
   className?: string;
+  /** On the step's own content, inside the animated box. */
+  contentClassName?: string;
   children: React.ReactNode;
 }) {
   const contentRef = React.useRef<HTMLDivElement>(null);
@@ -393,7 +437,7 @@ function StepPanel({
             exit: (towards: number) => ({ opacity: 0, x: towards * -26 }),
           }}
           transition={{ duration: 0.28, ease: EASE }}
-          className="glass-fields space-y-4 p-5 sm:p-6"
+          className={cn('glass-fields space-y-4 p-5 sm:p-6', contentClassName)}
         >
           {children}
         </motion.div>
@@ -425,9 +469,8 @@ function StepPanel({
 /* ---------------------------------------------------------------------------
  * Hosting a wizard inside a Dialog
  *
- * The dialog itself becomes the glass pane, and the wizard drops its own
- * surface so the two do not stack — nested `backdrop-filter` blurs only what
- * is already inside the dialog, which costs a paint and shows nothing.
+ * The dialog itself is the panel, and the wizard drops its own surface so the
+ * two do not stack.
  *
  * Written as utilities rather than the `.glass-deep` component class on
  * purpose: `cn` merges by utility group, so these can displace DialogContent's
@@ -439,8 +482,7 @@ export const WIZARD_DIALOG_CONTENT = [
   // A column capped to the viewport, so the footer cannot be pushed off the
   // bottom of a short screen: the step panel is the only part that scrolls.
   'flex max-h-[92dvh] flex-col gap-0 overflow-hidden rounded-2xl p-0 sm:p-0',
-  'border-white/30 bg-white/75 shadow-overlay backdrop-blur-2xl backdrop-saturate-150',
-  'dark:border-white/[0.09] dark:bg-[hsl(226_36%_13%_/_0.82)]',
+  'border-border bg-card shadow-overlay',
 ].join(' ');
 
 /**
@@ -451,7 +493,7 @@ export const WIZARD_DIALOG_CONTENT = [
  * `px-*` over it. Without this the title runs under the X.
  */
 export const WIZARD_DIALOG_HEADER =
-  'shrink-0 space-y-1 border-b border-white/40 px-5 py-4 pr-12 dark:border-white/[0.06] sm:px-6 sm:pr-12';
+  'shrink-0 space-y-1 border-b border-border px-5 py-4 pr-12 sm:px-6 sm:pr-12';
 
 /** For the `<FormWizard>` itself when it sits inside a dialog. */
 export const WIZARD_IN_DIALOG =

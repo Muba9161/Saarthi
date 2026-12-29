@@ -205,7 +205,7 @@ export function AssignDriverDialog({
                     'transition-[background-color,border-color,box-shadow] duration-200 ease-smooth',
                     selected
                       ? 'glass-choice-selected'
-                      : 'hover:border-white/70 hover:bg-white/60 dark:hover:bg-white/[0.06]',
+                      : 'hover:border-border-strong hover:bg-secondary',
                   )}
                 >
                   <span

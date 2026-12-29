@@ -214,12 +214,7 @@ export function DriverHomePage() {
               : 'No trip assigned right now'
         }
         actions={
-          <Button
-            variant="destructive"
-            size="lg"
-            className="shadow-glow-danger"
-            onClick={() => navigate('/driver/sos')}
-          >
+          <Button variant="destructive" size="lg" onClick={() => navigate('/driver/sos')}>
             <LifeBuoy className="size-5" />
             SOS
           </Button>

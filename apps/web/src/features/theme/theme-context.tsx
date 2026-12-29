@@ -6,9 +6,14 @@ interface ThemeContextValue {
   theme: Theme;
   resolvedTheme: 'light' | 'dark';
   setTheme: (theme: Theme) => void;
+  /** Holds one look while a page is open, whatever the choice; null lets go. */
+  pinTheme: (theme: 'light' | null) => void;
 }
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
+/** The browser's own bar takes the header's colour. `index.html` sets the first one. */
+const BAR_COLOUR = { light: '#ffffff', dark: '#272727' } as const;
+
 const STORAGE_KEY = 'saarthi.theme';
 
 /**
@@ -42,19 +47,21 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
   });
 
+  const [pinned, pinTheme] = React.useState<'light' | null>(null);
   const [resolvedTheme, setResolvedTheme] = React.useState<'light' | 'dark'>(() =>
     theme === 'system' ? (systemPrefersDark() ? 'dark' : 'light') : theme,
   );
 
   React.useEffect(() => {
     const resolve = (): 'light' | 'dark' =>
-      theme === 'system' ? (systemPrefersDark() ? 'dark' : 'light') : theme;
+      pinned ?? (theme === 'system' ? (systemPrefersDark() ? 'dark' : 'light') : theme);
 
     const apply = (): void => {
       const next = resolve();
       setResolvedTheme(next);
       document.documentElement.classList.toggle('dark', next === 'dark');
       document.documentElement.style.colorScheme = next;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', BAR_COLOUR[next]);
     };
 
     apply();
@@ -64,7 +71,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     media.addEventListener('change', apply);
     return () => media.removeEventListener('change', apply);
-  }, [theme]);
+  }, [theme, pinned]);
 
   const setTheme = React.useCallback((next: Theme) => {
     try {
@@ -76,7 +83,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = React.useMemo(
-    () => ({ theme, resolvedTheme, setTheme }),
+    () => ({ theme, resolvedTheme, setTheme, pinTheme }),
     [theme, resolvedTheme, setTheme],
   );
 
@@ -87,4 +94,17 @@ export function useTheme(): ThemeContextValue {
   const context = React.useContext(ThemeContext);
   if (!context) throw new Error('useTheme must be used inside <ThemeProvider>');
   return context;
+}
+
+/**
+ * Keeps the light look while the calling page is open. For the account pages,
+ * which are designed in one look and carry no theme control. A layout effect,
+ * so a dark visitor's page is never painted dark first.
+ */
+export function useLightPage(): void {
+  const { pinTheme } = useTheme();
+  React.useLayoutEffect(() => {
+    pinTheme('light');
+    return () => pinTheme(null);
+  }, [pinTheme]);
 }

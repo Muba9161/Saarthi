@@ -1,0 +1,53 @@
+/* --- MapLibre GL ------------------------------------------------------------
+   Overrides so the map inherits Saarthi surfaces instead of default chrome.
+   Scoped under the map: the library's own stylesheet arrives later, with it. */
+.maplibregl-map {
+  font-family: inherit;
+}
+.maplibregl-map .maplibregl-ctrl-group {
+  @apply overflow-hidden border border-border bg-card shadow-none;
+}
+.maplibregl-map .maplibregl-ctrl-group button {
+  @apply transition-colors;
+}
+.maplibregl-map .maplibregl-ctrl-group button:hover {
+  @apply bg-secondary;
+}
+.maplibregl-map .maplibregl-ctrl-group button + button {
+  @apply border-t border-border;
+}
+.maplibregl-map .maplibregl-ctrl-icon {
+  filter: none;
+}
+.dark .maplibregl-map .maplibregl-ctrl-icon {
+  filter: invert(1) brightness(1.6);
+}
+.maplibregl-map .maplibregl-popup-content {
+  @apply border border-border bg-popover p-0 text-popover-foreground shadow-overlay;
+}
+.maplibregl-map .maplibregl-popup-tip {
+  display: none;
+}
+.maplibregl-map .maplibregl-ctrl-attrib,
+.maplibregl-map .maplibregl-ctrl-attrib.maplibregl-compact {
+  @apply rounded-none bg-card/90 text-2xs text-muted-foreground;
+}
+.dark .maplibregl-map .maplibregl-ctrl-attrib-button {
+  filter: invert(1);
+}
+.maplibregl-map .maplibregl-ctrl-attrib a {
+  @apply text-muted-foreground;
+}
+.maplibregl-map .maplibregl-ctrl-scale {
+  @apply rounded-none border-border bg-card/90 text-2xs text-muted-foreground;
+}
+/* OpenFreeMap and OpenStreetMap attribution is required by their terms —
+   style it for contrast, never hide it. */
+/* Keep the geolocate pulse in the Saarthi accent rather than the default blue. */
+.maplibregl-map .maplibregl-user-location-dot,
+.maplibregl-map .maplibregl-user-location-dot::before {
+  background-color: hsl(var(--primary));
+}
+.maplibregl-map .maplibregl-user-location-accuracy-circle {
+  background-color: hsl(var(--primary) / 0.16);
+}

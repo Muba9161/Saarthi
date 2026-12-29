@@ -196,10 +196,10 @@ export function FeatureLockedState({
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="glass-panel glass-sheen flex min-h-52 flex-col items-center justify-center gap-3 rounded-2xl p-10 text-center"
+      className="glass-panel flex min-h-52 flex-col items-center justify-center gap-3 p-10 text-center"
     >
-      <div className="rounded-2xl bg-gradient-to-br from-accent/20 to-primary/15 p-3.5 ring-1 ring-accent/25">
-        <Sparkles className="size-6 text-accent" />
+      <div className="grid size-14 place-items-center border border-border bg-secondary">
+        <Sparkles className="size-6 text-primary" />
       </div>
       <div className="space-y-1">
         <h3 className="text-sm font-semibold">{feature} is not part of your plan</h3>

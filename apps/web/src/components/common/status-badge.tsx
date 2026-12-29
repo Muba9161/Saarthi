@@ -1,3 +1,5 @@
+import type * as React from 'react';
+import { CircleCheck, Clock, TriangleAlert, type LucideIcon } from 'lucide-react';
 import { humanizeEnum } from '@saarthi/shared';
 import { Badge, type BadgeProps } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -149,42 +151,6 @@ const STATUS_VARIANTS: Record<string, Variant> = {
   RETURNED: 'muted',
 };
 
-export function StatusBadge({
-  status,
-  className,
-  size,
-  dot = true,
-}: {
-  status: string | null | undefined;
-  className?: string;
-  size?: BadgeProps['size'];
-  /**
-   * Leading dot in the badge's own colour, on by default.
-   *
-   * This component exists to render the *condition of a thing* — a truck is
-   * on trip, a document has expired — and a dotted pill reads as exactly
-   * that, where a bare coloured pill reads as a category label. Pass false
-   * where the badge is already inside a column whose heading says "Status".
-   */
-  dot?: boolean;
-}) {
-  if (!status) return <span className="text-muted-foreground">-</span>;
-
-  const variant = STATUS_VARIANTS[status] ?? 'secondary';
-  const pulses = status === 'TRIGGERED' || status === 'BROADCASTING' || status === 'EMERGENCY';
-
-  return (
-    <Badge
-      variant={variant}
-      size={size}
-      dot={dot}
-      className={cn(pulses && 'animate-pulse', className)}
-    >
-      {humanizeEnum(status)}
-    </Badge>
-  );
-}
-
 const TEXT_COLOURS: Record<Variant, string> = {
   default: 'text-primary',
   secondary: 'text-muted-foreground',
@@ -196,6 +162,75 @@ const TEXT_COLOURS: Record<Variant, string> = {
   muted: 'text-muted-foreground',
   accent: 'text-accent',
 };
+
+/** What stands before a status, so it never rests on colour alone. */
+const NOTE_ICONS: Partial<Record<Variant, LucideIcon>> = {
+  success: CircleCheck,
+  warning: Clock,
+  destructive: TriangleAlert,
+};
+
+/** How something stands, as coloured words with an icon: "7 days left", "On time". */
+export function StatusNote({
+  tone,
+  icon: Icon = NOTE_ICONS[tone],
+  small = false,
+  className,
+  children,
+}: {
+  tone: Variant;
+  /** Pass null where the words sit in a list too narrow for one. */
+  icon?: LucideIcon | null;
+  small?: boolean;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <span
+      className={cn(
+        'inline-flex items-center gap-1.5 whitespace-nowrap font-semibold',
+        small ? 'text-[13px]' : 'text-sm',
+        TEXT_COLOURS[tone],
+        className,
+      )}
+    >
+      {Icon ? <Icon className="size-4 shrink-0" aria-hidden /> : null}
+      {children}
+    </span>
+  );
+}
+
+/** The condition of a thing: a vehicle is on trip, a document has expired. */
+export function StatusBadge({
+  status,
+  className,
+  size,
+  dot = true,
+}: {
+  status: string | null | undefined;
+  className?: string;
+  size?: 'default' | 'sm' | 'lg';
+  /**
+   * The icon in front. Pass false where the status already sits in a column
+   * whose heading says "Status".
+   */
+  dot?: boolean;
+}) {
+  if (!status) return <span className="text-muted-foreground">-</span>;
+
+  const pulses = status === 'TRIGGERED' || status === 'BROADCASTING' || status === 'EMERGENCY';
+
+  return (
+    <StatusNote
+      tone={STATUS_VARIANTS[status] ?? 'secondary'}
+      small={size === 'sm'}
+      className={cn(pulses && 'animate-pulse', className)}
+      {...(dot ? {} : { icon: null })}
+    >
+      {humanizeEnum(status)}
+    </StatusNote>
+  );
+}
 
 /**
  * The status's colour as a text class, for places that state a status in a

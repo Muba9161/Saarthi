@@ -1,178 +1,13 @@
+@import './fonts.css';
+@import './theme.css';
+@import './wizard.css';
+@import './map.css';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
-  :root {
-    /* --- Surfaces -------------------------------------------------------
-       Near-achromatic depths. The canvas is a soft grey, panels are pure
-       white and float on it with a diffuse shadow rather than a drawn border.
-       At this corner radius a border reads as an outline traced around the
-       content; separating surfaces with light instead is what makes the page
-       feel assembled from planes rather than boxes. */
-    --canvas: 240 6% 94%;
-    --background: 240 6% 94%;
-    --foreground: 240 6% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 6% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 6% 10%;
-    --elevated: 0 0% 100%;
-
-    /* --- Brand ----------------------------------------------------------
-       Saarthi indigo, desaturated from its former 62%. On a neutral page the
-       accent no longer has to shout over a blue-grey canvas, and pulling the
-       chroma down is what lets it read as the one deliberate colour on the
-       screen instead of a second competing surface. */
-    --primary: 234 52% 48%;
-    --primary-foreground: 0 0% 100%;
-    --primary-muted: 234 60% 97%;
-    --primary-soft: 234 44% 93%;
-
-    --secondary: 240 6% 96%;
-    --secondary-foreground: 240 6% 18%;
-
-    /* Saffron. Emphasis only — never decoration. */
-    --accent: 30 90% 52%;
-    --accent-foreground: 26 84% 12%;
-    --accent-soft: 30 92% 95%;
-
-    --muted: 240 6% 96%;
-    --muted-foreground: 240 4% 46%;
-
-    /* --- Semantic --------------------------------------------------------
-       Held one step below full chroma so a status pill sits in the page
-       rather than jumping off it. */
-    --success: 152 52% 34%;
-    --success-foreground: 150 60% 98%;
-    --success-soft: 152 46% 94%;
-    --warning: 32 88% 44%;
-    --warning-foreground: 30 90% 12%;
-    --warning-soft: 38 90% 94%;
-    --destructive: 358 68% 50%;
-    --destructive-foreground: 0 0% 100%;
-    --destructive-soft: 358 76% 96%;
-    --info: 206 78% 44%;
-    --info-foreground: 205 100% 98%;
-    --info-soft: 206 80% 95%;
-
-    /* Hairlines. Deliberately faint — they divide content inside a panel;
-       the panel's own edge is carried by its shadow. */
-    --border: 240 6% 90%;
-    --border-strong: 240 5% 82%;
-    --input: 240 6% 89%;
-    --ring: 234 52% 52%;
-
-    /* --- Command surface (sidebar) ---------------------------------------
-       A neutral near-black rail. Warm or navy tints here fight the grey
-       canvas; achromatic reads as chrome and lets the content hold the eye. */
-    --sidebar: 240 6% 10%;
-    --sidebar-foreground: 240 6% 92%;
-    --sidebar-muted: 240 4% 58%;
-    --sidebar-accent: 240 5% 17%;
-    --sidebar-border: 240 5% 18%;
-    --sidebar-highlight: 234 70% 62%;
-
-    /* --- Chart series ----------------------------------------------------
-       Six hues that stay distinguishable in both themes and for the common
-       forms of colour blindness. */
-    --chart-1: 234 52% 54%;
-    --chart-2: 152 52% 40%;
-    --chart-3: 30 90% 54%;
-    --chart-4: 276 48% 56%;
-    --chart-5: 200 76% 46%;
-    --chart-6: 358 66% 56%;
-
-    /* 16px. Large corners are the single loudest signal in the reference
-       language; the scale in tailwind.config.ts derives every other step. */
-    --radius: 1rem;
-
-    /* The fillet radius on the selected rail item — see .nav-merge. */
-    --nav-merge-r: 0.75rem;
-
-    /* The same, for the selected tab — see .tab-merge. */
-    --tab-merge-r: 0.625rem;
-
-    /*
-     * The track the selected tab is cut out of.
-     *
-     * White, so the labels sit on the highest-contrast surface the theme has —
-     * a tab row is a dozen words the user reads before choosing, and it is the
-     * one place in this design worth spending contrast on.
-     *
-     * What matters is only that it *differs* from --canvas, because the tab is
-     * canvas colour and the page below it is too: that shared colour is the
-     * merge, and the track is what the tab is cut out of. Going lighter than
-     * the canvas rather than darker inverts the folder metaphor — the tab reads
-     * as pressed into the row — which is the same effect either way.
-     */
-    --tab-track: 0 0% 100%;
-  }
-
-  .dark {
-    /* Neutral near-black rather than the former navy. The reference dark
-       surface is achromatic, which is what lets a single accent colour and a
-       photograph both sit on it without a blue cast pulling at them. */
-    --canvas: 240 6% 6%;
-    --background: 240 6% 6%;
-    --foreground: 240 6% 96%;
-    --card: 240 5% 9%;
-    --card-foreground: 240 6% 96%;
-    --popover: 240 5% 11%;
-    --popover-foreground: 240 6% 96%;
-    --elevated: 240 5% 12%;
-
-    --primary: 234 84% 70%;
-    --primary-foreground: 240 40% 10%;
-    --primary-muted: 234 38% 16%;
-    --primary-soft: 234 34% 21%;
-
-    --secondary: 240 5% 15%;
-    --secondary-foreground: 240 6% 96%;
-
-    --accent: 30 90% 58%;
-    --accent-foreground: 26 84% 10%;
-    --accent-soft: 28 38% 18%;
-
-    --muted: 240 5% 14%;
-    --muted-foreground: 240 5% 64%;
-
-    --success: 152 48% 46%;
-    --success-foreground: 150 60% 7%;
-    --success-soft: 152 32% 17%;
-    --warning: 32 88% 56%;
-    --warning-foreground: 30 90% 9%;
-    --warning-soft: 33 40% 18%;
-    --destructive: 358 70% 58%;
-    --destructive-foreground: 0 0% 100%;
-    --destructive-soft: 358 36% 19%;
-    --info: 206 78% 56%;
-    --info-foreground: 205 100% 9%;
-    --info-soft: 206 40% 18%;
-
-    --border: 240 5% 17%;
-    --border-strong: 240 5% 26%;
-    --input: 240 5% 19%;
-    --ring: 234 84% 70%;
-
-    --sidebar: 240 6% 8%;
-    --sidebar-foreground: 240 6% 93%;
-    --sidebar-muted: 240 5% 56%;
-    --sidebar-accent: 240 5% 15%;
-    --sidebar-border: 240 5% 16%;
-    --sidebar-highlight: 234 84% 68%;
-
-    --chart-1: 234 84% 70%;
-    --chart-2: 152 48% 50%;
-    --chart-3: 30 90% 60%;
-    --chart-4: 276 60% 68%;
-    --chart-5: 200 80% 58%;
-    --chart-6: 358 70% 64%;
-
-    /* Lighter than --canvas here, being the dark theme's brightest surface. */
-    --tab-track: 240 5% 14%;
-  }
-
   * {
     @apply border-border;
   }
@@ -197,8 +32,7 @@
     overflow-x: clip;
     font-feature-settings:
       'rlig' 1,
-      'calt' 1,
-      'cv11' 1;
+      'calt' 1;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -webkit-tap-highlight-color: transparent;
@@ -210,138 +44,10 @@
     font-feature-settings: 'tnum' 1;
   }
 
-  /*
-   * The scrollbar, as a designed object rather than an OS artefact.
-   *
-   * It carries the brand ramp - the navy of the V into the saffron of the X,
-   * the same two ends as `.brand-logo-gradient` - but reads it from
-   * `--primary` and `--accent` rather than the literal hexes, so it follows
-   * the visitor's theme instead of needing a second copy for dark mode.
-   *
-   * Held at half strength at rest and taken to full on hover and drag. A
-   * scrollbar is chrome, not content: it should be recognisably ours at a
-   * glance and then get out of the way of the page it is measuring.
-   *
-   * Declared unprefixed-first for Firefox on `html` above, then here for
-   * WebKit and Blink. Note that defining any `::-webkit-scrollbar` rule opts
-   * macOS out of overlay scrollbars for the whole app, which is why the width
-   * stays close to the value it replaced: this gutter is now permanent, and
-   * widening it would reflow every page on a Mac.
-   */
-  ::-webkit-scrollbar {
-    width: 11px;
-    height: 11px;
-  }
-
-  /* Transparent rather than tinted. A groove running the full height of the
-     window is a hard vertical line beside every page; the thumb on its own is
-     enough to say where you are. */
-  ::-webkit-scrollbar-track,
-  ::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-
-  /*
-   * The stepper arrows, gone.
-   *
-   * Styling `::-webkit-scrollbar` at all makes Blink draw its own increment
-   * and decrement buttons at both ends - little grey triangles that no amount
-   * of work on the thumb will make look deliberate, and the single loudest
-   * tell that a scrollbar is the platform's rather than the product's. They
-   * have to be dismissed explicitly; there is no property that opts out.
-   */
-  ::-webkit-scrollbar-button {
-    display: none;
-    width: 0;
-    height: 0;
-  }
-
-  ::-webkit-scrollbar-thumb {
-    @apply rounded-full;
-    /*
-     * The border is the gutter.
-     *
-     * Clipping the paint to the padding box turns a 3px transparent border
-     * into breathing room on both flanks, so the thumb floats in the scroll
-     * channel instead of filling it edge to edge. That gap is the single
-     * detail that stops it reading as the operating system's own bar.
-     */
-    border: 3px solid transparent;
-    background-clip: padding-box;
-    transition: background-image 160ms ease;
-  }
-
-  /* Split by axis so the ramp runs along the thumb's long side. A vertical
-     gradient on an 11px-tall horizontal thumb is not a gradient, it is a
-     muddy blend of both ends. */
-  ::-webkit-scrollbar-thumb:vertical {
-    background-image: linear-gradient(
-      to bottom,
-      hsl(var(--primary) / 0.45),
-      hsl(var(--accent) / 0.45)
-    );
-  }
-  ::-webkit-scrollbar-thumb:horizontal {
-    background-image: linear-gradient(
-      to right,
-      hsl(var(--primary) / 0.45),
-      hsl(var(--accent) / 0.45)
-    );
-  }
-
-  ::-webkit-scrollbar-thumb:vertical:hover {
-    background-image: linear-gradient(
-      to bottom,
-      hsl(var(--primary) / 0.75),
-      hsl(var(--accent) / 0.75)
-    );
-  }
-  ::-webkit-scrollbar-thumb:horizontal:hover {
-    background-image: linear-gradient(
-      to right,
-      hsl(var(--primary) / 0.75),
-      hsl(var(--accent) / 0.75)
-    );
-  }
-
-  ::-webkit-scrollbar-thumb:vertical:active {
-    background-image: linear-gradient(to bottom, hsl(var(--primary)), hsl(var(--accent)));
-  }
-  ::-webkit-scrollbar-thumb:horizontal:active {
-    background-image: linear-gradient(to right, hsl(var(--primary)), hsl(var(--accent)));
-  }
-
-  /*
-   * The same scrollbar for engines that have no `::-webkit-scrollbar`.
-   *
-   * `scrollbar-width` and `scrollbar-color` are the standard properties and
-   * the only ones Firefox has ever had - but they are **not** a progressive
-   * enhancement to sit alongside the block above. Where an engine supports
-   * both, the standard properties win outright and the pseudo-elements are
-   * dropped on the floor: declaring `scrollbar-width: thin` at the root is
-   * enough to throw away every rule above and hand Chrome back the platform's
-   * own thin scrollbar, arrows and all. That is not a theory, it is what this
-   * file did until it was measured.
-   *
-   * So they are gated on the absence of the pseudo-element rather than
-   * declared unconditionally. Firefox takes this branch and gets a thin bar
-   * with a brand-tinted thumb on a transparent track - the closest the
-   * standard properties can get, since they take two flat colours and no
-   * gradient. Blink and WebKit skip it and keep the pill above.
-   *
-   * `scrollbar-color` inherits, so the root brands every scroller at once.
-   * `scrollbar-width` does not, which is why it needs the universal selector -
-   * and `.scrollbar-none` still outranks it, both on specificity and because
-   * Tailwind emits the utilities layer after this one.
-   */
-  @supports not selector(::-webkit-scrollbar) {
-    * {
-      scrollbar-width: thin;
-    }
-
-    html {
-      scrollbar-color: hsl(var(--primary) / 0.55) transparent;
-    }
+  /* Thin and neutral: a scrollbar measures the page, it is not part of it. */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--border-strong)) transparent;
   }
 
   :focus-visible {
@@ -365,235 +71,65 @@
   /* --- Surfaces --------------------------------------------------------- */
 
   /* --- Panels -----------------------------------------------------------
-     The core of the surface language: a panel is a plane of card colour
-     floating on the canvas, bounded by a diffuse shadow and a hairline ring
-     rather than by a border. The ring is what keeps a white panel legible
-     against a light canvas without drawing an outline around it.
-
-     `.surface` is the workhorse and what new code should reach for. The three
-     `.glass-*` names below are kept because a great deal of the product is
-     built on them; they now resolve to the same neutral panels rather than to
-     frosted glass, so every existing call site inherits the new language
-     without being edited.
+     A panel is a flat plane of card colour edged by a hairline, with no shadow.
 
        .surface / .glass-panel  panels and cards resting on the canvas
-       .glass                   floating chrome over content (map controls)
-       .glass-deep / .surface-overlay  modals and sheets
-       .surface-sunken          an inset well *inside* a panel */
+       .surface-raised          a panel that has to stand out from its neighbours
+       .surface-sunken          an inset well inside a panel
+       .glass                   controls floating over a map or a picture
+       .glass-deep / .surface-overlay  menus, modals and sheets
+
+     The `.glass*` names are older than this look and are kept because much of
+     the product asks for them. Nothing is blurred: it cost every phone paint
+     time on every scroll. */
   .surface,
+  .surface-raised,
   .glass-panel {
-    @apply relative bg-card shadow-card ring-1 ring-foreground/[0.05];
-  }
-  .dark .surface,
-  .dark .glass-panel {
-    @apply ring-white/[0.06];
+    @apply relative bg-card ring-1 ring-border;
   }
 
-  .surface-raised {
-    @apply relative bg-card shadow-lifted ring-1 ring-foreground/[0.05];
-  }
-  .dark .surface-raised {
-    @apply ring-white/[0.07];
-  }
-
-  /* An inset well inside a panel — figure groups, code blocks, read-only
-     rows. Recessed by colour, never by an inner shadow, which at this radius
-     reads as a rendering artefact. */
-  .surface-sunken {
-    @apply bg-muted/70 ring-1 ring-foreground/[0.04];
-  }
-  .dark .surface-sunken {
-    @apply bg-white/[0.03] ring-white/[0.05];
-  }
-
-  /* Floating chrome that genuinely sits over content — map controls, the top
-     bar, a toolbar above imagery. This is the one place blur still earns its
-     paint cost, because there is something behind it worth suggesting. */
   .glass {
-    @apply bg-card/80 shadow-card ring-1 ring-foreground/[0.05] backdrop-blur-xl backdrop-saturate-150;
-  }
-  .dark .glass {
-    @apply bg-card/70 ring-white/[0.07];
+    @apply bg-card ring-1 ring-border;
   }
 
-  /* Modal layers, which must separate from everything below them. */
+  .surface-sunken {
+    @apply bg-muted ring-1 ring-border/60;
+  }
+
   .glass-deep,
   .surface-overlay {
-    @apply bg-popover shadow-overlay ring-1 ring-foreground/[0.06];
-  }
-  .dark .glass-deep,
-  .dark .surface-overlay {
-    @apply ring-white/[0.09];
+    @apply bg-popover shadow-overlay ring-1 ring-border;
   }
 
-  /* Top-edge highlight. On a white panel a white highlight is invisible, so
-     this now does its work only in the dark theme, where it defines the upper
-     edge of a raised near-black plane. The selectors are unchanged so the
-     call sites that ask for a sheen keep working. */
-  .glass-panel::after,
-  .glass-sheen::after {
-    @apply pointer-events-none absolute inset-x-0 top-0 h-px content-[''];
-    background: none;
-  }
-  .dark .glass-panel::after,
-  .dark .glass-sheen::after {
-    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.1), transparent);
-  }
-
-  /* Ambient wash behind the canvas. Almost entirely withdrawn from what it
-     was: a neutral page is the point of this design, and two saturated blobs
-     bleeding through every panel is what stops a grey canvas reading as
-     deliberate rather than dirty. What is left is a barely perceptible
-     warming at the top of the page. */
-  .glass-backdrop {
-    @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden;
-  }
-  .glass-backdrop::before,
-  .glass-backdrop::after {
-    @apply absolute rounded-full content-[''];
-    filter: blur(140px);
-  }
-  .glass-backdrop::before {
-    @apply -left-40 -top-52 size-[40rem] bg-primary/[0.06];
-  }
-  .glass-backdrop::after {
-    @apply -right-52 top-1/4 size-[34rem] bg-accent/[0.04];
-  }
-  .dark .glass-backdrop::before {
-    @apply bg-primary/[0.10];
-  }
-  .dark .glass-backdrop::after {
-    @apply bg-accent/[0.05];
-  }
-
-  /* A panel that lifts on hover — for anything clickable. Deepening the
-     shadow rather than darkening a border is what keeps the borderless read
-     intact through the interaction. */
+  /* A panel that can be clicked. */
   .surface-interactive {
-    @apply transition-[transform,box-shadow] duration-200 ease-smooth;
+    @apply transition-[background-color,box-shadow] duration-200 ease-smooth;
   }
   .surface-interactive:hover {
-    @apply -translate-y-0.5 shadow-lifted;
-  }
-  .surface-interactive:active {
-    @apply translate-y-0 shadow-card;
+    @apply bg-muted ring-border-strong;
   }
 
-  /* --- The selected tab ---------------------------------------------------
-     The same idea as .nav-merge turned through ninety degrees: the selected
-     tab takes the page colour and its fillets sweep down and outward, so it
-     reads as a folder tab the panel below is part of.
-
-     This is why the tab row needs a track behind it. A merge needs the tab and
-     its destination to share a colour that differs from what surrounds them —
-     with the row on the page colour, a page-coloured tab would be invisible.
-     The track is `--muted`, which is also the colour of the two fillet discs,
-     so the join lands exactly whatever the theme.
-
-     The fillets sit at the tab's bottom corners: a square of page colour with a
-     quarter-disc of track colour at the corner nearest the tab. That is the
-     concave sweep no border-radius can draw. */
+  /* The selected section of a record: the page's own colour under an orange
+     rule, so the tab and the panel below read as one surface. */
   .tab-merge {
     background: hsl(var(--canvas));
-  }
-
-  .tab-merge::before,
-  .tab-merge::after {
-    @apply pointer-events-none absolute bottom-0 content-[''];
-    width: var(--tab-merge-r);
-    height: var(--tab-merge-r);
-  }
-
-  .tab-merge::before {
-    left: calc(var(--tab-merge-r) * -1);
-    background: radial-gradient(
-      circle at 0 0,
-      hsl(var(--tab-track)) calc(var(--tab-merge-r) - 0.5px),
-      hsl(var(--canvas)) calc(var(--tab-merge-r) + 0.5px)
-    );
-  }
-
-  .tab-merge::after {
-    right: calc(var(--tab-merge-r) * -1);
-    background: radial-gradient(
-      circle at 100% 0,
-      hsl(var(--tab-track)) calc(var(--tab-merge-r) - 0.5px),
-      hsl(var(--canvas)) calc(var(--tab-merge-r) + 0.5px)
-    );
-  }
-
-  /* --- The selected destination -------------------------------------------
-     The active rail item takes the canvas colour and runs to the rail's right
-     edge, so it reads as a notch cut out of the rail that the content flows
-     into, rather than as a chip sitting on top of it.
-
-     The two pseudo-elements are the part `border-radius` cannot do. A radius
-     only ever curves *inwards*; the corners where this notch meets the rail
-     have to curve the other way. Each fillet is a square of canvas colour with
-     a quarter-disc of rail colour at the corner nearest the rail, which is what
-     reads as a concave sweep. The stops are feathered by half a pixel because a
-     hard colour stop in a radial gradient aliases into a visible staircase.
-
-     Both are keyed to --sidebar and --canvas, so the notch stays welded to the
-     content in either theme without a second rule. */
-  .nav-merge {
-    background: hsl(var(--canvas));
-    /*
-     * Background and fillets only.
-     *
-     * The radius and the text colour are set by utilities at the call site,
-     * because a utility outranks this layer whatever the order: declaring
-     * `rounded-r-none` here lost to the shared `rounded-xl` on the link, and
-     * the rail showed through the notch's right corners as two black wedges.
-     */
-  }
-
-  .nav-merge::before,
-  .nav-merge::after {
-    @apply pointer-events-none absolute right-0 content-[''];
-    width: var(--nav-merge-r);
-    height: var(--nav-merge-r);
-  }
-
-  .nav-merge::before {
-    top: calc(var(--nav-merge-r) * -1);
-    background: radial-gradient(
-      circle at 0 0,
-      hsl(var(--sidebar)) calc(var(--nav-merge-r) - 0.5px),
-      hsl(var(--canvas)) calc(var(--nav-merge-r) + 0.5px)
-    );
-  }
-
-  .nav-merge::after {
-    bottom: calc(var(--nav-merge-r) * -1);
-    background: radial-gradient(
-      circle at 0 100%,
-      hsl(var(--sidebar)) calc(var(--nav-merge-r) - 0.5px),
-      hsl(var(--canvas)) calc(var(--nav-merge-r) + 0.5px)
-    );
+    box-shadow: inset 0 4px hsl(var(--primary));
   }
 
   /* --- Controls ----------------------------------------------------------
-     The segmented pill row from the reference language: one sunken track
-     holding fully round items, the active one lifted out in card colour.
+     One sunken track holding the choices, the active one filled in orange.
      Used for scope switches — All / Active / Inactive. */
   .segmented {
-    @apply inline-flex items-center gap-1 rounded-full bg-muted/80 p-1 ring-1 ring-foreground/[0.04];
-  }
-  .dark .segmented {
-    @apply bg-white/[0.04] ring-white/[0.05];
+    @apply inline-flex items-center gap-1 bg-muted p-1;
   }
   .segmented-item {
-    @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground transition-all duration-200 ease-smooth;
+    @apply inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-3.5 py-1.5 text-xs font-semibold text-muted-foreground transition-colors duration-200;
   }
   .segmented-item:hover {
     @apply text-foreground;
   }
   .segmented-item[data-active='true'] {
-    @apply bg-card text-foreground shadow-sm ring-1 ring-foreground/[0.05];
-  }
-  .dark .segmented-item[data-active='true'] {
-    @apply bg-white/[0.10] ring-white/[0.08];
+    @apply bg-primary text-primary-foreground;
   }
 
   /* --- Vehicle imagery ---------------------------------------------------
@@ -678,11 +214,13 @@
 
   /* --- Typography -------------------------------------------------------- */
   .section-label {
-    @apply text-2xs font-semibold uppercase tracking-[0.08em] text-muted-foreground;
+    @apply text-[13px] font-semibold leading-snug text-muted-foreground;
   }
 
-  .gradient-text {
-    @apply bg-gradient-to-br from-primary to-accent bg-clip-text text-transparent;
+  /* The one heading of an account page: large, tight, black. */
+  .display-title {
+    @apply text-[clamp(32px,3.4vw,50px)] font-bold leading-[1.04] tracking-[-0.05em];
+    word-spacing: 0.1em;
   }
 
   /*
@@ -791,208 +329,6 @@
       'Noto Sans Kannada', 'Noto Sans Malayalam', 'Noto Sans Oriya', 'Noto Nastaliq Urdu',
       'Noto Sans Meetei Mayek', 'Noto Sans Ol Chiki', system-ui, sans-serif;
   }
-
-  /* --- Step wizard -------------------------------------------------------
-     A long form broken into named steps. Everything here is scoped to the
-     wizard so the dense operational screens keep their solid, high-contrast
-     surfaces â frosted glass behind a twenty-row table costs legibility and
-     paint time for nothing.
-
-     The shell is one glass pane holding two regions: a rail that says where
-     you are, and the panel for the current step. */
-  .wizard-shell {
-    @apply relative overflow-hidden rounded-2xl bg-card shadow-lifted ring-1 ring-foreground/[0.05];
-  }
-  .dark .wizard-shell {
-    @apply ring-white/[0.07];
-  }
-
-  /* Brand wash the glass refracts. Two corners rather than a flat tint, so
-     the pane reads as lit from somewhere rather than simply coloured. */
-  .wizard-shell::before {
-    @apply pointer-events-none absolute inset-0 z-0 content-[''];
-    background: radial-gradient(120% 90% at 0% 0%, hsl(var(--primary) / 0.05), transparent 58%);
-  }
-  .dark .wizard-shell::before {
-    background: radial-gradient(120% 90% at 0% 0%, hsl(var(--primary) / 0.1), transparent 58%);
-  }
-
-  /* Specular highlight along the top edge â what actually sells the glass. */
-  .wizard-shell::after {
-    @apply pointer-events-none absolute inset-x-0 top-0 z-0 h-px content-[''];
-    background: none;
-  }
-  .dark .wizard-shell::after {
-    background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.1), transparent);
-  }
-
-  /* Both pseudo-elements are positioned, so in-flow children would paint
-     underneath them without this. */
-  .wizard-shell > * {
-    @apply relative z-[1];
-  }
-
-  /* Divider between rail and panel. A hairline that fades at both ends reads
-     as part of the glass rather than a table border. */
-  .wizard-divider {
-    @apply pointer-events-none absolute inset-y-0 w-px;
-    background: linear-gradient(
-      180deg,
-      transparent,
-      hsl(var(--border-strong) / 0.55) 12%,
-      hsl(var(--border-strong) / 0.55) 88%,
-      transparent
-    );
-  }
-  .dark .wizard-divider {
-    background: linear-gradient(
-      180deg,
-      transparent,
-      hsl(0 0% 100% / 0.09) 12%,
-      hsl(0 0% 100% / 0.09) 88%,
-      transparent
-    );
-  }
-
-  /* --- Progress ----------------------------------------------------------
-     Both tracks are driven by a single `--wizard-progress` percentage set
-     inline, so the fill animates in CSS and never re-renders React. */
-  .wizard-spine {
-    @apply pointer-events-none absolute w-0.5 overflow-hidden rounded-full bg-border/80;
-  }
-  .dark .wizard-spine {
-    @apply bg-white/10;
-  }
-  .wizard-spine::after {
-    @apply absolute inset-x-0 top-0 rounded-full content-[''];
-    height: var(--wizard-progress, 0%);
-    background: linear-gradient(180deg, hsl(var(--primary)), hsl(var(--accent)));
-    transition: height 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  .wizard-track {
-    @apply relative h-1 w-full overflow-hidden rounded-full bg-border/80;
-  }
-  .dark .wizard-track {
-    @apply bg-white/10;
-  }
-  .wizard-track::after {
-    @apply absolute inset-y-0 left-0 rounded-full content-[''];
-    width: var(--wizard-progress, 0%);
-    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)));
-    transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* --- Step markers ------------------------------------------------------
-     The done state carries the brand gradient; the current one gets a halo so
-     it is findable without reading any label. */
-  .wizard-dot-done {
-    @apply border-transparent bg-brand-gradient text-white shadow-sm;
-  }
-  .wizard-dot-current {
-    @apply border-primary/70 bg-card text-primary;
-    box-shadow:
-      0 0 0 4px hsl(var(--primary) / 0.12),
-      0 4px 14px -4px hsl(var(--primary) / 0.45);
-  }
-  .dark .wizard-dot-current {
-    @apply bg-primary/15;
-  }
-  .wizard-dot-upcoming {
-    @apply border-border-strong/70 bg-card text-muted-foreground;
-  }
-  .dark .wizard-dot-upcoming {
-    @apply border-white/[0.12] bg-white/[0.04];
-  }
-  .wizard-dot-error {
-    @apply border-destructive/60 bg-destructive/10 text-destructive;
-    box-shadow: 0 0 0 4px hsl(var(--destructive) / 0.1);
-  }
-
-  /* --- Controls on glass -------------------------------------------------
-     `bg-card` is opaque, so an untouched input reads as a patch stuck onto the
-     pane. Inside `.glass-fields` the controls take a translucent fill instead.
-     Scoped by that class so no form outside a wizard changes.
-
-     Each rule below repeats the full selector rather than nesting, so base,
-     hover, focus and invalid land on rising specificity in that order â an
-     invalid field stays red while the pointer is over it, and the whole set
-     outranks the `bg-card` utility sitting on the element. */
-  .glass-fields
-    :is(input:not([type='checkbox']):not([type='radio']), textarea, button[role='combobox']) {
-    @apply border-transparent bg-muted/70 shadow-none;
-    transition:
-      background-color 0.2s ease,
-      border-color 0.2s ease,
-      box-shadow 0.2s ease;
-  }
-  .dark
-    .glass-fields
-    :is(input:not([type='checkbox']):not([type='radio']), textarea, button[role='combobox']) {
-    @apply border-white/[0.08] bg-white/[0.04];
-  }
-
-  .glass-fields
-    :is(
-      input:not([type='checkbox']):not([type='radio']),
-      textarea,
-      button[role='combobox']
-    ):hover:not(:disabled) {
-    @apply border-transparent bg-muted;
-  }
-  .dark
-    .glass-fields
-    :is(
-      input:not([type='checkbox']):not([type='radio']),
-      textarea,
-      button[role='combobox']
-    ):hover:not(:disabled) {
-    @apply border-white/[0.14] bg-white/[0.07];
-  }
-
-  .glass-fields
-    :is(input:not([type='checkbox']):not([type='radio']), textarea, button[role='combobox']):is(
-      :focus,
-      :focus-visible
-    ) {
-    @apply border-primary/50 bg-card;
-  }
-  .dark
-    .glass-fields
-    :is(input:not([type='checkbox']):not([type='radio']), textarea, button[role='combobox']):is(
-      :focus,
-      :focus-visible
-    ) {
-    @apply border-primary/50 bg-white/[0.09];
-  }
-
-  .glass-fields
-    :is(
-      input:not([type='checkbox']):not([type='radio']),
-      textarea,
-      button[role='combobox']
-    )[aria-invalid='true'] {
-    @apply border-destructive/60 bg-destructive/[0.06];
-  }
-
-  /* A bordered group inside a wizard panel â switch rows, radio cards. */
-  .glass-inset {
-    @apply rounded-xl bg-muted/60 ring-1 ring-foreground/[0.04];
-  }
-  .dark .glass-inset {
-    @apply bg-white/[0.03] ring-white/[0.05];
-  }
-
-  /* The selected state of a choice card. */
-  .glass-choice-selected {
-    @apply border-primary/50 bg-primary/[0.06];
-    box-shadow:
-      inset 0 0 0 1px hsl(var(--primary) / 0.22),
-      0 8px 20px -10px hsl(var(--primary) / 0.35);
-  }
-  .dark .glass-choice-selected {
-    @apply bg-primary/[0.14];
-  }
 }
 
 @layer utilities {
@@ -1023,234 +359,6 @@
 
   .safe-bottom {
     padding-bottom: env(safe-area-inset-bottom, 0px);
-  }
-}
-
-/* --- MapLibre GL ------------------------------------------------------------
-   Overrides so the map inherits Saarthi surfaces instead of default chrome. */
-.maplibregl-map {
-  font-family: inherit;
-}
-.maplibregl-ctrl-group {
-  @apply overflow-hidden rounded-xl border border-border bg-card/95 shadow-lifted backdrop-blur;
-}
-.maplibregl-ctrl-group button {
-  @apply transition-colors;
-}
-.maplibregl-ctrl-group button:hover {
-  @apply bg-secondary;
-}
-.maplibregl-ctrl-group button + button {
-  @apply border-t border-border;
-}
-.maplibregl-ctrl-icon {
-  filter: none;
-}
-.dark .maplibregl-ctrl-icon {
-  filter: invert(1) brightness(1.6);
-}
-.maplibregl-popup-content {
-  @apply rounded-xl border border-border bg-popover p-0 text-popover-foreground shadow-overlay;
-}
-.maplibregl-popup-tip {
-  display: none;
-}
-.maplibregl-ctrl-attrib {
-  @apply rounded-tl-lg bg-card/85 text-2xs text-muted-foreground backdrop-blur;
-}
-.maplibregl-ctrl-attrib a {
-  @apply text-muted-foreground;
-}
-.maplibregl-ctrl-scale {
-  @apply rounded border-border bg-card/85 text-2xs text-muted-foreground backdrop-blur;
-}
-/* OpenFreeMap and OpenStreetMap attribution is required by their terms —
-   style it for contrast, never hide it. */
-/* Keep the geolocate pulse in the Saarthi accent rather than the default blue. */
-.maplibregl-user-location-dot,
-.maplibregl-user-location-dot::before {
-  background-color: hsl(var(--primary));
-}
-.maplibregl-user-location-accuracy-circle {
-  background-color: hsl(var(--primary) / 0.16);
-}
-
-/* ---------------------------------------------------------------------------
- * Splash screen
- *
- * Shared with the boot splash inlined in `index.html`, which cannot reach this
- * stylesheet — it runs before the bundle. The keyframes are duplicated there on
- * purpose; if you retune one, retune both.
- * ------------------------------------------------------------------------- */
-@keyframes splash-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/*
- * The logo is the loader.
- *
- * It is drawn in by hand — each outline traced by `tools/trace-logo.mjs`,
- * inked in its own brand colour, the pen sweeping from the location pin down
- * the road and into the X — then its real colour floods through left to right,
- * holds, and drives out the way the truck is heading. And again, until the
- * wait is over.
- *
- * One cycle, as fractions of `--splash-cycle`:
- *   0–46%   outlines draw, each over 20%, starting up to 26% apart (`--at`)
- *   40–58%  colour floods in behind the pen
- *   50–60%  the outlines dissolve into it
- *   84–96%  the logo drives out to the right
- * `.splash-logo--once` stops at 60% — drawn, filled, held — for waits with a
- * known end.
- *
- * The flood is a mask three logos wide: clear, a solid band exactly one logo
- * wide with a quarter-width feather either side, clear again. At 50% the band
- * covers the logo; at 113% / -13% it has fully cleared it left / right.
- *
- * A stroke's pen starts late by up to 26%, which also shifts where its loop
- * wraps; it hides at 69% of its own time so a stroke from the last cycle can
- * never show at the start of the next.
- */
-.splash-logo {
-  --splash-cycle: 5s;
-  --splash-runs: infinite;
-  position: relative;
-}
-.splash-logo--once {
-  --splash-runs: 0.6;
-}
-
-.splash-logo__ink {
-  display: block;
-  width: 100%;
-  height: auto;
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 25%,
-    #000 33.34%,
-    #000 66.66%,
-    transparent 75%
-  );
-  mask-image: linear-gradient(90deg, transparent 25%, #000 33.34%, #000 66.66%, transparent 75%);
-  -webkit-mask-size: 300% 100%;
-  mask-size: 300% 100%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 113% 0;
-  mask-position: 113% 0;
-  animation: splash-flood var(--splash-cycle) cubic-bezier(0.65, 0, 0.35, 1) var(--splash-runs) both;
-}
-
-.splash-logo__trace {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  animation: splash-trace var(--splash-cycle) ease var(--splash-runs) both;
-}
-.splash-logo__stroke {
-  fill: none;
-  /* In the PNG's pixels: about 1–1.5px at splash size. */
-  stroke-width: 5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: 1;
-  animation: splash-stroke var(--splash-cycle) cubic-bezier(0.45, 0, 0.3, 1) var(--splash-runs) both;
-  animation-delay: calc(var(--at) * var(--splash-cycle) * 0.26);
-}
-.splash-logo__stroke--navy {
-  stroke: #011c45;
-}
-.splash-logo__stroke--saffron {
-  stroke: #fe5d09;
-}
-.splash-logo__stroke--green {
-  stroke: #02783f;
-}
-.dark .splash-logo__stroke--navy {
-  stroke: #9db7e6;
-}
-
-@keyframes splash-stroke {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 0;
-  }
-  1% {
-    opacity: 1;
-  }
-  20%,
-  68% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  69%,
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-}
-
-@keyframes splash-trace {
-  0%,
-  50% {
-    opacity: 1;
-  }
-  60%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes splash-flood {
-  0%,
-  40% {
-    -webkit-mask-position: 113% 0;
-    mask-position: 113% 0;
-  }
-  58%,
-  84% {
-    -webkit-mask-position: 50% 0;
-    mask-position: 50% 0;
-  }
-  96%,
-  100% {
-    -webkit-mask-position: -13% 0;
-    mask-position: -13% 0;
-  }
-}
-
-/*
- * The base reduced-motion rule collapses animations to their final frame,
- * which for the flood is "driven out" — the logo would vanish. So show the
- * artwork plainly instead.
- */
-@media (prefers-reduced-motion: reduce) {
-  .splash-logo__trace {
-    display: none;
-  }
-  .splash-logo__ink {
-    animation: none !important;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
-
-@keyframes splash-drift {
-  from {
-    transform: translate3d(-3%, -2%, 0) scale(1);
-  }
-  to {
-    transform: translate3d(3%, 2%, 0) scale(1.08);
   }
 }
 

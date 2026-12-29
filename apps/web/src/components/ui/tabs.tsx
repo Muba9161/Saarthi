@@ -25,8 +25,7 @@ const Tabs = TabsPrimitive.Root;
 type TabsVariant = 'segmented' | 'merged' | 'underline';
 
 const LIST_VARIANTS: Record<TabsVariant, string> = {
-  segmented:
-    'h-11 items-center rounded-full bg-muted/80 p-1 ring-1 ring-foreground/[0.04] dark:bg-white/[0.04] dark:ring-white/[0.05]',
+  segmented: 'h-11 items-center bg-muted p-1',
   /*
    * `flex w-fit mx-auto` centres the row: the shared base is `inline-flex`,
    * which `mx-auto` cannot centre, and tailwind-merge resolves the two display
@@ -155,23 +154,20 @@ const TabsTrigger = React.forwardRef<
   <TabsPrimitive.Trigger
     ref={ref}
     className={cn(
-      'relative z-10 inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium transition-all duration-200 ease-smooth',
+      'relative z-10 inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap px-4 py-1.5 text-sm font-semibold transition-all duration-200 ease-smooth',
       'hover:text-foreground',
       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50',
-      'data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm data-[state=active]:ring-1 data-[state=active]:ring-foreground/[0.05]',
-      'dark:data-[state=active]:bg-white/[0.10] dark:data-[state=active]:ring-white/[0.08]',
+      'data-[state=active]:bg-primary data-[state=active]:text-primary-foreground',
       /*
        * Under `merged` the trigger is only a label. Its own pill is undone
        * because the shape behind it is the sliding tab, and two backgrounds
        * would show as a chip floating inside the tab.
        */
       'group-data-[variant=merged]/tabs:rounded-t-lg group-data-[variant=merged]/tabs:px-4 group-data-[variant=merged]/tabs:pb-2.5 group-data-[variant=merged]/tabs:pt-2',
-      'group-data-[variant=merged]/tabs:data-[state=active]:bg-transparent group-data-[variant=merged]/tabs:data-[state=active]:shadow-none group-data-[variant=merged]/tabs:data-[state=active]:ring-0',
-      'dark:group-data-[variant=merged]/tabs:data-[state=active]:bg-transparent',
+      'group-data-[variant=merged]/tabs:data-[state=active]:bg-transparent group-data-[variant=merged]/tabs:data-[state=active]:text-foreground',
       // `underline`: a label over a 2px rule that only the active tab colours.
       'group-data-[variant=underline]/tabs:min-h-11 group-data-[variant=underline]/tabs:rounded-none group-data-[variant=underline]/tabs:border-b-2 group-data-[variant=underline]/tabs:border-transparent group-data-[variant=underline]/tabs:px-3 group-data-[variant=underline]/tabs:py-0',
-      'group-data-[variant=underline]/tabs:data-[state=active]:border-primary group-data-[variant=underline]/tabs:data-[state=active]:bg-transparent group-data-[variant=underline]/tabs:data-[state=active]:shadow-none group-data-[variant=underline]/tabs:data-[state=active]:ring-0',
-      'dark:group-data-[variant=underline]/tabs:data-[state=active]:bg-transparent',
+      'group-data-[variant=underline]/tabs:data-[state=active]:border-primary group-data-[variant=underline]/tabs:data-[state=active]:bg-transparent group-data-[variant=underline]/tabs:data-[state=active]:text-foreground',
       '[&_svg]:size-4',
       className,
     )}

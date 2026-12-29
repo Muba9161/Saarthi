@@ -1,0 +1,146 @@
+/*
+ * The step wizard: a long form broken into named steps, and the form fields it
+ * shares with the sign-in and sign-up pages.
+ */
+@layer components {
+  /* One panel holding two regions: a rail that says where you are, and the
+     current step. */
+  .wizard-shell {
+    @apply relative overflow-hidden bg-card ring-1 ring-border;
+  }
+
+  /* Divider between rail and step. */
+  .wizard-divider {
+    @apply pointer-events-none absolute inset-y-0 w-px bg-border;
+  }
+
+  /* --- Progress ----------------------------------------------------------
+     Both tracks are driven by a single `--wizard-progress` percentage set
+     inline, so the fill animates in CSS and never re-renders React. */
+  .wizard-spine {
+    @apply pointer-events-none absolute w-0.5 overflow-hidden bg-border;
+  }
+  .wizard-spine::after {
+    @apply absolute inset-x-0 top-0 bg-primary content-[''];
+    height: var(--wizard-progress, 0%);
+    transition: height 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .wizard-track {
+    @apply relative h-1 w-full overflow-hidden bg-border;
+  }
+  .wizard-track::after {
+    @apply absolute inset-y-0 left-0 bg-primary content-[''];
+    width: var(--wizard-progress, 0%);
+    transition: width 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* --- Step markers ------------------------------------------------------ */
+  .wizard-dot-done {
+    @apply border-transparent bg-primary text-primary-foreground;
+  }
+  .wizard-dot-current {
+    @apply border-primary bg-card text-primary;
+    box-shadow: 0 0 0 3px hsl(var(--primary) / 0.2);
+  }
+  .wizard-dot-upcoming {
+    @apply border-border-strong bg-card text-muted-foreground;
+  }
+  .wizard-dot-error {
+    @apply border-destructive bg-destructive-soft text-destructive;
+  }
+
+  /* --- Fields ------------------------------------------------------------
+     A filled field on a heavy baseline. Scoped by this class so a dense form
+     outside a wizard keeps its compact boxed fields.
+
+     Each rule repeats the full selector rather than nesting, so base, hover,
+     focus and invalid land on rising specificity in that order: an invalid
+     field stays red while the pointer is over it, and the whole set outranks
+     the `bg-card` utility sitting on the element. */
+  .glass-fields
+    :is(input:not([type='checkbox']):not([type='radio']), textarea, button[role='combobox']) {
+    @apply border-0 border-b-2 border-foreground bg-secondary shadow-none ring-0;
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .glass-fields
+    :is(
+      input:not([type='checkbox']):not([type='radio']),
+      textarea,
+      button[role='combobox']
+    ):hover:not(:disabled) {
+    @apply bg-border/70;
+  }
+
+  .glass-fields
+    :is(input:not([type='checkbox']):not([type='radio']), textarea, button[role='combobox']):is(
+      :focus,
+      :focus-visible
+    ) {
+    @apply bg-card outline-none;
+    box-shadow: inset 0 0 0 2px hsl(var(--primary));
+  }
+
+  .glass-fields
+    :is(
+      input:not([type='checkbox']):not([type='radio']),
+      textarea,
+      button[role='combobox']
+    )[aria-invalid='true'] {
+    @apply border-destructive bg-destructive-soft;
+  }
+
+  /* The account pages' own size: fewer, larger fields than a working form. */
+  .auth-fields :is(input:not([type='checkbox']):not([type='radio']), button[role='combobox']) {
+    @apply h-14 px-4 text-[17px] font-medium;
+  }
+  .auth-fields label {
+    @apply text-[15px] font-semibold;
+  }
+  /* Nearly everything here is needed, so the few optional fields say so in
+     words and the rest carry no mark. */
+  .auth-fields label > [aria-hidden] {
+    display: none;
+  }
+  .auth-fields :is(input[type='password'], input[data-secret]) {
+    padding-right: 78px;
+  }
+  .auth-fields p[id$='-form-item-description'] {
+    @apply text-sm;
+  }
+  .auth-fields p[id$='-form-item-message'] {
+    @apply text-sm;
+  }
+
+  /* A group inside a wizard panel: switch rows, radio cards. */
+  .glass-inset {
+    @apply bg-secondary;
+  }
+
+  /* The selected state of a choice card. */
+  .glass-choice-selected {
+    @apply border-primary bg-primary-soft;
+    box-shadow: inset 0 0 0 1px hsl(var(--primary));
+  }
+
+  /* One bar for each step, filled up to the one on screen. */
+  .step-bars {
+    @apply flex gap-1.5;
+  }
+  .step-bars > li {
+    @apply relative h-[5px] flex-1 overflow-hidden bg-border;
+  }
+  .step-bars > li::after {
+    @apply absolute inset-0 origin-left scale-x-0 bg-primary content-[''];
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .step-bars > li[data-reached]::after {
+    @apply scale-x-100;
+  }
+  .step-bars > li[data-error]::after {
+    @apply bg-destructive;
+  }
+}

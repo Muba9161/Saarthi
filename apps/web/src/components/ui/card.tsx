@@ -5,13 +5,11 @@ import { cn } from '@/lib/utils';
 /**
  * Card surfaces.
  *
- * A card is a plane of card colour floating on the canvas, bounded by a
- * diffuse shadow and a hairline ring instead of a border — see the panel note
- * in globals.css for why the edge is carried by light rather than by a line.
+ * A card is a flat plane of card colour edged by a hairline: see the panel
+ * note in globals.css.
  *
- * `solid` is the workhorse. `glass` now resolves to the same neutral panel
- * (it is the older name for it, kept because much of the product asks for it
- * by that name) and adds only the dark-theme top-edge highlight.
+ * `solid` is the workhorse. `glass` is the older name for the same panel, kept
+ * because much of the product asks for it by that name; it also clips.
  *
  * `CardContent` and `CardFooter` drop their top padding only when something
  * precedes them, rather than unconditionally. The old flat `pt-0` assumed a
@@ -29,17 +27,16 @@ import { cn } from '@/lib/utils';
  * edge and header gaps that vary by card. Give a section more room by passing
  * it from the call site, not by adding a breakpoint here.
  */
-const cardVariants = cva('rounded-xl text-card-foreground transition-shadow duration-200', {
+const cardVariants = cva('text-card-foreground transition-shadow duration-200', {
   variants: {
     variant: {
       solid: 'surface',
-      glass: 'glass-panel glass-sheen overflow-hidden rounded-xl',
+      glass: 'glass-panel overflow-hidden',
       /** A quieter plane — used where a card must not compete with the one beside it. */
       outline: 'bg-transparent ring-1 ring-border',
       ghost: 'bg-transparent shadow-none ring-0',
-      /** Feature cards: a whisper of brand light across an otherwise neutral panel. */
-      gradient:
-        'edge-accent bg-card bg-gradient-to-br from-primary/[0.05] via-card to-accent/[0.04] shadow-card ring-1 ring-foreground/[0.05] dark:from-primary/[0.10] dark:to-accent/[0.05] dark:ring-white/[0.06]',
+      /** Feature cards: the panel under an orange rule. */
+      gradient: 'surface border-t-4 border-t-primary',
       /** An inset well inside another panel. */
       sunken: 'surface-sunken shadow-none',
     },

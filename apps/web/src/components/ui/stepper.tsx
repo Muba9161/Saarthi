@@ -132,9 +132,7 @@ export function StepRail({
               aria-current={status === 'current' ? 'step' : undefined}
               className={cn(
                 'flex w-full items-start gap-3 rounded-xl p-2 text-left transition-colors duration-200',
-                selectable
-                  ? 'cursor-pointer hover:bg-white/45 dark:hover:bg-white/[0.05]'
-                  : 'cursor-default',
+                selectable ? 'cursor-pointer hover:bg-secondary' : 'cursor-default',
               )}
             >
               <StepMarker status={status} index={index} icon={step.icon} />

@@ -67,7 +67,7 @@ export function AppearanceMenu({
       <PopoverTrigger asChild>
         <Button
           variant="ghost"
-          size="icon"
+          size="icon-lg"
           aria-label={t('Appearance')}
           title={t('Appearance')}
           className={triggerClassName}
@@ -89,11 +89,7 @@ export function AppearanceMenu({
       <PopoverContent align={align} className="w-80 space-y-4">
         <div className="space-y-2.5">
           <p className="section-label text-muted-foreground">{t('Appearance')}</p>
-          <div
-            role="radiogroup"
-            aria-label={t('Theme')}
-            className="grid grid-cols-3 gap-1 rounded-xl bg-secondary p-1"
-          >
+          <div role="radiogroup" aria-label={t('Theme')} className="segmented grid grid-cols-3">
             {THEMES.map((option) => {
               const selected = theme === option.value;
               return (
@@ -104,10 +100,10 @@ export function AppearanceMenu({
                   aria-checked={selected}
                   onClick={() => setTheme(option.value)}
                   className={cn(
-                    'h-9 rounded-lg text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    'h-9 text-sm font-semibold transition-colors focus-visible:ring-inset focus-visible:ring-offset-0',
                     selected
-                      ? 'bg-card font-semibold text-foreground shadow-sm ring-1 ring-border'
-                      : 'font-medium text-muted-foreground hover:text-foreground',
+                      ? 'bg-primary text-primary-foreground'
+                      : 'text-muted-foreground hover:text-foreground',
                   )}
                 >
                   {t(option.label)}

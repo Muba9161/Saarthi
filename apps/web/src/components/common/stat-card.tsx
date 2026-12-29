@@ -12,11 +12,8 @@ import { cn } from '@/lib/utils';
  * only animates toward it. Numbers count up so a change reads as movement
  * rather than a silent swap.
  *
- * `bare` drops the card around the figure so a row of metrics can share one
- * tile instead of arriving as four floating panels. Nothing else changes —
- * same figure, same series, same tones — because a board that reads as one
- * picture and a board that reads as a pile of boxes should not need two
- * different metric components to disagree about rounding.
+ * A figure on a card of its own. A band of them sharing one tile is
+ * `BentoMetric` in `bento.tsx`.
  *
  * The right-hand slot prefers a chart to an icon. An icon repeats what the
  * label already says; a fortnight of the same figure says whether the number
@@ -37,7 +34,6 @@ export function StatCard({
   onClick,
   className,
   live,
-  bare = false,
 }: {
   label: string;
   /** Rendered directly when `numericValue` is not supplied. */
@@ -62,12 +58,6 @@ export function StatCard({
   className?: string;
   /** Shows a pulsing dot — the figure is updating in realtime. */
   live?: boolean;
-  /**
-   * Render the figure without its own card, for a cell inside a shared tile.
-   *
-   * Defaults to `false`, so every existing call site keeps the panel it has.
-   */
-  bare?: boolean;
 }) {
   const valueTones = {
     default: 'text-foreground',
@@ -76,15 +66,6 @@ export function StatCard({
     destructive: 'text-destructive',
     info: 'text-info',
     accent: 'text-accent',
-  } as const;
-
-  const iconTones = {
-    default: 'bg-primary/10 text-primary ring-primary/15',
-    success: 'bg-success/12 text-success ring-success/20',
-    warning: 'bg-warning/14 text-warning ring-warning/20',
-    destructive: 'bg-destructive/12 text-destructive ring-destructive/20',
-    info: 'bg-info/12 text-info ring-info/20',
-    accent: 'bg-accent/14 text-accent ring-accent/20',
   } as const;
 
   const goodDirection = trend?.goodDirection ?? 'up';
@@ -112,9 +93,7 @@ export function StatCard({
 
         <p
           className={cn(
-            'tabular font-semibold leading-none tracking-[-0.03em]',
-            bare ? 'text-2xl sm:text-[1.6rem]' : 'text-[1.75rem] sm:text-[2rem]',
-            'break-words',
+            'tabular break-words text-[clamp(26px,2.2vw,34px)] font-bold leading-[1.1] tracking-[-0.05em]',
             valueTones[tone],
           )}
         >
@@ -129,7 +108,7 @@ export function StatCard({
           {trend !== undefined ? (
             <span
               className={cn(
-                'inline-flex items-center gap-0.5 rounded-md px-1.5 py-0.5 font-medium',
+                'inline-flex items-center gap-0.5 px-1.5 py-0.5 font-medium',
                 isGood === null
                   ? 'bg-muted text-muted-foreground'
                   : isGood
@@ -142,12 +121,7 @@ export function StatCard({
             </span>
           ) : null}
           {trend?.label ? <span>{trend.label}</span> : null}
-          {/*
-            A cell gives the text column about 110px once the sparkline has its
-            84px, and "100% on time this month" truncated at that width reads
-            "100% on ti…". A card has room for the line, so only the cell wraps.
-          */}
-          {hint ? <span className={bare ? 'line-clamp-2 min-w-0' : 'truncate'}>{hint}</span> : null}
+          {hint ? <span className="truncate">{hint}</span> : null}
         </div>
       </div>
 
@@ -156,39 +130,16 @@ export function StatCard({
           <MiniChart spec={chart} tone={tone} />
         </span>
       ) : Icon ? (
-        <span className={cn('shrink-0 rounded-2xl p-3 ring-1', iconTones[tone])}>
+        <span className={cn('shrink-0 bg-secondary p-3', valueTones[tone])}>
           <Icon className="size-5" />
         </span>
       ) : null}
     </Wrapper>
   );
 
-  /*
-   * A cell in a shared tile. It carries the card colour itself so the grid it
-   * sits in can draw the hairlines between cells; the hover comes from the
-   * background rather than from a lift, because a cell that rose out of a
-   * panel would tear the panel it belongs to.
-   */
-  if (bare) {
-    return (
-      <div
-        className={cn(
-          'flex h-full min-w-0 bg-card p-4 transition-colors sm:p-5',
-          onClick && 'cursor-pointer hover:bg-muted/50',
-          className,
-        )}
-      >
-        {body}
-      </div>
-    );
-  }
-
   return (
     <HoverLift disabled={!onClick} className={cn('h-full', className)}>
-      <Card
-        variant="glass"
-        className={cn('h-full rounded-2xl p-5 sm:p-6', onClick && 'cursor-pointer')}
-      >
+      <Card variant="glass" className={cn('h-full p-[18px]', onClick && 'cursor-pointer')}>
         {body}
       </Card>
     </HoverLift>

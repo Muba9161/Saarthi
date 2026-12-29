@@ -81,7 +81,7 @@ export function PetrolStationCard({
       className={cn(
         'space-y-2 p-3 transition-all',
         onSelect && 'cursor-pointer hover:-translate-y-0.5 hover:shadow-lifted',
-        selected && 'ring-2 ring-primary/50 shadow-glow',
+        selected && 'ring-2 ring-primary/50',
       )}
       onClick={onSelect ? () => onSelect(station.id) : undefined}
     >

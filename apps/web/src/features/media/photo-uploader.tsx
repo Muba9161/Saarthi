@@ -252,7 +252,7 @@ export function PhotoUploader({
               className="relative aspect-[4/3] overflow-hidden rounded-xl border border-primary/40 bg-muted"
             >
               <img src={photo.previewUrl} alt="" className="size-full object-cover opacity-60" />
-              <span className="absolute inset-0 flex items-center justify-center bg-background/40 backdrop-blur-[1px]">
+              <span className="absolute inset-0 flex items-center justify-center bg-background/40">
                 <Loader2 className="size-5 animate-spin text-primary" aria-hidden />
                 <span className="sr-only">Uploading {photo.name}</span>
               </span>

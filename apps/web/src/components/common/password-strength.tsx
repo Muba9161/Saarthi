@@ -72,7 +72,7 @@ export function PasswordStrength({ value, className }: { value: string; classNam
               key={segment}
               className={cn(
                 'h-1 flex-1 rounded-full transition-colors duration-300',
-                score >= segment ? tier.bar : 'bg-border dark:bg-white/10',
+                score >= segment ? tier.bar : 'bg-border',
               )}
             />
           ))}

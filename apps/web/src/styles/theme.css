@@ -1,0 +1,147 @@
+/*
+ * The Vahak look: warm greys, flat square panels divided by hairlines, and one
+ * orange. The values are the approved design's (2026-12).
+ *
+ * The orange is a fill. Text set in it is too light to read on white and too
+ * dark on graphite, so words and icons take `--primary-ink`, the readable shade
+ * for each theme; `text-primary` resolves to it (tailwind.config.ts). Amber and
+ * red have the same pair for the same reason.
+ */
+@layer base {
+  :root {
+    /* Surfaces */
+    --canvas: 40 11.1% 94.7%;
+    --background: 40 11.1% 94.7%;
+    --foreground: 12 23.8% 8.2%;
+    --card: 0 0% 100%;
+    --card-foreground: 12 23.8% 8.2%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 12 23.8% 8.2%;
+    --elevated: 0 0% 100%;
+
+    /* Brand */
+    --primary: 23.1 100% 50%;
+    --primary-ink: 21.8 100% 36.1%;
+    --primary-foreground: 23.5 100% 4.5%;
+    --primary-muted: 23.3 100% 96.5%;
+    --primary-soft: 22 100% 92%;
+    --secondary: 30 16.7% 92.9%;
+    --secondary-foreground: 12 23.8% 8.2%;
+    --accent: 23.1 100% 50%;
+    --accent-foreground: 23.5 100% 4.5%;
+    --accent-soft: 22 100% 92%;
+    --muted: 30 16.7% 92.9%;
+    --muted-foreground: 20 6.7% 34.9%;
+
+    /* Status */
+    --success: 153.3 66.7% 27.1%;
+    --success-foreground: 0 0% 100%;
+    --success-soft: 146.2 40% 92.2%;
+    --warning: 38.2 100% 42.5%;
+    --warning-ink: 39.1 100% 27.1%;
+    --warning-foreground: 23.5 100% 4.5%;
+    --warning-soft: 40 90% 92.2%;
+    --destructive: 3.2 71.3% 41%;
+    --destructive-ink: 3.2 71.3% 41%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-soft: 5.5 73.3% 94.1%;
+    --info: 205 68.8% 39%;
+    --info-foreground: 0 0% 100%;
+    --info-soft: 205.3 54.3% 93.1%;
+
+    /* Lines */
+    --border: 20 5.1% 88.4%;
+    --border-strong: 27.3 9.2% 76.7%;
+    --input: 26.7 10.6% 83.3%;
+    --ring: 23.1 100% 50%;
+
+    /* Header and menu */
+    --sidebar: 0 0% 100%;
+    --sidebar-foreground: 12 23.8% 8.2%;
+    --sidebar-muted: 20 6.7% 34.9%;
+    --sidebar-accent: 30 16.7% 92.9%;
+    --sidebar-border: 20 5.1% 88.4%;
+    --sidebar-highlight: 23.1 100% 50%;
+
+    /* Chart series: told apart by lightness as well as hue. */
+    --chart-1: 23 100% 50%;
+    --chart-2: 152 52% 36%;
+    --chart-3: 40 100% 42%;
+    --chart-4: 276 48% 52%;
+    --chart-5: 205 69% 39%;
+    --chart-6: 3 71% 48%;
+
+    /* What the selected tab is cut out of: see .tab-merge. */
+    --tab-track: 0 0% 100%;
+
+    /* Square corners. Only what is round by nature stays round. */
+    --radius: 0px;
+  }
+
+  .dark {
+    /* Surfaces */
+    --canvas: 0 0% 11.4%;
+    --background: 0 0% 11.4%;
+    --foreground: 30 10% 96.1%;
+    --card: 0 0% 15.3%;
+    --card-foreground: 30 10% 96.1%;
+    --popover: 0 0% 15.3%;
+    --popover-foreground: 30 10% 96.1%;
+    --elevated: 0 0% 19.6%;
+
+    /* Brand */
+    --primary: 23.1 100% 50%;
+    --primary-ink: 23.8 100% 62%;
+    --primary-foreground: 23.5 100% 4.5%;
+    --primary-muted: 23.1 28.9% 17.6%;
+    --primary-soft: 21.3 41.3% 21.4%;
+    --secondary: 0 0% 19.6%;
+    --secondary-foreground: 30 10% 96.1%;
+    --accent: 23.1 100% 50%;
+    --accent-foreground: 23.5 100% 4.5%;
+    --accent-soft: 21.3 41.3% 21.4%;
+    --muted: 0 0% 19.6%;
+    --muted-foreground: 24 3.4% 71.6%;
+
+    /* Status */
+    --success: 150.5 56.9% 60%;
+    --success-foreground: 150 50% 9.4%;
+    --success-soft: 148.6 21.6% 19%;
+    --warning: 41.1 100% 64.5%;
+    --warning-ink: 41.1 100% 64.5%;
+    --warning-foreground: 41.1 100% 7.5%;
+    --warning-soft: 41.8 34.7% 18.6%;
+    --destructive: 3.5 62.8% 48.4%;
+    --destructive-ink: 4 100% 73.5%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-soft: 4.1 26.6% 21.4%;
+    --info: 203.8 75% 67.1%;
+    --info-foreground: 204.7 60.7% 11%;
+    --info-soft: 204 24.8% 19.8%;
+
+    /* Lines */
+    --border: 0 0% 25.5%;
+    --border-strong: 0 0% 36.1%;
+    --input: 0 0% 29%;
+    --ring: 23.1 100% 50%;
+
+    /* Header and menu */
+    --sidebar: 0 0% 15.3%;
+    --sidebar-foreground: 30 10% 96.1%;
+    --sidebar-muted: 24 3.4% 71.6%;
+    --sidebar-accent: 0 0% 19.6%;
+    --sidebar-border: 0 0% 25.5%;
+    --sidebar-highlight: 23.1 100% 50%;
+
+    /* Chart series: told apart by lightness as well as hue. */
+    --chart-1: 23 100% 50%;
+    --chart-2: 150 57% 60%;
+    --chart-3: 41 100% 65%;
+    --chart-4: 276 70% 74%;
+    --chart-5: 204 75% 67%;
+    --chart-6: 4 100% 74%;
+
+    /* What the selected tab is cut out of: see .tab-merge. */
+    --tab-track: 0 0% 15.3%;
+  }
+}

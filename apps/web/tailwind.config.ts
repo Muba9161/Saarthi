@@ -94,72 +94,67 @@ const config: Config = {
           6: 'hsl(var(--chart-6))',
         },
       },
+      /*
+       * The readable shades of the three fills that are too light or too dark
+       * to be read as text. `bg-primary` is the orange itself, `text-primary`
+       * its ink: see styles/theme.css.
+       */
+      textColor: {
+        primary: {
+          DEFAULT: 'hsl(var(--primary-ink))',
+          foreground: 'hsl(var(--primary-foreground))',
+        },
+        accent: {
+          DEFAULT: 'hsl(var(--primary-ink))',
+          foreground: 'hsl(var(--accent-foreground))',
+        },
+        warning: {
+          DEFAULT: 'hsl(var(--warning-ink))',
+          foreground: 'hsl(var(--warning-foreground))',
+        },
+        destructive: {
+          DEFAULT: 'hsl(var(--destructive-ink))',
+          foreground: 'hsl(var(--destructive-foreground))',
+        },
+      },
+      // The frame: the header's height, and the gutter it shares with the menu.
+      spacing: {
+        header: '4.75rem',
+        gutter: 'clamp(16px, 4vw, 60px)',
+        // The room around a signed-in page's content, which a page that bleeds
+        // to the edges takes back with the matching negative margin.
+        page: 'clamp(14px, 2vw, 30px)',
+        'page-top': 'clamp(18px, 2vw, 30px)',
+      },
+      // One corner for the whole product, set by --radius.
       borderRadius: {
-        // Derived from --radius (1rem). Panels sit at xl/2xl, controls at
-        // lg/md, chips and hairline chrome at sm.
-        '3xl': 'calc(var(--radius) + 16px)',
-        '2xl': 'calc(var(--radius) + 8px)',
-        xl: 'calc(var(--radius) + 4px)',
+        '3xl': 'var(--radius)',
+        '2xl': 'var(--radius)',
+        xl: 'var(--radius)',
         lg: 'var(--radius)',
-        md: 'calc(var(--radius) - 5px)',
-        sm: 'calc(var(--radius) - 8px)',
+        md: 'var(--radius)',
+        sm: 'var(--radius)',
+        DEFAULT: 'var(--radius)',
       },
       fontFamily: {
-        sans: ['Inter var', 'Inter', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        sans: ['Poppins', 'Nirmala UI', 'system-ui', '-apple-system', 'Segoe UI', 'sans-serif'],
+        brand: ['Albert Sans', 'system-ui', 'sans-serif'],
         mono: ['JetBrains Mono', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
       },
       fontSize: {
         '2xs': ['0.6875rem', { lineHeight: '1rem', letterSpacing: '0.01em' }],
       },
       boxShadow: {
-        /*
-         * A four-step elevation scale — anything more becomes noise.
-         *
-         * These are achromatic (240 6% 10%) and wider than a conventional
-         * shadow set on purpose: with borders removed from panels, the shadow
-         * is the only thing describing where a surface ends, and a tight
-         * shadow at a 20px radius reads as a smudge rather than an edge.
-         * `sm` is overridden too, so small controls match the same light.
-         */
-        sm: '0 1px 2px 0 hsl(240 6% 10% / 0.05)',
-        card: '0 1px 2px -1px hsl(240 6% 10% / 0.04), 0 4px 12px -3px hsl(240 6% 10% / 0.06)',
-        lifted: '0 2px 4px -2px hsl(240 6% 10% / 0.05), 0 14px 28px -8px hsl(240 6% 10% / 0.12)',
-        overlay: '0 8px 20px -8px hsl(240 6% 10% / 0.14), 0 32px 64px -16px hsl(240 6% 10% / 0.22)',
-        glow: '0 0 0 1px hsl(var(--primary) / 0.14), 0 8px 28px -8px hsl(var(--primary) / 0.32)',
-        // The hover light for a `brand-gradient` fill: its navy edge, its saffron pool.
-        'glow-brand': '0 0 0 1px rgb(2 42 89 / 0.18), 0 8px 28px -8px rgb(232 89 15 / 0.38)',
-        'glow-danger':
-          '0 0 0 1px hsl(var(--destructive) / 0.18), 0 8px 28px -8px hsl(var(--destructive) / 0.36)',
+        // Panels and controls are flat and edged by a hairline. Only what floats
+        // over the page (menus, dialogs) casts a shadow.
+        sm: 'none',
+        card: 'none',
+        lifted: '0 12px 28px -14px hsl(0 0% 0% / 0.35)',
+        overlay: '0 24px 60px -18px hsl(0 0% 0% / 0.45)',
       },
       backgroundImage: {
         'grid-subtle':
           'linear-gradient(to right, hsl(var(--border)/0.5) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--border)/0.5) 1px, transparent 1px)',
-        /*
-         * The logo's own sweep, as a fill.
-         *
-         * Sampled from `vorldx-saarthi.png` — the navy of the V and the road,
-         * then the X, which runs saffron into green. Held as fixed hex rather than tokens because
-         * the artwork is fixed: `--primary` is a desaturated indigo that was
-         * chosen to sit quietly behind operational data, and the logo is not
-         * that colour.
-         *
-         * `logo-gradient` is the full sweep, for the large brand surfaces where
-         * it has room to be seen — the progress rail, the selected pills, the
-         * marketing wordmarks.
-         *
-         * `brand-gradient` is the logo's colours arranged for controls: every
-         * `variant="gradient"` button and the brand's filled chips. Not the
-         * sweep as stripes — navy-saffron-green in equal bands across a button
-         * reads as a novelty, not a brand. Instead the body is the V's deep
-         * navy, and the X's green and saffron arrive as light off the right
-         * edge, where the X sits in the mark. The label stays on navy.
-         */
-        'logo-gradient': 'linear-gradient(100deg, #022a59 0%, #2360be 30%, #fe5d09 64%, #02783f 100%)',
-        'brand-gradient': [
-          'radial-gradient(38% 110% at 100% 100%, rgb(254 93 9 / 0.85) 0%, rgb(254 93 9 / 0.35) 35%, rgb(254 93 9 / 0) 100%)',
-          'radial-gradient(30% 90% at 100% 0%, rgb(2 140 72 / 0.75) 0%, rgb(2 120 63 / 0) 100%)',
-          'linear-gradient(100deg, #021d40 0%, #022a59 55%, #07346f 100%)',
-        ].join(', '),
         // The soft pool of light a vehicle image is staged on.
         'stage-glow':
           'radial-gradient(120% 80% at 50% 118%, hsl(var(--primary)/0.10) 0%, transparent 72%)',

@@ -20,16 +20,18 @@ export function PageHeader({
 }) {
   return (
     <header className={cn('space-y-5', className)}>
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <motion.div
           className="min-w-0 space-y-1"
           initial={{ opacity: 0, x: -8 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
         >
-          {eyebrow ? <p className="section-label">{eyebrow}</p> : null}
-          <h1 className="text-2xl font-semibold tracking-[-0.03em] sm:text-[1.75rem]">{title}</h1>
-          {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
+          {eyebrow ? <p className="text-[15px] font-semibold text-primary">{eyebrow}</p> : null}
+          <h1 className="text-[clamp(28px,2.8vw,42px)] font-bold leading-[1.08] tracking-[-0.05em] [word-spacing:0.1em]">
+            {title}
+          </h1>
+          {description ? <p className="text-[15px] text-muted-foreground">{description}</p> : null}
         </motion.div>
 
         {actions ? (
@@ -62,8 +64,8 @@ export function SectionHeader({
   return (
     <div className={cn('flex items-start justify-between gap-3', className)}>
       <div className="min-w-0 space-y-0.5">
-        <h2 className="text-base font-semibold tracking-[-0.01em]">{title}</h2>
-        {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
+        <h2 className="text-[17px] font-semibold leading-snug tracking-[-0.02em]">{title}</h2>
+        {description ? <p className="text-sm text-muted-foreground">{description}</p> : null}
       </div>
       {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
     </div>

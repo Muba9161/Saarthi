@@ -94,7 +94,7 @@ export function VehicleHero({
     <section
       aria-labelledby="vehicle-plate"
       // Bleeds to the edges of the content area, so the vehicle can run off it.
-      className={cn('vd-hero -mx-4 -mt-4 sm:-mx-6 sm:-mt-6 lg:-mx-8 lg:-mt-8', className)}
+      className={cn('vd-hero -mx-page -mt-page-top', className)}
     >
       <div className="vd-hero-body">
         <p className="vd-hero-mark" aria-hidden>
