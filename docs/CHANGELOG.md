@@ -9,6 +9,50 @@ Conventional Commit titles merged into `develop`; see
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-29
+
+VorldX Saarthi becomes a family of products. The app that was called Saarthi is now **VorldX
+Vahak**, on an address of its own, and `vorldxsaarthi.com` becomes the home of the whole family.
+Accounts and data stay as they are. People sign in once more on the new address.
+
+### Added
+
+- **Public websites**: a landing page for the VorldX Saarthi family and a public page for Vahak,
+  built as light static pages.
+- **Vahak design**: new colours, type, app frame, maps, emails and opening splash, in light and
+  dark. The dashboard opens with what needs attention.
+- **Sign-up**: each answer is checked as it is given, including an email or mobile number that
+  already has an account. The plan is asked for before the account type.
+- **Live rides**: share a ride with family by link, with the road travelled and a journey summary.
+- **Live cameras**: watch a vehicle's cameras from the web and the owner app, through the driver's
+  phone or an ESP32-CAM unit, and get a clip of each harsh event.
+- **In the cab**: spoken warnings, rewards for safe driving, and headlines.
+- **Trips**: handover codes at delivery and pickup, and payment receipts.
+- **Owner app**: public download, drive mode, push notifications, languages, running costs,
+  marketplace, live map and Saarthi AI screens.
+- **Plans**: subscription coupons and paid full RC details.
+- **Festive looks** for the web and the Android apps.
+- **Platform admins** can work inside any organization.
+- **Deployment**: the server serves Saarthi and Vahak on separate addresses, and runs the live
+  video gateway and the video bridge.
+
+### Changed
+
+- The driver app goes by its own name, Humsafar, everywhere.
+- Sign-in, sign-up and password reset are pages again instead of a window over the landing page.
+- Personal account screens speak about vehicles, not only trucks.
+- The insurance folder shows the owner's real documents.
+- ESP32-CAM live video is smoother.
+
+### Fixed
+
+- Readings and alerts combine all the devices fitted to a vehicle.
+- A phone camera stays on while a viewer reopens it, and the owner app reconnects a dropped view.
+- ESP32-CAM: blocky pictures, memory limits, and engine and fault-code readings.
+- Humsafar stays signed in, and shared rides stay private.
+- The live map no longer crashes while the basemap switches.
+- A missing business name at sign-up is reported at once, not on the last step.
+
 ## [1.0.0] - 2026-10-14
 
 The first tagged release of VorldX Saarthi, live at [vorldxsaarthi.com](https://vorldxsaarthi.com).
@@ -45,5 +89,6 @@ Work before this release was not versioned, so this entry summarises the platfor
 - **Contribution workflow**: branch and commit rules, and automatic checks on every pull request;
   see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-[Unreleased]: https://github.com/Muba9161/Saarthi/compare/v1.0.0...develop
+[Unreleased]: https://github.com/Muba9161/Saarthi/compare/v1.1.0...develop
+[1.1.0]: https://github.com/Muba9161/Saarthi/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/Muba9161/Saarthi/releases/tag/v1.0.0
