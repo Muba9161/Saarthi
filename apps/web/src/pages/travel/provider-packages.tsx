@@ -2,13 +2,7 @@ import * as React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import { Eye, Plane, Plus, Star, Users } from 'lucide-react';
-import {
-  Feature,
-  Permission,
-  ProviderStatus,
-  formatCurrency,
-  humanizeEnum,
-} from '@saarthi/shared';
+import { Feature, Permission, ProviderStatus, formatCurrency, humanizeEnum } from '@saarthi/shared';
 import { api } from '@/lib/api-client';
 import type { PackageSummary, ProviderSummary } from '@/lib/mobility-types';
 import type { Paginated } from '@/lib/api-types';
@@ -61,7 +55,8 @@ export function ProviderPackagesPage() {
 
   const packages = useQuery({
     queryKey: ['travel', 'my-packages', page],
-    queryFn: () => api.get<Paginated<PackageSummary>>('/travel/me/packages', { page, pageSize: 20 }),
+    queryFn: () =>
+      api.get<Paginated<PackageSummary>>('/travel/me/packages', { page, pageSize: 20 }),
     enabled: canRead && Boolean(profile.data),
   });
 

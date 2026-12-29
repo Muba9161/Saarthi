@@ -10,11 +10,7 @@ import {
 } from '@saarthi/shared';
 import type { VehicleSummary } from '@/lib/mobility-types';
 import { statusTextClass } from '@/components/common/status-badge';
-import {
-  VehicleSilhouette,
-  vehicleArtType,
-  vehicleArtwork,
-} from '@/components/common/vehicle-art';
+import { VehicleSilhouette, vehicleArtType, vehicleArtwork } from '@/components/common/vehicle-art';
 import { cn } from '@/lib/utils';
 
 /**

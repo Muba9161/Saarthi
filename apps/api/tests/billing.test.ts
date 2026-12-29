@@ -194,7 +194,12 @@ describe('subscription billing', () => {
     });
 
     it('extends active top-ups with the plan period', async () => {
-      await request({ method: 'POST', url: '/api/v1/subscriptions/topups', user: owner, payload: {} });
+      await request({
+        method: 'POST',
+        url: '/api/v1/subscriptions/topups',
+        user: owner,
+        payload: {},
+      });
       await request({ method: 'POST', url: '/api/v1/subscriptions/billing/pay', user: owner });
 
       const [subscription, topUp] = await Promise.all([
@@ -228,7 +233,10 @@ describe('subscription billing', () => {
 
     it('keeps a supplier on the Supplier plan', async () => {
       const supplier = await createOrganization(OrganizationType.SUPPLIER, PlanTier.SUPPLIER);
-      const supplierOwner = await createUser({ role: RoleName.SUPPLIER, organizationId: supplier.id });
+      const supplierOwner = await createUser({
+        role: RoleName.SUPPLIER,
+        organizationId: supplier.id,
+      });
 
       const { status } = await request({
         method: 'POST',
@@ -296,10 +304,17 @@ describe('subscription billing', () => {
 
     it('keeps the unpaid floor, trimmed to what the account can use', async () => {
       const association = await withoutSubscription(OrganizationType.TRUCK_ASSOCIATION);
-      const admin = await createUser({ role: RoleName.ASSOCIATION_ADMIN, organizationId: association.id });
+      const admin = await createUser({
+        role: RoleName.ASSOCIATION_ADMIN,
+        organizationId: association.id,
+      });
 
       const { body } = await request<{
-        subscription: { planName: string; features: string[]; limits: { maxTrucks: number | null } } | null;
+        subscription: {
+          planName: string;
+          features: string[];
+          limits: { maxTrucks: number | null };
+        } | null;
       }>({ method: 'GET', url: '/api/v1/auth/me', user: admin });
 
       expect(body.data.subscription?.planName).toBe('Vahak Free');
@@ -312,7 +327,10 @@ describe('subscription billing', () => {
 
     it('adds no vehicle until an owner chooses a plan, which starts the trial', async () => {
       const planless = await withoutSubscription(OrganizationType.FLEET_OWNER);
-      const planlessOwner = await createUser({ role: RoleName.FLEET_OWNER, organizationId: planless.id });
+      const planlessOwner = await createUser({
+        role: RoleName.FLEET_OWNER,
+        organizationId: planless.id,
+      });
       const addTruck = () =>
         request({
           method: 'POST',

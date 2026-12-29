@@ -213,8 +213,8 @@ export function AdminSalesmenPage(): React.ReactElement {
         <Alert>
           <ShieldCheck className="h-4 w-4" />
           <AlertDescription className="text-xs">
-            GODWeb validation is configured on this environment, so every GODID is confirmed
-            against it. Verifying by hand is refused while that is true.
+            GODWeb validation is configured on this environment, so every GODID is confirmed against
+            it. Verifying by hand is refused while that is true.
           </AlertDescription>
         </Alert>
       ) : (
@@ -223,15 +223,15 @@ export function AdminSalesmenPage(): React.ReactElement {
           <AlertTitle>GODWeb validation is not configured</AlertTitle>
           <AlertDescription className="space-y-1 text-xs">
             <p>
-              Vahak cannot ask GODWeb whether a GODID is real on this environment, so no profile
-              can be verified automatically. Until <code>GODWEB_BASE_URL</code> and{' '}
+              Vahak cannot ask GODWeb whether a GODID is real on this environment, so no profile can
+              be verified automatically. Until <code>GODWEB_BASE_URL</code> and{' '}
               <code>GODWEB_API_KEY</code> are set, a profile stays pending: it issues no referral
               link and earns no rewards.
             </p>
             <p>
-              You can vouch for a GODID by hand. Your user id and the evidence you cite are
-              recorded on the profile and in the audit log permanently — this is an accountable
-              decision, not a way round verification.
+              You can vouch for a GODID by hand. Your user id and the evidence you cite are recorded
+              on the profile and in the audit log permanently — this is an accountable decision, not
+              a way round verification.
             </p>
           </AlertDescription>
         </Alert>
@@ -341,8 +341,8 @@ function CreateSalesmanDialog({
         <DialogHeader>
           <DialogTitle>Add a Saarthi Rahi profile</DialogTitle>
           <DialogDescription>
-            For a GODID that already exists in GODWeb. This creates the Vahak side only —
-            Vahak never creates a GODWeb account.
+            For a GODID that already exists in GODWeb. This creates the Vahak side only — Vahak
+            never creates a GODWeb account.
           </DialogDescription>
         </DialogHeader>
 
@@ -373,9 +373,7 @@ function CreateSalesmanDialog({
             <Input
               id="salesman-staff"
               value={form.externalSalespersonId}
-              onChange={(event) =>
-                setForm({ ...form, externalSalespersonId: event.target.value })
-              }
+              onChange={(event) => setForm({ ...form, externalSalespersonId: event.target.value })}
             />
           </div>
           <div className="space-y-1.5">
@@ -474,8 +472,8 @@ function ManualVerifyDialog({
         <DialogHeader>
           <DialogTitle>Verify {profile?.godId} by hand</DialogTitle>
           <DialogDescription>
-            Only because GODWeb cannot be asked on this environment. This profile will then be
-            able to share a referral link and earn rewards.
+            Only because GODWeb cannot be asked on this environment. This profile will then be able
+            to share a referral link and earn rewards.
           </DialogDescription>
         </DialogHeader>
 

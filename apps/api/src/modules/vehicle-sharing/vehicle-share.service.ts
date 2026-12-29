@@ -328,7 +328,9 @@ export async function sharedWithMe(auth: AuthContext): Promise<SharedWithMe> {
 
   // How each accepted vehicle's papers stand, read once for the whole list.
   const health = await documentHealthFor(
-    usable.filter((share) => share.status === VehicleShareStatus.ACTIVE).map((share) => share.vehicleId),
+    usable
+      .filter((share) => share.status === VehicleShareStatus.ACTIVE)
+      .map((share) => share.vehicleId),
   );
 
   return {
@@ -347,7 +349,13 @@ export async function sharedWithMe(auth: AuthContext): Promise<SharedWithMe> {
       }),
     vehicles: usable
       .filter((share) => share.status === VehicleShareStatus.ACTIVE)
-      .map((share) => sharedVehicleView(share, ownerName.get(share.ownerOrganizationId) ?? '', health.get(share.vehicleId))),
+      .map((share) =>
+        sharedVehicleView(
+          share,
+          ownerName.get(share.ownerOrganizationId) ?? '',
+          health.get(share.vehicleId),
+        ),
+      ),
   };
 }
 

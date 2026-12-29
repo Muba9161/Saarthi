@@ -72,7 +72,8 @@ export function vehicleTypeRefusal(
 ): string | null {
   const allowed = allowedVehicleTypes(context);
   if (allowed.includes(vehicleType)) return null;
-  if (allowed.length === 0) return 'This account does not run vehicles, so none can be added to it.';
+  if (allowed.length === 0)
+    return 'This account does not run vehicles, so none can be added to it.';
 
   const label = vehicleTypeDefinition(vehicleType).label.toLowerCase();
   if (context.tier === PlanTier.PERSONAL && COMMERCIAL_PASSENGER_TYPES.includes(vehicleType)) {

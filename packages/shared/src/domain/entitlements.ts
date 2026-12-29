@@ -270,7 +270,8 @@ export const FEATURE_CATALOGUE: FeatureDefinition[] = [
   {
     key: Feature.MEDIA_LIBRARY,
     name: 'Image library',
-    description: 'Photos on every record — profiles, vehicles, materials, deliveries and incidents.',
+    description:
+      'Photos on every record — profiles, vehicles, materials, deliveries and incidents.',
   },
   {
     key: Feature.INVENTORY_MANAGEMENT,

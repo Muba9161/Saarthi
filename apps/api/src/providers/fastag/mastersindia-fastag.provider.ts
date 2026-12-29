@@ -190,9 +190,7 @@ function parseReaderTime(value: unknown): string | null {
   }
 
   const [, year, month, day, hour, minute, second] = match;
-  const parsed = new Date(
-    `${year}-${month}-${day}T${hour}:${minute}:${second}+05:30`,
-  );
+  const parsed = new Date(`${year}-${month}-${day}T${hour}:${minute}:${second}+05:30`);
   return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString();
 }
 
@@ -315,9 +313,7 @@ export class MastersIndiaFastagProvider implements FastagProvider {
 
     // The endpoint accepts either identifier, and the tag id is the precise
     // one — a registration number can be re-issued, a tag id cannot.
-    const body = request.tagId
-      ? { tagid: request.tagId }
-      : { vehiclenumber: registrationNumber };
+    const body = request.tagId ? { tagid: request.tagId } : { vehiclenumber: registrationNumber };
 
     const envelope = await this.post(TAG_DETAILS_PATH, body);
     const inner = this.unwrap(envelope);

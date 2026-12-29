@@ -150,7 +150,9 @@ export function AdminTerminalReleasesPage() {
       header: 'Published',
       hideOnMobile: true,
       cell: (row) =>
-        row.publishedAt ? relativeTimeFrom(row.publishedAt) : `Uploaded ${relativeTimeFrom(row.createdAt)}`,
+        row.publishedAt
+          ? relativeTimeFrom(row.publishedAt)
+          : `Uploaded ${relativeTimeFrom(row.createdAt)}`,
     },
     {
       key: 'actions',
@@ -158,11 +160,7 @@ export function AdminTerminalReleasesPage() {
       cell: (row) => (
         <div className="flex justify-end gap-2">
           {row.status !== 'PUBLISHED' && (
-            <Button
-              size="sm"
-              onClick={() => publish.mutate(row.id)}
-              disabled={publish.isPending}
-            >
+            <Button size="sm" onClick={() => publish.mutate(row.id)} disabled={publish.isPending}>
               Publish
             </Button>
           )}
@@ -192,8 +190,8 @@ export function AdminTerminalReleasesPage() {
         <CardHeader>
           <CardTitle>Upload a build</CardTitle>
           <CardDescription>
-            The version, package and Android floor are read out of the APK itself - there is
-            nothing to type. It arrives as a draft and reaches no vehicle until you publish it.
+            The version, package and Android floor are read out of the APK itself - there is nothing
+            to type. It arrives as a draft and reaches no vehicle until you publish it.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
@@ -208,9 +206,8 @@ export function AdminTerminalReleasesPage() {
               className="block w-full text-sm file:mr-4 file:rounded-md file:border-0 file:bg-primary file:px-4 file:py-2 file:text-sm file:font-medium file:text-primary-foreground"
             />
             <p className="text-xs text-muted-foreground">
-              A release build, signed with the Vahak keystore. A debug APK is refused: it
-              carries the simulator and is signed with a throwaway key that no fitted terminal
-              will accept.
+              A release build, signed with the Vahak keystore. A debug APK is refused: it carries
+              the simulator and is signed with a throwaway key that no fitted terminal will accept.
             </p>
           </div>
 
@@ -236,8 +233,8 @@ export function AdminTerminalReleasesPage() {
                 Required update
               </Label>
               <p className="text-xs text-muted-foreground">
-                Blocks the cockpit until installed. For a security or data-integrity fix only -
-                a driver who cannot start a trip cannot earn.
+                Blocks the cockpit until installed. For a security or data-integrity fix only - a
+                driver who cannot start a trip cannot earn.
               </p>
             </div>
           </div>

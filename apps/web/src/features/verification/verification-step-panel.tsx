@@ -1,7 +1,16 @@
 import * as React from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { BadgeCheck, Clock3, FileCheck2, Loader2, Lock, RotateCcw, ShieldCheck, ShieldX } from 'lucide-react';
+import {
+  BadgeCheck,
+  Clock3,
+  FileCheck2,
+  Loader2,
+  Lock,
+  RotateCcw,
+  ShieldCheck,
+  ShieldX,
+} from 'lucide-react';
 import {
   DocumentOwnerType,
   IdentityDocumentKind,
@@ -22,7 +31,12 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { formatFee, payLabel, usePayAndVerify, type PayAndVerifyOutcome } from './use-pay-and-verify';
+import {
+  formatFee,
+  payLabel,
+  usePayAndVerify,
+  type PayAndVerifyOutcome,
+} from './use-pay-and-verify';
 import { ScanNumberButton } from './scan-number-button';
 
 /**
@@ -33,7 +47,10 @@ import { ScanNumberButton } from './scan-number-button';
  * panel never decides that something is verified.
  */
 
-const STATE_BADGE: Record<VerificationStepState, { label: string; variant: 'success' | 'warning' | 'destructive' | 'info' | 'muted' }> = {
+const STATE_BADGE: Record<
+  VerificationStepState,
+  { label: string; variant: 'success' | 'warning' | 'destructive' | 'info' | 'muted' }
+> = {
   NOT_STARTED: { label: 'Not started', variant: 'muted' },
   PAYMENT_REQUIRED: { label: 'Payment required', variant: 'warning' },
   PAYMENT_PROCESSING: { label: 'Awaiting payment', variant: 'info' },
@@ -109,7 +126,9 @@ function PaidCheckForm({
   const { run, busy } = usePayAndVerify();
   const checkType = step.checkType!;
   const identityKind = identityKindForCheckType(checkType);
-  const definition = identityKind ? identityKindDefinition(identityKind, step.subjectType) : undefined;
+  const definition = identityKind
+    ? identityKindDefinition(identityKind, step.subjectType)
+    : undefined;
   const isAadhaar = identityKind === IdentityDocumentKind.AADHAAR;
   const isPan = identityKind === IdentityDocumentKind.PAN;
   const isLicence = checkType === VerificationCheckType.DRIVING_LICENCE;
@@ -122,7 +141,8 @@ function PaidCheckForm({
   const [error, setError] = React.useState<string | null>(null);
 
   const normalized = normalizeIdentityNumber(number);
-  const numberValid = !identityKind || (normalized.length > 0 && isValidIdentityNumber(identityKind, normalized));
+  const numberValid =
+    !identityKind || (normalized.length > 0 && isValidIdentityNumber(identityKind, normalized));
   const showFormatError = Boolean(identityKind) && normalized.length >= 6 && !numberValid;
   const linkedPanNormalized = normalizeIdentityNumber(linkedPan);
   const linkedPanValid = !isAadhaar || isValidPan(linkedPanNormalized);
@@ -187,7 +207,12 @@ function PaidCheckForm({
             aria-invalid={showFormatError}
             aria-describedby={`${step.id}-hint`}
           />
-          <p id={`${step.id}-hint`} className={showFormatError ? 'text-xs text-destructive' : 'text-xs text-muted-foreground'}>
+          <p
+            id={`${step.id}-hint`}
+            className={
+              showFormatError ? 'text-xs text-destructive' : 'text-xs text-muted-foreground'
+            }
+          >
             {showFormatError ? identityFormatMessage(identityKind) : definition.formatHint}
           </p>
         </div>
@@ -203,7 +228,9 @@ function PaidCheckForm({
             placeholder="As printed on the PAN"
             autoComplete="off"
           />
-          <p className="text-xs text-muted-foreground">Optional — confirms the PAN belongs to this name.</p>
+          <p className="text-xs text-muted-foreground">
+            Optional — confirms the PAN belongs to this name.
+          </p>
         </div>
       ) : null}
 
@@ -279,7 +306,9 @@ function PaidCheckForm({
         </Button>
       </div>
       {!available && !retryFree ? (
-        <p className="text-xs text-muted-foreground">This check is not available right now. Please try again later.</p>
+        <p className="text-xs text-muted-foreground">
+          This check is not available right now. Please try again later.
+        </p>
       ) : null}
     </div>
   );
@@ -304,7 +333,13 @@ export function OutcomeAlert({
   const retry = state === VerificationStepState.RETRY_REQUIRED;
   return (
     <Alert variant={verified ? 'success' : pending ? 'info' : retry ? 'warning' : 'destructive'}>
-      {verified ? <BadgeCheck className="size-4" /> : pending ? <Clock3 className="size-4" /> : <ShieldX className="size-4" />}
+      {verified ? (
+        <BadgeCheck className="size-4" />
+      ) : pending ? (
+        <Clock3 className="size-4" />
+      ) : (
+        <ShieldX className="size-4" />
+      )}
       <AlertTitle>
         {verified
           ? `${label} verified`
@@ -316,7 +351,9 @@ export function OutcomeAlert({
                 ? 'Your fee is kept — retry free'
                 : `${label} not verified`}
       </AlertTitle>
-      {message && !verified ? <AlertDescription className="text-xs leading-relaxed">{message}</AlertDescription> : null}
+      {message && !verified ? (
+        <AlertDescription className="text-xs leading-relaxed">{message}</AlertDescription>
+      ) : null}
     </Alert>
   );
 }
@@ -336,7 +373,8 @@ function StateNotice({ step }: { step: VerificationStepView }) {
         <Alert variant="info">
           <Clock3 className="size-4" />
           <AlertDescription>
-            A payment for this check has not completed yet. Paying again resumes it — you are never charged twice.
+            A payment for this check has not completed yet. Paying again resumes it — you are never
+            charged twice.
           </AlertDescription>
         </Alert>
       );
@@ -345,7 +383,9 @@ function StateNotice({ step }: { step: VerificationStepView }) {
         <Alert variant="warning">
           <RotateCcw className="size-4" />
           <AlertTitle>Your fee is kept</AlertTitle>
-          <AlertDescription>{step.reason ?? 'The check could not be completed. Retry at no charge.'}</AlertDescription>
+          <AlertDescription>
+            {step.reason ?? 'The check could not be completed. Retry at no charge.'}
+          </AlertDescription>
         </Alert>
       );
     case VerificationStepState.FAILED:

@@ -78,7 +78,10 @@ export async function bookingFinanceSummary(
   const revenue = Number(booking.totalAmount) - Number(booking.refundAmount ?? 0);
   const [commission, settlement] = await Promise.all([
     prisma.marketplaceCommission.findUnique({ where: { bookingId } }),
-    prisma.marketplaceSettlement.findFirst({ where: { bookingId }, orderBy: { createdAt: 'desc' } }),
+    prisma.marketplaceSettlement.findFirst({
+      where: { bookingId },
+      orderBy: { createdAt: 'desc' },
+    }),
   ]);
 
   return {
@@ -87,7 +90,9 @@ export async function bookingFinanceSummary(
     costs: (booking.costBreakdown as { label: string; amount: number }[] | null) ?? null,
     recordedCosts: booking.providerCost !== null ? Number(booking.providerCost) : null,
     profitBasis: commission ? Number(commission.profitBasis) : null,
-    commissionRate: commission ? Number(commission.rate) : profitCommission({ revenue: 0, costBasis: 0 }).rate,
+    commissionRate: commission
+      ? Number(commission.rate)
+      : profitCommission({ revenue: 0, costBasis: 0 }).rate,
     commissionAmount: commission ? Number(commission.amount) : null,
     netAfterCommission: commission
       ? Math.round((Number(commission.profitBasis) - Number(commission.amount)) * 100) / 100
@@ -123,7 +128,10 @@ export async function recordBookingCosts(
   });
   if (!payment) throw errors.businessRule('This booking has no successful payment to settle.');
 
-  const costs = input.costs.map((cost) => ({ label: cost.label, amount: Math.round(cost.amount * 100) / 100 }));
+  const costs = input.costs.map((cost) => ({
+    label: cost.label,
+    amount: Math.round(cost.amount * 100) / 100,
+  }));
   const recordedCosts = Math.round(costs.reduce((sum, cost) => sum + cost.amount, 0) * 100) / 100;
   const revenue = Number(payment.amount) - Number(payment.refundedAmount);
   const paymentReference = payment.providerReference ?? payment.reference;
@@ -133,7 +141,8 @@ export async function recordBookingCosts(
       where: { id: bookingId, costsFinalizedAt: null },
       data: { providerCost: recordedCosts, costBreakdown: costs, costsFinalizedAt: new Date() },
     });
-    if (marked.count !== 1) throw errors.conflict('The costs for this booking are already recorded.');
+    if (marked.count !== 1)
+      throw errors.conflict('The costs for this booking are already recorded.');
 
     const row = await recordCommission(tx, {
       kind: 'TRAVEL_BOOKING',
@@ -201,7 +210,10 @@ export async function recordBookingCosts(
     priority: NotificationPriority.NORMAL,
     actionUrl: `/travel/provider/bookings/${bookingId}`,
   });
-  travelFinanceLogger.info({ bookingId, commission: Number(commission.amount) }, 'Booking costs recorded');
+  travelFinanceLogger.info(
+    { bookingId, commission: Number(commission.amount) },
+    'Booking costs recorded',
+  );
 
   return bookingFinanceSummary(auth, bookingId);
 }

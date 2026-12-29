@@ -101,7 +101,12 @@ export function WalletBankForm({
             <FormItem>
               <FormLabel required>IFSC</FormLabel>
               <FormControl>
-                <Input className="uppercase" autoComplete="off" placeholder="HDFC0001234" {...field} />
+                <Input
+                  className="uppercase"
+                  autoComplete="off"
+                  placeholder="HDFC0001234"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

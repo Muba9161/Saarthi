@@ -138,7 +138,8 @@ function OwnershipReviewDialog({
       onSent();
       onOpenChange(false);
     },
-    onError: (error) => toast.error('Could not send the request', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not send the request', { description: errorMessage(error) }),
   });
 
   const length = message.trim().length;
@@ -151,8 +152,8 @@ function OwnershipReviewDialog({
           <DialogTitle>Ask Vahak to confirm this vehicle is yours</DialogTitle>
           <DialogDescription>
             A person on the Vahak team reads this and decides. Tell them why the automatic check
-            could not match you - for example a name spelt differently, a married name, or a
-            vehicle registered to a family member.
+            could not match you - for example a name spelt differently, a married name, or a vehicle
+            registered to a family member.
           </DialogDescription>
         </DialogHeader>
 
@@ -192,8 +193,8 @@ function OwnershipReviewDialog({
               onChange={(event) => setFile(event.target.files?.[0] ?? null)}
             />
             <p className="text-xs text-muted-foreground">
-              A photo or PDF of the RC helps if you have one. Without it, your message is enough
-              to send.
+              A photo or PDF of the RC helps if you have one. Without it, your message is enough to
+              send.
             </p>
           </div>
 

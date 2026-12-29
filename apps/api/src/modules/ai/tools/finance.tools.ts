@@ -195,9 +195,7 @@ export const FINANCE_TOOLS: AiTool[] = [
       return result(
         {
           count: items.length,
-          totalOverdue: Number(
-            items.reduce((sum, item) => sum + item.outstanding, 0).toFixed(2),
-          ),
+          totalOverdue: Number(items.reduce((sum, item) => sum + item.outstanding, 0).toFixed(2)),
           installments: items,
         },
         { recordCount: items.length },
@@ -227,7 +225,14 @@ export const FINANCE_TOOLS: AiTool[] = [
       });
 
       const monthlyFor = (emi: number, frequency: string): number => {
-        const months = frequency === 'QUARTERLY' ? 3 : frequency === 'HALF_YEARLY' ? 6 : frequency === 'ANNUAL' ? 12 : 1;
+        const months =
+          frequency === 'QUARTERLY'
+            ? 3
+            : frequency === 'HALF_YEARLY'
+              ? 6
+              : frequency === 'ANNUAL'
+                ? 12
+                : 1;
         return emi / months;
       };
 

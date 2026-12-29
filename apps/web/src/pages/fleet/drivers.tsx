@@ -298,11 +298,7 @@ function AddDriverDialog({
 
   return (
     <Dialog open={open} onOpenChange={close}>
-      <DialogContent
-        className={
-          setupUrl ? 'max-w-lg' : `${WIZARD_DIALOG_CONTENT} sm:max-w-3xl`
-        }
-      >
+      <DialogContent className={setupUrl ? 'max-w-lg' : `${WIZARD_DIALOG_CONTENT} sm:max-w-3xl`}>
         <DialogHeader className={setupUrl ? undefined : WIZARD_DIALOG_HEADER}>
           <DialogTitle>Add a driver</DialogTitle>
           <DialogDescription>

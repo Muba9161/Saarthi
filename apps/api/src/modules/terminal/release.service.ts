@@ -121,9 +121,7 @@ export async function createRelease(input: {
   }
 
   if (!(SHIPPABLE_APPLICATION_IDS as readonly string[]).includes(info.applicationId)) {
-    const isDebug = SHIPPABLE_APPLICATION_IDS.some(
-      (id) => info.applicationId === `${id}.debug`,
-    );
+    const isDebug = SHIPPABLE_APPLICATION_IDS.some((id) => info.applicationId === `${id}.debug`);
     throw errors.validation(
       `That APK is ${info.applicationId}, which is not a Vahak app. ` +
         (isDebug

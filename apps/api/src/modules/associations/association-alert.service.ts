@@ -372,9 +372,7 @@ export async function routeIncidentToAssociations(incidentId: string): Promise<n
           district: match.district,
           state: match.state,
           description: incident.description,
-          driverName: driver
-            ? `${driver.user.firstName} ${driver.user.lastName}`.trim()
-            : null,
+          driverName: driver ? `${driver.user.firstName} ${driver.user.lastName}`.trim() : null,
           driverPhone: driver?.user.phone ?? null,
           contactPhone: incident.contactPhone,
           distanceKm: match.distanceKm,

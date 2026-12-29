@@ -89,7 +89,11 @@ function backFields(record: VehicleRcRecord): RcField[] {
     {
       label: 'Hypothecated to',
       value:
-        record.financed === false ? 'None' : record.financed ? (record.financer ?? 'Financed') : null,
+        record.financed === false
+          ? 'None'
+          : record.financed
+            ? (record.financer ?? 'Financed')
+            : null,
     },
     { label: 'Permit', value: joined([record.permit.type, record.permit.number]) },
     { label: 'Permit valid until', value: record.permit.validUntil },
@@ -140,7 +144,8 @@ export function VirtualRcPaper({
   /** When the provider last refreshed the record, as printed. */
   asOf: string;
 }) {
-  const fields = side === 'front' ? frontFields(record, plate.replace(/-/g, '')) : backFields(record);
+  const fields =
+    side === 'front' ? frontFields(record, plate.replace(/-/g, '')) : backFields(record);
 
   return (
     <article
@@ -154,8 +159,8 @@ export function VirtualRcPaper({
         <div>
           <p className="vrc-title">Certificate of registration</p>
           <p className="vrc-subtitle">
-            {side === 'front' ? 'Part A · registration and owner' : 'Part B · vehicle particulars'} ·
-            virtual copy
+            {side === 'front' ? 'Part A · registration and owner' : 'Part B · vehicle particulars'}{' '}
+            · virtual copy
           </p>
         </div>
         <div className="flex flex-col items-end gap-2.5">

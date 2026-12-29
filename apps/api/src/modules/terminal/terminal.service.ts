@@ -245,8 +245,7 @@ async function terminalHealth(
     // verdict: a parked vehicle is silent and perfectly healthy, and reporting
     // it offline would put a red dot on every truck in the yard overnight.
     online:
-      heartbeatAgeMs !== null &&
-      heartbeatAgeMs <= DEVICE_HEARTBEAT_INTERVAL_SECONDS * 1000 * 6,
+      heartbeatAgeMs !== null && heartbeatAgeMs <= DEVICE_HEARTBEAT_INTERVAL_SECONDS * 1000 * 6,
     batteryPercent: snapshot?.batteryPercent ?? null,
     batteryCharging: snapshot?.batteryCharging ?? null,
     networkType: (snapshot?.networkType ?? DeviceNetworkType.UNKNOWN) as DeviceNetworkType,

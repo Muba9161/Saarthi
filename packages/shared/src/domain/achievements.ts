@@ -70,7 +70,10 @@ export const ACHIEVEMENT_DEFINITIONS: AchievementDefinition[] = [
     tier: 'GOLD',
     isEarned: (m) => m.completedTrips >= 20 && m.onTimeTrips / Math.max(1, m.completedTrips) >= 0.9,
     progress: (m) =>
-      Math.min(ratio(m.completedTrips, 20), ratio(m.onTimeTrips / Math.max(1, m.completedTrips), 0.9)),
+      Math.min(
+        ratio(m.completedTrips, 20),
+        ratio(m.onTimeTrips / Math.max(1, m.completedTrips), 0.9),
+      ),
   },
   {
     code: AchievementCode.CENTURY_TRIPS,
@@ -152,9 +155,7 @@ export interface AchievementEvaluation {
   progress: number;
 }
 
-export function evaluateAchievements(
-  metrics: DriverAchievementMetrics,
-): AchievementEvaluation[] {
+export function evaluateAchievements(metrics: DriverAchievementMetrics): AchievementEvaluation[] {
   return ACHIEVEMENT_DEFINITIONS.map((definition) => ({
     code: definition.code,
     earned: definition.isEarned(metrics),

@@ -150,9 +150,7 @@ export class DeviceWebRtcVideoProvider implements VideoProvider {
       // Thrown at construction so the factory can fall back at boot, rather
       // than every camera request failing at the moment somebody urgently
       // needs one.
-      throw new Error(
-        'VIDEO_PROVIDER=device requires VIDEO_GATEWAY_URL and VIDEO_GATEWAY_SECRET.',
-      );
+      throw new Error('VIDEO_PROVIDER=device requires VIDEO_GATEWAY_URL and VIDEO_GATEWAY_SECRET.');
     }
     this.gatewayUrl = config.video.gatewayUrl;
     this.secret = config.video.gatewaySecret;

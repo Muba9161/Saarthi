@@ -13,7 +13,12 @@ import { useAuth } from '@/features/auth/auth-context';
 import { useChannels, useRealtime } from '@/hooks/use-realtime';
 import { PageHeader } from '@/components/common/page-header';
 import { StatusBadge, StatusDot } from '@/components/common/status-badge';
-import { EmptyState, ErrorState, FeatureLockedState, LoadingState } from '@/components/common/states';
+import {
+  EmptyState,
+  ErrorState,
+  FeatureLockedState,
+  LoadingState,
+} from '@/components/common/states';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';

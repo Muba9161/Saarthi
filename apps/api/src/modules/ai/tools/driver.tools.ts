@@ -257,10 +257,7 @@ export const DRIVER_TOOLS: AiTool[] = [
         {
           basis: ResultBasis.RULE_RESULT,
           recordCount: performance.length,
-          caveats:
-            performance.length > 30
-              ? [`Showing 30 of ${performance.length} drivers.`]
-              : [],
+          caveats: performance.length > 30 ? [`Showing 30 of ${performance.length} drivers.`] : [],
         },
       );
     },

@@ -38,7 +38,11 @@ function paidPlansFor(organizationType: OrganizationType | null | undefined): Pl
 }
 
 function inrDate(value: string): string {
-  return new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  return new Date(value).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 }
 
 /**
@@ -71,7 +75,8 @@ export function PlanPicker({
       });
       onChosen();
     },
-    onError: (error) => toast.error('Could not choose that plan', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not choose that plan', { description: errorMessage(error) }),
   });
 
   const plans = paidPlansFor(organizationType);
@@ -105,12 +110,17 @@ export function PlanPicker({
                     className="flex h-full flex-col gap-3 rounded-xl border border-border bg-card p-4"
                   >
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 id={`plan-${plan.tier}`} className="text-base font-semibold tracking-tight">
+                      <h3
+                        id={`plan-${plan.tier}`}
+                        className="text-base font-semibold tracking-tight"
+                      >
                         {plan.name}
                       </h3>
                       <p className="text-lg font-semibold tabular-nums">
                         {formatCurrency(plan.priceMonthly ?? 0)}
-                        <span className="ml-1 text-2xs font-normal text-muted-foreground">/month</span>
+                        <span className="ml-1 text-2xs font-normal text-muted-foreground">
+                          /month
+                        </span>
                       </p>
                     </div>
                     <p className="text-sm text-muted-foreground">{plan.description}</p>

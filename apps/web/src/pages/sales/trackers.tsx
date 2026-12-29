@@ -137,7 +137,12 @@ export function SalesTrackersPage(): React.ReactElement {
       header: '',
       cell: (row) =>
         row.status === TrackerHandoverStatus.ASSIGNED_TO_SALESMAN ? (
-          <Button size="sm" variant="outline" onClick={() => setHandingOver(row)} disabled={!canSell}>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={() => setHandingOver(row)}
+            disabled={!canSell}
+          >
             Hand over
           </Button>
         ) : null,
@@ -172,10 +177,10 @@ export function SalesTrackersPage(): React.ReactElement {
       <Alert>
         <PackageCheck className="h-4 w-4" />
         <AlertDescription className="text-xs">
-          Recording a handover does not switch a tracker on or charge anybody. The customer paid
-          for it on their subscription; they fit it to a vehicle from their own subscription
-          screen, then the driver connects it with the Humsafar app. Vahak marks a unit
-          installed on its own, from the vehicle’s device record.
+          Recording a handover does not switch a tracker on or charge anybody. The customer paid for
+          it on their subscription; they fit it to a vehicle from their own subscription screen,
+          then the driver connects it with the Humsafar app. Vahak marks a unit installed on its
+          own, from the vehicle’s device record.
         </AlertDescription>
       </Alert>
 
@@ -195,10 +200,7 @@ export function SalesTrackersPage(): React.ReactElement {
         />
       </section>
 
-      <HandoverDialog
-        handover={handingOver}
-        onClose={() => setHandingOver(null)}
-      />
+      <HandoverDialog handover={handingOver} onClose={() => setHandingOver(null)} />
     </div>
   );
 }
@@ -277,8 +279,8 @@ function HandoverDialog({
               placeholder="Printed on the unit"
             />
             <p className="text-xs text-muted-foreground">
-              Saved onto the customer’s own subscription record too, so they can see which unit
-              they have.
+              Saved onto the customer’s own subscription record too, so they can see which unit they
+              have.
             </p>
           </div>
           <div className="space-y-1.5">

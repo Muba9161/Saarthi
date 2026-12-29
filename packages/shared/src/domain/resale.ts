@@ -65,7 +65,9 @@ export function checkListingPublishGates(context: ListingPublishContext): GateRe
   if (!context.vehicleBelongsToSeller) {
     blockers.push('This vehicle is not registered to your organization.');
   } else if (!context.vehicleOwnershipConfirmed) {
-    blockers.push('Confirm that you own this vehicle. Its Ownership card on the vehicle page shows how.');
+    blockers.push(
+      'Confirm that you own this vehicle. Its Ownership card on the vehicle page shows how.',
+    );
   }
   if (context.vehicleOnActiveTrip) {
     blockers.push('The vehicle is on an active trip. Complete or reassign the trip first.');
@@ -245,9 +247,7 @@ export function offerDiscountPercent(askingPrice: number, offerAmount: number): 
  * buyer is wavering, and refusing it loses the sale when they walk.
  */
 export function acceptsOffers(status: VehicleListingStatus): boolean {
-  return (
-    status === VehicleListingStatus.PUBLISHED || status === VehicleListingStatus.RESERVED
-  );
+  return status === VehicleListingStatus.PUBLISHED || status === VehicleListingStatus.RESERVED;
 }
 
 /** Fields a buyer must never receive, whatever the serialiser is asked for. */

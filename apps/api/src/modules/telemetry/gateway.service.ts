@@ -426,7 +426,10 @@ export async function ingest(
     outcome.accepted += 1;
     latestAccepted = reading;
     for (const metric of reading.metrics) observed.add(metric);
-    if (reading.sequence !== null && (highestSequence === null || reading.sequence > highestSequence)) {
+    if (
+      reading.sequence !== null &&
+      (highestSequence === null || reading.sequence > highestSequence)
+    ) {
       highestSequence = reading.sequence;
     }
 

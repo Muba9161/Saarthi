@@ -2,15 +2,7 @@ import * as React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import {
-  BadgeCheck,
-  Check,
-  Clock,
-  MonitorSmartphone,
-  ShieldAlert,
-  Truck,
-  X,
-} from 'lucide-react';
+import { BadgeCheck, Check, Clock, MonitorSmartphone, ShieldAlert, Truck, X } from 'lucide-react';
 import {
   Permission,
   RealtimeEvent,
@@ -33,12 +25,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { MediaImage } from '@/features/media/media-image';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
 import { Textarea } from '@/components/ui/textarea';
@@ -77,11 +64,7 @@ interface ApprovalDetail extends TerminalSessionView {
   events: { id: string; eventType: string; description: string | null; createdAt: string }[];
 }
 
-const PENDING_STATUSES = new Set([
-  'DRIVER_IDENTIFIED',
-  'SELFIE_SUBMITTED',
-  'PENDING_APPROVAL',
-]);
+const PENDING_STATUSES = new Set(['DRIVER_IDENTIFIED', 'SELFIE_SUBMITTED', 'PENDING_APPROVAL']);
 
 /** Seconds remaining, ticking, so a stale countdown cannot look live. */
 function useTicker(): number {
@@ -103,8 +86,7 @@ function EscalationClock({
   if (session.status !== 'PENDING_APPROVAL' || !session.submittedAt) return null;
 
   const deadline =
-    new Date(session.submittedAt).getTime() +
-    TERMINAL_APPROVAL_SLA.escalateAfterMinutes * 60_000;
+    new Date(session.submittedAt).getTime() + TERMINAL_APPROVAL_SLA.escalateAfterMinutes * 60_000;
   const remaining = Math.round((deadline - now) / 1000);
   const overdue = remaining <= 0;
   const minutes = Math.floor(Math.abs(remaining) / 60);
@@ -152,7 +134,7 @@ function RequestCard({
   return (
     <Card className={cn(pending && 'border-primary/40')}>
       <CardContent className="flex flex-wrap items-center gap-4 p-4">
-{/*
+        {/*
           The photograph the approver is deciding on.
           Fetched with the session token: a plain `<img src>` sends no
           Authorization header, so this rendered as an empty box — which meant
@@ -178,9 +160,7 @@ function RequestCard({
           </p>
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <LicenceBadge session={session} />
-            <Badge variant={pending ? 'default' : 'outline'}>
-              {humanizeEnum(session.status)}
-            </Badge>
+            <Badge variant={pending ? 'default' : 'outline'}>{humanizeEnum(session.status)}</Badge>
           </div>
         </div>
 
@@ -242,8 +222,7 @@ function DecisionDialog({
   });
 
   const reject = useMutation({
-    mutationFn: () =>
-      api.post(`/terminal/assignments/${sessionId}/reject`, { reason }),
+    mutationFn: () => api.post(`/terminal/assignments/${sessionId}/reject`, { reason }),
     onSuccess: async () => {
       toast.success('Request rejected. The driver has been told why.');
       await invalidate();

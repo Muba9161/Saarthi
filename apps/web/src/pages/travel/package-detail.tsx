@@ -189,7 +189,9 @@ export function TravelPackageDetailPage() {
         <span className="text-muted-foreground">{quote.data.breakdown}</span>
         <span className="tabular-nums">{formatCurrency(quote.data.subtotal)}</span>
       </div>
-      <p className="text-2xs text-muted-foreground">No booking fee - you pay the provider&rsquo;s price.</p>
+      <p className="text-2xs text-muted-foreground">
+        No booking fee - you pay the provider&rsquo;s price.
+      </p>
       <div className="flex justify-between gap-3 border-t border-white/40 pt-1.5 font-semibold dark:border-white/[0.08]">
         <span>Total</span>
         <span className="tabular-nums">{formatCurrency(quote.data.total)}</span>
@@ -240,7 +242,8 @@ export function TravelPackageDetailPage() {
             htmlFor="start"
             required
             error={
-              bookingErrors.startDate ?? (tooSoon ? `At least ${MIN_LEAD_HOURS} hours' notice` : null)
+              bookingErrors.startDate ??
+              (tooSoon ? `At least ${MIN_LEAD_HOURS} hours' notice` : null)
             }
           >
             <Input
@@ -352,8 +355,7 @@ export function TravelPackageDetailPage() {
     }
 
     if (step.id === 'trip') {
-      if (!partyValid)
-        found.passengers = `${data.minPassengers}–${data.maxPassengers} passengers`;
+      if (!partyValid) found.passengers = `${data.minPassengers}–${data.maxPassengers} passengers`;
       if (!startDate) found.startDate = 'Pick a start date and time.';
       else if (tooSoon) found.startDate = `At least ${MIN_LEAD_HOURS} hours' notice`;
     }
@@ -576,7 +578,8 @@ export function TravelPackageDetailPage() {
                   ) : null}
                   {data.vehicle ? (
                     <span className="inline-flex items-center gap-1">
-                      <Car className="h-3.5 w-3.5" /> {data.vehicle.model ?? data.vehicle.registrationNumber}
+                      <Car className="h-3.5 w-3.5" />{' '}
+                      {data.vehicle.model ?? data.vehicle.registrationNumber}
                     </span>
                   ) : null}
                 </div>

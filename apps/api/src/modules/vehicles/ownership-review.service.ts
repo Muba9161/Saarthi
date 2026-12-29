@@ -92,7 +92,7 @@ export async function requestOwnershipReview(
       truckId: subject.truckId,
       message: input.message,
       attachmentKey: stored?.storageKey ?? null,
-      attachmentName: stored ? attachment?.fileName ?? null : null,
+      attachmentName: stored ? (attachment?.fileName ?? null) : null,
       attachmentMimeType: stored?.mimeType ?? null,
       attachmentSize: stored?.size ?? null,
     },
@@ -130,10 +130,16 @@ async function reviewSubject(
     auth.isPlatformAdmin || hasPermission(auth.permissions, permission);
 
   if (input.vehicleId) {
-    if (!may(Permission.VEHICLES_UPDATE)) throw errors.forbidden('Your role cannot manage vehicles.');
+    if (!may(Permission.VEHICLES_UPDATE))
+      throw errors.forbidden('Your role cannot manage vehicles.');
     const truck = await prisma.truck.findUnique({
       where: { id: input.vehicleId },
-      select: { organizationId: true, registrationNumber: true, ownershipStatus: true, archivedAt: true },
+      select: {
+        organizationId: true,
+        registrationNumber: true,
+        ownershipStatus: true,
+        archivedAt: true,
+      },
     });
     if (!truck || truck.archivedAt || truck.organizationId !== organizationId) {
       throw errors.notFound('Vehicle');
@@ -153,10 +159,14 @@ async function reviewSubject(
     select: { organizationId: true, ownershipStatus: true },
   });
   if (!holder) {
-    throw errors.businessRule(`${registrationNumber} is not on Vahak yet, so there is nothing to review. Add it as usual.`);
+    throw errors.businessRule(
+      `${registrationNumber} is not on Vahak yet, so there is nothing to review. Add it as usual.`,
+    );
   }
   if (holder.organizationId === organizationId) {
-    throw errors.businessRule(`${registrationNumber} is already on your account. Ask for a review from its Ownership card.`);
+    throw errors.businessRule(
+      `${registrationNumber} is already on your account. Ask for a review from its Ownership card.`,
+    );
   }
   if (holder.ownershipStatus === VehicleOwnershipStatus.VERIFIED) {
     throw errors.businessRule(
@@ -221,7 +231,8 @@ async function summaries(rows: ReviewRow[]): Promise<OwnershipReviewSummary[]> {
     const user = users.find((entry) => entry.id === row.requestedById);
     return {
       ...toView(row),
-      organizationName: organizations.find((entry) => entry.id === row.organizationId)?.name ?? null,
+      organizationName:
+        organizations.find((entry) => entry.id === row.organizationId)?.name ?? null,
       requestedByName: user ? `${user.firstName} ${user.lastName}`.trim() : null,
     };
   });

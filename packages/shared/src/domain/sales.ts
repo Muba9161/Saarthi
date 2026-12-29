@@ -16,12 +16,7 @@
  *     assertion.
  */
 
-import {
-  ReferralSource,
-  SalesLeadStatus,
-  SalesmanStatus,
-  TrackerHandoverStatus,
-} from './enums';
+import { ReferralSource, SalesLeadStatus, SalesmanStatus, TrackerHandoverStatus } from './enums';
 
 // ---------------------------------------------------------------------------
 // GODID and referral codes
@@ -232,8 +227,7 @@ export interface OnboardingReadiness {
 /** Whether a readiness report clears the bar for completing onboarding. */
 export function onboardingIsComplete(steps: readonly OnboardingStepResult[]): boolean {
   return (
-    steps.length === ONBOARDING_STEPS.length &&
-    steps.every((step) => step.state === 'CONFIRMED')
+    steps.length === ONBOARDING_STEPS.length && steps.every((step) => step.state === 'CONFIRMED')
   );
 }
 

@@ -274,9 +274,7 @@ export const registerSchema = z
      * a settings screen, because somebody who cannot read the form is not
      * going to find the setting that fixes it.
      */
-    preferredLanguage: z
-      .enum(SUPPORTED_LOCALES as [string, ...string[]])
-      .default(DEFAULT_LOCALE),
+    preferredLanguage: z.enum(SUPPORTED_LOCALES as [string, ...string[]]).default(DEFAULT_LOCALE),
     /** Required for the roles in `ORGANIZATION_NAME_REQUIRED_ROLES`. */
     organizationName: optionalTrimmedString(160),
     /** Optional business registration number for the new organization. */
@@ -354,7 +352,12 @@ export const registerSchema = z
      * asked to be a business. Their organization is named after them, exactly
      * as an individual customer's is.
      */
-    if (!personal && role && ORGANIZATION_NAME_REQUIRED_ROLES.includes(role) && !value.organizationName) {
+    if (
+      !personal &&
+      role &&
+      ORGANIZATION_NAME_REQUIRED_ROLES.includes(role) &&
+      !value.organizationName
+    ) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['organizationName'],

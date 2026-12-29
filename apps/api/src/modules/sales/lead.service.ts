@@ -242,10 +242,7 @@ export interface LeadEventView {
   createdAt: string;
 }
 
-export async function leadHistory(
-  id: string,
-  salesmanId: string | null,
-): Promise<LeadEventView[]> {
+export async function leadHistory(id: string, salesmanId: string | null): Promise<LeadEventView[]> {
   await getLead(id, salesmanId);
   const rows = await prisma.salesLeadEvent.findMany({
     where: { leadId: id },
@@ -620,8 +617,7 @@ export async function syncFromCustomerState(leadId: string): Promise<SalesLeadSt
     }),
   ]);
 
-  const subscribed =
-    subscription?.status === 'ACTIVE' || subscription?.status === 'TRIALING';
+  const subscribed = subscription?.status === 'ACTIVE' || subscription?.status === 'TRIALING';
   if (!subscribed) return null;
 
   const fitted = trackers.filter((tracker) => tracker.truckId !== null).length;

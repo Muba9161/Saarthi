@@ -309,8 +309,8 @@ function CreateLeadDialog({
         <DialogHeader>
           <DialogTitle>New lead</DialogTitle>
           <DialogDescription>
-            Only the name and a phone number are needed now. Everything else can be filled in
-            after the visit.
+            Only the name and a phone number are needed now. Everything else can be filled in after
+            the visit.
           </DialogDescription>
         </DialogHeader>
 

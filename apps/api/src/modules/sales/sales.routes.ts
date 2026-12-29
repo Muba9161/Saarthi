@@ -31,7 +31,15 @@ import {
 } from '@saarthi/shared';
 import { z } from 'zod';
 import { config } from '../../config/env';
-import { created, makePagination, ok, paginated, parseBody, parseParams, parseQuery } from '../../lib/http';
+import {
+  created,
+  makePagination,
+  ok,
+  paginated,
+  parseBody,
+  parseParams,
+  parseQuery,
+} from '../../lib/http';
 import { publicAppUrl } from '../../lib/public-url';
 import { requireAuth, requirePermission, requirePlatformAdmin } from '../../server/guards';
 import { renderPayloadDataUri } from '../qr/qr-render.service';
@@ -561,45 +569,29 @@ export async function salesRoutes(app: FastifyInstance): Promise<void> {
   // Platform administration
   // =========================================================================
 
-  app.get(
-    '/salesmen',
-    { preHandler: requirePlatformAdmin() },
-    async (request, reply) => {
-      const query = parseQuery(salesmanListQuerySchema, request.query ?? {});
-      const { items, total } = await salesmanService.listSalesmen(query);
-      return paginated(reply, items, makePagination(query.page, query.pageSize, total));
-    },
-  );
+  app.get('/salesmen', { preHandler: requirePlatformAdmin() }, async (request, reply) => {
+    const query = parseQuery(salesmanListQuerySchema, request.query ?? {});
+    const { items, total } = await salesmanService.listSalesmen(query);
+    return paginated(reply, items, makePagination(query.page, query.pageSize, total));
+  });
 
-  app.post(
-    '/salesmen',
-    { preHandler: requirePlatformAdmin() },
-    async (request, reply) => {
-      const auth = requireAuth(request);
-      const input = parseBody(createSalesmanSchema, request.body ?? {});
-      return created(reply, await salesmanService.createSalesman(auth, input));
-    },
-  );
+  app.post('/salesmen', { preHandler: requirePlatformAdmin() }, async (request, reply) => {
+    const auth = requireAuth(request);
+    const input = parseBody(createSalesmanSchema, request.body ?? {});
+    return created(reply, await salesmanService.createSalesman(auth, input));
+  });
 
-  app.get(
-    '/salesmen/:id',
-    { preHandler: requirePlatformAdmin() },
-    async (request, reply) => {
-      const { id } = parseParams(idParamSchema, request.params);
-      return ok(reply, await salesmanService.getSalesman(id));
-    },
-  );
+  app.get('/salesmen/:id', { preHandler: requirePlatformAdmin() }, async (request, reply) => {
+    const { id } = parseParams(idParamSchema, request.params);
+    return ok(reply, await salesmanService.getSalesman(id));
+  });
 
-  app.patch(
-    '/salesmen/:id',
-    { preHandler: requirePlatformAdmin() },
-    async (request, reply) => {
-      const auth = requireAuth(request);
-      const { id } = parseParams(idParamSchema, request.params);
-      const input = parseBody(updateSalesmanSchema, request.body ?? {});
-      return ok(reply, await salesmanService.updateSalesman(auth, id, input));
-    },
-  );
+  app.patch('/salesmen/:id', { preHandler: requirePlatformAdmin() }, async (request, reply) => {
+    const auth = requireAuth(request);
+    const { id } = parseParams(idParamSchema, request.params);
+    const input = parseBody(updateSalesmanSchema, request.body ?? {});
+    return ok(reply, await salesmanService.updateSalesman(auth, id, input));
+  });
 
   /** Ask GODWeb. 503 when this environment has no GODWeb integration. */
   app.post(
@@ -674,7 +666,6 @@ export async function salesRoutes(app: FastifyInstance): Promise<void> {
       return ok(reply, await referralService.revokeAttribution(auth, id, input));
     },
   );
-
 }
 
 /**

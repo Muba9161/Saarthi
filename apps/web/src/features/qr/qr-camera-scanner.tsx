@@ -42,13 +42,7 @@ type BarcodeDetectorCtor = new (options?: { formats?: string[] }) => BarcodeDete
 const SCAN_INTERVAL_MS = 120;
 
 type ScannerStatus =
-  | 'idle'
-  | 'starting'
-  | 'scanning'
-  | 'denied'
-  | 'unavailable'
-  | 'insecure'
-  | 'failed';
+  'idle' | 'starting' | 'scanning' | 'denied' | 'unavailable' | 'insecure' | 'failed';
 
 function detectorCtor(): BarcodeDetectorCtor | null {
   const ctor = (globalThis as { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector;
@@ -154,9 +148,11 @@ export function QrCameraScanner({
         canvas.height = Math.round(source.videoHeight * scale);
         context.drawImage(source, 0, 0, canvas.width, canvas.height);
         const image = context.getImageData(0, 0, canvas.width, canvas.height);
-        return jsQR(image.data, image.width, image.height, {
-          inversionAttempts: 'dontInvert',
-        })?.data ?? null;
+        return (
+          jsQR(image.data, image.width, image.height, {
+            inversionAttempts: 'dontInvert',
+          })?.data ?? null
+        );
       };
     }
 
@@ -260,8 +256,8 @@ export function QrCameraScanner({
         <ShieldAlert />
         <AlertTitle>The camera needs a secure connection</AlertTitle>
         <AlertDescription>
-          Browsers only allow camera access over HTTPS. Open Vahak on its https:// address, or
-          type the code below instead.
+          Browsers only allow camera access over HTTPS. Open Vahak on its https:// address, or type
+          the code below instead.
         </AlertDescription>
       </Alert>
     );
@@ -281,7 +277,7 @@ export function QrCameraScanner({
         <AlertDescription>
           {status === 'denied'
             ? 'Allow camera access for this site in your browser settings, then reload. You can also type the code printed under the QR.'
-            : failure ?? 'Type the code printed under the QR instead.'}
+            : (failure ?? 'Type the code printed under the QR instead.')}
         </AlertDescription>
       </Alert>
     );

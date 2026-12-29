@@ -74,8 +74,8 @@ export function JoinFleetCard() {
           <div className="min-w-0 space-y-1">
             <p className="font-medium">Join a fleet</p>
             <p className="text-sm text-muted-foreground">
-              You are available for work. When a fleet owner takes you on, enter their Vahak
-              joining code here and you will work under their fleet.
+              You are available for work. When a fleet owner takes you on, enter their Vahak joining
+              code here and you will work under their fleet.
             </p>
             <p className="text-xs text-muted-foreground">
               Your trips, scores and documents stay with you from fleet to fleet. Your licence,

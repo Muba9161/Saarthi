@@ -52,12 +52,17 @@ export function BookingFinancePanel({
 
   const record = useMutation({
     mutationFn: () =>
-      api.post<BookingFinanceSummary>(`/travel/bookings/${bookingId}/finance/costs`, { costs: entered }),
+      api.post<BookingFinanceSummary>(`/travel/bookings/${bookingId}/finance/costs`, {
+        costs: entered,
+      }),
     onSuccess: (next) => {
       queryClient.setQueryData(queryKey, next);
-      toast.success('Costs recorded', { description: 'Your settlement is on its way to your bank account.' });
+      toast.success('Costs recorded', {
+        description: 'Your settlement is on its way to your bank account.',
+      });
     },
-    onError: (error) => toast.error('Could not record the costs', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not record the costs', { description: errorMessage(error) }),
   });
 
   if (!finance.data) return null;
@@ -72,7 +77,9 @@ export function BookingFinancePanel({
           description="Vahak takes 2% of your profit on this trip - nothing on a loss."
           actions={
             data.final ? (
-              <Badge variant="success">{data.settlementStatus ? humanizeEnum(data.settlementStatus) : 'Final'}</Badge>
+              <Badge variant="success">
+                {data.settlementStatus ? humanizeEnum(data.settlementStatus) : 'Final'}
+              </Badge>
             ) : null
           }
         />
@@ -83,7 +90,12 @@ export function BookingFinancePanel({
         {data.final ? (
           <>
             {(data.costs ?? []).map((cost) => (
-              <Row key={cost.label} label={cost.label} value={`− ${formatCurrency(cost.amount)}`} muted />
+              <Row
+                key={cost.label}
+                label={cost.label}
+                value={`− ${formatCurrency(cost.amount)}`}
+                muted
+              />
             ))}
             <Separator />
             <Row label="Profit" value={formatCurrency(data.profitBasis ?? 0)} />
@@ -92,7 +104,11 @@ export function BookingFinancePanel({
               value={`− ${formatCurrency(data.commissionAmount ?? 0)}`}
               muted
             />
-            <Row label="Net profit after commission" value={formatCurrency(data.netAfterCommission ?? 0)} strong />
+            <Row
+              label="Net profit after commission"
+              value={formatCurrency(data.netAfterCommission ?? 0)}
+              strong
+            />
           </>
         ) : canRecord ? (
           <>
@@ -107,7 +123,9 @@ export function BookingFinancePanel({
                     value={line.label}
                     onChange={(event) =>
                       setLines((current) =>
-                        current.map((entry, at) => (at === index ? { ...entry, label: event.target.value } : entry)),
+                        current.map((entry, at) =>
+                          at === index ? { ...entry, label: event.target.value } : entry,
+                        ),
                       )
                     }
                   />
@@ -120,7 +138,9 @@ export function BookingFinancePanel({
                     placeholder="₹"
                     onChange={(event) =>
                       setLines((current) =>
-                        current.map((entry, at) => (at === index ? { ...entry, amount: event.target.value } : entry)),
+                        current.map((entry, at) =>
+                          at === index ? { ...entry, amount: event.target.value } : entry,
+                        ),
                       )
                     }
                   />

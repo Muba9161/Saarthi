@@ -70,9 +70,7 @@ export function LocaleSplash() {
     if (!showing) return undefined;
     // The timer behind the lift is a fallback: a dropped `animationend` must
     // not strand the splash over the app.
-    const timer = leaving
-      ? window.setTimeout(remove, LIFT_MS)
-      : window.setTimeout(leave, SHOW_MS);
+    const timer = leaving ? window.setTimeout(remove, LIFT_MS) : window.setTimeout(leave, SHOW_MS);
     return () => window.clearTimeout(timer);
   }, [showing, leaving, leave, remove]);
 

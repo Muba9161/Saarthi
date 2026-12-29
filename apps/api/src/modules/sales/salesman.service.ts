@@ -434,10 +434,7 @@ export async function updateSalesman(
  * A transport failure throws and changes nothing but `lastCheckedAt`. A GODWeb
  * outage must never silently reject a real Saarthi Rahi.
  */
-export async function verifyAgainstGodWeb(
-  auth: AuthContext,
-  id: string,
-): Promise<SalesmanView> {
+export async function verifyAgainstGodWeb(auth: AuthContext, id: string): Promise<SalesmanView> {
   const existing = await prisma.salesmanProfile.findUnique({ where: { id } });
   if (!existing) throw errors.notFound('Saarthi Rahi profile');
 

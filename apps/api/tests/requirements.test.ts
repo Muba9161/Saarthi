@@ -99,7 +99,11 @@ describe('Requirements and bidding', () => {
     return `RJ14T${String(plateCounter).padStart(5, '0')}`;
   };
 
-  const JAIPUR = { addressLine: 'Bassi Industrial Area, Jaipur', latitude: 26.8351, longitude: 75.9843 };
+  const JAIPUR = {
+    addressLine: 'Bassi Industrial Area, Jaipur',
+    latitude: 26.8351,
+    longitude: 75.9843,
+  };
   const GURUGRAM = { addressLine: 'Sector 62, Gurugram', latitude: 28.4089, longitude: 77.0789 };
 
   async function postFreightRequirement(): Promise<string> {
@@ -207,7 +211,9 @@ describe('Requirements and bidding', () => {
 
   /** A Seller's cement listing a fleet can source a delivered bid from. */
   async function createSellerListing(): Promise<string> {
-    const seller = await prisma.supplier.findUniqueOrThrow({ where: { organizationId: supplierOrg.id } });
+    const seller = await prisma.supplier.findUniqueOrThrow({
+      where: { organizationId: supplierOrg.id },
+    });
     const listing = await prisma.material.create({
       data: {
         supplierId: seller.id,
@@ -838,7 +844,10 @@ describe('Requirements and bidding', () => {
       });
       expect(asFleet.body.data.supplierName).toBe(supplierOrg.name);
 
-      const asCustomer = await request<{ supplierName: string | null; supplierOrganizationId: string | null }>({
+      const asCustomer = await request<{
+        supplierName: string | null;
+        supplierOrganizationId: string | null;
+      }>({
         method: 'GET',
         url: `/api/v1/orders/${body.data.orderId}`,
         user: customer,
@@ -944,7 +953,11 @@ describe('Requirements and bidding', () => {
 
       const rivalOrg = await createOrganization(OrganizationType.FLEET_OWNER, PlanTier.BUSINESS);
       const rival = await createUser({ role: RoleName.FLEET_OWNER, organizationId: rivalOrg.id });
-      const rivalDriver = await createUser({ role: RoleName.DRIVER, organizationId: rivalOrg.id, driver: true });
+      const rivalDriver = await createUser({
+        role: RoleName.DRIVER,
+        organizationId: rivalOrg.id,
+        driver: true,
+      });
       const rivalTruck = await prisma.truck.create({
         data: {
           organizationId: rivalOrg.id,

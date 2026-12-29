@@ -33,7 +33,11 @@ export const MAX_HANDOVER_ATTEMPTS = 5;
 const MAX_ATTEMPTS = MAX_HANDOVER_ATTEMPTS;
 
 /** The code goes everywhere the customer might look: the app, the phone's notification, and SMS. */
-const CODE_CHANNELS = [NotificationChannel.IN_APP, NotificationChannel.PUSH, NotificationChannel.SMS];
+const CODE_CHANNELS = [
+  NotificationChannel.IN_APP,
+  NotificationChannel.PUSH,
+  NotificationChannel.SMS,
+];
 
 /**
  * Who may clear a handover without the code: whoever owns the operating
@@ -133,7 +137,13 @@ export async function issueDeliveryCode(tripId: string): Promise<string | null> 
 export async function issuePickupCode(bookingId: string): Promise<void> {
   const booking = await prisma.travelBooking.findUnique({
     where: { id: bookingId },
-    select: { id: true, reference: true, tripId: true, customerOrganizationId: true, bookedByUserId: true },
+    select: {
+      id: true,
+      reference: true,
+      tripId: true,
+      customerOrganizationId: true,
+      bookedByUserId: true,
+    },
   });
   if (!booking?.tripId) return;
   const { row, fresh } = await createOnce({
@@ -170,7 +180,9 @@ export async function clearHandover(
   code: string | undefined,
   actorUserId: string,
 ): Promise<void> {
-  const row = await prisma.handoverCode.findUnique({ where: { tripId_purpose: { tripId, purpose } } });
+  const row = await prisma.handoverCode.findUnique({
+    where: { tripId_purpose: { tripId, purpose } },
+  });
   if (!row || row.verifiedAt || row.overriddenAt) return;
 
   const detail = (extra: Record<string, unknown>) => ({ handover: { purpose, ...extra } });
@@ -185,8 +197,8 @@ export async function clearHandover(
     throw errors.handover(
       ErrorCode.HANDOVER_CODE_REQUIRED,
       purpose === HandoverPurpose.DELIVERY
-        ? "Ask the customer for their 4-digit delivery code."
-        : "Ask the passenger for their 4-digit pickup code.",
+        ? 'Ask the customer for their 4-digit delivery code.'
+        : 'Ask the passenger for their 4-digit pickup code.',
       detail({ required: true, attemptsLeft: MAX_ATTEMPTS - row.attempts }),
     );
   }
@@ -213,7 +225,10 @@ export async function clearHandover(
     where: { id: row.id, verifiedAt: null },
     data: { verifiedAt: new Date(), verifiedByUserId: actorUserId },
   });
-  const trip = await prisma.trip.findUnique({ where: { id: tripId }, select: { organizationId: true } });
+  const trip = await prisma.trip.findUnique({
+    where: { id: tripId },
+    select: { organizationId: true },
+  });
   await recordAudit({
     action: AuditAction.HANDOVER_CODE_VERIFIED,
     entityType: 'Trip',
@@ -226,11 +241,17 @@ export async function clearHandover(
 
 /** The handovers on a trip, for the fleet that runs it. */
 export async function handoversForTrip(auth: AuthContext, tripId: string): Promise<HandoverView[]> {
-  const trip = await prisma.trip.findUnique({ where: { id: tripId }, select: { organizationId: true } });
+  const trip = await prisma.trip.findUnique({
+    where: { id: tripId },
+    select: { organizationId: true },
+  });
   if (!trip || (!auth.isPlatformAdmin && trip.organizationId !== auth.organizationId)) {
     throw errors.notFound('Trip');
   }
-  const rows = await prisma.handoverCode.findMany({ where: { tripId }, orderBy: { createdAt: 'asc' } });
+  const rows = await prisma.handoverCode.findMany({
+    where: { tripId },
+    orderBy: { createdAt: 'asc' },
+  });
   return rows.map(viewOf);
 }
 
@@ -259,7 +280,10 @@ export async function overrideHandover(
   tripId: string,
   input: HandoverOverrideInput,
 ): Promise<HandoverView> {
-  const trip = await prisma.trip.findUnique({ where: { id: tripId }, select: { organizationId: true, reference: true } });
+  const trip = await prisma.trip.findUnique({
+    where: { id: tripId },
+    select: { organizationId: true, reference: true },
+  });
   if (!trip || (!auth.isPlatformAdmin && trip.organizationId !== auth.organizationId)) {
     throw errors.notFound('Trip');
   }
@@ -274,7 +298,11 @@ export async function overrideHandover(
 
   const updated = await prisma.handoverCode.update({
     where: { id: row.id },
-    data: { overriddenAt: new Date(), overriddenByUserId: auth.user.id, overrideReason: input.reason },
+    data: {
+      overriddenAt: new Date(),
+      overriddenByUserId: auth.user.id,
+      overrideReason: input.reason,
+    },
   });
   await recordAudit({
     action: AuditAction.HANDOVER_CODE_OVERRIDDEN,
@@ -287,11 +315,20 @@ export async function overrideHandover(
 
   const what = input.purpose === HandoverPurpose.DELIVERY ? 'delivery' : 'pickup';
   void notifyOrganization(row.customerOrganizationId, {
-    type: input.purpose === HandoverPurpose.DELIVERY ? NotificationType.ORDER_DELIVERED : NotificationType.TRIP_STARTED,
+    type:
+      input.purpose === HandoverPurpose.DELIVERY
+        ? NotificationType.ORDER_DELIVERED
+        : NotificationType.TRIP_STARTED,
     title: `Your ${what} was confirmed without your code`,
     body: `The operator gave this reason: ${input.reason}`,
     priority: NotificationPriority.HIGH,
-    actionUrl: row.orderId ? `/orders/${row.orderId}` : row.bookingId ? `/travel/bookings/${row.bookingId}` : null,
-  }).catch((error: unknown) => logger.warn({ err: error, tripId }, 'Could not tell the customer about a handover override'));
+    actionUrl: row.orderId
+      ? `/orders/${row.orderId}`
+      : row.bookingId
+        ? `/travel/bookings/${row.bookingId}`
+        : null,
+  }).catch((error: unknown) =>
+    logger.warn({ err: error, tripId }, 'Could not tell the customer about a handover override'),
+  );
   return viewOf(updated);
 }

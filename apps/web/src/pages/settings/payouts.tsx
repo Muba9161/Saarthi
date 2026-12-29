@@ -2,7 +2,10 @@ import { useQuery } from '@tanstack/react-query';
 import { Permission } from '@saarthi/shared';
 import { api } from '@/lib/api-client';
 import { useAuth } from '@/features/auth/auth-context';
-import { PAYOUT_ACCOUNT_KEY, PayoutAccountCard } from '@/features/marketplace-finance/payout-account-card';
+import {
+  PAYOUT_ACCOUNT_KEY,
+  PayoutAccountCard,
+} from '@/features/marketplace-finance/payout-account-card';
 import { CommissionHistory } from '@/features/marketplace-finance/commission-history';
 import type { PayoutAccountView } from '@/features/marketplace-finance/types';
 import { PageHeader } from '@/components/common/page-header';

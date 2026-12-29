@@ -163,7 +163,10 @@ export function SourcedMaterialField({
         <dl className="grid grid-cols-2 gap-x-4 gap-y-2 rounded-md bg-muted/40 p-3 text-sm sm:grid-cols-4">
           <Figure label="Material cost" value={formatCurrency(reference)} />
           <Figure label="Your profit" value={preview ? formatCurrency(preview.profitBasis) : '—'} />
-          <Figure label={`Vahak (${rate})`} value={preview ? formatCurrency(preview.amount) : '—'} />
+          <Figure
+            label={`Vahak (${rate})`}
+            value={preview ? formatCurrency(preview.amount) : '—'}
+          />
           <Figure
             label="Net profit"
             value={preview ? formatCurrency(preview.profitBasis - preview.amount) : '—'}

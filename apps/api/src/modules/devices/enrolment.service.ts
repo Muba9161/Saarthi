@@ -94,9 +94,7 @@ export async function enrolDevice(
     );
   }
 
-  const expiresAt = new Date(
-    Date.now() + config.device.enrolmentTtlHours * 60 * 60 * 1000,
-  );
+  const expiresAt = new Date(Date.now() + config.device.enrolmentTtlHours * 60 * 60 * 1000);
   const secret = generateDeviceSecret();
   const secretHash = await hashDeviceSecret(secret);
 
@@ -299,9 +297,7 @@ export async function runEnrolmentExpirySweep(): Promise<number> {
 
   // Kept for a further window after expiry so a support question about a phone
   // that "would not pair yesterday" still has something to look at.
-  const purgeBefore = new Date(
-    now.getTime() - DEVICE_PENDING_ENROLMENT_TTL_HOURS * 60 * 60 * 1000,
-  );
+  const purgeBefore = new Date(now.getTime() - DEVICE_PENDING_ENROLMENT_TTL_HOURS * 60 * 60 * 1000);
   const purged = await prisma.deviceEnrolment.deleteMany({
     where: { status: { in: ['EXPIRED', 'REVOKED'] }, expiresAt: { lt: purgeBefore } },
   });

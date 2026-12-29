@@ -2,15 +2,7 @@ import * as React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import {
-  AlertTriangle,
-  ArrowLeft,
-  BellOff,
-  BellRing,
-  Check,
-  RefreshCw,
-  Truck,
-} from 'lucide-react';
+import { AlertTriangle, ArrowLeft, BellOff, BellRing, Check, RefreshCw, Truck } from 'lucide-react';
 import {
   Feature,
   InstallmentStatus,
@@ -20,7 +12,12 @@ import {
   humanizeEnum,
 } from '@saarthi/shared';
 import { ApiError, api, errorMessage } from '@/lib/api-client';
-import type { LoanDetail, LoanEventView, LoanInstallmentView, LoanSyncResult } from '@/lib/api-types';
+import type {
+  LoanDetail,
+  LoanEventView,
+  LoanInstallmentView,
+  LoanSyncResult,
+} from '@/lib/api-types';
 import { useAuth } from '@/features/auth/auth-context';
 import {
   InstallmentStatusBadge,
@@ -135,9 +132,7 @@ export function LoanDetailPage(): React.ReactElement {
   });
 
   if (!can(Permission.LOANS_READ)) {
-    return (
-      <UnauthorizedState message="Vehicle finance is restricted to the fleet owner." />
-    );
+    return <UnauthorizedState message="Vehicle finance is restricted to the fleet owner." />;
   }
   if (loan.isLoading) return <LoadingState label="Loading loan…" className="min-h-[50vh]" />;
   if (loan.isError) {
@@ -242,7 +237,9 @@ export function LoanDetailPage(): React.ReactElement {
                   onClick={() => sync.mutate()}
                   disabled={sync.isPending}
                 >
-                  <RefreshCw className={`mr-1 h-3.5 w-3.5 ${sync.isPending ? 'animate-spin' : ''}`} />
+                  <RefreshCw
+                    className={`mr-1 h-3.5 w-3.5 ${sync.isPending ? 'animate-spin' : ''}`}
+                  />
                   Check with lender
                 </Button>
               </>
@@ -277,7 +274,11 @@ export function LoanDetailPage(): React.ReactElement {
             points: toSeriesPoints(upcomingInstallments),
             format: formatCurrency,
           }}
-          hint={record.nextDueAmount !== null ? formatCurrency(record.nextDueAmount) : 'Nothing outstanding'}
+          hint={
+            record.nextDueAmount !== null
+              ? formatCurrency(record.nextDueAmount)
+              : 'Nothing outstanding'
+          }
           tone={record.overdueInstallments > 0 ? 'destructive' : 'default'}
         />
         <StatCard
@@ -309,8 +310,8 @@ export function LoanDetailPage(): React.ReactElement {
                 {record.unknownInstallments === 1 ? '' : 's'} in this schedule has no confirmed
                 payment state.
               </span>{' '}
-              Vahak will not assume one, so those rows are excluded from the outstanding balance
-              and from the repaid count. Record the payment against them to close the gap.
+              Vahak will not assume one, so those rows are excluded from the outstanding balance and
+              from the repaid count. Record the payment against them to close the gap.
             </p>
           </CardContent>
         </Card>
@@ -342,7 +343,9 @@ export function LoanDetailPage(): React.ReactElement {
                       <TableHead className="text-right">Principal</TableHead>
                       <TableHead className="hidden text-right md:table-cell">Interest</TableHead>
                       <TableHead className="text-right">Total</TableHead>
-                      <TableHead className="hidden text-right lg:table-cell">Balance after</TableHead>
+                      <TableHead className="hidden text-right lg:table-cell">
+                        Balance after
+                      </TableHead>
                       <TableHead>Status</TableHead>
                       {canManage ? <TableHead className="w-24" /> : null}
                     </TableRow>
@@ -351,9 +354,7 @@ export function LoanDetailPage(): React.ReactElement {
                     {record.installments.map((installment) => (
                       <TableRow
                         key={installment.id}
-                        className={
-                          installment.id === nextOpen?.id ? 'bg-primary/5' : undefined
-                        }
+                        className={installment.id === nextOpen?.id ? 'bg-primary/5' : undefined}
                       >
                         <TableCell className="text-muted-foreground tabular-nums">
                           {installment.number}
@@ -437,7 +438,10 @@ export function LoanDetailPage(): React.ReactElement {
                     </TableHeader>
                     <TableBody>
                       {record.payments.map((payment) => (
-                        <TableRow key={payment.id} className={payment.reversedAt ? 'opacity-60' : undefined}>
+                        <TableRow
+                          key={payment.id}
+                          className={payment.reversedAt ? 'opacity-60' : undefined}
+                        >
                           <TableCell className="whitespace-nowrap">
                             {new Date(payment.paidAt).toLocaleDateString('en-IN')}
                           </TableCell>
@@ -481,7 +485,9 @@ export function LoanDetailPage(): React.ReactElement {
               <Term label="Sanctioned" value={formatCurrency(record.principal)} />
               <Term
                 label="Disbursed"
-                value={record.disbursedAmount !== null ? formatCurrency(record.disbursedAmount) : '-'}
+                value={
+                  record.disbursedAmount !== null ? formatCurrency(record.disbursedAmount) : '-'
+                }
               />
               <Term
                 label="Interest"
@@ -554,7 +560,9 @@ export function LoanDetailPage(): React.ReactElement {
                 (events.data ?? []).map((event) => (
                   <div key={event.id} className="flex gap-3 border-l-2 border-border pl-3">
                     <div className="min-w-0">
-                      <p className="text-sm">{event.description ?? humanizeEnum(event.eventType)}</p>
+                      <p className="text-sm">
+                        {event.description ?? humanizeEnum(event.eventType)}
+                      </p>
                       <p className="text-2xs text-muted-foreground">
                         {humanizeEnum(event.eventType)} ·{' '}
                         {new Date(event.createdAt).toLocaleString('en-IN')}

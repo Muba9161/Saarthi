@@ -463,7 +463,9 @@ export function evaluateDrivingLicence(
         'The licensing authority published no expiry date for this licence, so Vahak cannot ' +
         'track its renewal. Confirm it from the licence itself.',
     });
-  } else if (rcValidity(record.validUntil, { now, expiringSoonDays }).validity === 'EXPIRING_SOON') {
+  } else if (
+    rcValidity(record.validUntil, { now, expiringSoonDays }).validity === 'EXPIRING_SOON'
+  ) {
     findings.push({
       code: 'DL_EXPIRING',
       severity: 'ADVISORY',

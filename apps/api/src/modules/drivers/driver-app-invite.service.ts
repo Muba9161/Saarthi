@@ -50,7 +50,9 @@ export async function driverAppInviteStatus(
   const invitedUsers = new Set(invited.map((row) => row.userId));
 
   return {
-    invitedDriverIds: drivers.filter((driver) => invitedUsers.has(driver.userId)).map((driver) => driver.id),
+    invitedDriverIds: drivers
+      .filter((driver) => invitedUsers.has(driver.userId))
+      .map((driver) => driver.id),
     driverCount: drivers.length,
   };
 }

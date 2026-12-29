@@ -55,8 +55,14 @@ export function BillingBanner() {
     return (
       <Banner tone="danger" icon={AlertTriangle} action="Renew now">
         {status.planName} has not been renewed.{' '}
-        {archiveOn ? <>Renew by <strong>{inrDate(archiveOn)}</strong> or</> : 'Renew now or'} your account is
-        archived, and deleted {DATA_PURGE_AFTER_DAYS} days after that.
+        {archiveOn ? (
+          <>
+            Renew by <strong>{inrDate(archiveOn)}</strong> or
+          </>
+        ) : (
+          'Renew now or'
+        )}{' '}
+        your account is archived, and deleted {DATA_PURGE_AFTER_DAYS} days after that.
       </Banner>
     );
   }
@@ -115,7 +121,9 @@ function Banner({
       role={tone === 'danger' ? 'alert' : 'status'}
       className={cn(
         'flex flex-wrap items-center gap-x-4 gap-y-2 text-sm',
-        tone === 'danger' ? 'border-destructive/30 bg-destructive/10' : 'border-primary/20 bg-primary/[0.06]',
+        tone === 'danger'
+          ? 'border-destructive/30 bg-destructive/10'
+          : 'border-primary/20 bg-primary/[0.06]',
         floating
           ? [
               // Phone and tablet: a card resting just above the tab bar.
@@ -137,7 +145,13 @@ function Banner({
           <Link to="/settings/subscription">{action}</Link>
         </Button>
         {onDismiss ? (
-          <Button size="icon" variant="ghost" className="size-8" aria-label="Dismiss" onClick={onDismiss}>
+          <Button
+            size="icon"
+            variant="ghost"
+            className="size-8"
+            aria-label="Dismiss"
+            onClick={onDismiss}
+          >
             <X className="size-4" />
           </Button>
         ) : null}

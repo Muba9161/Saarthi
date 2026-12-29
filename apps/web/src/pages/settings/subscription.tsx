@@ -2,14 +2,7 @@ import * as React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSearchParams } from 'react-router-dom';
 import { toast } from 'sonner';
-import {
-  AlertTriangle,
-  Cpu,
-  Plus,
-  Smartphone,
-  Truck,
-  X,
-} from 'lucide-react';
+import { AlertTriangle, Cpu, Plus, Smartphone, Truck, X } from 'lucide-react';
 import {
   Permission,
   type PlanTier,
@@ -190,9 +183,7 @@ export function SubscriptionPage(): React.ReactElement {
    * every tracker is already on a vehicle has nothing to choose from, and this
    * screen should not fetch the fleet to render nothing.
    */
-  const hasUnfitted = (trackers.data ?? []).some(
-    (row) => row.status === 'ACTIVE' && !row.truckId,
-  );
+  const hasUnfitted = (trackers.data ?? []).some((row) => row.status === 'ACTIVE' && !row.truckId);
 
   const vehicles = useQuery({
     queryKey: ['subscription', 'trackers', 'vehicles'],
@@ -224,8 +215,7 @@ export function SubscriptionPage(): React.ReactElement {
   useCheckoutReturn({ onPayment: refresh, onSubscription: confirmAutopay });
 
   const buyTopUp = useMutation({
-    mutationFn: () =>
-      api.post<{ checkout: CheckoutSession | null }>('/subscriptions/topups', {}),
+    mutationFn: () => api.post<{ checkout: CheckoutSession | null }>('/subscriptions/topups', {}),
     onSuccess: (result) => {
       if (!result.checkout) {
         toast.success('Capacity added', {
@@ -261,7 +251,8 @@ export function SubscriptionPage(): React.ReactElement {
       }
       void checkout.run(result.checkout, `${added} - fit them to your vehicles below.`);
     },
-    onError: (error) => toast.error('Could not add a tracker', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not add a tracker', { description: errorMessage(error) }),
   });
 
   const assignTracker = useMutation({
@@ -273,7 +264,8 @@ export function SubscriptionPage(): React.ReactElement {
       });
       refresh();
     },
-    onError: (error) => toast.error('Could not fit the tracker', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not fit the tracker', { description: errorMessage(error) }),
   });
 
   const retireTracker = useMutation({
@@ -336,10 +328,7 @@ export function SubscriptionPage(): React.ReactElement {
       ) : plan.data ? (
         <Card>
           <CardHeader className="pb-3">
-            <SectionHeader
-              title="Your plan"
-              description={`${plan.data.name} · billed monthly`}
-            />
+            <SectionHeader title="Your plan" description={`${plan.data.name} · billed monthly`} />
           </CardHeader>
           <CardContent className="pt-0">
             <div className="flex flex-wrap items-end justify-between gap-4">
@@ -593,7 +582,11 @@ export function SubscriptionPage(): React.ReactElement {
               canPurchase={cover.canPurchase}
               remaining={cover.remaining ?? 0}
               blockedReason={trackerBlockedReason}
-              payingProduct={buyTracker.isPending || checkout.busy ? (buyTracker.variables?.product ?? null) : null}
+              payingProduct={
+                buyTracker.isPending || checkout.busy
+                  ? (buyTracker.variables?.product ?? null)
+                  : null
+              }
               highlightedProduct={highlighted}
               onPay={(product, quantity) => buyTracker.mutate({ product, quantity })}
             />
@@ -637,7 +630,8 @@ export function SubscriptionPage(): React.ReactElement {
                         <p className="truncate text-muted-foreground">Not fitted yet</p>
                       )}
                       <p className="mt-0.5 text-2xs text-muted-foreground">
-                        {trackerProduct(row.product).name} · {formatCurrency(trackerCharge(row.pricePaid).total)}
+                        {trackerProduct(row.product).name} ·{' '}
+                        {formatCurrency(trackerCharge(row.pricePaid).total)}
                         paid {inrDate(row.purchasedAt)}
                         {row.paymentReference ? ` · ${row.paymentReference}` : ''}
                       </p>
@@ -667,14 +661,13 @@ export function SubscriptionPage(): React.ReactElement {
       <BillingHistory enabled={hasOrganization} />
 
       <p className="text-xs text-muted-foreground">
-        Every price shown is the final amount you pay. Add your GSTIN in organization
-        settings and it appears on each invoice. Nothing is deleted by a lapsed top-up - capacity is checked when you add a vehicle, so you can never lose one you
-        already run. Payments are confirmed with the gateway before anything is added; with the
-        mock gateway every reference is prefixed <code className="text-2xs">MOCK-</code> so a demo
-        settlement can never be mistaken for a real one.
+        Every price shown is the final amount you pay. Add your GSTIN in organization settings and
+        it appears on each invoice. Nothing is deleted by a lapsed top-up - capacity is checked when
+        you add a vehicle, so you can never lose one you already run. Payments are confirmed with
+        the gateway before anything is added; with the mock gateway every reference is prefixed{' '}
+        <code className="text-2xs">MOCK-</code> so a demo settlement can never be mistaken for a
+        real one.
       </p>
-
-
     </div>
   );
 }

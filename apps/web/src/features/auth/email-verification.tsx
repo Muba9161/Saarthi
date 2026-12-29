@@ -158,9 +158,12 @@ export function EmailCodeStep({
           </p>
           <p className="break-words text-xs leading-relaxed text-muted-foreground">
             {current
-              ? t('We sent a 6-digit code to {email}. Enter it below to finish creating your account.', {
-                  email: sentTo,
-                })
+              ? t(
+                  'We sent a 6-digit code to {email}. Enter it below to finish creating your account.',
+                  {
+                    email: sentTo,
+                  },
+                )
               : t('We will email a 6-digit code to {email}.', { email: normaliseEmail(email) })}
           </p>
         </div>
@@ -182,7 +185,9 @@ export function EmailCodeStep({
                   onBlur={undefined}
                   onChange={(event) =>
                     field.onChange(
-                      event.target.value.replace(/\D/g, '').slice(0, EMAIL_VERIFICATION_CODE_LENGTH),
+                      event.target.value
+                        .replace(/\D/g, '')
+                        .slice(0, EMAIL_VERIFICATION_CODE_LENGTH),
                     )
                   }
                   inputMode="numeric"
@@ -217,9 +222,7 @@ export function EmailCodeStep({
             disabled={sending || resendIn > 0}
           >
             <RotateCw className="size-3.5" aria-hidden />
-            {resendIn > 0
-              ? t('Resend in {seconds}s', { seconds: resendIn })
-              : t('Resend code')}
+            {resendIn > 0 ? t('Resend in {seconds}s', { seconds: resendIn }) : t('Resend code')}
           </Button>
         </div>
       ) : null}

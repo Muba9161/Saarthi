@@ -97,17 +97,17 @@ export type TripRecord = Prisma.TripGetPayload<{ include: typeof tripInclude }>;
 export function routePoints(trip: { plannedRoute: Prisma.JsonValue | null }): LatLng[] {
   if (!Array.isArray(trip.plannedRoute)) return [];
   return (trip.plannedRoute as unknown as LatLng[]).filter(
-    (point) =>
-      point &&
-      typeof point.latitude === 'number' &&
-      typeof point.longitude === 'number',
+    (point) => point && typeof point.latitude === 'number' && typeof point.longitude === 'number',
   );
 }
 
 export function progressOf(trip: TripRecord): number {
   if (trip.status === TripStatus.COMPLETED) return 100;
   if (!trip.plannedDistanceKm || trip.plannedDistanceKm <= 0) return 0;
-  return Math.max(0, Math.min(100, Math.round((trip.actualDistanceKm / trip.plannedDistanceKm) * 100)));
+  return Math.max(
+    0,
+    Math.min(100, Math.round((trip.actualDistanceKm / trip.plannedDistanceKm) * 100)),
+  );
 }
 
 /** The party a signed-in caller reads a trip as. */
@@ -182,7 +182,10 @@ function tripExpenses(trip: { expenses: Prisma.Decimal | null }, slips: number):
  * whose goods are on board is told neither who the customer is nor where the
  * goods go.
  */
-export async function decorate(trips: TripRecord[], viewer: CommunicationParty): Promise<TripSummary[]> {
+export async function decorate(
+  trips: TripRecord[],
+  viewer: CommunicationParty,
+): Promise<TripSummary[]> {
   const mayCallDriver = canCommunicate(viewer, 'DRIVER');
   const mayKnowCustomer = mayKnowCounterparty(viewer, 'CUSTOMER');
   const followsDelivery = seesDelivery(viewer);

@@ -33,10 +33,7 @@ import {
   encryptIdentityNumber,
   hashIdentityNumber,
 } from '../../lib/identity-crypto';
-import {
-  identityProviderConfigured,
-  requireIdentityProvider,
-} from '../../providers/identity';
+import { identityProviderConfigured, requireIdentityProvider } from '../../providers/identity';
 import { type ProviderCallGate, refuseUnpaidProviderCall } from '../../lib/provider-call-gate';
 import { AuditAction } from '../audit/audit.service';
 import { notifyAsync } from '../notifications/notification.service';
@@ -441,7 +438,8 @@ async function applyToDocument(
       data: {
         verificationStatus: DocumentVerificationStatus.REJECTED,
         rejectionReason:
-          reason ?? 'The number on this document could not be confirmed with the issuing authority.',
+          reason ??
+          'The number on this document could not be confirmed with the issuing authority.',
         verifiedById: null,
         verifiedAt: null,
       },
@@ -657,7 +655,10 @@ async function checkPan(
     };
   }
 
-  if (record.panStatus && !/^(valid|active|existing|e|existing and valid)$/i.test(record.panStatus)) {
+  if (
+    record.panStatus &&
+    !/^(valid|active|existing|e|existing and valid)$/i.test(record.panStatus)
+  ) {
     return {
       outcome: IdentityVerificationOutcome.MISMATCH,
       record,
@@ -678,7 +679,10 @@ async function checkPan(
   };
 }
 
-async function checkVoterId(normalizedNumber: string, gate: ProviderCallGate): Promise<CheckResult> {
+async function checkVoterId(
+  normalizedNumber: string,
+  gate: ProviderCallGate,
+): Promise<CheckResult> {
   const provider = requireIdentityProvider();
   await reserveProviderCall();
   await gate();
@@ -883,7 +887,9 @@ export async function verifyIdentity(
   // A GSTIN embeds the holder's PAN. Checking that the two agree costs nothing
   // and catches a certificate pasted from another business.
   if (input.kind === IdentityDocumentKind.GST && panFromGstin(normalizedNumber) === null) {
-    throw errors.validation('That GSTIN does not contain a valid PAN. Check it against the certificate.');
+    throw errors.validation(
+      'That GSTIN does not contain a valid PAN. Check it against the certificate.',
+    );
   }
 
   const numberHash = hashIdentityNumber(input.kind, normalizedNumber);

@@ -226,7 +226,8 @@ export const DOCUMENT_TYPES: DocumentTypeDefinition[] = [
     mandatory: false,
     requiresExpiry: false,
     verifiableAs: IdentityDocumentKind.PAN,
-    description: 'The business PAN card. The number is verified against Income Tax Department records.',
+    description:
+      'The business PAN card. The number is verified against Income Tax Department records.',
   },
   {
     code: 'SUPPLIER_MATERIAL_LICENCE',
@@ -383,9 +384,7 @@ export function mandatoryDocumentTypes(ownerType: DocumentOwnerType): DocumentTy
  * the upload form should insist on a document number — a scan of an Aadhaar
  * card with no number typed in cannot be verified, only looked at.
  */
-export function verifiableDocumentTypes(
-  ownerType?: DocumentOwnerType,
-): DocumentTypeDefinition[] {
+export function verifiableDocumentTypes(ownerType?: DocumentOwnerType): DocumentTypeDefinition[] {
   const source = ownerType ? documentTypesFor(ownerType) : DOCUMENT_TYPES;
   return source.filter((definition) => definition.verifiableAs !== undefined);
 }

@@ -26,7 +26,10 @@ type Filter = 'ALL' | BillingHistoryCategory;
 
 const FILTERS: Filter[] = ['ALL', ...Object.values(BillingHistoryCategory)];
 
-const STATUS_BADGE: Record<BillingPaymentStatus, { label: string; variant: 'success' | 'destructive' | 'warning' | 'muted' }> = {
+const STATUS_BADGE: Record<
+  BillingPaymentStatus,
+  { label: string; variant: 'success' | 'destructive' | 'warning' | 'muted' }
+> = {
   PAID: { label: 'Paid', variant: 'success' },
   FAILED: { label: 'Failed', variant: 'destructive' },
   PENDING: { label: 'Pending', variant: 'warning' },
@@ -34,7 +37,11 @@ const STATUS_BADGE: Record<BillingPaymentStatus, { label: string; variant: 'succ
 };
 
 function when(value: string): string {
-  return new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  return new Date(value).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 }
 
 function time(value: string): string {
@@ -49,12 +56,19 @@ function EntryRow({ entry, last }: { entry: BillingHistoryEntry; last: boolean }
   return (
     <li className="relative flex gap-3 pb-5 last:pb-0">
       {/* The timeline's spine, running down to the next entry. */}
-      {!last ? <span aria-hidden className="absolute left-[15px] top-8 h-[calc(100%-1.5rem)] w-px bg-border" /> : null}
+      {!last ? (
+        <span
+          aria-hidden
+          className="absolute left-[15px] top-8 h-[calc(100%-1.5rem)] w-px bg-border"
+        />
+      ) : null}
       <span
         aria-hidden
         className={cn(
           'relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full border',
-          isPayment ? 'border-primary/30 bg-primary/10 text-primary' : 'border-border bg-muted text-muted-foreground',
+          isPayment
+            ? 'border-primary/30 bg-primary/10 text-primary'
+            : 'border-border bg-muted text-muted-foreground',
           entry.status === 'FAILED' && 'border-destructive/30 bg-destructive/10 text-destructive',
         )}
       >
@@ -66,13 +80,19 @@ function EntryRow({ entry, last }: { entry: BillingHistoryEntry; last: boolean }
           <div className="min-w-0">
             <p className="text-sm font-medium">{entry.title}</p>
             <p className="text-2xs text-muted-foreground">
-              {when(entry.at)} · {time(entry.at)} · {BILLING_HISTORY_CATEGORY_LABELS[entry.category]}
+              {when(entry.at)} · {time(entry.at)} ·{' '}
+              {BILLING_HISTORY_CATEGORY_LABELS[entry.category]}
             </p>
           </div>
           {entry.amount !== null || badge ? (
             <div className="flex items-center gap-2">
               {entry.amount !== null ? (
-                <span className={cn('text-sm font-semibold tabular-nums', entry.status === 'FAILED' && 'text-muted-foreground line-through')}>
+                <span
+                  className={cn(
+                    'text-sm font-semibold tabular-nums',
+                    entry.status === 'FAILED' && 'text-muted-foreground line-through',
+                  )}
+                >
                   {formatCurrency(entry.amount)}
                 </span>
               ) : null}
@@ -86,7 +106,9 @@ function EntryRow({ entry, last }: { entry: BillingHistoryEntry; last: boolean }
         </div>
         {entry.detail ? <p className="mt-1 text-xs text-muted-foreground">{entry.detail}</p> : null}
         {entry.reference ? (
-          <p className="mt-0.5 truncate font-mono text-2xs text-muted-foreground/80">Ref {entry.reference}</p>
+          <p className="mt-0.5 truncate font-mono text-2xs text-muted-foreground/80">
+            Ref {entry.reference}
+          </p>
         ) : null}
       </div>
     </li>
@@ -101,7 +123,9 @@ export function BillingHistory({ enabled }: { enabled: boolean }) {
     enabled,
   });
 
-  const entries = (history.data?.entries ?? []).filter((entry) => filter === 'ALL' || entry.category === filter);
+  const entries = (history.data?.entries ?? []).filter(
+    (entry) => filter === 'ALL' || entry.category === filter,
+  );
   const upcoming = history.data?.upcoming ?? [];
 
   return (
@@ -127,11 +151,15 @@ export function BillingHistory({ enabled }: { enabled: boolean }) {
                     <p className="text-sm font-medium">
                       {entry.title} · {when(entry.at)}
                     </p>
-                    {entry.detail ? <p className="text-xs text-muted-foreground">{entry.detail}</p> : null}
+                    {entry.detail ? (
+                      <p className="text-xs text-muted-foreground">{entry.detail}</p>
+                    ) : null}
                   </div>
                 </div>
                 {entry.amount !== null ? (
-                  <span className="text-sm font-semibold tabular-nums">{formatCurrency(entry.amount)}</span>
+                  <span className="text-sm font-semibold tabular-nums">
+                    {formatCurrency(entry.amount)}
+                  </span>
                 ) : null}
               </div>
             ))}
@@ -167,7 +195,11 @@ export function BillingHistory({ enabled }: { enabled: boolean }) {
           <EmptyState
             icon={ReceiptText}
             title="Nothing here yet"
-            description={filter === 'ALL' ? 'Payments and plan changes appear here.' : 'Nothing in this category yet.'}
+            description={
+              filter === 'ALL'
+                ? 'Payments and plan changes appear here.'
+                : 'Nothing in this category yet.'
+            }
             className="min-h-32"
           />
         ) : (

@@ -47,7 +47,16 @@ const INTENTS: Intent[] = [
   },
   {
     key: 'documents',
-    triggers: ['document', 'expire', 'expiry', 'permit', 'insurance', 'compliance', 'licence', 'license'],
+    triggers: [
+      'document',
+      'expire',
+      'expiry',
+      'permit',
+      'insurance',
+      'compliance',
+      'licence',
+      'license',
+    ],
     factTypes: ['document'],
     headline: () => 'Document compliance status.',
   },
@@ -256,8 +265,7 @@ export class DevelopmentAiProvider implements ToolCapableAiProvider {
   async generate(input: AiGenerateInput): Promise<AiGeneration> {
     const startedAt = Date.now();
 
-    const question =
-      [...input.turns].reverse().find((turn) => turn.role === 'user')?.content ?? '';
+    const question = [...input.turns].reverse().find((turn) => turn.role === 'user')?.content ?? '';
 
     const executed = input.turns.filter((turn) => turn.role === 'tool');
     const alreadyCalled = new Set(executed.map((turn) => turn.toolName));
@@ -319,9 +327,40 @@ function estimateTokens(text: string): number {
 /** Words worth matching on — everything else is noise in a short question. */
 function keywordsOf(text: string): string[] {
   const stop = new Set([
-    'the', 'and', 'for', 'are', 'any', 'was', 'has', 'have', 'what', 'which', 'when', 'where',
-    'who', 'how', 'why', 'my', 'me', 'is', 'do', 'does', 'did', 'this', 'that', 'with', 'from',
-    'all', 'now', 'get', 'show', 'tell', 'about', 'need', 'needs', 'today',
+    'the',
+    'and',
+    'for',
+    'are',
+    'any',
+    'was',
+    'has',
+    'have',
+    'what',
+    'which',
+    'when',
+    'where',
+    'who',
+    'how',
+    'why',
+    'my',
+    'me',
+    'is',
+    'do',
+    'does',
+    'did',
+    'this',
+    'that',
+    'with',
+    'from',
+    'all',
+    'now',
+    'get',
+    'show',
+    'tell',
+    'about',
+    'need',
+    'needs',
+    'today',
   ]);
   return text
     .toLowerCase()
@@ -404,8 +443,7 @@ function renderToolAnswer(
 
   for (const turn of executed) {
     const payload = turn.toolResult as
-      | { data?: unknown; caveats?: string[]; recordCount?: number; error?: string }
-      | undefined;
+      { data?: unknown; caveats?: string[]; recordCount?: number; error?: string } | undefined;
 
     const label = (turn.toolName ?? 'tool').replace(/^get_/, '').replace(/_/g, ' ');
 

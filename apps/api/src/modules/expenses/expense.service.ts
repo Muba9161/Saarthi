@@ -95,7 +95,12 @@ export async function attachSlipPhoto(
   try {
     await uploadMedia(
       auth,
-      { ownerType, ownerId, purpose: MediaPurpose.ATTACHMENT, visibility: MediaVisibility.ORGANIZATION },
+      {
+        ownerType,
+        ownerId,
+        purpose: MediaPurpose.ATTACHMENT,
+        visibility: MediaVisibility.ORGANIZATION,
+      },
       { file },
     );
   } catch (error) {
@@ -221,7 +226,9 @@ export async function listExpenses(
   ]);
 
   const ids = records.map((record) => record.id);
-  const tripIds = [...new Set(records.map((record) => record.tripId).filter((id): id is string => !!id))];
+  const tripIds = [
+    ...new Set(records.map((record) => record.tripId).filter((id): id is string => !!id)),
+  ];
   const driverIds = [
     ...new Set(records.map((record) => record.driverId).filter((id): id is string => !!id)),
   ];
@@ -235,7 +242,10 @@ export async function listExpenses(
         })
       : Promise.resolve([]),
     tripIds.length > 0
-      ? prisma.trip.findMany({ where: { id: { in: tripIds } }, select: { id: true, reference: true } })
+      ? prisma.trip.findMany({
+          where: { id: { in: tripIds } },
+          select: { id: true, reference: true },
+        })
       : Promise.resolve([]),
     driverIds.length > 0
       ? prisma.driver.findMany({

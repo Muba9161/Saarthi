@@ -58,12 +58,15 @@ export function PayoutAccountCard({ account }: { account: PayoutAccountView }) {
   const store = (next: PayoutAccountView) => queryClient.setQueryData(PAYOUT_ACCOUNT_KEY, next);
 
   const connect = useMutation({
-    mutationFn: (input: ConnectBankAccountInput) => api.post<PayoutAccountView>('/finance/payout-account', input),
+    mutationFn: (input: ConnectBankAccountInput) =>
+      api.post<PayoutAccountView>('/finance/payout-account', input),
     onSuccess: (next) => {
       store(next);
       form.reset();
       if (next.status === BankAccountStatus.VERIFIED) {
-        toast.success('Bank account verified', { description: `${next.maskedAccount} · ${next.ifsc}` });
+        toast.success('Bank account verified', {
+          description: `${next.maskedAccount} · ${next.ifsc}`,
+        });
         setEditing(false);
       } else if (next.status === BankAccountStatus.FAILED) {
         toast.error('The bank could not validate this account', {
@@ -74,7 +77,8 @@ export function PayoutAccountCard({ account }: { account: PayoutAccountView }) {
         setEditing(false);
       }
     },
-    onError: (error) => toast.error('Could not connect the account', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not connect the account', { description: errorMessage(error) }),
   });
 
   const refresh = useMutation({
@@ -106,7 +110,10 @@ export function PayoutAccountCard({ account }: { account: PayoutAccountView }) {
             <Fact label="Account holder" value={account.accountHolderName} />
             <Fact label="Name at bank" value={account.nameAtBank} />
             <Fact label="Bank" value={account.bankName} />
-            <Fact label="Verified" value={account.verifiedAt ? formatDate(account.verifiedAt) : null} />
+            <Fact
+              label="Verified"
+              value={account.verifiedAt ? formatDate(account.verifiedAt) : null}
+            />
           </dl>
         ) : null}
 
@@ -125,7 +132,12 @@ export function PayoutAccountCard({ account }: { account: PayoutAccountView }) {
                 The account is verified. Cashfree activates new payout accounts shortly — until then
                 you cannot win delivered bids or receive marketplace payments.
               </p>
-              <Button size="sm" variant="outline" onClick={() => refresh.mutate()} disabled={refresh.isPending}>
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => refresh.mutate()}
+                disabled={refresh.isPending}
+              >
                 <RefreshCw className="mr-1.5 size-3.5" />
                 {refresh.isPending ? 'Checking…' : 'Check again'}
               </Button>
@@ -173,7 +185,12 @@ export function PayoutAccountCard({ account }: { account: PayoutAccountView }) {
                   <FormItem>
                     <FormLabel required>IFSC</FormLabel>
                     <FormControl>
-                      <Input className="uppercase" autoComplete="off" placeholder="HDFC0001234" {...field} />
+                      <Input
+                        className="uppercase"
+                        autoComplete="off"
+                        placeholder="HDFC0001234"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -186,9 +203,16 @@ export function PayoutAccountCard({ account }: { account: PayoutAccountView }) {
                   <FormItem>
                     <FormLabel required>PAN</FormLabel>
                     <FormControl>
-                      <Input className="uppercase" autoComplete="off" placeholder="ABCDE1234F" {...field} />
+                      <Input
+                        className="uppercase"
+                        autoComplete="off"
+                        placeholder="ABCDE1234F"
+                        {...field}
+                      />
                     </FormControl>
-                    <FormDescription>Of the account holder - Cashfree&apos;s KYC for payouts.</FormDescription>
+                    <FormDescription>
+                      Of the account holder - Cashfree&apos;s KYC for payouts.
+                    </FormDescription>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -222,11 +246,21 @@ export function PayoutAccountCard({ account }: { account: PayoutAccountView }) {
   );
 }
 
-function Fact({ label, value, mono = false }: { label: string; value: string | null; mono?: boolean }) {
+function Fact({
+  label,
+  value,
+  mono = false,
+}: {
+  label: string;
+  value: string | null;
+  mono?: boolean;
+}) {
   return (
     <div>
       <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className={mono ? 'font-mono font-medium tabular-nums' : 'font-medium'}>{value ?? '—'}</dd>
+      <dd className={mono ? 'font-mono font-medium tabular-nums' : 'font-medium'}>
+        {value ?? '—'}
+      </dd>
     </div>
   );
 }

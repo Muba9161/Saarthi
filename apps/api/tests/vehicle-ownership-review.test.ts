@@ -62,7 +62,9 @@ async function askForReview(
         }
       : undefined,
   );
-  const response = await (await getApp()).inject({
+  const response = await (
+    await getApp()
+  ).inject({
     method: 'POST',
     url: '/api/v1/fleet/ownership-reviews',
     payload: body.payload,
@@ -128,7 +130,11 @@ describe("the account's own vehicle", () => {
 
     const asked = await askForReview(owner, { vehicleId: truck.id });
     expect(asked.status, JSON.stringify(asked.body)).toBe(201);
-    expect(asked.body.data).toMatchObject({ kind: 'OWN_VEHICLE', status: 'PENDING', hasAttachment: false });
+    expect(asked.body.data).toMatchObject({
+      kind: 'OWN_VEHICLE',
+      status: 'PENDING',
+      hasAttachment: false,
+    });
 
     const queue = await request<{ items: OwnershipReviewSummary[] }>({
       method: 'GET',
@@ -239,7 +245,11 @@ describe('who may ask, and who may decide', () => {
     const truck = await holdPlate(fleet.id);
     const asked = await askForReview(owner, { vehicleId: truck.id });
 
-    const list = await request({ method: 'GET', url: '/api/v1/admin/ownership-reviews', user: owner });
+    const list = await request({
+      method: 'GET',
+      url: '/api/v1/admin/ownership-reviews',
+      user: owner,
+    });
     const decision = await decide(otherOwner, asked.body.data.id, { decision: 'APPROVED' });
 
     expect(list.status).toBe(403);
@@ -254,7 +264,11 @@ describe('who may ask, and who may decide', () => {
     const asked = await askForReview(
       owner,
       { vehicleId: truck.id },
-      { content: Buffer.from('#!/bin/sh\necho hi\n'), contentType: 'image/jpeg', fileName: 'rc.jpg' },
+      {
+        content: Buffer.from('#!/bin/sh\necho hi\n'),
+        contentType: 'image/jpeg',
+        fileName: 'rc.jpg',
+      },
     );
 
     expect(asked.status).toBe(415);

@@ -4,7 +4,12 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Magnetic } from '../magnetic';
 import { Reveal } from '../motion-extras';
-import { apkMegabytes, publicAppDownloadUrl, publicAppQuery, type PublicApp } from '@/features/app-downloads/public-apps';
+import {
+  apkMegabytes,
+  publicAppDownloadUrl,
+  publicAppQuery,
+  type PublicApp,
+} from '@/features/app-downloads/public-apps';
 
 /**
  * A band's "download the app" call to action, for either phone app.
@@ -77,7 +82,9 @@ export function AppDownload({
         )}
       >
         {audience ? (
-          <span className={cn('block font-medium', onDark ? 'text-white/75' : 'text-foreground/80')}>
+          <span
+            className={cn('block font-medium', onDark ? 'text-white/75' : 'text-foreground/80')}
+          >
             {audience}
           </span>
         ) : null}
@@ -85,7 +92,8 @@ export function AppDownload({
           {`Version ${published.versionName} · ${apkMegabytes(published.sizeBytes)} MB · Android 8 and later`}
         </span>
         <span className={cn('block', onDark ? 'text-white/40' : 'text-muted-foreground/75')}>
-          Installed directly rather than from the Play Store, so your phone will ask you to allow it.
+          Installed directly rather than from the Play Store, so your phone will ask you to allow
+          it.
         </span>
       </p>
     </Reveal>

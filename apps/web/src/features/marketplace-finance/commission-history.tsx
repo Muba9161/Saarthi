@@ -22,7 +22,11 @@ const COLUMNS: Column<MarketplaceCommissionView>[] = [
     key: 'source',
     header: 'Transaction',
     cell: (row) => {
-      const to = row.orderId ? `/orders/${row.orderId}` : row.bookingId ? `/travel/bookings/${row.bookingId}` : null;
+      const to = row.orderId
+        ? `/orders/${row.orderId}`
+        : row.bookingId
+          ? `/travel/bookings/${row.bookingId}`
+          : null;
       const label = humanizeEnum(row.kind);
       return (
         <div className="min-w-0">
@@ -62,7 +66,12 @@ const COLUMNS: Column<MarketplaceCommissionView>[] = [
       </div>
     ),
   },
-  { key: 'status', header: 'Status', hideOnMobile: true, cell: (row) => <StatusBadge status={row.status} /> },
+  {
+    key: 'status',
+    header: 'Status',
+    hideOnMobile: true,
+    cell: (row) => <StatusBadge status={row.status} />,
+  },
 ];
 
 /** Saarthi's commission on each of this business's settled transactions. */
@@ -70,7 +79,8 @@ export function CommissionHistory() {
   const [page, setPage] = React.useState(1);
   const commissions = useQuery({
     queryKey: ['finance', 'commissions', page],
-    queryFn: () => api.get<Paginated<MarketplaceCommissionView>>('/finance/commissions', { page, pageSize: 20 }),
+    queryFn: () =>
+      api.get<Paginated<MarketplaceCommissionView>>('/finance/commissions', { page, pageSize: 20 }),
     placeholderData: keepPreviousData,
   });
 

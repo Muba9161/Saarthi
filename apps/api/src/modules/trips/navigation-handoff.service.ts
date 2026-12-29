@@ -51,10 +51,14 @@ export async function handOffTripNavigation(
     where: { id: tripId },
     select: { id: true, driverId: true, status: true, externalNavigation: true },
   });
-  if (!trip || auth.driverId === null || trip.driverId !== auth.driverId) throw errors.notFound('Trip');
+  if (!trip || auth.driverId === null || trip.driverId !== auth.driverId)
+    throw errors.notFound('Trip');
   if (trip.status === TripStatus.COMPLETED || trip.status === TripStatus.CANCELLED) {
     throw errors.conflict('This trip has ended.');
   }
-  await recordNavigationHandoff({ id: trip.id, externalNavigation: trip.externalNavigation as ExternalNavigationApp | null }, app);
+  await recordNavigationHandoff(
+    { id: trip.id, externalNavigation: trip.externalNavigation as ExternalNavigationApp | null },
+    app,
+  );
   return { navigationHandoff: app };
 }

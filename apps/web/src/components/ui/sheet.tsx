@@ -61,13 +61,21 @@ const SheetContent = React.forwardRef<
 SheetContent.displayName = SheetPrimitive.Content.displayName;
 
 function SheetHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn('flex flex-col space-y-1.5 border-b border-border p-5 pr-12', className)} {...props} />;
+  return (
+    <div
+      className={cn('flex flex-col space-y-1.5 border-b border-border p-5 pr-12', className)}
+      {...props}
+    />
+  );
 }
 
 function SheetFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn('mt-auto flex flex-col-reverse gap-2 border-t border-border p-5 sm:flex-row sm:justify-end', className)}
+      className={cn(
+        'mt-auto flex flex-col-reverse gap-2 border-t border-border p-5 sm:flex-row sm:justify-end',
+        className,
+      )}
       {...props}
     />
   );
@@ -85,7 +93,11 @@ const SheetDescription = React.forwardRef<
   React.ElementRef<typeof SheetPrimitive.Description>,
   React.ComponentPropsWithoutRef<typeof SheetPrimitive.Description>
 >(({ className, ...props }, ref) => (
-  <SheetPrimitive.Description ref={ref} className={cn('text-sm text-muted-foreground', className)} {...props} />
+  <SheetPrimitive.Description
+    ref={ref}
+    className={cn('text-sm text-muted-foreground', className)}
+    {...props}
+  />
 ));
 SheetDescription.displayName = SheetPrimitive.Description.displayName;
 

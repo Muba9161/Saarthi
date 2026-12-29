@@ -250,7 +250,12 @@ export async function selectPlan(
       // plans the period carries on exactly as it was.
       ...(existing && !previousPaid && targetPaid ? billingStateFor(true) : {}),
       ...(existing && previousPaid && !targetPaid
-        ? { status: SubscriptionStatus.ACTIVE, endsAt: null, cancelledAt: null, autopayStatus: existing.externalRef ? 'CANCELLED' : null }
+        ? {
+            status: SubscriptionStatus.ACTIVE,
+            endsAt: null,
+            cancelledAt: null,
+            autopayStatus: existing.externalRef ? 'CANCELLED' : null,
+          }
         : {}),
     },
   });

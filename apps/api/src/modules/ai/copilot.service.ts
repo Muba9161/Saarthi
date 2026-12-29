@@ -208,7 +208,10 @@ export async function askWithTools(
     voice === 'companion' && !inCab
       ? routeTools(authorizedTools(auth), [
           question,
-          ...(options.history ?? []).filter((message) => message.role === 'user').slice(-1).map((message) => message.content),
+          ...(options.history ?? [])
+            .filter((message) => message.role === 'user')
+            .slice(-1)
+            .map((message) => message.content),
         ])
       : // Mitra's guide and drafts belong to the chat screen, not the cab.
         authorizedTools(auth).filter((tool) => tool.category !== 'assistant');
@@ -272,7 +275,9 @@ export async function askWithTools(
       recorded.push(execution.record);
 
       for (const reference of execution.record.references) {
-        if (!references.some((entry) => entry.type === reference.type && entry.id === reference.id)) {
+        if (
+          !references.some((entry) => entry.type === reference.type && entry.id === reference.id)
+        ) {
           references.push(reference);
         }
       }

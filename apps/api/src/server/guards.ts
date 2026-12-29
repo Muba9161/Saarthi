@@ -54,7 +54,9 @@ export function requirePermission(...permissions: Permission[]): preHandlerHookH
 export function requireAllPermissions(...permissions: Permission[]): preHandlerHookHandler {
   return async function permissionGuard(request: FastifyRequest, _reply: FastifyReply) {
     const auth = requireAuth(request);
-    const missing = permissions.filter((permission) => !hasPermission(auth.permissions, permission));
+    const missing = permissions.filter(
+      (permission) => !hasPermission(auth.permissions, permission),
+    );
     if (missing.length > 0) {
       throw errors.forbidden('You do not have permission to perform this action.');
     }
@@ -84,9 +86,7 @@ export function requireRole(...roles: RoleName[]): preHandlerHookHandler {
  *
  * Platform admins are exempt so support can always act on a tenant's behalf.
  */
-export function requireOrganizationType(
-  ...types: OrganizationType[]
-): preHandlerHookHandler {
+export function requireOrganizationType(...types: OrganizationType[]): preHandlerHookHandler {
   return async function organizationTypeGuard(request: FastifyRequest, _reply: FastifyReply) {
     const auth = requireAuth(request);
     if (auth.isPlatformAdmin) return;

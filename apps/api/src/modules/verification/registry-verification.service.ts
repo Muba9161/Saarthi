@@ -690,7 +690,10 @@ export async function verifyVehicleAddedFromRc(
 ): Promise<void> {
   try {
     const [truck, lookup] = await Promise.all([
-      prisma.truck.findUnique({ where: { id: truckId }, select: { organizationId: true, registrationNumber: true } }),
+      prisma.truck.findUnique({
+        where: { id: truckId },
+        select: { organizationId: true, registrationNumber: true },
+      }),
       prisma.vehicleLookup.findUnique({
         where: { id: rcLookupId },
         select: { organizationId: true, registrationNumber: true },
@@ -702,7 +705,10 @@ export async function verifyVehicleAddedFromRc(
       lookup.organizationId !== truck.organizationId ||
       lookup.registrationNumber !== truck.registrationNumber
     ) {
-      serviceLogger.warn({ truckId }, 'RC prefill does not belong to this vehicle; left unverified');
+      serviceLogger.warn(
+        { truckId },
+        'RC prefill does not belong to this vehicle; left unverified',
+      );
       return;
     }
     await verifyTruck(auth, truckId, registryVerifySchema.parse({}), allowOnAdd);

@@ -111,7 +111,9 @@ export function VehiclesPage() {
    * entitlement reports.
    */
   const addableTypes = allowedVehicleTypes({
-    tier: session?.organization?.isPersonalSeat ? PlanTier.PERSONAL : session?.subscription?.planTier,
+    tier: session?.organization?.isPersonalSeat
+      ? PlanTier.PERSONAL
+      : session?.subscription?.planTier,
     organizationType: session?.organization?.type,
   });
   const addableTypeProps = addableTypes.length > 0 ? { allowedTypes: addableTypes } : {};
@@ -174,8 +176,7 @@ export function VehiclesPage() {
   // Only once both answers are actually known, so the banner does not flash up
   // at somebody who verified months ago or has not added their first vehicle.
   const needsAadhaar = Boolean(
-    vehiclesEverAdded.data &&
-      personalVehicleNeedsAadhaar(vehiclesEverAdded.data.pagination.total),
+    vehiclesEverAdded.data && personalVehicleNeedsAadhaar(vehiclesEverAdded.data.pagination.total),
   );
 
   const columns: Column<VehicleSummary>[] = [
@@ -383,9 +384,8 @@ export function VehiclesPage() {
           <AlertTitle>Verify your Aadhaar to add another vehicle</AlertTitle>
           <AlertDescription className="space-y-2">
             <p>
-              Vahak Personal is an account for you as an individual, so we ask for your own
-              Aadhaar - not business papers. Anything already on your account carries on exactly as
-              it is.
+              Vahak Personal is an account for you as an individual, so we ask for your own Aadhaar
+              - not business papers. Anything already on your account carries on exactly as it is.
             </p>
             <Button asChild size="sm" variant="outline">
               <Link to="/settings/profile?step=identity">Verify now</Link>

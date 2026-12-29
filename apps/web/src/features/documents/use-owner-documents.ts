@@ -62,9 +62,12 @@ export function useOwnerDocuments({
   const documents = useQuery({
     queryKey: ['documents', ownerType, ownerId],
     queryFn: () =>
-      api.get<Paginated<DocumentSummary>>(`/documents/owner/${ownerType.toLowerCase()}/${ownerId}`, {
-        pageSize: 50,
-      }),
+      api.get<Paginated<DocumentSummary>>(
+        `/documents/owner/${ownerType.toLowerCase()}/${ownerId}`,
+        {
+          pageSize: 50,
+        },
+      ),
     enabled: Boolean(ownerId),
   });
 
@@ -106,8 +109,7 @@ export function useOwnerDocuments({
       void queryClient.invalidateQueries({ queryKey: ['vehicle'] });
       void queryClient.invalidateQueries({ queryKey: ['driver'] });
     },
-    onError: (error) =>
-      toast.error('Cannot submit yet', { description: errorMessage(error) }),
+    onError: (error) => toast.error('Cannot submit yet', { description: errorMessage(error) }),
   });
 
   const download = (document: DocumentSummary, inline: boolean): void => {
@@ -116,7 +118,9 @@ export function useOwnerDocuments({
     void (async () => {
       try {
         const response = await fetch(
-          absoluteApiUrl(`/documents/${document.id}/download${inline ? '?disposition=inline' : ''}`),
+          absoluteApiUrl(
+            `/documents/${document.id}/download${inline ? '?disposition=inline' : ''}`,
+          ),
           {
             credentials: 'include',
             headers: { authorization: `Bearer ${getAccessToken() ?? ''}` },

@@ -1,10 +1,6 @@
 import * as React from 'react';
 import { Check, Minus, Plus, ShieldCheck, X } from 'lucide-react';
-import {
-  TrackerProduct,
-  formatCurrency,
-  type TrackerProductDefinition,
-} from '@saarthi/shared';
+import { TrackerProduct, formatCurrency, type TrackerProductDefinition } from '@saarthi/shared';
 import { TrackerProductImage } from '@/features/devices/tracker-product-image';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -35,7 +31,10 @@ const COMPARISON: { label: string; values: Record<TrackerProduct, boolean | stri
   },
   {
     label: 'How it connects',
-    values: { [TrackerProduct.OBD_BLUETOOTH]: 'Bluetooth, through the phone', [TrackerProduct.CONNECTED_4G]: 'Its own 4G connection' },
+    values: {
+      [TrackerProduct.OBD_BLUETOOTH]: 'Bluetooth, through the phone',
+      [TrackerProduct.CONNECTED_4G]: 'Its own 4G connection',
+    },
   },
 ];
 
@@ -62,7 +61,11 @@ function QuantityStepper({
   label: string;
 }) {
   return (
-    <div className="inline-flex items-center rounded-lg border border-border" role="group" aria-label={`${label} quantity`}>
+    <div
+      className="inline-flex items-center rounded-lg border border-border"
+      role="group"
+      aria-label={`${label} quantity`}
+    >
       <Button
         type="button"
         variant="ghost"
@@ -147,7 +150,9 @@ function ProductCard({
           </h3>
           <p className="text-lg font-semibold tabular-nums">
             {formatCurrency(product.price)}
-            <span className="ml-1 text-2xs font-normal text-muted-foreground">once, per vehicle</span>
+            <span className="ml-1 text-2xs font-normal text-muted-foreground">
+              once, per vehicle
+            </span>
           </p>
         </div>
         <p className="text-sm text-muted-foreground">{product.description}</p>
@@ -157,14 +162,24 @@ function ProductCard({
             <>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-sm text-muted-foreground">Quantity</span>
-                <QuantityStepper value={quantity} max={maxQuantity} onChange={setQuantity} label={product.name} />
+                <QuantityStepper
+                  value={quantity}
+                  max={maxQuantity}
+                  onChange={setQuantity}
+                  label={product.name}
+                />
               </div>
               {maxQuantity > 1 ? (
                 <p className="text-2xs text-muted-foreground">
                   Up to {maxQuantity} - one for each vehicle without a tracker.
                 </p>
               ) : null}
-              <Button className="w-full" onClick={() => onPay(quantity)} loading={paying} disabled={paying}>
+              <Button
+                className="w-full"
+                onClick={() => onPay(quantity)}
+                loading={paying}
+                disabled={paying}
+              >
                 <ShieldCheck className="size-4" aria-hidden />
                 Pay {formatCurrency(total)}
               </Button>
@@ -219,8 +234,14 @@ export function TrackerShop({
         ))}
       </div>
 
-      <section aria-labelledby="tracker-compare" className="overflow-hidden rounded-xl border border-border">
-        <h3 id="tracker-compare" className="border-b border-border bg-muted/30 px-4 py-2.5 text-sm font-semibold">
+      <section
+        aria-labelledby="tracker-compare"
+        className="overflow-hidden rounded-xl border border-border"
+      >
+        <h3
+          id="tracker-compare"
+          className="border-b border-border bg-muted/30 px-4 py-2.5 text-sm font-semibold"
+        >
           Why the 4G tracker is the better choice
         </h3>
         <table className="w-full text-sm">
@@ -230,7 +251,11 @@ export function TrackerShop({
                 <span className="sr-only">Feature</span>
               </th>
               {products.map((product) => (
-                <th key={product.product} className="w-32 px-2 py-2 text-center font-medium sm:w-44" scope="col">
+                <th
+                  key={product.product}
+                  className="w-32 px-2 py-2 text-center font-medium sm:w-44"
+                  scope="col"
+                >
                   {product.name.replace('Vahak ', '')}
                 </th>
               ))}
@@ -252,8 +277,8 @@ export function TrackerShop({
           </tbody>
         </table>
         <p className="border-t border-border px-4 py-2.5 text-xs text-muted-foreground">
-          The OBD tracker only reports while a driver&rsquo;s phone with the Humsafar app is in
-          the vehicle. The 4G tracker carries its own connection, so the vehicle keeps reporting even
+          The OBD tracker only reports while a driver&rsquo;s phone with the Humsafar app is in the
+          vehicle. The 4G tracker carries its own connection, so the vehicle keeps reporting even
           when no phone is on board.
         </p>
       </section>

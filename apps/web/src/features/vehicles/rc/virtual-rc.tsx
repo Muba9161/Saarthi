@@ -160,7 +160,12 @@ export function VirtualRc({
           <div className="flex flex-wrap items-center justify-between gap-3 rounded-[14px] bg-warning/10 py-2.5 pl-4 pr-3 text-sm">
             <span>{MASKED_REASON[result.access]}</span>
             {result.access === RcDetailAccess.LOCKED ? (
-              <Button variant="outline" size="sm" className="rounded-[12px]" onClick={rc.unlockDetails}>
+              <Button
+                variant="outline"
+                size="sm"
+                className="rounded-[12px]"
+                onClick={rc.unlockDetails}
+              >
                 Unlock
               </Button>
             ) : null}

@@ -142,7 +142,8 @@ const STEP_RULES: Record<string, (form: LoanFormState) => FieldErrors> = {
   schedule: (form) => {
     const errors: FieldErrors = {};
     const tenure = Number(form.tenureMonths);
-    if (!Number.isFinite(tenure) || tenure <= 0) errors.tenureMonths = 'How many months does it run?';
+    if (!Number.isFinite(tenure) || tenure <= 0)
+      errors.tenureMonths = 'How many months does it run?';
     if (!form.startDate) errors.startDate = 'When did the loan start?';
     return errors;
   },
@@ -523,8 +524,8 @@ export function AddLoanDialog({
 
           {emiDiffers ? (
             <p className="-mt-2 text-xs text-warning">
-              That is {formatCurrency(Math.abs((lenderEmi ?? 0) - (computedEmi ?? 0)))} away from the
-              calculated figure - worth re-checking the rate and tenure against your sanction
+              That is {formatCurrency(Math.abs((lenderEmi ?? 0) - (computedEmi ?? 0)))} away from
+              the calculated figure - worth re-checking the rate and tenure against your sanction
               letter.
             </p>
           ) : null}
@@ -587,8 +588,8 @@ export function AddLoanDialog({
         <DialogHeader className={WIZARD_DIALOG_HEADER}>
           <DialogTitle>Record a loan on {registrationNumber}</DialogTitle>
           <DialogDescription>
-            Vahak keeps the record and reminds you before each EMI. It does not contact your
-            lender or move money.
+            Vahak keeps the record and reminds you before each EMI. It does not contact your lender
+            or move money.
           </DialogDescription>
         </DialogHeader>
 

@@ -50,7 +50,10 @@ export async function releaseDriver(
   auth: AuthContext,
   driverId: string,
 ): Promise<{ driverId: string; seatOrganizationId: string }> {
-  const driver = await prisma.driver.findUnique({ where: { id: driverId }, include: driverWithUser });
+  const driver = await prisma.driver.findUnique({
+    where: { id: driverId },
+    include: driverWithUser,
+  });
   if (!driver) throw errors.notFound('Driver');
   assertTenantAccess(auth, driver.organizationId, 'Driver');
 
@@ -75,8 +78,14 @@ export async function releaseDriver(
  * and releases a driver even if a trip was left open: the fleet it belonged
  * to no longer exists to finish it.
  */
-export async function releaseAllDriversOfFleet(fleetId: string, fleetName: string): Promise<number> {
-  const drivers = await prisma.driver.findMany({ where: { organizationId: fleetId }, include: driverWithUser });
+export async function releaseAllDriversOfFleet(
+  fleetId: string,
+  fleetName: string,
+): Promise<number> {
+  const drivers = await prisma.driver.findMany({
+    where: { organizationId: fleetId },
+    include: driverWithUser,
+  });
   for (const driver of drivers) {
     await releaseFromFleet(driver, {
       title: `${fleetName} has closed its Vahak account`,

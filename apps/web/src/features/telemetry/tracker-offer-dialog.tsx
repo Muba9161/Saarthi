@@ -100,11 +100,13 @@ export function TrackerOfferDialog({
         truckId: vehicleId,
       }),
     onSuccess: async (result) => {
-      if (!result.checkout) toast.success('Tracker added', { description: 'Fit it, then pair it from Devices.' });
+      if (!result.checkout)
+        toast.success('Tracker added', { description: 'Fit it, then pair it from Devices.' });
       await checkout.run(result.checkout, 'Tracker added - fit it, then pair it from Devices.');
       onOpenChange(false);
     },
-    onError: (error) => toast.error('Could not buy the tracker', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not buy the tracker', { description: errorMessage(error) }),
   });
 
   return (
@@ -122,7 +124,10 @@ export function TrackerOfferDialog({
         </DialogHeader>
 
         <section aria-labelledby="tracker-options" className="space-y-3">
-          <h3 id="tracker-options" className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+          <h3
+            id="tracker-options"
+            className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground"
+          >
             Vahak trackers
           </h3>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">

@@ -191,9 +191,7 @@ export function normalizeWay2ApiVoterId(
   record.age = integer(pick(result, 'age'));
   record.state = text(pick(result, 'state', 'state_name'));
   record.district = text(pick(result, 'district', 'district_name'));
-  record.assemblyConstituency = text(
-    pick(result, 'assembly_constituency', 'ac_name', 'ac_no'),
-  );
+  record.assemblyConstituency = text(pick(result, 'assembly_constituency', 'ac_name', 'ac_no'));
   record.parliamentaryConstituency = text(
     pick(result, 'parliamentary_constituency', 'pc_name', 'pc_no'),
   );
@@ -204,13 +202,25 @@ export function normalizeWay2ApiVoterId(
 }
 
 /** The GST portal's address parts, in the order an address is written. */
-const GST_ADDRESS_PARTS = ['bno', 'flno', 'bnm', 'st', 'loc', 'city', 'dst', 'stcd', 'pncd'] as const;
+const GST_ADDRESS_PARTS = [
+  'bno',
+  'flno',
+  'bnm',
+  'st',
+  'loc',
+  'city',
+  'dst',
+  'stcd',
+  'pncd',
+] as const;
 
 /** The portal's principal address object (`pradr.addr`), or null. */
 function gstAddressBlock(value: unknown): Record<string, unknown> | null {
   if (!value || typeof value !== 'object') return null;
   const block = value as Record<string, unknown>;
-  return block.addr && typeof block.addr === 'object' ? (block.addr as Record<string, unknown>) : block;
+  return block.addr && typeof block.addr === 'object'
+    ? (block.addr as Record<string, unknown>)
+    : block;
 }
 
 function formatGstAddress(address: Record<string, unknown> | null): string | null {
@@ -233,7 +243,9 @@ export function normalizeWay2ApiGst(
   record.status = text(pick(result, 'status', 'gst_status', 'sts', 'registration_status'));
   record.taxpayerType = text(pick(result, 'taxpayer_type', 'dty', 'dealer_type'));
   record.constitutionOfBusiness = text(pick(result, 'constitution_of_business', 'ctb'));
-  record.registrationDate = isoDate(pick(result, 'registration_date', 'rgdt', 'date_of_registration'));
+  record.registrationDate = isoDate(
+    pick(result, 'registration_date', 'rgdt', 'date_of_registration'),
+  );
   record.cancellationDate = isoDate(pick(result, 'cancellation_date', 'cxdt'));
   const address = gstAddressBlock(pick(result, 'pradr'));
   record.state =
@@ -332,14 +344,17 @@ export class Way2ApiIdentityProvider implements IdentityVerificationProvider {
     // The endpoint takes the number alone; the holder's name is compared by
     // Saarthi against the name it returns (see `normalizeWay2ApiPan`).
     const envelope = await this.call(PAN_PATH, { pan_number: input.panNumber }, 'PAN', masked);
-    return this.toOutcome(envelope, 'PAN', masked, (result) =>
-      normalizeWay2ApiPan(result, input),
-    );
+    return this.toOutcome(envelope, 'PAN', masked, (result) => normalizeWay2ApiPan(result, input));
   }
 
   async verifyVoterId(input: VoterIdLookupInput): Promise<IdentityLookupOutcome<VoterIdRecord>> {
     const masked = maskIdentityNumber(IdentityDocumentKind.VOTER_ID, input.epicNumber);
-    const envelope = await this.call(VOTER_PATH, { voter_id: input.epicNumber }, 'Voter ID', masked);
+    const envelope = await this.call(
+      VOTER_PATH,
+      { voter_id: input.epicNumber },
+      'Voter ID',
+      masked,
+    );
     return this.toOutcome(envelope, 'Voter ID', masked, (result) =>
       normalizeWay2ApiVoterId(result, input),
     );

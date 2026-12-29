@@ -137,9 +137,7 @@ export const DEVICE_TOOLS: AiTool[] = [
       return result(
         { vehicle: vehicle.registrationNumber, devices },
         {
-          references: [
-            { type: 'vehicle', id: vehicle.id, label: vehicle.registrationNumber },
-          ],
+          references: [{ type: 'vehicle', id: vehicle.id, label: vehicle.registrationNumber }],
           recordCount: devices.length,
           caveats:
             devices.length === 0
@@ -267,12 +265,12 @@ export const DEVICE_TOOLS: AiTool[] = [
         );
       }
       if (readings.some((reading) => reading.simulated)) {
-        caveats.push(
-          'Some of these positions came from the simulator rather than a real device.',
-        );
+        caveats.push('Some of these positions came from the simulator rather than a real device.');
       }
       if (speedSamples === 0) {
-        caveats.push('No speed was reported with these positions, so speed figures are unavailable.');
+        caveats.push(
+          'No speed was reported with these positions, so speed figures are unavailable.',
+        );
       }
 
       return result(
@@ -285,8 +283,7 @@ export const DEVICE_TOOLS: AiTool[] = [
           reportingGapMinutes: gapMinutes,
           distanceTravelledKm: Number(distanceTravelledKm.toFixed(2)),
           maxSpeedKph: speedSamples > 0 ? Number(maxSpeedKph.toFixed(1)) : null,
-          averageSpeedKph:
-            speedSamples > 0 ? Number((speedSum / speedSamples).toFixed(1)) : null,
+          averageSpeedKph: speedSamples > 0 ? Number((speedSum / speedSamples).toFixed(1)) : null,
           movingMinutes: Math.round(movingSeconds / 60),
           stationaryMinutes: Math.round(stationarySeconds / 60),
           readingCount: readings.length,
@@ -306,7 +303,7 @@ export const DEVICE_TOOLS: AiTool[] = [
   {
     name: 'check_device_connectivity',
     description:
-      'Report whether a vehicle\'s device kept its connection over a period: how long it was silent, when the gaps were, and what it last said about its own battery and network.',
+      "Report whether a vehicle's device kept its connection over a period: how long it was silent, when the gaps were, and what it last said about its own battery and network.",
     input: windowArgs,
     permissions: [Permission.DEVICES_READ],
     feature: Feature.HARDWARE_CONNECTIVITY,
@@ -501,10 +498,7 @@ export const DEVICE_TOOLS: AiTool[] = [
           TelemetryMetric.BATTERY_VOLTAGE,
           (reading) => reading.batteryVoltage,
         ),
-        engineLoadPercent: summarise(
-          TelemetryMetric.ENGINE_LOAD,
-          (reading) => reading.engineLoad,
-        ),
+        engineLoadPercent: summarise(TelemetryMetric.ENGINE_LOAD, (reading) => reading.engineLoad),
       };
 
       const motion = {

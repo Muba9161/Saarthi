@@ -570,10 +570,7 @@ export async function attributePhysicalSale(input: {
  * never on the strength of a subscription record alone. Idempotent, because
  * payment events retry.
  */
-export async function markConverted(
-  attributionId: string,
-  db: Db = prisma,
-): Promise<void> {
+export async function markConverted(attributionId: string, db: Db = prisma): Promise<void> {
   const row = await db.referralAttribution.findUnique({ where: { id: attributionId } });
   if (!row) return;
   if (row.status === ReferralStatus.CONVERTED) return;
@@ -668,7 +665,10 @@ async function rewardSalesperson(attributionId: string): Promise<void> {
       source: { referralAttributionId: attributionId },
     });
   } catch (error) {
-    referralLogger.error({ err: error, attributionId }, 'Saarthi Rahi reward could not be credited');
+    referralLogger.error(
+      { err: error, attributionId },
+      'Saarthi Rahi reward could not be credited',
+    );
   }
 }
 
@@ -738,7 +738,7 @@ export async function attributeManually(
       live.salesmanId === salesman.id
         ? 'This customer is already attributed to that Saarthi Rahi.'
         : 'This customer is already attributed to another Saarthi Rahi. Revoke that attribution ' +
-          'first, with a reason, if it is genuinely wrong.',
+            'first, with a reason, if it is genuinely wrong.',
       { existingGodId: live.godId, existingStatus: live.status },
     );
   }

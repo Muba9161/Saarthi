@@ -99,24 +99,27 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   /** Refresh a little before expiry so a long session never blips. */
-  const scheduleRefresh = React.useCallback((expiresIn: number) => {
-    if (refreshTimer.current) window.clearTimeout(refreshTimer.current);
-    const delay = Math.max(30_000, (expiresIn - 60) * 1000);
-    refreshTimer.current = window.setTimeout(() => {
-      void api.refresh().then((outcome) => {
-        if (outcome.ok) {
-          setSession(outcome.auth.session);
-          scheduleRefresh(outcome.auth.expiresIn);
-        } else if (outcome.rejected) {
-          clearSession();
-        } else {
-          // Rate limited, offline or mid-deploy: the session is still good,
-          // so try again shortly instead of signing the user out.
-          scheduleRefresh(0);
-        }
-      });
-    }, delay);
-  }, [clearSession]);
+  const scheduleRefresh = React.useCallback(
+    (expiresIn: number) => {
+      if (refreshTimer.current) window.clearTimeout(refreshTimer.current);
+      const delay = Math.max(30_000, (expiresIn - 60) * 1000);
+      refreshTimer.current = window.setTimeout(() => {
+        void api.refresh().then((outcome) => {
+          if (outcome.ok) {
+            setSession(outcome.auth.session);
+            scheduleRefresh(outcome.auth.expiresIn);
+          } else if (outcome.rejected) {
+            clearSession();
+          } else {
+            // Rate limited, offline or mid-deploy: the session is still good,
+            // so try again shortly instead of signing the user out.
+            scheduleRefresh(0);
+          }
+        });
+      }, delay);
+    },
+    [clearSession],
+  );
 
   const applyAuth = React.useCallback(
     (result: AuthResponse) => {
@@ -246,7 +249,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       switchOrganization,
       joinFleet,
       can: (...required) => hasAnyPermissionOf(permissions, required),
-      canAll: (...required) => required.every((permission) => hasPermissionOf(permissions, permission)),
+      canAll: (...required) =>
+        required.every((permission) => hasPermissionOf(permissions, permission)),
       // Platform admins are never blocked by a tenant's plan.
       hasFeature: (feature) => isPlatformAdmin || features.includes(feature),
       hasRole: (...required) =>

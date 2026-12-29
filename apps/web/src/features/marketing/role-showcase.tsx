@@ -173,7 +173,6 @@ export function RoleShowcaseSection() {
 
   return (
     <Section id="roles" width="wide" tone="raised" className="relative isolate overflow-hidden">
-
       <SectionHeading
         eyebrow="Who it is for"
         title={`One platform, ${COUNT_WORD[total] ?? total} points of view`}
@@ -226,9 +225,15 @@ export function RoleShowcaseSection() {
                           : 'border-border text-muted-foreground',
                     )}
                   >
-                    {done ? <Check className="size-3.5" strokeWidth={3} aria-hidden /> : String(at + 1).padStart(2, '0')}
+                    {done ? (
+                      <Check className="size-3.5" strokeWidth={3} aria-hidden />
+                    ) : (
+                      String(at + 1).padStart(2, '0')
+                    )}
                   </span>
-                  <span className="relative whitespace-nowrap text-sm font-medium">{role.label}</span>
+                  <span className="relative whitespace-nowrap text-sm font-medium">
+                    {role.label}
+                  </span>
                 </button>
                 {/* The connector to the next step, filled once it is passed. */}
                 {at < total - 1 ? (
@@ -250,7 +255,12 @@ export function RoleShowcaseSection() {
           would push the copy off the first screen, so it shrinks to a small
           round photo beside the step label instead. */}
       <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-14">
-        <div className="min-w-0" role="region" aria-label="Selected account type" aria-live="polite">
+        <div
+          className="min-w-0"
+          role="region"
+          aria-label="Selected account type"
+          aria-live="polite"
+        >
           {active ? (
             <div className="flex items-center gap-3">
               {ROLE_PORTRAIT[active.id] ? (
@@ -285,10 +295,16 @@ export function RoleShowcaseSection() {
           {previous ? previous.label : 'Back'}
         </Button>
         {next ? (
-          <Button className="group rounded-full" onClick={() => setIndex((at) => Math.min(total - 1, at + 1))}>
+          <Button
+            className="group rounded-full"
+            onClick={() => setIndex((at) => Math.min(total - 1, at + 1))}
+          >
             Next: {next.label}
             <ArrowRight
-              className={cn('size-4', !reduced && 'transition-transform duration-200 group-hover:translate-x-0.5')}
+              className={cn(
+                'size-4',
+                !reduced && 'transition-transform duration-200 group-hover:translate-x-0.5',
+              )}
             />
           </Button>
         ) : (

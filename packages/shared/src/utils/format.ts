@@ -133,10 +133,7 @@ export function truncate(value: string, maxLength: number): string {
  * happen", but a deadline or a departure has to be readable as an actual
  * date somebody can put in a diary.
  */
-export function formatDateTime(
-  date: Date | string | null | undefined,
-  locale = 'en-IN',
-): string {
+export function formatDateTime(date: Date | string | null | undefined, locale = 'en-IN'): string {
   if (!date) return '—';
   const target = typeof date === 'string' ? new Date(date) : date;
   if (Number.isNaN(target.getTime())) return '—';

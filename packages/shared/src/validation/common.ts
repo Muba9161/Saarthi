@@ -43,9 +43,9 @@ export const phoneSchema = z
   })
   .pipe(z.string().regex(/^\+91[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number.'));
 
-export const optionalPhoneSchema = phoneSchema.optional().or(
-  z.literal('').transform(() => undefined),
-);
+export const optionalPhoneSchema = phoneSchema
+  .optional()
+  .or(z.literal('').transform(() => undefined));
 
 export const passwordSchema = z
   .string()
@@ -123,9 +123,7 @@ export const csvEnum = <T extends readonly [string, ...string[]]>(values: T) =>
 
 export const booleanQuerySchema = z
   .union([z.boolean(), z.enum(['true', 'false', '1', '0'])])
-  .transform((value) =>
-    typeof value === 'boolean' ? value : value === 'true' || value === '1',
-  );
+  .transform((value) => (typeof value === 'boolean' ? value : value === 'true' || value === '1'));
 
 export const moneySchema = z
   .number()

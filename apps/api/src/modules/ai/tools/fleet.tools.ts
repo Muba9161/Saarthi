@@ -103,7 +103,13 @@ export const FLEET_TOOLS: AiTool[] = [
             where: {
               organizationId,
               status: {
-                in: ['TRIGGERED', 'BROADCASTING', 'ACKNOWLEDGED', 'HELP_ASSIGNED', 'ASSISTANCE_ARRIVED'],
+                in: [
+                  'TRIGGERED',
+                  'BROADCASTING',
+                  'ACKNOWLEDGED',
+                  'HELP_ASSIGNED',
+                  'ASSISTANCE_ARRIVED',
+                ],
               },
             },
           }),

@@ -89,7 +89,9 @@ function commissionOn(finance: FinanceRow, input: { revenue: number; costBasis: 
 async function requireFinance(orderId: string): Promise<FinanceRow> {
   const finance = await loadFinance(orderId);
   if (!finance) {
-    throw errors.businessRule('This order has no marketplace payment plan — it was not a fleet-delivered bid.');
+    throw errors.businessRule(
+      'This order has no marketplace payment plan — it was not a fleet-delivered bid.',
+    );
   }
   return finance;
 }
@@ -209,7 +211,9 @@ export async function payConfirmation(
     splits: [{ vendorId: fleetVendor, amount }],
   });
   if (intent.status === 'FAILED') {
-    throw errors.businessRule(intent.failureMessage ?? 'The payment was declined. Please try again.');
+    throw errors.businessRule(
+      intent.failureMessage ?? 'The payment was declined. Please try again.',
+    );
   }
   if (intent.status === 'SUCCEEDED') await completeSettledPayment(paymentId);
   return { checkout: intent.checkout };
@@ -248,7 +252,10 @@ export async function payProcurement(
   const reused = await reuseOpenPayment(orderId, PREFIX.procurement);
   if (reused) return { checkout: reused.checkout };
 
-  const supplierVendor = await requireUsablePayoutAccount(finance.supplierOrganizationId, "The supplier's");
+  const supplierVendor = await requireUsablePayoutAccount(
+    finance.supplierOrganizationId,
+    "The supplier's",
+  );
 
   const { paymentId, intent } = await openPayment({
     reference: reference(PREFIX.procurement, finance.order.reference),
@@ -264,7 +271,9 @@ export async function payProcurement(
     splits: [{ vendorId: supplierVendor, amount }],
   });
   if (intent.status === 'FAILED') {
-    throw errors.businessRule(intent.failureMessage ?? 'The payment was declined. Please try again.');
+    throw errors.businessRule(
+      intent.failureMessage ?? 'The payment was declined. Please try again.',
+    );
   }
   if (intent.status === 'SUCCEEDED') await completeSettledPayment(paymentId);
   return { checkout: intent.checkout };
@@ -301,12 +310,18 @@ export async function confirmDelivery(
     deliveredQuantity: input.deliveredQuantity,
   });
 
-  const moved = await moveStage(prisma, finance.id, OrderFinanceStage.PROCUREMENT_PAID, OrderFinanceStage.PAYMENT_70_REQUIRED, {
-    deliveredQuantity: input.deliveredQuantity,
-    finalAmount,
-    deliveryConfirmedAt: new Date(),
-    deliveryNote: input.note ?? null,
-  });
+  const moved = await moveStage(
+    prisma,
+    finance.id,
+    OrderFinanceStage.PROCUREMENT_PAID,
+    OrderFinanceStage.PAYMENT_70_REQUIRED,
+    {
+      deliveredQuantity: input.deliveredQuantity,
+      finalAmount,
+      deliveryConfirmedAt: new Date(),
+      deliveryNote: input.note ?? null,
+    },
+  );
   if (!moved) throw errors.conflict('This delivery was confirmed a moment ago.');
 
   await recordAudit({
@@ -315,7 +330,11 @@ export async function confirmDelivery(
     entityId: orderId,
     actorUserId: auth.user.id,
     organizationId: finance.customerOrganizationId,
-    after: { deliveredQuantity: input.deliveredQuantity, ordered: finance.orderedQuantity, finalAmount },
+    after: {
+      deliveredQuantity: input.deliveredQuantity,
+      ordered: finance.orderedQuantity,
+      finalAmount,
+    },
   });
 
   // Nothing left to pay — a short delivery the 30% already covers.
@@ -344,7 +363,8 @@ export async function payFinal(
   }
   if (finance.stage !== OrderFinanceStage.PAYMENT_70_REQUIRED) {
     throw errors.invalidTransition(
-      finance.stage === OrderFinanceStage.PROCUREMENT_PAID || finance.stage === OrderFinanceStage.PAYMENT_30_PAID
+      finance.stage === OrderFinanceStage.PROCUREMENT_PAID ||
+        finance.stage === OrderFinanceStage.PAYMENT_30_PAID
         ? 'The balance is due once you have confirmed the delivery.'
         : 'The balance is not due on this order.',
     );
@@ -377,7 +397,9 @@ export async function payFinal(
     splits: fleetShare > 0 ? [{ vendorId: fleetVendor, amount: fleetShare }] : [],
   });
   if (intent.status === 'FAILED') {
-    throw errors.businessRule(intent.failureMessage ?? 'The payment was declined. Please try again.');
+    throw errors.businessRule(
+      intent.failureMessage ?? 'The payment was declined. Please try again.',
+    );
   }
   if (intent.status === 'SUCCEEDED') await completeSettledPayment(paymentId);
   return { checkout: intent.checkout };
@@ -393,12 +415,18 @@ export async function payFinal(
  */
 async function finalize(orderId: string, finalPayment: SettledPayment | null): Promise<void> {
   const finance = await requireFinance(orderId);
-  const from = finalPayment ? OrderFinanceStage.PAYMENT_70_PAID : OrderFinanceStage.PAYMENT_70_REQUIRED;
+  const from = finalPayment
+    ? OrderFinanceStage.PAYMENT_70_PAID
+    : OrderFinanceStage.PAYMENT_70_REQUIRED;
   const finalAmount = Number(finance.finalAmount ?? finance.agreedAmount);
   const costBasis = Number(finance.procurementAmount ?? 0);
 
   const done = await prisma.$transaction(async (tx) => {
-    if (!(await moveStage(tx, finance.id, from, OrderFinanceStage.FINALIZED, { finalizedAt: new Date() }))) {
+    if (
+      !(await moveStage(tx, finance.id, from, OrderFinanceStage.FINALIZED, {
+        finalizedAt: new Date(),
+      }))
+    ) {
       return null;
     }
     // Retained from the balance when there was one; otherwise owed by the
@@ -469,7 +497,15 @@ async function onOrderPaymentSucceeded(payment: SettledPayment): Promise<void> {
   const ref = payment.providerReference ?? payment.reference;
 
   if (payment.reference.startsWith(PREFIX.confirmation)) {
-    if (!(await moveStage(prisma, finance.id, OrderFinanceStage.PAYMENT_30_REQUIRED, OrderFinanceStage.PAYMENT_30_PAID))) return;
+    if (
+      !(await moveStage(
+        prisma,
+        finance.id,
+        OrderFinanceStage.PAYMENT_30_REQUIRED,
+        OrderFinanceStage.PAYMENT_30_PAID,
+      ))
+    )
+      return;
     await recordLedgerEntry(prisma, {
       entryKey: `payment:${payment.reference}`,
       type: 'CUSTOMER_PAYMENT',
@@ -498,9 +534,15 @@ async function onOrderPaymentSucceeded(payment: SettledPayment): Promise<void> {
     });
   } else if (payment.reference.startsWith(PREFIX.procurement)) {
     if (
-      !(await moveStage(prisma, finance.id, OrderFinanceStage.PAYMENT_30_PAID, OrderFinanceStage.PROCUREMENT_PAID, {
-        procurementAmount: payment.amount,
-      }))
+      !(await moveStage(
+        prisma,
+        finance.id,
+        OrderFinanceStage.PAYMENT_30_PAID,
+        OrderFinanceStage.PROCUREMENT_PAID,
+        {
+          procurementAmount: payment.amount,
+        },
+      ))
     ) {
       return;
     }
@@ -533,7 +575,15 @@ async function onOrderPaymentSucceeded(payment: SettledPayment): Promise<void> {
       });
     }
   } else if (payment.reference.startsWith(PREFIX.final)) {
-    if (!(await moveStage(prisma, finance.id, OrderFinanceStage.PAYMENT_70_REQUIRED, OrderFinanceStage.PAYMENT_70_PAID))) return;
+    if (
+      !(await moveStage(
+        prisma,
+        finance.id,
+        OrderFinanceStage.PAYMENT_70_REQUIRED,
+        OrderFinanceStage.PAYMENT_70_PAID,
+      ))
+    )
+      return;
     const finalAmount = Number(finance.finalAmount ?? finance.agreedAmount);
     const commission = commissionOn(finance, {
       revenue: finalAmount,
@@ -597,7 +647,10 @@ registerSettlementHandler(PaymentPurpose.ORDER, {
  */
 export async function loadingBlockedReason(orderId: string | null): Promise<string | null> {
   if (!orderId) return null;
-  const finance = await prisma.orderFinance.findUnique({ where: { orderId }, select: { stage: true } });
+  const finance = await prisma.orderFinance.findUnique({
+    where: { orderId },
+    select: { stage: true },
+  });
   if (!finance) return null;
   if (finance.stage === OrderFinanceStage.PAYMENT_30_REQUIRED) {
     return "Waiting for the customer's 30% confirmation payment.";
@@ -615,11 +668,19 @@ const CANCELLABLE_STAGES: readonly OrderFinanceStage[] = [
 ];
 
 /** An order with a payment plan completes itself when it is paid in full. */
-export async function assertOrderStatusAllowed(orderId: string, status: OrderStatus): Promise<void> {
-  const finance = await prisma.orderFinance.findUnique({ where: { orderId }, select: { stage: true } });
+export async function assertOrderStatusAllowed(
+  orderId: string,
+  status: OrderStatus,
+): Promise<void> {
+  const finance = await prisma.orderFinance.findUnique({
+    where: { orderId },
+    select: { stage: true },
+  });
   if (!finance) return;
   if (status === OrderStatus.COMPLETED && finance.stage !== OrderFinanceStage.FINALIZED) {
-    throw errors.invalidTransition('This order completes itself once the customer has paid in full.');
+    throw errors.invalidTransition(
+      'This order completes itself once the customer has paid in full.',
+    );
   }
   if (
     status === OrderStatus.CANCELLED &&
@@ -639,11 +700,23 @@ export async function onOrderCancelled(orderId: string, actorUserId: string): Pr
   const finance = await loadFinance(orderId);
   if (!finance) return;
   const paid30 = finance.stage === OrderFinanceStage.PAYMENT_30_PAID;
-  if (!(await moveStage(prisma, finance.id, finance.stage as OrderFinanceStage, OrderFinanceStage.CANCELLED))) return;
+  if (
+    !(await moveStage(
+      prisma,
+      finance.id,
+      finance.stage as OrderFinanceStage,
+      OrderFinanceStage.CANCELLED,
+    ))
+  )
+    return;
   if (!paid30) return;
 
   const payment = await prisma.payment.findFirst({
-    where: { orderId, status: PaymentStatus.SUCCEEDED, reference: { startsWith: PREFIX.confirmation } },
+    where: {
+      orderId,
+      status: PaymentStatus.SUCCEEDED,
+      reference: { startsWith: PREFIX.confirmation },
+    },
   });
   if (!payment?.providerReference) return;
 
@@ -653,12 +726,19 @@ export async function onOrderCancelled(orderId: string, actorUserId: string): Pr
     reason: 'Order cancelled before procurement',
   });
   if (refund.status === 'FAILED') {
-    financeLogger.error({ orderId }, 'Refund of the confirmation payment failed — needs manual action');
+    financeLogger.error(
+      { orderId },
+      'Refund of the confirmation payment failed — needs manual action',
+    );
     return;
   }
   await prisma.payment.update({
     where: { id: payment.id },
-    data: { status: PaymentStatus.REFUNDED, refundedAmount: payment.amount, refundedAt: new Date() },
+    data: {
+      status: PaymentStatus.REFUNDED,
+      refundedAmount: payment.amount,
+      refundedAt: new Date(),
+    },
   });
   await recordLedgerEntry(prisma, {
     entryKey: `refund:${payment.reference}`,
@@ -759,7 +839,11 @@ export async function financialSummary(
   const agreed = Number(finance.agreedAmount);
   const finalAmount = finance.finalAmount !== null ? Number(finance.finalAmount) : null;
   const paidByCustomer = payments
-    .filter((payment) => payment.status === PaymentStatus.SUCCEEDED && !payment.reference.startsWith(PREFIX.procurement))
+    .filter(
+      (payment) =>
+        payment.status === PaymentStatus.SUCCEEDED &&
+        !payment.reference.startsWith(PREFIX.procurement),
+    )
     .reduce((sum, payment) => sum + Number(payment.amount), 0);
 
   const commissionRow = await prisma.marketplaceCommission.findUnique({ where: { orderId } });
@@ -788,7 +872,9 @@ export async function financialSummary(
         : balanceDue({ finalAmount: finalAmount ?? agreed, paidSoFar: paidByCustomer }),
     ),
     payments: payments.map((payment) => ({
-      stage: Object.entries(STAGE_LABEL).find(([prefix]) => payment.reference.startsWith(prefix))?.[1] ?? 'OTHER',
+      stage:
+        Object.entries(STAGE_LABEL).find(([prefix]) => payment.reference.startsWith(prefix))?.[1] ??
+        'OTHER',
       amount: Number(payment.amount),
       status: payment.status,
       reference: payment.reference,
@@ -797,8 +883,10 @@ export async function financialSummary(
     provider:
       role === 'FLEET' || role === 'ADMIN'
         ? {
-            procurementReference: finance.procurementReference !== null ? Number(finance.procurementReference) : null,
-            procurementAmount: finance.procurementAmount !== null ? Number(finance.procurementAmount) : null,
+            procurementReference:
+              finance.procurementReference !== null ? Number(finance.procurementReference) : null,
+            procurementAmount:
+              finance.procurementAmount !== null ? Number(finance.procurementAmount) : null,
             profitBasis,
             commissionRate: commissionRow ? Number(commissionRow.rate) : estimate.rate,
             commissionAmount,
@@ -809,7 +897,10 @@ export async function financialSummary(
         : null,
     supplier:
       role === 'SUPPLIER'
-        ? { procurementAmount: finance.procurementAmount !== null ? Number(finance.procurementAmount) : null }
+        ? {
+            procurementAmount:
+              finance.procurementAmount !== null ? Number(finance.procurementAmount) : null,
+          }
         : null,
   };
 }

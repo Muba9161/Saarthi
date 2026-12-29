@@ -128,8 +128,7 @@ export function RegistryVerifyDialog({
     if (!open) setDateOfBirth('');
   }, [open]);
 
-  const notConfigured =
-    error instanceof ApiError && error.code === 'PROVIDER_NOT_CONFIGURED';
+  const notConfigured = error instanceof ApiError && error.code === 'PROVIDER_NOT_CONFIGURED';
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -163,10 +162,10 @@ export function RegistryVerifyDialog({
               <Info className="size-4" />
               <AlertTitle>One more detail</AlertTitle>
               <AlertDescription className="text-xs leading-relaxed">
-                The licensing authority verifies a licence number against the holder&rsquo;s date
-                of birth, and Vahak does not hold one for this driver. Enter the date printed on
-                the licence - it is saved to the profile once the check succeeds, so this is asked
-                only once.
+                The licensing authority verifies a licence number against the holder&rsquo;s date of
+                birth, and Vahak does not hold one for this driver. Enter the date printed on the
+                licence - it is saved to the profile once the check succeeds, so this is asked only
+                once.
               </AlertDescription>
             </Alert>
 
@@ -198,8 +197,8 @@ export function RegistryVerifyDialog({
               {/* Said explicitly, because "it failed" and "it was refused" are
                   very different facts to an operator waiting on a dispatch. */}
               <p className="text-muted-foreground">
-                Nothing was recorded against this{' '}
-                {vehicle ? 'vehicle' : 'driver'} - the registry gave no answer either way.
+                Nothing was recorded against this {vehicle ? 'vehicle' : 'driver'} - the registry
+                gave no answer either way.
               </p>
             </AlertDescription>
           </Alert>

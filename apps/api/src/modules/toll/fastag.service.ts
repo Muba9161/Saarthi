@@ -219,9 +219,7 @@ export async function listFastags(
   const labels = await vehicleLabels(rows.map((row) => row.vehicleId));
   const unmasked = canSeeTagId(auth);
 
-  let items = rows.map((row) =>
-    toView(row, labels.get(row.vehicleId) ?? 'Unknown', unmasked),
-  );
+  let items = rows.map((row) => toView(row, labels.get(row.vehicleId) ?? 'Unknown', unmasked));
 
   // Filtered after the view is built, because "needs attention" is a computed
   // verdict — a stale balance is not a status the database records.
@@ -235,9 +233,7 @@ export async function listFastags(
     blocked: items.filter((item) => item.health.health === 'BLOCKED').length,
     lowBalance: items.filter((item) => item.health.health === 'LOW_BALANCE').length,
     unknownBalance: items.filter((item) => item.balance === null).length,
-    knownBalanceTotal: Number(
-      items.reduce((sum, item) => sum + (item.balance ?? 0), 0).toFixed(2),
-    ),
+    knownBalanceTotal: Number(items.reduce((sum, item) => sum + (item.balance ?? 0), 0).toFixed(2)),
   };
 
   return {
@@ -261,10 +257,7 @@ export async function getFastag(auth: AuthContext, fastagId: string): Promise<Fa
 }
 
 /** Tags fitted to one vehicle — the Vehicle Passport panel. */
-export async function vehicleFastags(
-  auth: AuthContext,
-  vehicleId: string,
-): Promise<FastagView[]> {
+export async function vehicleFastags(auth: AuthContext, vehicleId: string): Promise<FastagView[]> {
   const vehicle = await prisma.truck.findUnique({ where: { id: vehicleId } });
   if (!vehicle) throw errors.notFound('Vehicle');
   assertTenantAccess(auth, vehicle.organizationId, 'Vehicle');
@@ -370,9 +363,7 @@ export async function updateFastag(
       ...(input.lowBalanceThreshold !== undefined
         ? { lowBalanceThreshold: input.lowBalanceThreshold }
         : {}),
-      ...(input.linkedAccountRef !== undefined
-        ? { linkedAccountRef: input.linkedAccountRef }
-        : {}),
+      ...(input.linkedAccountRef !== undefined ? { linkedAccountRef: input.linkedAccountRef } : {}),
       ...(input.expiresAt !== undefined ? { expiresAt: input.expiresAt } : {}),
       ...(input.notes !== undefined ? { notes: input.notes } : {}),
       // A balance passed through the general update still stamps its time.
@@ -410,8 +401,7 @@ export async function recordBalance(
       // A balance above the threshold clears a LOW_BALANCE the issuer set, but
       // never clears a blacklist — money in the account does not lift that.
       ...(existing.status === FastagStatus.LOW_BALANCE &&
-      input.balance >=
-        (Number(existing.lowBalanceThreshold) || config.fastag.lowBalanceThreshold)
+      input.balance >= (Number(existing.lowBalanceThreshold) || config.fastag.lowBalanceThreshold)
         ? { status: FastagStatus.ACTIVE }
         : {}),
       source: input.source as TollDataSource,
@@ -981,10 +971,7 @@ export async function runFastagBalanceSweep(): Promise<{ warned: number; blocked
     if (tags.length === 0) return { warned: 0, blocked: 0 };
 
     const labels = await vehicleLabels(tags.map((tag) => tag.vehicleId));
-    const byOrganization = new Map<
-      string,
-      { low: string[]; blocked: string[] }
-    >();
+    const byOrganization = new Map<string, { low: string[]; blocked: string[] }>();
 
     for (const tag of tags) {
       const health = resolveFastagHealth({

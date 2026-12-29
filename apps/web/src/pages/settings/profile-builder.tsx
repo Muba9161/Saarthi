@@ -719,9 +719,7 @@ export function ProfileBuilderPage() {
                 <dt className="shrink-0 text-muted-foreground">Verification</dt>
                 <dd className="min-w-0">
                   <Badge
-                    variant={
-                      organization.verificationStatus === 'VERIFIED' ? 'success' : 'warning'
-                    }
+                    variant={organization.verificationStatus === 'VERIFIED' ? 'success' : 'warning'}
                     size="sm"
                   >
                     {humanizeEnum(organization.verificationStatus)}
@@ -773,9 +771,9 @@ export function ProfileBuilderPage() {
 
       <Card>
         <CardContent className="py-3 text-xs text-muted-foreground">
-          Vahak has no public profile pages. What you enter here is visible to signed-in
-          Vahak businesses you deal with, and to platform staff reviewing your verification -
-          never to the open internet.
+          Vahak has no public profile pages. What you enter here is visible to signed-in Vahak
+          businesses you deal with, and to platform staff reviewing your verification - never to the
+          open internet.
         </CardContent>
       </Card>
     </div>

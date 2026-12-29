@@ -156,7 +156,7 @@ export async function listHandovers(
 
   return {
     items: rows.map((row) =>
-      toView(row, row.vehicleId ? registrations.get(row.vehicleId) ?? null : null),
+      toView(row, row.vehicleId ? (registrations.get(row.vehicleId) ?? null) : null),
     ),
     total,
   };
@@ -190,16 +190,13 @@ export async function handoverSummary(salesmanId: string): Promise<HandoverSumma
   };
 }
 
-export async function getHandover(
-  id: string,
-  salesmanId: string | null,
-): Promise<HandoverView> {
+export async function getHandover(id: string, salesmanId: string | null): Promise<HandoverView> {
   const row = await prisma.trackerHandover.findUnique({ where: { id }, include: withRelations });
   if (!row) throw errors.notFound('Tracker handover');
   if (salesmanId && row.salesmanId !== salesmanId) throw errors.notFound('Tracker handover');
 
   const registration = row.vehicleId
-    ? (await registrationsFor([row.vehicleId])).get(row.vehicleId) ?? null
+    ? ((await registrationsFor([row.vehicleId])).get(row.vehicleId) ?? null)
     : null;
 
   return toView(row, registration);
@@ -447,7 +444,12 @@ export async function markInstalledIfFitted(id: string): Promise<boolean> {
   });
   if (!handover) return false;
   if (handover.status === TrackerHandoverStatus.INSTALLED) return true;
-  if (!canTransitionHandover(handover.status as TrackerHandoverStatus, TrackerHandoverStatus.INSTALLED)) {
+  if (
+    !canTransitionHandover(
+      handover.status as TrackerHandoverStatus,
+      TrackerHandoverStatus.INSTALLED,
+    )
+  ) {
     return false;
   }
 

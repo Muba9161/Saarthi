@@ -430,12 +430,13 @@ export function NearbyPage() {
                             setRoutePlan({
                               // Route from where the driver is now when that is
                               // known, so the first instruction applies to them.
-                              origin: location.position && !pinned
-                                ? {
-                                    latitude: location.position.latitude,
-                                    longitude: location.position.longitude,
-                                  }
-                                : searchPoint,
+                              origin:
+                                location.position && !pinned
+                                  ? {
+                                      latitude: location.position.latitude,
+                                      longitude: location.position.longitude,
+                                    }
+                                  : searchPoint,
                               station: target,
                             });
                           }

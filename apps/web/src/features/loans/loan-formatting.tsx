@@ -47,8 +47,15 @@ const LOAN_TONE: Record<LoanStatus, { label: string; variant: BadgeVariant }> = 
   [LoanStatus.CANCELLED]: { label: 'Cancelled', variant: 'muted' },
 };
 
-export function InstallmentStatusBadge({ status }: { status: InstallmentStatus }): React.ReactElement {
-  const tone = INSTALLMENT_TONE[status] ?? { label: humanizeEnum(status), variant: 'muted' as const };
+export function InstallmentStatusBadge({
+  status,
+}: {
+  status: InstallmentStatus;
+}): React.ReactElement {
+  const tone = INSTALLMENT_TONE[status] ?? {
+    label: humanizeEnum(status),
+    variant: 'muted' as const,
+  };
 
   if (status === InstallmentStatus.UNKNOWN) {
     return (
@@ -131,8 +138,8 @@ export function SourceBadge({
           </Badge>
         </TooltipTrigger>
         <TooltipContent className="max-w-xs">
-          Extracted from a document and not yet confirmed by a person. Check it against the
-          original before treating it as accurate.
+          Extracted from a document and not yet confirmed by a person. Check it against the original
+          before treating it as accurate.
         </TooltipContent>
       </Tooltip>
     );

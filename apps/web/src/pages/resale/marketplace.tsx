@@ -99,7 +99,10 @@ function ListingCard({ listing }: { listing: MarketplaceListing }) {
   const place = [listing.city, listing.state].filter(Boolean).join(', ');
 
   return (
-    <Card variant="glass" className="overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lifted">
+    <Card
+      variant="glass"
+      className="overflow-hidden transition-all hover:-translate-y-0.5 hover:shadow-lifted"
+    >
       <div className="relative aspect-[4/3] bg-muted">
         <ListingPhoto photoId={listing.coverPhotoId} alt={listing.title} />
         {listing.isOwnListing ? (
@@ -125,7 +128,9 @@ function ListingCard({ listing }: { listing: MarketplaceListing }) {
         </div>
 
         <div className="flex items-baseline justify-between gap-2">
-          <span className="text-base font-semibold">{PRICE_FORMAT.format(listing.askingPrice)}</span>
+          <span className="text-base font-semibold">
+            {PRICE_FORMAT.format(listing.askingPrice)}
+          </span>
           {listing.negotiable ? (
             <span className="text-[11px] text-muted-foreground">Negotiable</span>
           ) : (
@@ -229,7 +234,10 @@ export function ResaleMarketplacePage() {
     return (
       <div className="space-y-5">
         <PageHeader title="Vehicle marketplace" />
-        <FeatureLockedState feature="Vehicle resale marketplace" featureKey={Feature.RESALE_MARKETPLACE} />
+        <FeatureLockedState
+          feature="Vehicle resale marketplace"
+          featureKey={Feature.RESALE_MARKETPLACE}
+        />
       </div>
     );
   }
@@ -250,10 +258,12 @@ export function ResaleMarketplacePage() {
     setPage(1);
   };
 
-  const onFilterChange = <T,>(setter: (value: T) => void) => (value: T): void => {
-    setter(value);
-    setPage(1);
-  };
+  const onFilterChange =
+    <T,>(setter: (value: T) => void) =>
+    (value: T): void => {
+      setter(value);
+      setPage(1);
+    };
 
   return (
     <div className="space-y-5">
@@ -448,8 +458,8 @@ export function ResaleMarketplacePage() {
 
       <p className="flex items-start gap-2 text-xs text-muted-foreground">
         <ShieldAlert className="mt-0.5 size-3.5 shrink-0" />
-        Vahak publishes what its own records show. Inspect any vehicle before buying - a listing
-        is a starting point for a conversation, not a warranty.
+        Vahak publishes what its own records show. Inspect any vehicle before buying - a listing is
+        a starting point for a conversation, not a warranty.
       </p>
     </div>
   );

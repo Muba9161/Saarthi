@@ -50,7 +50,11 @@ import { cn } from '@/lib/utils';
 
 const HEALTH_PRESENTATION: Record<
   string,
-  { label: string; variant: 'success' | 'warning' | 'destructive' | 'muted'; icon: React.ComponentType<{ className?: string }> }
+  {
+    label: string;
+    variant: 'success' | 'warning' | 'destructive' | 'muted';
+    icon: React.ComponentType<{ className?: string }>;
+  }
 > = {
   OK: { label: 'Good', variant: 'success', icon: CircleCheck },
   LOW_BALANCE: { label: 'Low balance', variant: 'warning', icon: Wallet },
@@ -155,9 +159,7 @@ export function FastagCard({
           ) : (
             <>
               <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <p className="text-2xl font-semibold tabular-nums">
-                  {formatCurrency(tag.balance)}
-                </p>
+                <p className="text-2xl font-semibold tabular-nums">{formatCurrency(tag.balance)}</p>
                 <p className="text-xs text-muted-foreground">
                   {tag.health.balanceAgeDays === null
                     ? 'just recorded'
@@ -234,8 +236,10 @@ export function FastagCard({
  */
 function issuerRechargeUrl(issuerBank: string): string | null {
   const normalised = issuerBank.toLowerCase();
-  if (normalised.includes('icici')) return 'https://www.icicibank.com/personal-banking/cards/prepaid-card/fastag';
-  if (normalised.includes('hdfc')) return 'https://www.hdfcbank.com/personal/borrow/popular-loans/fastag';
+  if (normalised.includes('icici'))
+    return 'https://www.icicibank.com/personal-banking/cards/prepaid-card/fastag';
+  if (normalised.includes('hdfc'))
+    return 'https://www.hdfcbank.com/personal/borrow/popular-loans/fastag';
   if (normalised.includes('paytm')) return 'https://paytm.com/fastag';
   if (normalised.includes('axis')) return 'https://www.axisbank.com/retail/cards/fastag';
   if (normalised.includes('idfc')) return 'https://www.idfcfirstbank.com/fastag';
@@ -283,8 +287,8 @@ function BalanceDialog({
         <DialogHeader>
           <DialogTitle>Update balance - {tag.registrationNumber}</DialogTitle>
           <DialogDescription>
-            Enter what your issuer app or SMS shows. Vahak tracks it from there and warns you
-            before the tag runs out.
+            Enter what your issuer app or SMS shows. Vahak tracks it from there and warns you before
+            the tag runs out.
           </DialogDescription>
         </DialogHeader>
 
@@ -308,9 +312,8 @@ function BalanceDialog({
               onChange={(event) => setObservedAt(event.target.value)}
             />
             <p className="text-2xs text-muted-foreground">
-              Leave blank for now. If you are entering a reading from a few days ago, say so - a
-              tag spends by itself, and Vahak treats an old reading as out of date rather than
-              current.
+              Leave blank for now. If you are entering a reading from a few days ago, say so - a tag
+              spends by itself, and Vahak treats an old reading as out of date rather than current.
             </p>
           </div>
         </div>
@@ -372,8 +375,8 @@ function RechargeDialog({
         <DialogHeader>
           <DialogTitle>Record recharge - {tag.registrationNumber}</DialogTitle>
           <DialogDescription>
-            Topping up happens at {tag.issuerBank}. This records the top-up you made so your
-            balance and toll spend stay in step - it does not move money.
+            Topping up happens at {tag.issuerBank}. This records the top-up you made so your balance
+            and toll spend stay in step - it does not move money.
           </DialogDescription>
         </DialogHeader>
 
@@ -429,11 +432,7 @@ function RechargeDialog({
 }
 
 /** The FASTag panel on the Vehicle Passport. */
-export function VehicleFastagPanel({
-  vehicleId,
-}: {
-  vehicleId: string;
-}): React.ReactElement {
+export function VehicleFastagPanel({ vehicleId }: { vehicleId: string }): React.ReactElement {
   const queryClient = useQueryClient();
 
   const tags = useQuery({
@@ -461,8 +460,7 @@ export function VehicleFastagPanel({
    * toast, not a red one — plenty of vehicles genuinely have no tag.
    */
   const discover = useMutation({
-    mutationFn: () =>
-      api.post<FastagDiscoveryResult>('/fleet/toll/fastag/discover', { vehicleId }),
+    mutationFn: () => api.post<FastagDiscoveryResult>('/fleet/toll/fastag/discover', { vehicleId }),
     onSuccess: (result) => {
       if (!result.found) {
         toast.info(result.reason ?? 'No FASTag is registered against this vehicle.');
@@ -512,8 +510,8 @@ export function VehicleFastagPanel({
                 {discover.isPending ? 'Checking with NETC…' : 'Find tag from registration'}
               </Button>
               <p className="mx-auto mt-2 max-w-md text-2xs text-muted-foreground">
-                Looks this vehicle up on the NETC network. It returns the tag and its status -
-                the rupee balance stays with your issuing bank.
+                Looks this vehicle up on the NETC network. It returns the tag and its status - the
+                rupee balance stays with your issuing bank.
               </p>
             </>
           ) : null}

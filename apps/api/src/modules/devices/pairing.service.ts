@@ -40,11 +40,7 @@ import { renderPayloadDataUri } from '../qr/qr-render.service';
 import type { AuthContext } from '../../auth/context';
 import { assertVehicleAcceptsRole } from './device.service';
 import { driverPhoneRole } from './driver-phone.rules';
-import {
-  signDeviceToken,
-  type DeviceCaller,
-  type IssuedDeviceToken,
-} from './device-auth';
+import { signDeviceToken, type DeviceCaller, type IssuedDeviceToken } from './device-auth';
 import { broadcastDeviceAssignment } from '../../realtime/realtime.service';
 
 /**
@@ -330,7 +326,11 @@ export async function listPairingTokens(
   });
 
   return records.map((record) =>
-    toTokenView(record, vehicle.registrationNumber, record.consumedByDevice?.deviceIdentifier ?? null),
+    toTokenView(
+      record,
+      vehicle.registrationNumber,
+      record.consumedByDevice?.deviceIdentifier ?? null,
+    ),
   );
 }
 
@@ -548,8 +548,7 @@ async function pairWithinTransaction(
           osVersion: input.osVersion ?? enrolment.osVersion,
           appVersion: input.appVersion ?? enrolment.appVersion,
           reportingIntervalSeconds: config.device.defaultReportingIntervalSeconds,
-          supportedMetrics:
-            provider === DeviceProvider.MOBILE ? MOBILE_DEVICE_METRICS : [],
+          supportedMetrics: provider === DeviceProvider.MOBILE ? MOBILE_DEVICE_METRICS : [],
           observedMetrics: [],
           activatedAt: now,
         },

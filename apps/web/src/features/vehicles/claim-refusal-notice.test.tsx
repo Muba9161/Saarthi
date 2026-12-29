@@ -32,7 +32,12 @@ function stubApi() {
       if (url.includes('/fleet/ownership-reviews/latest')) return json(null);
       if (url.includes('/fleet/ownership-reviews')) {
         sent.push(init?.body as FormData);
-        return json({ id: 'review-1', status: 'PENDING', kind: 'CLAIM', registrationNumber: PLATE });
+        return json({
+          id: 'review-1',
+          status: 'PENDING',
+          kind: 'CLAIM',
+          registrationNumber: PLATE,
+        });
       }
       return json([{ checkType: 'PAN', amount: 10, currency: 'INR', available: true }]);
     }),
@@ -44,7 +49,11 @@ function renderNotice(message: string, needsVerifiedName: boolean) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
   return render(
     <QueryClientProvider client={client}>
-      <ClaimRefusalNotice message={message} registrationNumber={PLATE} needsVerifiedName={needsVerifiedName} />
+      <ClaimRefusalNotice
+        message={message}
+        registrationNumber={PLATE}
+        needsVerifiedName={needsVerifiedName}
+      />
     </QueryClientProvider>,
   );
 }
@@ -64,7 +73,9 @@ describe('claim refusal notice', () => {
     const alert = screen.getByRole('alert');
     expect(alert).toHaveTextContent('Aadhaar check does not include your name');
     expect(within(alert).getByRole('button', { name: 'Verify your PAN' })).toBeInTheDocument();
-    expect(await within(alert).findByRole('button', { name: 'Ask Vahak to review' })).toBeInTheDocument();
+    expect(
+      await within(alert).findByRole('button', { name: 'Ask Vahak to review' }),
+    ).toBeInTheDocument();
   });
 
   it('offers only a review when the names simply do not match', async () => {

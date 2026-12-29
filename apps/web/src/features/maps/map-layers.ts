@@ -660,11 +660,7 @@ export function setLocationAccuracyState(
     radiusMeters >= MIN_ACCURACY_METERS &&
     radiusMeters <= MAX_ACCURACY_METERS;
 
-  setGeoJson(
-    map,
-    SOURCE_IDS.accuracy,
-    usable ? accuracyCircle(centre, radiusMeters) : EMPTY,
-  );
+  setGeoJson(map, SOURCE_IDS.accuracy, usable ? accuracyCircle(centre, radiusMeters) : EMPTY);
 }
 
 /** Show or hide every route-related layer in one call. */

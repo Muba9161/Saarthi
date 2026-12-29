@@ -212,8 +212,7 @@ async function authorizeOntoVehicle(
   // must not swap the owner's assignment for one that ends at sign-off — that
   // would unassign them, and unpair their phone, after their first shift.
   const standing =
-    input.assignVehicle &&
-    (await holdsStandingAssignment(session.vehicleId, session.driverId, tx));
+    input.assignVehicle && (await holdsStandingAssignment(session.vehicleId, session.driverId, tx));
 
   if (input.assignVehicle && !standing) {
     // Close whatever standing assignment the vehicle had. A truck with two
@@ -666,9 +665,7 @@ export async function submitForApproval(
     return toSessionView(session, { includeSelfie: true });
   }
   if (session.status !== TerminalSessionStatus.SELFIE_SUBMITTED) {
-    throw errors.businessRule(
-      'Take an arrival photo before submitting your request for approval.',
-    );
+    throw errors.businessRule('Take an arrival photo before submitting your request for approval.');
   }
   if (!session.selfieMediaId) {
     throw errors.businessRule('Take an arrival photo before submitting your request.');
@@ -681,9 +678,7 @@ export async function submitForApproval(
       data: {
         status: TerminalSessionStatus.PENDING_APPROVAL,
         submittedAt: now,
-        expiresAt: new Date(
-          now.getTime() + TERMINAL_APPROVAL_SLA.expireAfterMinutes * 60_000,
-        ),
+        expiresAt: new Date(now.getTime() + TERMINAL_APPROVAL_SLA.expireAfterMinutes * 60_000),
         ...(input.note ? { decisionNote: null } : {}),
       },
       include: sessionInclude,
@@ -700,8 +695,7 @@ export async function submitForApproval(
     return next;
   });
 
-  const driverName =
-    `${updated.driver.user.firstName} ${updated.driver.user.lastName}`.trim();
+  const driverName = `${updated.driver.user.firstName} ${updated.driver.user.lastName}`.trim();
 
   await notifyOrganization(updated.organizationId, {
     type: NotificationType.TERMINAL_DRIVER_REQUEST,
@@ -969,9 +963,7 @@ export async function startTrip(
     return toSessionView(session, { includeSelfie: false });
   }
   if (session.status !== TerminalSessionStatus.READY) {
-    throw errors.businessRule(
-      'Complete the vehicle safety check before starting the trip.',
-    );
+    throw errors.businessRule('Complete the vehicle safety check before starting the trip.');
   }
 
   const updated = await prisma.$transaction(async (tx) => {
@@ -1027,21 +1019,15 @@ export async function completeTrip(
       data: { status: TerminalSessionStatus.READY, tripCompletedAt: new Date() },
       include: sessionInclude,
     });
-    await recordEvent(
-      tx,
-      sessionId,
-      TerminalSessionEventType.TRIP_COMPLETED,
-      'Trip completed.',
-      {
-        actorUserId: session.driverUserId,
-        metadata: {
-          latitude: input.latitude ?? null,
-          longitude: input.longitude ?? null,
-          odometerKm: input.odometerKm ?? null,
-          note: input.note ?? null,
-        },
+    await recordEvent(tx, sessionId, TerminalSessionEventType.TRIP_COMPLETED, 'Trip completed.', {
+      actorUserId: session.driverUserId,
+      metadata: {
+        latitude: input.latitude ?? null,
+        longitude: input.longitude ?? null,
+        odometerKm: input.odometerKm ?? null,
+        note: input.note ?? null,
       },
-    );
+    });
     return next;
   });
 
@@ -1277,9 +1263,7 @@ export async function listSessions(
   ]);
 
   return {
-    items: await Promise.all(
-      rows.map((row) => toSessionView(row, { includeSelfie: true })),
-    ),
+    items: await Promise.all(rows.map((row) => toSessionView(row, { includeSelfie: true }))),
     pagination: buildPaginationMeta(query.page, query.pageSize, total),
   };
 }
@@ -1288,9 +1272,7 @@ export async function listSessions(
 export async function sessionHistory(
   auth: AuthContext,
   sessionId: string,
-): Promise<
-  { id: string; eventType: string; description: string | null; createdAt: string }[]
-> {
+): Promise<{ id: string; eventType: string; description: string | null; createdAt: string }[]> {
   const session = await loadSession(sessionId);
   const isOwnRequest = session.driverUserId === auth.user.id;
   if (!isOwnRequest) assertTenantAccess(auth, session.organizationId, 'Driver request');

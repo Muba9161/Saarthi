@@ -150,13 +150,16 @@ export function QrWelcomeDialog({
             )}
           </div>
 
-          <p className="text-sm text-muted-foreground">
-            {encouragement(subjectType, isFirst)}
-          </p>
+          <p className="text-sm text-muted-foreground">{encouragement(subjectType, isFirst)}</p>
 
           {code.data ? (
             <div className="flex flex-wrap gap-2">
-              <Button variant="secondary" size="sm" className="gap-1.5" onClick={() => void share()}>
+              <Button
+                variant="secondary"
+                size="sm"
+                className="gap-1.5"
+                onClick={() => void share()}
+              >
                 {shared ? <Check className="size-3.5" /> : <Share2 className="size-3.5" />}
                 {shared ? 'Shared' : 'Share'}
               </Button>

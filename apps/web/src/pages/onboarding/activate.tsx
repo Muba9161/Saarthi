@@ -3,7 +3,12 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { BadgeCheck, CalendarClock, CreditCard, PackagePlus, RefreshCw } from 'lucide-react';
-import { BILLING_GRACE_DAYS, DATA_PURGE_AFTER_DAYS, Permission, formatCurrency } from '@saarthi/shared';
+import {
+  BILLING_GRACE_DAYS,
+  DATA_PURGE_AFTER_DAYS,
+  Permission,
+  formatCurrency,
+} from '@saarthi/shared';
 import { api } from '@/lib/api-client';
 import { useAuth } from '@/features/auth/auth-context';
 import { useCheckout, useCheckoutReturn } from '@/features/payments/use-checkout';
@@ -35,7 +40,11 @@ import { Card, CardContent } from '@/components/ui/card';
  */
 
 function inrDate(value: string): string {
-  return new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  return new Date(value).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
 }
 
 function StepCard({
@@ -95,7 +104,11 @@ export function ActivatePlanPage() {
   }, [queryClient]);
 
   const checkout = useCheckout(refresh);
-  const actions = useBillingActions({ onCheckout: checkout.run, onChanged: refresh, returnTo: 'activation' });
+  const actions = useBillingActions({
+    onCheckout: checkout.run,
+    onChanged: refresh,
+    returnTo: 'activation',
+  });
 
   // Back from authorising autopay on Cashfree's page.
   const confirmAutopay = React.useCallback(async () => {
@@ -107,14 +120,18 @@ export function ActivatePlanPage() {
   useCheckoutReturn({ onPayment: refresh, onSubscription: confirmAutopay });
 
   if (billing.isLoading) return <LoadingState label="Loading your plan…" />;
-  if (billing.error) return <ErrorState error={billing.error} onRetry={() => void billing.refetch()} />;
+  if (billing.error)
+    return <ErrorState error={billing.error} onRetry={() => void billing.refetch()} />;
 
   const status = billing.data;
   // Nothing to activate: a free account, or one with no plan to bill.
   if (!status || (!status.billable && status.pendingPayments.length === 0)) {
     return (
       <div className="mx-auto max-w-xl space-y-5">
-        <PageHeader title="You're all set" description="There is nothing to pay for on this account." />
+        <PageHeader
+          title="You're all set"
+          description="There is nothing to pay for on this account."
+        />
         <Button onClick={() => navigate('/', { replace: true })}>Go to dashboard</Button>
       </div>
     );
@@ -123,8 +140,7 @@ export function ActivatePlanPage() {
   const extrasDone = status.pendingPayments.length === 0;
   const autopayDone = isAutopayConfirmed(status.autopay);
   const autopayAwaiting = isAutopayAwaiting(status.autopay);
-  const working =
-    checkout.busy || actions.startAutopay.isPending || actions.resume.isPending;
+  const working = checkout.busy || actions.startAutopay.isPending || actions.resume.isPending;
 
   return (
     <div className="mx-auto max-w-2xl space-y-5">
@@ -141,11 +157,18 @@ export function ActivatePlanPage() {
       {!extrasDone ? (
         <StepCard index={1} title="Pay for your extras" done={false}>
           {status.pendingPayments.map((pending) => (
-            <div key={pending.reference} className="flex flex-wrap items-center justify-between gap-3">
+            <div
+              key={pending.reference}
+              className="flex flex-wrap items-center justify-between gap-3"
+            >
               <p className="text-sm text-muted-foreground">
                 {[
-                  pending.topUps > 0 ? `${pending.topUps} extra vehicle${pending.topUps === 1 ? '' : 's'}` : null,
-                  pending.trackers > 0 ? `${pending.trackers} tracker${pending.trackers === 1 ? '' : 's'}` : null,
+                  pending.topUps > 0
+                    ? `${pending.topUps} extra vehicle${pending.topUps === 1 ? '' : 's'}`
+                    : null,
+                  pending.trackers > 0
+                    ? `${pending.trackers} tracker${pending.trackers === 1 ? '' : 's'}`
+                    : null,
                 ]
                   .filter(Boolean)
                   .join(' and ')}{' '}
@@ -155,7 +178,9 @@ export function ActivatePlanPage() {
                 <Button
                   onClick={() => actions.resume.mutate(pending.reference)}
                   disabled={working}
-                  loading={actions.resume.isPending && actions.resume.variables === pending.reference}
+                  loading={
+                    actions.resume.isPending && actions.resume.variables === pending.reference
+                  }
                 >
                   <PackagePlus className="size-4" aria-hidden />
                   Pay {formatCurrency(pending.amount)}
@@ -179,7 +204,11 @@ export function ActivatePlanPage() {
               : `${formatCurrency(status.monthlyTotal)} is charged every month. Cancel at any time.`}
           </p>
           {canManage && !autopayDone ? (
-            <Button onClick={() => actions.startAutopay.mutate()} disabled={working} loading={actions.startAutopay.isPending}>
+            <Button
+              onClick={() => actions.startAutopay.mutate()}
+              disabled={working}
+              loading={actions.startAutopay.isPending}
+            >
               <RefreshCw className="size-4" aria-hidden />
               {autopayAwaiting ? 'Complete autopay setup' : 'Set up autopay with Cashfree'}
             </Button>
@@ -199,7 +228,9 @@ export function ActivatePlanPage() {
       ) : null}
 
       {!canManage ? (
-        <p className="text-sm text-muted-foreground">Ask the account owner to complete these steps.</p>
+        <p className="text-sm text-muted-foreground">
+          Ask the account owner to complete these steps.
+        </p>
       ) : null}
 
       <div className="flex flex-wrap justify-end gap-2">

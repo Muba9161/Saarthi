@@ -1,7 +1,14 @@
 import * as React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { Feature, Permission, formatCurrency, formatNumber, humanizeEnum, relativeTimeFrom } from '@saarthi/shared';
+import {
+  Feature,
+  Permission,
+  formatCurrency,
+  formatNumber,
+  humanizeEnum,
+  relativeTimeFrom,
+} from '@saarthi/shared';
 import { api } from '@/lib/api-client';
 import { useAuth } from '@/features/auth/auth-context';
 import { PageHeader } from '@/components/common/page-header';
@@ -22,13 +29,40 @@ export function DriverTripsPage() {
   });
 
   if (!can(Permission.TRIPS_READ)) return <UnauthorizedState />;
-  
 
   const columns: Column<any>[] = [
-    { key: 'reference', header: 'Trip', cell: (row) => (<div className="min-w-0"><p className="font-medium">{row.reference}</p><p className="truncate text-xs text-muted-foreground">{row.truck?.registrationNumber ?? ''}</p></div>) },
-    { key: 'route', header: 'Route', cell: (row) => (<div className="min-w-0 max-w-64"><p className="truncate text-sm">{row.originAddress.split(',')[0]}</p><p className="truncate text-xs text-muted-foreground">→ {row.destinationAddress.split(',')[0]}</p></div>) },
+    {
+      key: 'reference',
+      header: 'Trip',
+      cell: (row) => (
+        <div className="min-w-0">
+          <p className="font-medium">{row.reference}</p>
+          <p className="truncate text-xs text-muted-foreground">
+            {row.truck?.registrationNumber ?? ''}
+          </p>
+        </div>
+      ),
+    },
+    {
+      key: 'route',
+      header: 'Route',
+      cell: (row) => (
+        <div className="min-w-0 max-w-64">
+          <p className="truncate text-sm">{row.originAddress.split(',')[0]}</p>
+          <p className="truncate text-xs text-muted-foreground">
+            → {row.destinationAddress.split(',')[0]}
+          </p>
+        </div>
+      ),
+    },
     { key: 'status', header: 'Status', cell: (row) => <StatusBadge status={row.status} /> },
-    { key: 'distance', header: 'Distance', numeric: true, hideOnMobile: true, cell: (row) => <span className="text-sm">{row.actualDistanceKm} km</span> },
+    {
+      key: 'distance',
+      header: 'Distance',
+      numeric: true,
+      hideOnMobile: true,
+      cell: (row) => <span className="text-sm">{row.actualDistanceKm} km</span>,
+    },
   ];
 
   return (

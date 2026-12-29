@@ -173,8 +173,7 @@ const INSET =
   'rounded-xl border border-border bg-card dark:border-white/[0.08] dark:bg-white/[0.04]';
 
 /** The same card, offered to the pointer. */
-const INSET_HOVER =
-  'hover:border-border-strong hover:bg-secondary/50';
+const INSET_HOVER = 'hover:border-border-strong hover:bg-secondary/50';
 
 /** A panel that is a note rather than a control — no hover, quieter fill. */
 const INSET_QUIET =
@@ -444,7 +443,12 @@ export function RegistrationTutorial({
       })),
       { id: 'review', title: t('Review'), icon: ShieldCheck, fields: ['acceptedTerms'] },
       // Leaving the review is what emails the code; see `advance`.
-      { id: VERIFY_EMAIL_STEP_ID, title: t('Verify email'), icon: MailCheck, fields: ['emailCode'] },
+      {
+        id: VERIFY_EMAIL_STEP_ID,
+        title: t('Verify email'),
+        icon: MailCheck,
+        fields: ['emailCode'],
+      },
     ],
     [guide, t],
   );

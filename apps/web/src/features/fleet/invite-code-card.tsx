@@ -41,7 +41,13 @@ function shareMessage(organizationName: string, code: string): string {
   return `Join ${organizationName} on Vahak. Register as a driver at ${window.location.origin}/register and enter the joining code ${code}.`;
 }
 
-export function InviteCodeDisplay({ code, size = 'default' }: { code: string; size?: 'default' | 'lg' }) {
+export function InviteCodeDisplay({
+  code,
+  size = 'default',
+}: {
+  code: string;
+  size?: 'default' | 'lg';
+}) {
   const { session } = useAuth();
   const [copied, setCopied] = React.useState(false);
   const organizationName = session?.organization?.name ?? 'our fleet';
@@ -81,8 +87,17 @@ export function InviteCodeDisplay({ code, size = 'default' }: { code: string; si
       >
         {code}
       </output>
-      <Button variant="outline" size="sm" onClick={() => void copy()} aria-label="Copy joining code">
-        {copied ? <Check className="mr-1 size-4 text-success" aria-hidden /> : <Copy className="mr-1 size-4" aria-hidden />}
+      <Button
+        variant="outline"
+        size="sm"
+        onClick={() => void copy()}
+        aria-label="Copy joining code"
+      >
+        {copied ? (
+          <Check className="mr-1 size-4 text-success" aria-hidden />
+        ) : (
+          <Copy className="mr-1 size-4" aria-hidden />
+        )}
         {copied ? 'Copied' : 'Copy'}
       </Button>
       <Button variant="outline" size="sm" onClick={() => void share()}>
@@ -100,13 +115,15 @@ export function InviteCodeCard() {
   const [confirmOpen, setConfirmOpen] = React.useState(false);
 
   const regenerate = useMutation({
-    mutationFn: () => api.post<{ inviteCode: string }>('/organizations/current/invite-code/regenerate'),
+    mutationFn: () =>
+      api.post<{ inviteCode: string }>('/organizations/current/invite-code/regenerate'),
     onSuccess: (result) => {
       queryClient.setQueryData(INVITE_CODE_QUERY_KEY, result);
       toast.success('New joining code issued', { description: 'The old code no longer works.' });
       setConfirmOpen(false);
     },
-    onError: (error) => toast.error('Could not issue a new code', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not issue a new code', { description: errorMessage(error) }),
   });
 
   if (!code.data) return null;

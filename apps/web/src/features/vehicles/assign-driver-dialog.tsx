@@ -189,7 +189,11 @@ export function AssignDriverDialog({
         </DialogHeader>
 
         {canSelfAssign ? (
-          <div role="radiogroup" aria-label="Who drives this vehicle" className="grid gap-2.5 sm:grid-cols-2">
+          <div
+            role="radiogroup"
+            aria-label="Who drives this vehicle"
+            className="grid gap-2.5 sm:grid-cols-2"
+          >
             {MODES.map((option) => {
               const selected = mode === option.id;
               return (
@@ -365,7 +369,10 @@ function SelfProfileStatus({
           <ShieldAlert className="size-4" />
           <AlertDescription>
             Your licence and identity are not verified yet.{' '}
-            <Link to={`/fleet/drivers/${driverId}`} className="font-medium text-primary underline-offset-4 hover:underline">
+            <Link
+              to={`/fleet/drivers/${driverId}`}
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
               Complete verification
             </Link>{' '}
             to assign yourself.
@@ -376,7 +383,10 @@ function SelfProfileStatus({
           <ShieldAlert className="size-4" />
           <AlertDescription>
             You are already assigned to{' '}
-            <Link to={`/fleet/vehicles/${elsewhereVehicleId}`} className="font-medium text-primary underline-offset-4 hover:underline">
+            <Link
+              to={`/fleet/vehicles/${elsewhereVehicleId}`}
+              className="font-medium text-primary underline-offset-4 hover:underline"
+            >
               another vehicle
             </Link>
             . Unassign yourself there first.

@@ -47,9 +47,7 @@ function systemPrompt(context: AiContext): string {
 }
 
 function contextBlock(context: AiContext): string {
-  const facts = context.facts
-    .map((fact) => `- [${fact.basis}] ${fact.statement}`)
-    .join('\n');
+  const facts = context.facts.map((fact) => `- [${fact.basis}] ${fact.statement}`).join('\n');
   const metrics = Object.entries(context.metrics)
     .map(([key, value]) => `- ${key}: ${value ?? 'not available'}`)
     .join('\n');

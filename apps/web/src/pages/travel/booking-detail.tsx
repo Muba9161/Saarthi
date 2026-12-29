@@ -1,15 +1,7 @@
 import * as React from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
-import {
-  ArrowLeft,
-  CreditCard,
-  MapPin,
-  Navigation,
-  Phone,
-  Star,
-  UserRound,
-} from 'lucide-react';
+import { ArrowLeft, CreditCard, MapPin, Navigation, Phone, Star, UserRound } from 'lucide-react';
 import {
   Permission,
   RealtimeEvent,
@@ -153,8 +145,7 @@ export function TravelBookingDetailPage() {
   });
 
   const decline = useMutation({
-    mutationFn: () =>
-      api.post(`/travel/bookings/${id}/decline`, { reason: declineReason.trim() }),
+    mutationFn: () => api.post(`/travel/bookings/${id}/decline`, { reason: declineReason.trim() }),
     onSuccess: () => {
       setActionError(null);
       invalidate();
@@ -205,7 +196,8 @@ export function TravelBookingDetailPage() {
 
   if (!can(Permission.BOOKINGS_READ)) return <UnauthorizedState />;
   if (booking.isLoading) return <LoadingState label="Loading the booking…" />;
-  if (booking.error) return <ErrorState error={booking.error} onRetry={() => void booking.refetch()} />;
+  if (booking.error)
+    return <ErrorState error={booking.error} onRetry={() => void booking.refetch()} />;
   if (!data) return <ErrorState error={new Error('Booking not found')} />;
 
   /**
@@ -385,7 +377,8 @@ export function TravelBookingDetailPage() {
                     ) : null}
                     {tracking.data.recordedAt ? (
                       <p className="text-2xs text-muted-foreground">
-                        Position from {new Date(tracking.data.recordedAt).toLocaleTimeString('en-IN')}
+                        Position from{' '}
+                        {new Date(tracking.data.recordedAt).toLocaleTimeString('en-IN')}
                       </p>
                     ) : null}
                   </>
@@ -494,9 +487,7 @@ export function TravelBookingDetailPage() {
                 </p>
               ) : null}
               {data.refundAmount !== null ? (
-                <p className="text-xs text-success">
-                  Refunded {formatCurrency(data.refundAmount)}
-                </p>
+                <p className="text-xs text-success">Refunded {formatCurrency(data.refundAmount)}</p>
               ) : null}
 
               {isCustomer && data.status === 'PENDING_PAYMENT' ? (
@@ -510,8 +501,8 @@ export function TravelBookingDetailPage() {
                     Pay {formatCurrency(data.totalAmount)}
                   </Button>
                   <p className="text-2xs text-muted-foreground">
-                    You pay on the secure payment page - Vahak never sees your card or UPI
-                    details. The booking moves on once the payment is confirmed.
+                    You pay on the secure payment page - Vahak never sees your card or UPI details.
+                    The booking moves on once the payment is confirmed.
                   </p>
                 </>
               ) : null}
@@ -615,7 +606,9 @@ export function TravelBookingDetailPage() {
                         .map((vehicle) => (
                           <SelectItem key={vehicle.id} value={vehicle.id}>
                             {vehicle.registrationNumber} · {vehicle.typeLabel}
-                            {vehicle.passengerCapacity ? ` · ${vehicle.passengerCapacity} seats` : ''}
+                            {vehicle.passengerCapacity
+                              ? ` · ${vehicle.passengerCapacity} seats`
+                              : ''}
                           </SelectItem>
                         ))}
                     </SelectContent>

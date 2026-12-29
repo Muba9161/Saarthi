@@ -102,7 +102,6 @@ const PHOTO_ACCEPT = '.jpg,.jpeg,.png,.webp,.heic';
  * which is what `allowJumpAhead` on the wizard is for.
  */
 
-
 interface VehicleDialogProps {
   /**
    * The vehicle being edited. Omit to register a new one — that is what puts
@@ -227,8 +226,7 @@ export function VehicleDialog({
   const categoryChanged = subject !== null && form.category !== (subject.category ?? null);
   const truckTypeChanged =
     subject !== null && form.truckType !== null && form.truckType !== (subject.truckType ?? null);
-  const classChanged =
-    subject !== null && form.vehicleClass !== kindOfRecord(subject).vehicleClass;
+  const classChanged = subject !== null && form.vehicleClass !== kindOfRecord(subject).vehicleClass;
   /** "SUV", "Tipper" — or the class, before a tile is picked. */
   const kindLabel =
     vehicleOption(form.optionId)?.label ?? vehicleClassDefinition(form.vehicleClass).label;
@@ -506,9 +504,8 @@ export function VehicleDialog({
           */}
           {typeChanged ? (
             <p className="glass-inset px-3 py-2.5 text-xs text-muted-foreground">
-              Changing it to{' '}
-              <span className="font-medium text-foreground">{kindLabel}</span> drops any capacity
-              a {kindLabel.toLowerCase()} cannot have.
+              Changing it to <span className="font-medium text-foreground">{kindLabel}</span> drops
+              any capacity a {kindLabel.toLowerCase()} cannot have.
             </p>
           ) : null}
         </>
@@ -787,9 +784,7 @@ export function VehicleDialog({
             ) : null}
 
             {/* Keyed by the message, so a new refusal starts unverified. */}
-            {claimNotice ? (
-              <ClaimRefusalNotice key={claimNotice.message} {...claimNotice} />
-            ) : null}
+            {claimNotice ? <ClaimRefusalNotice key={claimNotice.message} {...claimNotice} /> : null}
 
             <FormWizard
               steps={steps}

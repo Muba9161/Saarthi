@@ -16,10 +16,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          'bg-primary text-primary-foreground hover:bg-primary/85',
-        destructive:
-          'bg-destructive text-destructive-foreground hover:bg-destructive/85',
+        default: 'bg-primary text-primary-foreground hover:bg-primary/85',
+        destructive: 'bg-destructive text-destructive-foreground hover:bg-destructive/85',
         outline:
           'bg-card ring-1 ring-inset ring-border-strong hover:bg-foreground hover:text-background hover:ring-foreground',
         secondary: 'bg-secondary text-secondary-foreground hover:bg-secondary/70',
@@ -67,8 +65,7 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   /** Shows a spinner and blocks interaction while an action is in flight. */
   loading?: boolean;
@@ -76,14 +73,28 @@ export interface ButtonProps
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { className, variant, size, shape, asChild = false, loading = false, children, disabled, ...props },
+    {
+      className,
+      variant,
+      size,
+      shape,
+      asChild = false,
+      loading = false,
+      children,
+      disabled,
+      ...props
+    },
     ref,
   ) => {
     const Comp = asChild ? Slot : 'button';
 
     if (asChild) {
       return (
-        <Comp className={cn(buttonVariants({ variant, size, shape, className }))} ref={ref} {...props}>
+        <Comp
+          className={cn(buttonVariants({ variant, size, shape, className }))}
+          ref={ref}
+          {...props}
+        >
           {children}
         </Comp>
       );

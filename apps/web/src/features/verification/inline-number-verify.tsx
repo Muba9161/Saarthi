@@ -22,7 +22,12 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { payLabel, usePayAndVerify, usePriceFor, type PayAndVerifyOutcome } from './use-pay-and-verify';
+import {
+  payLabel,
+  usePayAndVerify,
+  usePriceFor,
+  type PayAndVerifyOutcome,
+} from './use-pay-and-verify';
 import { OutcomeAlert } from './verification-step-panel';
 
 /**
@@ -154,7 +159,9 @@ export function InlineNumberVerify({
       // Every surface the answer changes is refreshed by the hook.
       setResult(next);
       const registry =
-        next.kind === 'REGISTRY' ? (next.outcome.detail as RegistryVerificationResult | null) : null;
+        next.kind === 'REGISTRY'
+          ? (next.outcome.detail as RegistryVerificationResult | null)
+          : null;
       onOutcome?.({
         verified: next.outcome.state === VerificationStepState.VERIFIED,
         ...(registry ? { driverChecklist: registry.driverChecklist } : {}),
@@ -220,7 +227,9 @@ export function InlineNumberVerify({
             aria-invalid={!linkedPanUsable}
           />
           <p
-            className={linkedPanUsable ? 'text-xs text-muted-foreground' : 'text-xs text-destructive'}
+            className={
+              linkedPanUsable ? 'text-xs text-muted-foreground' : 'text-xs text-destructive'
+            }
           >
             {linkedPanUsable
               ? 'Optional, and what turns this from a format check into a real online verification.'

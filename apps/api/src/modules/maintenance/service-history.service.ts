@@ -128,8 +128,7 @@ function parsePartsJson(value: Prisma.JsonValue | null): ServicePartView[] {
         component: typeof record.component === 'string' ? record.component : null,
         quantity: typeof record.quantity === 'number' ? record.quantity : 1,
         unitCost: typeof record.unitCost === 'number' ? record.unitCost : null,
-        warrantyMonths:
-          typeof record.warrantyMonths === 'number' ? record.warrantyMonths : null,
+        warrantyMonths: typeof record.warrantyMonths === 'number' ? record.warrantyMonths : null,
       },
     ];
   });
@@ -174,8 +173,7 @@ function toView(
     replacedComponents: row.replacedComponents,
     diagnosticCodes: row.diagnosticCodes,
     warrantyUntil: row.warrantyUntil?.toISOString() ?? null,
-    warrantyActive:
-      row.warrantyUntil !== null && row.warrantyUntil.getTime() > Date.now(),
+    warrantyActive: row.warrantyUntil !== null && row.warrantyUntil.getTime() > Date.now(),
 
     nextServiceDate: row.nextDueAt?.toISOString() ?? null,
     nextServiceOdometerKm: row.nextDueOdometerKm,
@@ -341,8 +339,7 @@ export async function vehicleServiceTimeline(
   const odometers = completed
     .map((row) => row.odometerKm)
     .filter((value): value is number => value !== null);
-  const distanceKm =
-    odometers.length >= 2 ? Math.max(...odometers) - Math.min(...odometers) : null;
+  const distanceKm = odometers.length >= 2 ? Math.max(...odometers) - Math.min(...odometers) : null;
 
   // The next upcoming scheduled job, not the newest record's next-due hint.
   const upcoming = rows
@@ -371,7 +368,8 @@ export async function vehicleServiceTimeline(
     costTrend: serviceCostTrend(entries),
     repeated: repeatedComponents(entries),
     lastServiceAt: lastService?.completedAt?.toISOString() ?? null,
-    nextDueAt: upcoming?.scheduledAt?.toISOString() ?? lastService?.nextDueAt?.toISOString() ?? null,
+    nextDueAt:
+      upcoming?.scheduledAt?.toISOString() ?? lastService?.nextDueAt?.toISOString() ?? null,
     nextDueOdometerKm: lastService?.nextDueOdometerKm ?? null,
     coverageNote: serviceHistoryProvider.supportsRetrieval
       ? 'Includes records your team entered plus anything retrieved from the connected service network. No network sees every roadside workshop.'
@@ -691,9 +689,8 @@ export async function syncServiceHistory(
       if (row.providerReference === incoming.externalId) return true;
       if (!row.completedAt) return false;
       const sameDay =
-        Math.abs(
-          Math.round((row.completedAt.getTime() - incomingDate.getTime()) / 86_400_000),
-        ) <= 1;
+        Math.abs(Math.round((row.completedAt.getTime() - incomingDate.getTime()) / 86_400_000)) <=
+        1;
       const sameWorkshop =
         (row.workshopName ?? row.serviceProvider ?? '').trim().toLowerCase() ===
         (incoming.workshopName ?? '').trim().toLowerCase();
@@ -772,9 +769,7 @@ export async function syncServiceHistory(
         diagnosticCodes: incoming.diagnosticCodes,
         warrantyUntil: incoming.warrantyUntil ? new Date(incoming.warrantyUntil) : null,
         // Simulated data is labelled as simulated, all the way into storage.
-        source: history.simulated
-          ? ServiceDataSource.SIMULATED
-          : ServiceDataSource.PROVIDER_SYNC,
+        source: history.simulated ? ServiceDataSource.SIMULATED : ServiceDataSource.PROVIDER_SYNC,
         // A network's word is a report, not a verified fact.
         verificationStatus: ServiceVerificationStatus.PROVIDER_REPORTED,
         providerName: history.provider,

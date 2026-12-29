@@ -60,7 +60,9 @@ describe('role showcase', () => {
 
     const rail = screen.getByRole('navigation', { name: 'Account types' });
     for (const role of ROLE_SHOWCASE) {
-      expect(within(rail).getByRole('button', { name: new RegExp(role.label) })).toBeInTheDocument();
+      expect(
+        within(rail).getByRole('button', { name: new RegExp(role.label) }),
+      ).toBeInTheDocument();
     }
   });
 
@@ -204,11 +206,12 @@ describe('driver app band', () => {
   function publishDriverApp(data: unknown) {
     vi.stubGlobal(
       'fetch',
-      vi.fn(async () =>
-        new Response(JSON.stringify({ success: true, data }), {
-          status: 200,
-          headers: { 'content-type': 'application/json' },
-        }),
+      vi.fn(
+        async () =>
+          new Response(JSON.stringify({ success: true, data }), {
+            status: 200,
+            headers: { 'content-type': 'application/json' },
+          }),
       ),
     );
   }
@@ -285,9 +288,13 @@ describe('driver app band', () => {
   it('offers every moment of the shift as a tab', () => {
     renderWithProviders(<DriverAppSection />);
 
-    const tabs = within(screen.getByRole('tablist', { name: "Moments in a driver's shift" })).getAllByRole('tab');
+    const tabs = within(
+      screen.getByRole('tablist', { name: "Moments in a driver's shift" }),
+    ).getAllByRole('tab');
     expect(tabs.map((tab) => tab.textContent)).toEqual(
-      DRIVER_APP_MOMENTS.map((moment, at) => expect.stringContaining(`${String(at + 1).padStart(2, '0')}${moment.title}`)),
+      DRIVER_APP_MOMENTS.map((moment, at) =>
+        expect.stringContaining(`${String(at + 1).padStart(2, '0')}${moment.title}`),
+      ),
     );
   });
 
@@ -301,14 +308,19 @@ describe('driver app band', () => {
 
     await user.click(screen.getByRole('tab', { name: new RegExp(third.title) }));
 
-    expect(screen.getByRole('tab', { name: new RegExp(third.title) })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('tab', { name: new RegExp(third.title) })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
     expect(within(screen.getByRole('tabpanel')).getByAltText(third.alt)).toBeInTheDocument();
   });
 
   it('only points at screens that ship with the site', () => {
     const publicDir = path.resolve(__dirname, '../../../public');
     for (const moment of DRIVER_APP_MOMENTS) {
-      expect(existsSync(path.join(publicDir, moment.screen)), `${moment.screen} is missing`).toBe(true);
+      expect(existsSync(path.join(publicDir, moment.screen)), `${moment.screen} is missing`).toBe(
+        true,
+      );
     }
   });
 });

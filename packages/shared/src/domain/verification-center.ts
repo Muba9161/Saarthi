@@ -95,7 +95,8 @@ export const VerificationStepGroup = {
   TAX_BUSINESS: 'TAX_BUSINESS',
   DOCUMENTS: 'DOCUMENTS',
 } as const;
-export type VerificationStepGroup = (typeof VerificationStepGroup)[keyof typeof VerificationStepGroup];
+export type VerificationStepGroup =
+  (typeof VerificationStepGroup)[keyof typeof VerificationStepGroup];
 
 export const VERIFICATION_STEP_GROUP_LABELS: Record<VerificationStepGroup, string> = {
   IDENTITY: 'Identity',

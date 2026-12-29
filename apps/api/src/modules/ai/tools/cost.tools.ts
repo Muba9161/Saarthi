@@ -78,7 +78,9 @@ export const COST_TOOLS: AiTool[] = [
           recordCount: count,
           caveats:
             count === 0
-              ? ['No fuel records in this window. Cash fills that were never entered will not appear.']
+              ? [
+                  'No fuel records in this window. Cash fills that were never entered will not appear.',
+                ]
               : ['Covers fuel recorded in Vahak. Unrecorded fills are invisible to this figure.'],
         },
       );
@@ -218,7 +220,9 @@ export const COST_TOOLS: AiTool[] = [
           recordCount: records.length,
           caveats: [
             'These are irregularities in the recorded data, not accusations. A high fill is often two receipts entered as one, and a price outlier is often a different state.',
-            ...(anomalies.length > 25 ? [`Showing 25 of ${anomalies.length} flagged records.`] : []),
+            ...(anomalies.length > 25
+              ? [`Showing 25 of ${anomalies.length} flagged records.`]
+              : []),
           ],
         },
       );
@@ -250,7 +254,9 @@ export const COST_TOOLS: AiTool[] = [
           { found: false },
           {
             recordCount: 0,
-            caveats: ['No activity recorded for this vehicle in the window, or it is not in your fleet.'],
+            caveats: [
+              'No activity recorded for this vehicle in the window, or it is not in your fleet.',
+            ],
           },
         );
       }
@@ -259,9 +265,7 @@ export const COST_TOOLS: AiTool[] = [
         { windowDays: days, ...entry },
         {
           recordCount: entry.trips,
-          references: [
-            { type: 'vehicle', id: entry.truckId, label: entry.registrationNumber },
-          ],
+          references: [{ type: 'vehicle', id: entry.truckId, label: entry.registrationNumber }],
           caveats: [
             'Revenue and cost cover what is recorded in Vahak for this window. Cash transactions entered elsewhere are not included.',
           ],
@@ -297,9 +301,7 @@ export const COST_TOOLS: AiTool[] = [
                 `${summary.unpricedCrossings} crossing(s) were reported without a fare, so this total is a floor. A NETC feed reports the passage, not the amount — the fare comes from the bank statement.`,
               ]
             : []),
-          ...(summary.crossings === 0
-            ? ['No toll crossings are recorded in this window.']
-            : []),
+          ...(summary.crossings === 0 ? ['No toll crossings are recorded in this window.'] : []),
           ...((summary.byMode.CASH ?? 0) > 0
             ? [
                 'Some of this was paid in cash at the plaza, which usually costs more than the FASTag rate and is worth asking about.',

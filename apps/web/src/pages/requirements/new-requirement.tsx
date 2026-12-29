@@ -184,7 +184,9 @@ export function NewRequirementPage() {
     }
     if (commercial.deliveryCity) {
       const city = commercial.deliveryCity;
-      setDestination((place) => (place.addressLine ? place : { ...place, addressLine: city, city }));
+      setDestination((place) =>
+        place.addressLine ? place : { ...place, addressLine: city, city },
+      );
     }
     if (commercial.requiredWithinDays !== null) {
       const now = Date.now();
@@ -192,9 +194,13 @@ export function NewRequirementPage() {
       // Delivered by the deadline, picked up before it, bidding closed before that.
       const pickup = now + (deadline - now) / 2;
       setEndAt(toLocalInput(new Date(deadline)));
-      setStartAt((current) => (new Date(current).getTime() <= deadline ? current : toLocalInput(new Date(pickup))));
+      setStartAt((current) =>
+        new Date(current).getTime() <= deadline ? current : toLocalInput(new Date(pickup)),
+      );
       setBidsCloseAt((current) =>
-        new Date(current).getTime() < pickup ? current : toLocalInput(new Date(now + (pickup - now) / 2)),
+        new Date(current).getTime() < pickup
+          ? current
+          : toLocalInput(new Date(now + (pickup - now) / 2)),
       );
     }
   };
@@ -220,7 +226,8 @@ export function NewRequirementPage() {
     if (!need.interpreted) found.text = 'Tell us what you need, then press Continue.';
     else if (!need.categoryId) found.categoryId = 'Choose what it is.';
     for (const key of need.missingAttributes) {
-      found[key] = `${need.fields.find((field) => field.key === key)?.label ?? 'This'} is required.`;
+      found[key] =
+        `${need.fields.find((field) => field.key === key)?.label ?? 'This'} is required.`;
     }
     if (!(quantity > 0)) found.quantity = 'How much do you need?';
     return found;
@@ -328,7 +335,8 @@ export function NewRequirementPage() {
     const found: FieldErrors = {};
 
     if (stepId === 'need') {
-      if (title.trim().length < 5) found.title = 'Give this a short title, so bidders know what it is.';
+      if (title.trim().length < 5)
+        found.title = 'Give this a short title, so bidders know what it is.';
     }
 
     if (stepId === 'details') {
@@ -355,7 +363,9 @@ export function NewRequirementPage() {
 
     if (stepId === 'route') {
       if (origin.addressLine.trim().length < 3)
-        found.originAddress = isTravel ? 'Where should the vehicle collect you?' : 'Enter the pickup point.';
+        found.originAddress = isTravel
+          ? 'Where should the vehicle collect you?'
+          : 'Enter the pickup point.';
       if (!withinRange(origin.latitude, 90))
         found.originLatitude = 'Enter a latitude between -90 and 90.';
       if (!withinRange(origin.longitude, 180))
@@ -397,7 +407,8 @@ export function NewRequirementPage() {
 
   const validateStep = (step: WizardStep): boolean => {
     const found = rulesFor(step.id);
-    const needFound = step.id === 'details' && kind === RequirementKind.MATERIAL_SUPPLY ? rulesForNeed() : {};
+    const needFound =
+      step.id === 'details' && kind === RequirementKind.MATERIAL_SUPPLY ? rulesForNeed() : {};
     setNeedErrors(needFound);
     const ok = Object.keys(found).length === 0 && Object.keys(needFound).length === 0;
 

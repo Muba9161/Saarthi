@@ -324,7 +324,10 @@ export async function createTruck(
 
   await evaluateOwnership(truck.id);
 
-  const saved = await prisma.truck.findUniqueOrThrow({ where: { id: truck.id }, include: truckInclude });
+  const saved = await prisma.truck.findUniqueOrThrow({
+    where: { id: truck.id },
+    include: truckInclude,
+  });
   return toSummary(saved);
 }
 
@@ -338,7 +341,8 @@ export async function updateTruck(
   assertTenantAccess(auth, existing.organizationId, 'Truck');
   assertNotReleased(existing);
   const plateChanged =
-    input.registrationNumber !== undefined && input.registrationNumber !== existing.registrationNumber;
+    input.registrationNumber !== undefined &&
+    input.registrationNumber !== existing.registrationNumber;
 
   if (input.registrationNumber && input.registrationNumber !== existing.registrationNumber) {
     const clash = await prisma.truck.findUnique({
@@ -374,7 +378,13 @@ export async function updateTruck(
   });
 
   if (input.status && input.status !== existing.status) {
-    await recordStatusChange(auth, truck.id, existing.status, input.status, existing.organizationId);
+    await recordStatusChange(
+      auth,
+      truck.id,
+      existing.status,
+      input.status,
+      existing.organizationId,
+    );
   }
   if (plateChanged) await evaluateOwnership(truck.id);
 
@@ -593,7 +603,10 @@ export async function unassignDriver(auth: AuthContext, truckId: string): Promis
       where: { truckId, status: 'ACTIVE' },
       data: { status: 'ENDED', unassignedAt: new Date() },
     }),
-    prisma.driver.updateMany({ where: { currentTruckId: truckId }, data: { currentTruckId: null } }),
+    prisma.driver.updateMany({
+      where: { currentTruckId: truckId },
+      data: { currentTruckId: null },
+    }),
     prisma.truck.update({
       where: { id: truckId },
       data: { currentDriverId: null, status: TruckStatus.AVAILABLE },

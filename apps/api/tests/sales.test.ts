@@ -60,7 +60,9 @@ interface SalesmanFixture {
 }
 
 /** A verified, active Saarthi Rahi with a login. */
-async function createVerifiedSalesman(overrides: { godId?: string } = {}): Promise<SalesmanFixture> {
+async function createVerifiedSalesman(
+  overrides: { godId?: string } = {},
+): Promise<SalesmanFixture> {
   const godId = normalizeGodId(overrides.godId ?? unique('GOD-'));
   const user = await createUser({ role: RoleName.SALESMAN, organizationId: null });
 

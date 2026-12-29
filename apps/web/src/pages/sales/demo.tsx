@@ -77,9 +77,9 @@ export function SalesDemoPage(): React.ReactElement {
         <Alert variant="destructive">
           <AlertTitle>Simulation is off on this environment</AlertTitle>
           <AlertDescription>
-            The screens below still work, but no vehicle will move — the GPS simulator is
-            disabled. Show the demo on a device pointed at a demo environment, or use a customer’s
-            own vehicle once it is fitted.
+            The screens below still work, but no vehicle will move — the GPS simulator is disabled.
+            Show the demo on a device pointed at a demo environment, or use a customer’s own vehicle
+            once it is fitted.
           </AlertDescription>
         </Alert>
       ) : (
@@ -170,9 +170,7 @@ export function SalesDemoPage(): React.ReactElement {
                 <p className="text-sm">
                   {formatCurrency(script.pricing.vehicleTopUpMonthly)} per month, each
                 </p>
-                <p className="text-xs text-muted-foreground">
-                  Beyond the one the plan includes.
-                </p>
+                <p className="text-xs text-muted-foreground">Beyond the one the plan includes.</p>
               </div>
             </div>
 
@@ -181,8 +179,8 @@ export function SalesDemoPage(): React.ReactElement {
             <div className="space-y-1 rounded-lg bg-secondary/50 p-3">
               <p className="section-label">Worked example — read this one out</p>
               <p className="text-sm">
-                {script.pricing.example.vehicles} vehicles with{' '}
-                {script.pricing.example.trackers} trackers:{' '}
+                {script.pricing.example.vehicles} vehicles with {script.pricing.example.trackers}{' '}
+                trackers:{' '}
                 <strong>{formatCurrency(script.pricing.example.monthlyTotal)} a month</strong>, plus{' '}
                 <strong>{formatCurrency(script.pricing.example.oneOffTotal)} once</strong> for the
                 hardware, GST included.

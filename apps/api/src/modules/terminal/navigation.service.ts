@@ -80,9 +80,7 @@ const MAX_ROAD_MEASURED = 25;
  * a car is sent under a bridge it does not fit beneath.
  */
 export function profileForVehicle(vehicleType: VehicleType): RoutingProfile {
-  return vehicleSupports(vehicleType, VehicleCapability.FREIGHT)
-    ? 'driving-hgv'
-    : 'driving-car';
+  return vehicleSupports(vehicleType, VehicleCapability.FREIGHT) ? 'driving-hgv' : 'driving-car';
 }
 
 function straightLine(place: NearbyPlaceResult): MeasuredDistance {
@@ -125,10 +123,7 @@ function fuelsOf(attributes: unknown): string[] {
   ];
 }
 
-function toResult(
-  place: NearbyPlaceResult,
-  distance: MeasuredDistance,
-): TerminalServiceResult {
+function toResult(place: NearbyPlaceResult, distance: MeasuredDistance): TerminalServiceResult {
   const brand = tag(place.attributes, 'brand');
   const operator = tag(place.attributes, 'operator');
   return {
@@ -321,9 +316,7 @@ export async function findServices(input: {
     // gets a list with honest straight-line distances and a note, which is far
     // better than an error screen.
     const note =
-      error instanceof RoutingError
-        ? error.message
-        : 'Road distances are unavailable right now.';
+      error instanceof RoutingError ? error.message : 'Road distances are unavailable right now.';
 
     navigationLogger.warn(
       { err: error instanceof Error ? error.message : String(error) },
@@ -348,11 +341,7 @@ export async function findServices(input: {
  * seconds for an answer that has not meaningfully changed, and the daily
  * allowance would be gone before lunch.
  */
-async function roadDistances(
-  from: LatLng,
-  to: LatLng[],
-  profile: RoutingProfile,
-) {
+async function roadDistances(from: LatLng, to: LatLng[], profile: RoutingProfile) {
   if (!routingProvider) return [];
 
   const key = cacheKeys.terminalRoadDistances(
@@ -406,16 +395,22 @@ export async function searchPlaces(input: {
   const [photon, routed] = await Promise.all([
     searchPhoton(input.query, input.from, input.limit),
     routingProvider
-      ? routingProvider.searchPlaces(input.query, input.from, input.limit).catch((error: unknown) => {
-          // Photon may still have answered; only with nothing at all is the router's refusal the answer.
-          if (error instanceof RoutingError) return error;
-          throw error;
-        })
+      ? routingProvider
+          .searchPlaces(input.query, input.from, input.limit)
+          .catch((error: unknown) => {
+            // Photon may still have answered; only with nothing at all is the router's refusal the answer.
+            if (error instanceof RoutingError) return error;
+            throw error;
+          })
       : Promise.resolve([] as PlaceMatch[]),
   ]);
-  if (routed instanceof RoutingError && photon.length === 0) throw errors.businessRule(routed.message);
+  if (routed instanceof RoutingError && photon.length === 0)
+    throw errors.businessRule(routed.message);
 
-  const matches = mergePlaceMatches(photon, routed instanceof RoutingError ? [] : routed).slice(0, input.limit);
+  const matches = mergePlaceMatches(photon, routed instanceof RoutingError ? [] : routed).slice(
+    0,
+    input.limit,
+  );
 
   return matches.map((match, index) => ({
     // The geocoder has no stable id, and the cockpit needs one to key a list.
@@ -429,10 +424,12 @@ export async function searchPlaces(input: {
     straightLineKm:
       match.distanceMeters !== null
         ? Math.round((match.distanceMeters / 1000) * 10) / 10
-        : Math.round(distanceKm(input.from, {
-            latitude: match.latitude,
-            longitude: match.longitude,
-          }) * 10) / 10,
+        : Math.round(
+            distanceKm(input.from, {
+              latitude: match.latitude,
+              longitude: match.longitude,
+            }) * 10,
+          ) / 10,
   }));
 }
 
@@ -552,14 +549,18 @@ const SAME_PLACE_METRES = 150;
  * `first`, then whatever of `second` it does not already have — the same name
  * within a short walk of each other being one place found twice.
  */
-export function mergePlaceMatches(first: readonly PlaceMatch[], second: readonly PlaceMatch[]): PlaceMatch[] {
+export function mergePlaceMatches(
+  first: readonly PlaceMatch[],
+  second: readonly PlaceMatch[],
+): PlaceMatch[] {
   const merged = [...first];
   for (const candidate of second) {
     const name = candidate.name.trim().toLowerCase();
     const duplicate = merged.some(
       (kept) =>
         haversineDistance(kept, candidate) <= SAME_PLACE_METRES &&
-        (kept.name.trim().toLowerCase().includes(name) || name.includes(kept.name.trim().toLowerCase())),
+        (kept.name.trim().toLowerCase().includes(name) ||
+          name.includes(kept.name.trim().toLowerCase())),
     );
     if (!duplicate) merged.push(candidate);
   }

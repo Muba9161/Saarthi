@@ -3,23 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ArrowLeft, Flag, MapPin, NotebookPen, Package } from 'lucide-react';
 import { toast } from 'sonner';
-import {
-  MaterialUnit,
-  Permission,
-  TruckType,
-  formatCurrency,
-  humanizeEnum,
-} from '@saarthi/shared';
+import { MaterialUnit, Permission, TruckType, formatCurrency, humanizeEnum } from '@saarthi/shared';
 import { api, errorMessage } from '@/lib/api-client';
 import type { OrderSummary, TransportMatch } from '@/lib/api-types';
 import { useAuth } from '@/features/auth/auth-context';
 import { PageHeader, SectionHeader } from '@/components/common/page-header';
 import { UnauthorizedState, LoadingState, EmptyState } from '@/components/common/states';
-import {
-  FormWizard,
-  WizardField,
-  type WizardStep,
-} from '@/components/common/form-wizard';
+import { FormWizard, WizardField, type WizardStep } from '@/components/common/form-wizard';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -283,11 +273,7 @@ export function NewOrderPage() {
           </WizardField>
 
           <div className="grid grid-cols-2 gap-3">
-            <WizardField
-              label="Latitude"
-              htmlFor="order-origin-lat"
-              error={errors.originLatitude}
-            >
+            <WizardField label="Latitude" htmlFor="order-origin-lat" error={errors.originLatitude}>
               <Input
                 id="order-origin-lat"
                 type="number"

@@ -76,8 +76,7 @@ export function VehicleTelemetryPage() {
 
   const capabilities = useQuery({
     queryKey: ['telemetry', 'capabilities', id],
-    queryFn: () =>
-      api.get<VehicleTelemetryCapabilities>(`/telemetry/vehicles/${id}/capabilities`),
+    queryFn: () => api.get<VehicleTelemetryCapabilities>(`/telemetry/vehicles/${id}/capabilities`),
     enabled: Boolean(id) && can(Permission.TELEMETRY_READ),
   });
 

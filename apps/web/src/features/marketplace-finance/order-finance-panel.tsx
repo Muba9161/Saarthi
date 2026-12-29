@@ -46,7 +46,13 @@ const PAYMENT_LABEL: Record<string, string> = {
  * the buttons here only ask for the next step. Renders nothing for orders
  * without a marketplace payment plan.
  */
-export function OrderFinancePanel({ orderId, orderStatus }: { orderId: string; orderStatus: OrderStatus }) {
+export function OrderFinancePanel({
+  orderId,
+  orderStatus,
+}: {
+  orderId: string;
+  orderStatus: OrderStatus;
+}) {
   const queryClient = useQueryClient();
   const queryKey = React.useMemo(() => ['order', orderId, 'finance'], [orderId]);
 
@@ -66,7 +72,8 @@ export function OrderFinancePanel({ orderId, orderStatus }: { orderId: string; o
     mutationFn: ({ path, body }: { path: string; body?: unknown; success: string }) =>
       api.post<CheckoutResponse>(`/orders/${orderId}/finance/${path}`, body),
     onSuccess: (result, variables) => run(result.checkout, variables.success),
-    onError: (error) => toast.error('Could not start the payment', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not start the payment', { description: errorMessage(error) }),
   });
 
   if (!finance.data) return null;
@@ -101,7 +108,9 @@ export function OrderFinancePanel({ orderId, orderStatus }: { orderId: string; o
                   key={step.stage}
                   className={cn(
                     'flex items-center gap-2 rounded-md border px-2.5 py-2 text-xs sm:flex-col sm:items-start',
-                    done ? 'border-success/40 bg-success/5 text-foreground' : 'text-muted-foreground',
+                    done
+                      ? 'border-success/40 bg-success/5 text-foreground'
+                      : 'text-muted-foreground',
                   )}
                 >
                   <span
@@ -126,7 +135,9 @@ export function OrderFinancePanel({ orderId, orderStatus }: { orderId: string; o
               <Figure label="30% at confirmation" value={formatCurrency(data.confirmationAmount)} />
               <Figure
                 label="Final amount"
-                value={data.finalAmount !== null ? formatCurrency(data.finalAmount) : 'After delivery'}
+                value={
+                  data.finalAmount !== null ? formatCurrency(data.finalAmount) : 'After delivery'
+                }
               />
               <Figure
                 label="Quantity"
@@ -138,7 +149,8 @@ export function OrderFinancePanel({ orderId, orderStatus }: { orderId: string; o
             <Figure
               label="Paid to you for the material"
               value={
-                data.supplier?.procurementAmount !== null && data.supplier?.procurementAmount !== undefined
+                data.supplier?.procurementAmount !== null &&
+                data.supplier?.procurementAmount !== undefined
                   ? formatCurrency(data.supplier.procurementAmount)
                   : 'Not yet paid'
               }
@@ -147,7 +159,12 @@ export function OrderFinancePanel({ orderId, orderStatus }: { orderId: string; o
           )}
         </dl>
 
-        {data.provider ? <ProviderEconomics provider={data.provider} agreedAmount={data.finalAmount ?? data.agreedAmount} /> : null}
+        {data.provider ? (
+          <ProviderEconomics
+            provider={data.provider}
+            agreedAmount={data.finalAmount ?? data.agreedAmount}
+          />
+        ) : null}
 
         <Actions
           data={data}
@@ -162,10 +179,17 @@ export function OrderFinancePanel({ orderId, orderStatus }: { orderId: string; o
             <Separator />
             <ul className="space-y-2 text-sm">
               {data.payments.map((payment) => (
-                <li key={payment.reference} className="flex flex-wrap items-center justify-between gap-2">
+                <li
+                  key={payment.reference}
+                  className="flex flex-wrap items-center justify-between gap-2"
+                >
                   <span className="min-w-0">
-                    <span className="font-medium">{PAYMENT_LABEL[payment.stage] ?? humanizeEnum(payment.stage)}</span>
-                    <span className="ml-2 font-mono text-xs text-muted-foreground">{payment.reference}</span>
+                    <span className="font-medium">
+                      {PAYMENT_LABEL[payment.stage] ?? humanizeEnum(payment.stage)}
+                    </span>
+                    <span className="ml-2 font-mono text-xs text-muted-foreground">
+                      {payment.reference}
+                    </span>
                   </span>
                   <span className="flex items-center gap-2">
                     <span className="tabular-nums">{formatCurrency(payment.amount)}</span>
@@ -202,7 +226,9 @@ function Actions({
       <Button
         className="w-full sm:w-auto"
         loading={working}
-        onClick={() => onPay('confirmation-payment', 'Payment received - the fleet can prepare your order.')}
+        onClick={() =>
+          onPay('confirmation-payment', 'Payment received - the fleet can prepare your order.')
+        }
       >
         <CreditCard className="size-4" />
         Pay {formatCurrency(data.confirmationAmount)} to confirm
@@ -214,9 +240,15 @@ function Actions({
   }
   if (customer && data.stage === OrderFinanceStage.PROCUREMENT_PAID) {
     return orderStatus === OrderStatus.DELIVERED ? (
-      <DeliveryConfirmation orderId={data.orderId} ordered={data.orderedQuantity} onDone={onDelivered} />
+      <DeliveryConfirmation
+        orderId={data.orderId}
+        ordered={data.orderedQuantity}
+        onDone={onDelivered}
+      />
     ) : (
-      <p className="text-sm text-muted-foreground">Confirm what arrived once the order is delivered.</p>
+      <p className="text-sm text-muted-foreground">
+        Confirm what arrived once the order is delivered.
+      </p>
     );
   }
   if (
@@ -269,7 +301,9 @@ function ProcurementAction({
         <Button
           loading={working}
           disabled={!(amount > 0)}
-          onClick={() => onPay('procurement-payment', 'Seller paid - loading can start.', { amount })}
+          onClick={() =>
+            onPay('procurement-payment', 'Seller paid - loading can start.', { amount })
+          }
         >
           <CreditCard className="size-4" />
           Pay seller
@@ -279,15 +313,27 @@ function ProcurementAction({
   );
 }
 
-function DeliveryConfirmation({ orderId, ordered, onDone }: { orderId: string; ordered: number; onDone: () => void }) {
+function DeliveryConfirmation({
+  orderId,
+  ordered,
+  onDone,
+}: {
+  orderId: string;
+  ordered: number;
+  onDone: () => void;
+}) {
   const [quantity, setQuantity] = React.useState(ordered);
   const confirm = useMutation({
-    mutationFn: () => api.post(`/orders/${orderId}/finance/delivery`, { deliveredQuantity: quantity }),
+    mutationFn: () =>
+      api.post(`/orders/${orderId}/finance/delivery`, { deliveredQuantity: quantity }),
     onSuccess: () => {
-      toast.success('Delivery confirmed', { description: 'Your balance is now worked out on what arrived.' });
+      toast.success('Delivery confirmed', {
+        description: 'Your balance is now worked out on what arrived.',
+      });
       onDone();
     },
-    onError: (error) => toast.error('Could not confirm the delivery', { description: errorMessage(error) }),
+    onError: (error) =>
+      toast.error('Could not confirm the delivery', { description: errorMessage(error) }),
   });
 
   return (
@@ -304,7 +350,11 @@ function DeliveryConfirmation({ orderId, ordered, onDone }: { orderId: string; o
           value={quantity}
           onChange={(event) => setQuantity(Number(event.target.value))}
         />
-        <Button loading={confirm.isPending} disabled={!(quantity >= 0)} onClick={() => confirm.mutate()}>
+        <Button
+          loading={confirm.isPending}
+          disabled={!(quantity >= 0)}
+          onClick={() => confirm.mutate()}
+        >
           <PackageCheck className="size-4" />
           Confirm delivery
         </Button>
@@ -324,7 +374,12 @@ function ProviderEconomics({
   return (
     <div className="rounded-lg border bg-muted/30 p-3">
       <p className="mb-2 flex items-center gap-2 text-xs font-medium text-muted-foreground">
-        Your margin {provider.final ? null : <Badge size="sm" variant="muted">Estimate</Badge>}
+        Your margin{' '}
+        {provider.final ? null : (
+          <Badge size="sm" variant="muted">
+            Estimate
+          </Badge>
+        )}
       </p>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
         <Figure label="Selling price" value={formatCurrency(agreedAmount)} />
@@ -334,13 +389,25 @@ function ProviderEconomics({
           label={`Vahak (${formatPercent(provider.commissionRate * 100)} of profit)`}
           value={formatCurrency(provider.commissionAmount)}
         />
-        <Figure label="Net profit after commission" value={formatCurrency(provider.netAfterCommission)} strong />
+        <Figure
+          label="Net profit after commission"
+          value={formatCurrency(provider.netAfterCommission)}
+          strong
+        />
       </dl>
     </div>
   );
 }
 
-function Figure({ label, value, strong = false }: { label: string; value: string; strong?: boolean }) {
+function Figure({
+  label,
+  value,
+  strong = false,
+}: {
+  label: string;
+  value: string;
+  strong?: boolean;
+}) {
   return (
     <div>
       <dt className="text-xs text-muted-foreground">{label}</dt>

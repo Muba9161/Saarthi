@@ -27,7 +27,9 @@ function renderAt(path: string) {
 }
 
 const stepCount = (count: number) =>
-  screen.getAllByText(`${count} short steps. Nothing is saved until the last one.`, { exact: false });
+  screen.getAllByText(`${count} short steps. Nothing is saved until the last one.`, {
+    exact: false,
+  });
 
 async function continueOn(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: 'Continue' }));
@@ -42,7 +44,11 @@ describe('registration plan and account type', () => {
     await continueOn(user);
 
     const plans = await screen.findByRole('radiogroup', { name: 'Choose your plan' });
-    expect(within(plans).getAllByRole('radio').map((radio) => radio.textContent)).toEqual([
+    expect(
+      within(plans)
+        .getAllByRole('radio')
+        .map((radio) => radio.textContent),
+    ).toEqual([
       expect.stringContaining('Free'),
       expect.stringContaining('Personal'),
       expect.stringContaining('Seller'),
@@ -72,7 +78,10 @@ describe('registration plan and account type', () => {
     free.focus();
     await user.keyboard('{ArrowDown}');
 
-    expect(within(plans).getByRole('radio', { name: /Personal/ })).toHaveAttribute('aria-checked', 'true');
+    expect(within(plans).getByRole('radio', { name: /Personal/ })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
     expect(free).toHaveAttribute('aria-checked', 'false');
   });
 
@@ -83,7 +92,9 @@ describe('registration plan and account type', () => {
     expect(stepCount(5).length).toBeGreaterThan(0);
     await continueOn(user);
 
-    expect(await screen.findByRole('radiogroup', { name: 'How will you use Vahak?' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('radiogroup', { name: 'How will you use Vahak?' }),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('radiogroup', { name: 'Choose your plan' })).not.toBeInTheDocument();
   });
 
@@ -97,7 +108,10 @@ describe('registration plan and account type', () => {
     await user.click(screen.getAllByRole('button', { name: 'Change plan' })[0]!);
 
     const plans = await screen.findByRole('radiogroup', { name: 'Choose your plan' });
-    expect(within(plans).getByRole('radio', { name: /Personal/ })).toHaveAttribute('aria-checked', 'true');
+    expect(within(plans).getByRole('radio', { name: /Personal/ })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
     expect(screen.queryByRole('button', { name: 'Change plan' })).not.toBeInTheDocument();
   });
 });
@@ -146,9 +160,7 @@ describe('live checks on the details step', () => {
 
     await continueOn(user);
     expect(
-      await screen.findByText(
-        'A business or organization name is required for this account type.',
-      ),
+      await screen.findByText('A business or organization name is required for this account type.'),
     ).toBeInTheDocument();
   });
 });

@@ -52,10 +52,7 @@ export function SalesDashboardPage(): React.ReactElement {
   if (!profile) {
     return (
       <div className="space-y-5">
-        <PageHeader
-          title="Sales"
-          description="Leads, referrals, tracker handover and earnings."
-        />
+        <PageHeader title="Sales" description="Leads, referrals, tracker handover and earnings." />
         <Alert>
           <AlertDescription>
             Your Vahak account is not linked to a Saarthi Rahi profile yet. Vahak operations links

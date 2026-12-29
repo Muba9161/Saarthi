@@ -15,7 +15,10 @@ import { api, errorMessage } from '@/lib/api-client';
 import { useAuth } from '@/features/auth/auth-context';
 import { payAndConfirm } from '@/features/payments/use-checkout';
 import { TrackerProductImage } from '@/features/devices/tracker-product-image';
-import { DriverAppInviteList, useDriverAppInviteStatus } from '@/features/drivers/driver-app-invite-list';
+import {
+  DriverAppInviteList,
+  useDriverAppInviteStatus,
+} from '@/features/drivers/driver-app-invite-list';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
@@ -107,14 +110,23 @@ export function useVehicleOnboarding(open: boolean) {
         ? 'Your plan cannot take more vehicles. Contact Vahak to move to a larger plan.'
         : null;
   const trackersOffered =
-    canPay && (!coverage.data || coverage.data.ceiling === null || coverage.data.activeTrackers < coverage.data.ceiling);
+    canPay &&
+    (!coverage.data ||
+      coverage.data.ceiling === null ||
+      coverage.data.activeTrackers < coverage.data.ceiling);
   const driversAlreadyAsked = (invites.data?.invitedDriverIds.length ?? 0) > 0;
   const tracker = choice === 'APP' ? null : trackerProduct(choice);
 
   /** What is paid today, line by line — every figure final, GST included. */
   const lines: OrderLine[] = [
     ...(needsSlot
-      ? [{ label: 'Extra vehicle', note: 'per month · then in your monthly autopay', amount: slotPrice }]
+      ? [
+          {
+            label: 'Extra vehicle',
+            note: 'per month · then in your monthly autopay',
+            amount: slotPrice,
+          },
+        ]
       : []),
     ...(tracker ? [{ label: tracker.name, note: 'one-time', amount: tracker.price }] : []),
   ];
@@ -196,7 +208,9 @@ export function useVehicleOnboarding(open: boolean) {
     try {
       await api.post(`/subscriptions/trackers/${trackerId}/assign`, { truckId: vehicleId });
       paidTracker.current = null;
-      toast.success('Tracker ordered for this vehicle', { description: 'Fit it, then pair it from the Devices screen.' });
+      toast.success('Tracker ordered for this vehicle', {
+        description: 'Fit it, then pair it from the Devices screen.',
+      });
     } catch (error) {
       toast.warning('Vehicle added — fit the tracker from Settings → Subscription', {
         description: errorMessage(error),
@@ -253,7 +267,9 @@ function ChoiceCard({
       className={cn(
         'group flex flex-col gap-2 rounded-xl border p-3 text-left transition-colors duration-200',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        selected ? 'border-primary bg-primary/[0.04] ring-1 ring-primary' : 'border-border/70 hover:border-primary/40',
+        selected
+          ? 'border-primary bg-primary/[0.04] ring-1 ring-primary'
+          : 'border-border/70 hover:border-primary/40',
         disabled && 'cursor-not-allowed opacity-50',
       )}
     >
@@ -277,7 +293,9 @@ export function VehicleConnectionStep({ onboarding }: { onboarding: VehicleOnboa
       {onboarding.needsSlot ? (
         <Alert variant={onboarding.slotBlockedReason ? 'warning' : 'info'}>
           <CreditCard className="size-4" />
-          <AlertTitle>{onboarding.slotBlockedReason ? 'Your plan is full' : 'This is an extra vehicle'}</AlertTitle>
+          <AlertTitle>
+            {onboarding.slotBlockedReason ? 'Your plan is full' : 'This is an extra vehicle'}
+          </AlertTitle>
           <AlertDescription className="text-xs leading-relaxed">
             {onboarding.slotBlockedReason ??
               'Your plan already covers the vehicles you have, so this one needs an extra vehicle slot. It is included in the total below and then in your monthly autopay.'}
@@ -287,7 +305,11 @@ export function VehicleConnectionStep({ onboarding }: { onboarding: VehicleOnboa
 
       <div className="space-y-2">
         <p className="text-sm font-medium">How will this vehicle report its location?</p>
-        <div role="radiogroup" aria-label="Tracking option" className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div
+          role="radiogroup"
+          aria-label="Tracking option"
+          className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+        >
           <ChoiceCard
             selected={choice === 'APP'}
             onSelect={() => setChoice('APP')}
@@ -326,8 +348,8 @@ export function VehicleConnectionStep({ onboarding }: { onboarding: VehicleOnboa
             <Info className="size-4" />
             <AlertTitle>Your drivers have been asked to install the app</AlertTitle>
             <AlertDescription className="text-xs leading-relaxed">
-              You can continue with the Driver App. For engine, fuel and fault data without relying on
-              a phone, pick the OBD or 4G tracker above instead.
+              You can continue with the Driver App. For engine, fuel and fault data without relying
+              on a phone, pick the OBD or 4G tracker above instead.
             </AlertDescription>
           </Alert>
         ) : onboarding.canNotify ? (
@@ -349,8 +371,14 @@ export function VehicleConnectionStep({ onboarding }: { onboarding: VehicleOnboa
       ) : null}
 
       {onboarding.total > 0 ? (
-        <section aria-labelledby="order-total" className="rounded-xl border border-border bg-muted/30 p-4">
-          <h3 id="order-total" className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+        <section
+          aria-labelledby="order-total"
+          className="rounded-xl border border-border bg-muted/30 p-4"
+        >
+          <h3
+            id="order-total"
+            className="text-xs font-medium uppercase tracking-wider text-muted-foreground"
+          >
             To pay today
           </h3>
           <dl className="mt-2 space-y-1.5 text-sm">

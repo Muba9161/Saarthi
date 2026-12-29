@@ -229,9 +229,7 @@ export async function listProviders(query: ProviderListQuery): Promise<Paginated
     status: ProviderStatus.ACTIVE,
     organization: {
       archivedAt: null,
-      ...(query.verifiedOnly === false
-        ? {}
-        : { verificationStatus: VerificationStatus.VERIFIED }),
+      ...(query.verifiedOnly === false ? {} : { verificationStatus: VerificationStatus.VERIFIED }),
     },
     ...(query.serviceType ? { serviceTypes: { hasSome: query.serviceType as ServiceType[] } } : {}),
     ...(query.minRating ? { ratingAverage: { gte: query.minRating } } : {}),

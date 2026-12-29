@@ -183,7 +183,11 @@ export function demoScript(): DemoScript {
         name: plan.name,
         priceMonthly: plan.priceMonthly,
       })),
-      trackers: TRACKER_PRODUCTS.map(({ name, priceOneTime, price }) => ({ name, priceOneTime, price })),
+      trackers: TRACKER_PRODUCTS.map(({ name, priceOneTime, price }) => ({
+        name,
+        priceOneTime,
+        price,
+      })),
       vehicleTopUpMonthly: VEHICLE_TOPUP.priceMonthly,
       example: {
         vehicles: 10,

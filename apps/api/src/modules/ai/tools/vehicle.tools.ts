@@ -156,13 +156,15 @@ export const VEHICLE_TOOLS: AiTool[] = [
               }
             : null,
           trip: trip
-            ? { reference: trip.reference, status: trip.status, etaAt: trip.etaAt?.toISOString() ?? null }
+            ? {
+                reference: trip.reference,
+                status: trip.status,
+                etaAt: trip.etaAt?.toISOString() ?? null,
+              }
             : null,
         },
         {
-          references: [
-            { type: 'vehicle', id: vehicle.id, label: vehicle.registrationNumber },
-          ],
+          references: [{ type: 'vehicle', id: vehicle.id, label: vehicle.registrationNumber }],
         },
       );
     },

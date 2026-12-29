@@ -407,8 +407,7 @@ export const IDENTITY_KINDS: readonly IdentityKindDefinition[] = Object.freeze([
     formatHint: '12 digits, as printed on the card.',
     secondFactor: 'LINKED_PAN',
     hasOnlineSource: true,
-    description:
-      'Your own Aadhaar number. Only the last four digits are kept on your account.',
+    description: 'Your own Aadhaar number. Only the last four digits are kept on your account.',
   },
   {
     kind: IdentityDocumentKind.PAN,
@@ -442,7 +441,8 @@ export const IDENTITY_KINDS: readonly IdentityKindDefinition[] = Object.freeze([
     formatHint: '10 characters — five letters, four digits, one letter.',
     secondFactor: 'HOLDER_NAME',
     hasOnlineSource: true,
-    description: 'Your own Permanent Account Number, verified against Income Tax Department records.',
+    description:
+      'Your own Permanent Account Number, verified against Income Tax Department records.',
   },
   {
     /** The business's own PAN — Business and Supplier accounts. */
@@ -470,7 +470,8 @@ export const IDENTITY_KINDS: readonly IdentityKindDefinition[] = Object.freeze([
     formatHint: 'The EPIC number printed on the card.',
     secondFactor: 'NONE',
     hasOnlineSource: true,
-    description: 'Voter ID, verified against Election Commission records. Doubles as address proof.',
+    description:
+      'Voter ID, verified against Election Commission records. Doubles as address proof.',
   },
   {
     kind: IdentityDocumentKind.GST,

@@ -119,7 +119,10 @@ export function FormWizard({
   const nextText = nextLabel ?? t('Continue');
   const backText = backLabel ?? t('Back');
 
-  const openingIndex = Math.max(0, steps.findIndex((candidate) => candidate.id === initialStepId));
+  const openingIndex = Math.max(
+    0,
+    steps.findIndex((candidate) => candidate.id === initialStepId),
+  );
   // Read by the reset below, which must run on `resetKey` alone.
   const openingIndexRef = React.useRef(openingIndex);
   openingIndexRef.current = openingIndex;

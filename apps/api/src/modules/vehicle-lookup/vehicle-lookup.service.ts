@@ -390,7 +390,9 @@ export async function assertPlateAddable(
   registrationNumber: string,
 ): Promise<void> {
   if (!auth.organizationId) {
-    throw errors.organizationRequired('Your account is not linked to an organization, so it cannot add vehicles.');
+    throw errors.organizationRequired(
+      'Your account is not linked to an organization, so it cannot add vehicles.',
+    );
   }
 
   const existing = await prisma.truck.findUnique({

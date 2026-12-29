@@ -283,7 +283,9 @@ describe('registration plans', () => {
     // "I'll do it later": the licence arrives afterwards from the app, via
     // `addDriverLicenceSchema`. A blank answer is "not added", never "".
     for (const licenseNumber of [undefined, '', '   ']) {
-      const result = registerSchema.safeParse(registration({ role: RoleName.DRIVER, licenseNumber }));
+      const result = registerSchema.safeParse(
+        registration({ role: RoleName.DRIVER, licenseNumber }),
+      );
 
       expect(result.success).toBe(true);
       if (result.success) expect(result.data.licenseNumber).toBeUndefined();

@@ -8,13 +8,7 @@ import {
   type RegistrableRole,
 } from '@saarthi/shared';
 import { Button } from '@/components/ui/button';
-import {
-  FormDescription,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from '@/components/ui/form';
+import { FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { AnimatePresence, motion } from '@/components/motion';
 import { useLocale } from '@/features/i18n';
 import { PLAN_LABEL } from '@/features/subscriptions/plan-copy';
@@ -59,7 +53,10 @@ function planTerms(tier: PlanTier, t: ReturnType<typeof useLocale>['t']): string
   };
   if (planIncludesVehicles(tier)) {
     return TRIAL_DAYS > 0
-      ? t('Free for {days} days, then {price} a month. One vehicle included; each extra is {topup} a month.', values)
+      ? t(
+          'Free for {days} days, then {price} a month. One vehicle included; each extra is {topup} a month.',
+          values,
+        )
       : t('{price} a month. One vehicle included; each extra is {topup} a month.', values);
   }
   return TRIAL_DAYS > 0
@@ -187,9 +184,7 @@ export function PlanSummary({ tier, onChange }: { tier: PlanTier; onChange: () =
         <p className="mt-0.5 font-semibold">
           {t(PLAN_LABEL[tier])}
           <span className="ml-1.5 text-sm font-normal tabular-nums text-muted-foreground">
-            {price === 0
-              ? t('No charge')
-              : t('{price} a month', { price: formatCurrency(price) })}
+            {price === 0 ? t('No charge') : t('{price} a month', { price: formatCurrency(price) })}
           </span>
         </p>
       </div>

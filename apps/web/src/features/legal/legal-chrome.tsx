@@ -396,65 +396,63 @@ export function LegalDocument({
         </div>
       </section>
 
-        <div className="mx-auto max-w-6xl px-gutter py-14 sm:py-16">
-          <PlaceholderNotice />
+      <div className="mx-auto max-w-6xl px-gutter py-14 sm:py-16">
+        <PlaceholderNotice />
 
-          <div className="gap-12 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
-            {/* The rail. Sticky and independently scrollable, so a
+        <div className="gap-12 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
+          {/* The rail. Sticky and independently scrollable, so a
                 twenty-section document does not push its own contents list off
                 the screen. */}
-            <aside className="hidden lg:block">
-              <div className="sticky top-[calc(theme(spacing.header)+1.5rem)] max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 pr-2">
-                <p className="px-2.5 pb-2.5 text-2xs font-semibold text-muted-foreground">
-                  Contents
-                </p>
+          <aside className="hidden lg:block">
+            <div className="sticky top-[calc(theme(spacing.header)+1.5rem)] max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 pr-2">
+              <p className="px-2.5 pb-2.5 text-2xs font-semibold text-muted-foreground">Contents</p>
+              <Contents sections={sections} active={active} />
+            </div>
+          </aside>
+
+          <div className="min-w-0">
+            {/* On a phone the list is collapsed: it is navigation for a
+                  document somebody is about to read, not the document. */}
+            <details className="mb-10 border border-border bg-secondary/30 lg:hidden">
+              <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold">
+                Contents ({sections.length} sections)
+              </summary>
+              <div className="border-t border-border p-2">
                 <Contents sections={sections} active={active} />
               </div>
-            </aside>
+            </details>
 
-            <div className="min-w-0">
-              {/* On a phone the list is collapsed: it is navigation for a
-                  document somebody is about to read, not the document. */}
-              <details className="mb-10 border border-border bg-secondary/30 lg:hidden">
-                <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold">
-                  Contents ({sections.length} sections)
-                </summary>
-                <div className="border-t border-border p-2">
-                  <Contents sections={sections} active={active} />
-                </div>
-              </details>
+            <article className="space-y-14">
+              {sections.map((section, index) => (
+                <section key={section.id} id={section.id} className="scroll-mt-24">
+                  <h2 className="flex gap-3 text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-xl">
+                    <span className="mt-1 w-7 shrink-0 text-sm tabular-nums text-primary/70 sm:mt-1.5">
+                      {index + 1}
+                    </span>
+                    <span className="min-w-0 text-balance">{section.title}</span>
+                  </h2>
+                  <div className="mt-4 space-y-4 sm:pl-10">{section.body}</div>
+                </section>
+              ))}
+            </article>
 
-              <article className="space-y-14">
-                {sections.map((section, index) => (
-                  <section key={section.id} id={section.id} className="scroll-mt-24">
-                    <h2 className="flex gap-3 text-lg font-semibold leading-snug tracking-tight text-foreground sm:text-xl">
-                      <span className="mt-1 w-7 shrink-0 text-sm tabular-nums text-primary/70 sm:mt-1.5">
-                        {index + 1}
-                      </span>
-                      <span className="min-w-0 text-balance">{section.title}</span>
-                    </h2>
-                    <div className="mt-4 space-y-4 sm:pl-10">{section.body}</div>
-                  </section>
-                ))}
-              </article>
-
-              <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
-                <p className="text-2xs text-muted-foreground">
-                  {title}, version {version.version}, in effect from{' '}
-                  {formatLegalDate(version.effectiveDate)}.
-                </p>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-                >
-                  <ArrowUp className="size-3.5" />
-                  Back to top
-                </Button>
-              </div>
+            <div className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-border pt-6">
+              <p className="text-2xs text-muted-foreground">
+                {title}, version {version.version}, in effect from{' '}
+                {formatLegalDate(version.effectiveDate)}.
+              </p>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              >
+                <ArrowUp className="size-3.5" />
+                Back to top
+              </Button>
             </div>
           </div>
         </div>
+      </div>
     </>
   );
 }

@@ -2,11 +2,7 @@ import { normalizeGodId } from '@saarthi/shared';
 import { config } from '../../config/env';
 import { errors } from '../../lib/errors';
 import { logger } from '../../lib/logger';
-import type {
-  GodWebProvider,
-  GodWebSalesperson,
-  GodWebValidationOutcome,
-} from './godweb.provider';
+import type { GodWebProvider, GodWebSalesperson, GodWebValidationOutcome } from './godweb.provider';
 
 /**
  * HTTP adapter for the approved read-only GODWeb Saarthi Rahi endpoint.

@@ -84,7 +84,13 @@ async function verifyAssertion(
   party: RelyingParty,
   response: AuthenticationResponseJSON,
   expectedChallenge: string,
-  passkey: { id: string; credentialId: string; publicKey: Uint8Array; counter: number; transports: string[] },
+  passkey: {
+    id: string;
+    credentialId: string;
+    publicKey: Uint8Array;
+    counter: number;
+    transports: string[];
+  },
 ): Promise<boolean> {
   try {
     const verification = await verifyAuthenticationResponse({

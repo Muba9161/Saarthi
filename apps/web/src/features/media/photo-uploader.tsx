@@ -203,7 +203,10 @@ export function PhotoUploader({
           {description ? <p className="text-xs text-muted-foreground">{description}</p> : null}
         </div>
         <p
-          className={cn('text-xs', short > 0 ? 'font-medium text-warning' : 'text-muted-foreground')}
+          className={cn(
+            'text-xs',
+            short > 0 ? 'font-medium text-warning' : 'text-muted-foreground',
+          )}
         >
           {short > 0 ? `${short} more needed` : `${assets.length} of ${max}`}
         </p>

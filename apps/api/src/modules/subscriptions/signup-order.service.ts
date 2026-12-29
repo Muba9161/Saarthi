@@ -146,8 +146,7 @@ export async function provisionSignupOrder(input: {
    * always seconds old, so the answer is always the same, and asking would only
    * add a query that can have one result.
    */
-  const trackersHeldForVerification =
-    input.tier === PlanTier.PERSONAL && input.order.trackers > 0;
+  const trackersHeldForVerification = input.tier === PlanTier.PERSONAL && input.order.trackers > 0;
 
   const trackers = trackersHeldForVerification
     ? 0

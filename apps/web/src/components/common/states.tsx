@@ -14,13 +14,7 @@ import { cn } from '@/lib/utils';
  * not-found and plan-locked — as shared components, so no page invents its own.
  */
 
-export function LoadingState({
-  label,
-  className,
-}: {
-  label?: string;
-  className?: string;
-}) {
+export function LoadingState({ label, className }: { label?: string; className?: string }) {
   const t = useT();
 
   return (

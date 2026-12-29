@@ -106,9 +106,7 @@ function WalletStrip({ to }: { to: string }) {
       >
         <Wallet className="size-6 shrink-0" aria-hidden />
         <span className="min-w-0 flex-1">
-          <span className="block text-[13px] font-medium">
-            Wallet balance
-          </span>
+          <span className="block text-[13px] font-medium">Wallet balance</span>
           {data ? (
             <>
               <AnimatedNumber
@@ -181,7 +179,9 @@ export function AccountMenu(): React.ReactElement {
           <React.Fragment key={section.title}>
             <DropdownMenuSeparator />
             <DropdownMenuGroup aria-label={t(section.title)}>
-              <DropdownMenuLabel className="pb-1 pt-2 text-2xs">{t(section.title)}</DropdownMenuLabel>
+              <DropdownMenuLabel className="pb-1 pt-2 text-2xs">
+                {t(section.title)}
+              </DropdownMenuLabel>
               {section.items.map((item) => {
                 const Icon = item.icon;
                 return (

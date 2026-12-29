@@ -48,8 +48,7 @@ export function SalesReferralsPage(): React.ReactElement {
 
   const attributions = useQuery({
     queryKey: ['/sales/referrals', page],
-    queryFn: () =>
-      api.get<Paginated<AttributionView>>('/sales/referrals', { page, pageSize: 20 }),
+    queryFn: () => api.get<Paginated<AttributionView>>('/sales/referrals', { page, pageSize: 20 }),
     enabled: can(Permission.REFERRALS_READ),
     placeholderData: keepPreviousData,
   });
@@ -216,9 +215,9 @@ export function SalesReferralsPage(): React.ReactElement {
                 <Alert>
                   <AlertDescription className="text-xs">
                     A customer who opens your link and signs up later is still credited to you for{' '}
-                    <strong>{link.attributionWindowDays} days</strong>. If somebody else has
-                    already been credited with a customer, your link will not take them over —
-                    the first valid credit stands.
+                    <strong>{link.attributionWindowDays} days</strong>. If somebody else has already
+                    been credited with a customer, your link will not take them over — the first
+                    valid credit stands.
                   </AlertDescription>
                 </Alert>
               </div>
@@ -239,9 +238,7 @@ export function SalesReferralsPage(): React.ReactElement {
           isLoading={attributions.isLoading}
           error={attributions.error}
           onRetry={() => void attributions.refetch()}
-          {...(attributions.data?.pagination
-            ? { pagination: attributions.data.pagination }
-            : {})}
+          {...(attributions.data?.pagination ? { pagination: attributions.data.pagination } : {})}
           onPageChange={setPage}
           emptyTitle="Nobody has used your link yet"
           emptyDescription="Share it on WhatsApp, or show the QR code on a visit."

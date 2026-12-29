@@ -199,7 +199,9 @@ export function verifyDeviceToken(token: string): DeviceTokenClaims {
     };
   } catch (error) {
     if (error instanceof jwt.TokenExpiredError) {
-      throw errors.tokenExpired('This device token has expired. Exchange the device secret for a new one.');
+      throw errors.tokenExpired(
+        'This device token has expired. Exchange the device secret for a new one.',
+      );
     }
     if (error instanceof jwt.JsonWebTokenError) {
       throw errors.tokenInvalid('This device token is not valid.');
@@ -360,7 +362,11 @@ export async function resolveDeviceToken(token: string): Promise<DeviceCaller | 
         expiresAt: true,
       },
     });
-    if (!enrolment || enrolment.status !== 'PENDING' || enrolment.expiresAt.getTime() < Date.now()) {
+    if (
+      !enrolment ||
+      enrolment.status !== 'PENDING' ||
+      enrolment.expiresAt.getTime() < Date.now()
+    ) {
       return null;
     }
     return {
@@ -380,7 +386,11 @@ export async function resolveDeviceToken(token: string): Promise<DeviceCaller | 
 
   if (device.credentialVersion !== claims.cv) {
     authLogger.warn(
-      { deviceIdentifier: device.deviceIdentifier, tokenVersion: claims.cv, current: device.credentialVersion },
+      {
+        deviceIdentifier: device.deviceIdentifier,
+        tokenVersion: claims.cv,
+        current: device.credentialVersion,
+      },
       'Device token rejected: credentials have been rotated since it was issued',
     );
     return null;

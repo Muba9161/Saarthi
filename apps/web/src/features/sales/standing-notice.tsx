@@ -31,11 +31,7 @@ export function SalesStandingNotice({
 
   return (
     <Alert variant={rejected ? 'destructive' : 'default'}>
-      {rejected ? (
-        <AlertTriangle className="h-4 w-4" />
-      ) : (
-        <ShieldCheck className="h-4 w-4" />
-      )}
+      {rejected ? <AlertTriangle className="h-4 w-4" /> : <ShieldCheck className="h-4 w-4" />}
       <AlertTitle>
         {rejected ? 'GODID not recognised' : 'Your GODID is not verified yet'}
       </AlertTitle>
@@ -44,8 +40,8 @@ export function SalesStandingNotice({
         {!rejected && !godWebVerificationAvailable ? (
           <p className="text-xs">
             GODWeb verification is not enabled on this environment, so Vahak operations has to
-            confirm your GODID by hand. Nothing you record before then is lost — leads and
-            handovers are kept, and only the referral link and rewards wait.
+            confirm your GODID by hand. Nothing you record before then is lost — leads and handovers
+            are kept, and only the referral link and rewards wait.
           </p>
         ) : null}
       </AlertDescription>
