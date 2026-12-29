@@ -2,10 +2,7 @@ import * as React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AlertTriangle, ArrowUp, Info, Printer, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { MarketingNav, useActiveSection } from '@/features/marketing/marketing-chrome';
-import { MarketingFooter } from '@/features/marketing/marketing-footer';
-import { Reveal } from '@/features/marketing/motion-extras';
-import { STAGE } from '@/features/marketing/imagery';
+import { useActiveSection } from '@/hooks/use-active-section';
 import {
   formatLegalDate,
   isPlaceholder,
@@ -26,11 +23,10 @@ import { cn } from '@/lib/utils';
  * a width that stays readable for two thousand words rather than at the
  * marketing site's display sizes.
  *
- * The second is that it is still the same site. It carries the public
- * `MarketingNav` and `MarketingFooter`, and it opens on the same near-black
- * stage the hero and the safety band use, so arriving here from the footer
- * does not feel like being handed off to a different product. Everything below
- * that stage is token-driven and follows the theme.
+ * The second is that it is still the same site: it opens on the dark ground of
+ * the header above it (`layouts/public`), so arriving from the footer does not
+ * feel like being handed off to a different product. Everything below that is
+ * token-driven and follows the theme.
  *
  * Sections are supplied as data rather than as children so the contents list
  * cannot fall out of step with the document: the same array produces both.
@@ -361,104 +357,46 @@ export function LegalDocument({
   useScrollToTop(hash);
 
   return (
-    <div className="min-h-full bg-canvas">
-      <MarketingNav />
-
-      <main>
-        {/* The stage.
-
-            It slides under the header on the same `-mt-[4.5rem]` the landing
-            hero uses, rather than starting below it. Two reasons: the page
-            then opens the way the rest of the public site does, with the
-            chrome floating over a dark ground instead of a light bar butting
-            against a black block; and `useOverStage` - which defaults to true
-            and corrects itself after the first frame - is then already right
-            on arrival, so the nav never flashes light ink on a light bar.
-
-            `data-stage` is what that hook reads. */}
-        <section
-          data-stage
-          className={cn(
-            'relative overflow-hidden px-5 pb-16 sm:px-8 sm:pb-20',
-            '-mt-[4.5rem] pt-[9.5rem] sm:pt-[11rem]',
-            STAGE,
-          )}
-        >
-          <div
-            className="pointer-events-none absolute inset-0 opacity-[0.35]"
-            style={{
-              backgroundImage:
-                'radial-gradient(60% 50% at 15% 0%, hsl(var(--primary) / 0.45), transparent 70%), radial-gradient(45% 45% at 85% 20%, hsl(var(--accent) / 0.25), transparent 70%)',
-            }}
-            aria-hidden
-          />
-
-          <div className="relative mx-auto max-w-6xl">
-            <Reveal direction="none" duration={0.5}>
-              <p className="flex items-center gap-2.5 text-2xs font-semibold uppercase tracking-[0.16em] text-accent">
-                <span className="h-px w-6 bg-accent/50" aria-hidden />
-                {eyebrow}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.06}>
-              <h1 className="mt-5 max-w-3xl text-balance text-3xl font-semibold leading-[1.12] tracking-[-0.025em] sm:text-4xl lg:text-[2.75rem]">
-                {title}
-              </h1>
-            </Reveal>
-
-            <Reveal delay={0.12}>
-              <p className="mt-5 max-w-2xl text-pretty text-base leading-relaxed text-white/70">
-                {summary}
-              </p>
-            </Reveal>
-
-            <Reveal delay={0.18}>
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-2xs text-white/55">
-                <span>
-                  <span className="text-white/40">Version</span> {version.version}
-                </span>
-                <span>
-                  <span className="text-white/40">In effect from</span>{' '}
-                  {formatLegalDate(version.effectiveDate)}
-                </span>
-                <span>
-                  <span className="text-white/40">Last updated</span>{' '}
-                  {formatLegalDate(version.lastUpdated)}
-                </span>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.24}>
-              <div className="mt-8 flex flex-wrap gap-2.5">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  asChild
-                  className="border-white/20 bg-white/5 text-white hover:bg-white/10 hover:text-white"
-                >
-                  <Link to={related.to}>
-                    <ShieldCheck className="size-3.5" />
-                    {related.label}
-                  </Link>
-                </Button>
-                {/* Printing is how these documents actually get filed. The
-                    browser's own dialog is the right control for it. */}
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => window.print()}
-                  className="text-white/70 hover:bg-white/10 hover:text-white"
-                >
-                  <Printer className="size-3.5" />
-                  Print or save as PDF
-                </Button>
-              </div>
-            </Reveal>
+    <>
+      <section className="bg-[#262626] px-gutter pb-14 pt-[clamp(40px,6vw,84px)] text-white print:bg-transparent print:text-foreground">
+        <div className="mx-auto max-w-6xl">
+          <p className="font-semibold text-[#ff8a3d]">{eyebrow}</p>
+          <h1 className="display-title mt-3 max-w-3xl">{title}</h1>
+          <p className="mt-5 max-w-2xl text-pretty text-[17px] leading-relaxed text-white/80">
+            {summary}
+          </p>
+          <dl className="mt-8 flex flex-wrap gap-x-10 gap-y-3 text-sm [&_dd]:font-semibold [&_dt]:text-white/70">
+            <div>
+              <dt>Version</dt>
+              <dd>{version.version}</dd>
+            </div>
+            <div>
+              <dt>In effect from</dt>
+              <dd>{formatLegalDate(version.effectiveDate)}</dd>
+            </div>
+            <div>
+              <dt>Last updated</dt>
+              <dd>{formatLegalDate(version.lastUpdated)}</dd>
+            </div>
+          </dl>
+          <div className="mt-8 flex flex-wrap gap-2.5 print:hidden">
+            <Button variant="stage" size="bar" asChild>
+              <Link to={related.to}>
+                <ShieldCheck />
+                {related.label}
+              </Link>
+            </Button>
+            {/* Printing is how these documents actually get filed. The
+                browser's own dialog is the right control for it. */}
+            <Button variant="stage" size="bar" onClick={() => window.print()}>
+              <Printer />
+              Print or save as PDF
+            </Button>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <div className="mx-auto max-w-6xl px-5 py-14 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-6xl px-gutter py-14 sm:py-16">
           <PlaceholderNotice />
 
           <div className="gap-12 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)]">
@@ -466,8 +404,8 @@ export function LegalDocument({
                 twenty-section document does not push its own contents list off
                 the screen. */}
             <aside className="hidden lg:block">
-              <div className="sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 pr-2">
-                <p className="px-2.5 pb-2.5 text-2xs font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+              <div className="sticky top-[calc(theme(spacing.header)+1.5rem)] max-h-[calc(100vh-8rem)] overflow-y-auto pb-6 pr-2">
+                <p className="px-2.5 pb-2.5 text-2xs font-semibold text-muted-foreground">
                   Contents
                 </p>
                 <Contents sections={sections} active={active} />
@@ -477,7 +415,7 @@ export function LegalDocument({
             <div className="min-w-0">
               {/* On a phone the list is collapsed: it is navigation for a
                   document somebody is about to read, not the document. */}
-              <details className="mb-10 rounded-xl border border-border bg-secondary/30 lg:hidden">
+              <details className="mb-10 border border-border bg-secondary/30 lg:hidden">
                 <summary className="cursor-pointer list-none px-4 py-3 text-sm font-semibold">
                   Contents ({sections.length} sections)
                 </summary>
@@ -517,9 +455,6 @@ export function LegalDocument({
             </div>
           </div>
         </div>
-      </main>
-
-      <MarketingFooter />
-    </div>
+    </>
   );
 }

@@ -4,7 +4,6 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { toast } from 'sonner';
-import { KeyRound } from 'lucide-react';
 import { passwordSchema } from '@saarthi/shared';
 import { Button } from '@/components/ui/button';
 import { PasswordInput } from '@/components/ui/password-input';
@@ -17,8 +16,8 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AuthCard, AuthHeading, FieldIcon } from '@/features/auth/auth-card';
-import { AuthLink, useAuthModal } from '@/features/auth-modal';
+import { AuthCard, AuthHeading } from '@/features/auth/auth-card';
+import { AuthLink, AUTH_VIEW_PATH } from '@/features/auth-views';
 import { PasswordStrength } from '@/components/common/password-strength';
 import { api, errorMessage } from '@/lib/api-client';
 import { AnimatePresence, motion } from '@/components/motion';
@@ -45,7 +44,6 @@ export function ResetPasswordPage() {
   const t = useT();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { hrefFor } = useAuthModal();
   const token = searchParams.get('token');
   const isSalesmanSetup = searchParams.get('setup') === 'salesman';
   const [error, setError] = React.useState<string | null>(null);
@@ -65,7 +63,7 @@ export function ResetPasswordPage() {
               {t('The reset link is missing its token. Request a new one and try again.')}
             </AlertDescription>
           </Alert>
-          <Button variant="outline" size="lg" className="w-full" asChild>
+          <Button variant="outline" size="xl" className="w-full" asChild>
             <AuthLink view="forgot-password" replace>
               {t('Request a new link')}
             </AuthLink>
@@ -86,8 +84,7 @@ export function ResetPasswordPage() {
       } else {
         toast.success(t('Password updated'), { description: t('Sign in with your new password.') });
       }
-      // On to sign-in, in the same modal, without the used token in the address.
-      navigate(hrefFor('sign-in'), { replace: true });
+      navigate(AUTH_VIEW_PATH['sign-in'], { replace: true });
     } catch (caught) {
       setError(errorMessage(caught));
     }
@@ -127,23 +124,16 @@ export function ResetPasswordPage() {
       </AnimatePresence>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="mt-5 space-y-5" noValidate>
           <FormField
             control={form.control}
             name="password"
             render={({ field }) => (
               <FormItem>
                 <FormLabel required>{t('New password')}</FormLabel>
-                <FieldIcon icon={KeyRound}>
-                  <FormControl>
-                    <PasswordInput
-                      {...field}
-                      autoComplete="new-password"
-                      autoFocus
-                      className="h-11 pl-10"
-                    />
-                  </FormControl>
-                </FieldIcon>
+                <FormControl>
+                  <PasswordInput {...field} autoComplete="new-password" autoFocus />
+                </FormControl>
                 <PasswordStrength value={field.value ?? ''} className="pt-1" />
                 <FormMessage />
               </FormItem>
@@ -155,11 +145,9 @@ export function ResetPasswordPage() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel required>{t('Confirm new password')}</FormLabel>
-                <FieldIcon icon={KeyRound}>
-                  <FormControl>
-                    <PasswordInput {...field} autoComplete="new-password" className="h-11 pl-10" />
-                  </FormControl>
-                </FieldIcon>
+                <FormControl>
+                  <PasswordInput {...field} autoComplete="new-password" />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -167,7 +155,7 @@ export function ResetPasswordPage() {
           <Button
             type="submit"
             variant="gradient"
-            size="lg"
+            size="xl"
             className="festive-cta w-full"
             loading={form.formState.isSubmitting}
           >

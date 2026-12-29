@@ -197,15 +197,7 @@ export function SalesLeadDetailPage(): React.ReactElement {
   );
 }
 
-function Field({
-  label,
-  value,
-  tone,
-}: {
-  label: string;
-  value: string;
-  tone?: 'destructive';
-}) {
+function Field({ label, value, tone }: { label: string; value: string; tone?: 'destructive' }) {
   return (
     <div className="flex items-baseline justify-between gap-3">
       <span className="text-xs text-muted-foreground">{label}</span>
@@ -425,9 +417,7 @@ function FirstVehicleCard({ lead, onCompleted }: { lead: LeadView; onCompleted: 
   const vehicles = useQuery({
     queryKey: ['/sales/customers', lead.organizationId, 'vehicles'],
     queryFn: () =>
-      api.get<CustomerVehiclesResponse>(
-        `/sales/customers/${lead.organizationId}/vehicles`,
-      ),
+      api.get<CustomerVehiclesResponse>(`/sales/customers/${lead.organizationId}/vehicles`),
     enabled: Boolean(lead.organizationId),
   });
 
@@ -472,8 +462,8 @@ function FirstVehicleCard({ lead, onCompleted }: { lead: LeadView; onCompleted: 
             <AlertTitle>Completed</AlertTitle>
             <AlertDescription>
               Recorded {formatDateTime(lead.onboardingCompletedAt)}. The owner’s drivers repeat the
-              same process for the remaining vehicles — connect the tracker, open the Saarthi Driver
-              App, scan the vehicle QR or enter its number, connect the OBD.
+              same process for the remaining vehicles — connect the tracker, open the Humsafar app,
+              scan the vehicle QR or enter its number, connect the OBD.
             </AlertDescription>
           </Alert>
         ) : (

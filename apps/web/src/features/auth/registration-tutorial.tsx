@@ -32,7 +32,6 @@ import {
 } from '@saarthi/shared';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/password-input';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Alert, AlertDescription } from '@/components/ui/alert';
@@ -63,6 +62,11 @@ import {
   VERIFY_EMAIL_STEP_ID,
   type EmailCodeController,
 } from './email-verification';
+import {
+  RegistrationTextField,
+  type RegistrationField,
+  type ServerChecks,
+} from './registration-checks';
 import { cn } from '@/lib/utils';
 import {
   ACCOUNT_GUIDES,
@@ -139,7 +143,7 @@ const IMAGE_ACCEPT = '.jpg,.jpeg,.png,.webp,.heic';
  * as pseudo-elements, both of which it defines per theme. Borrowing the class
  * and overriding its fill is why those two layers are not hand-rolled here.
  */
-const TUTORIAL_OVERLAY = 'bg-slate-950/60 backdrop-blur-lg';
+const TUTORIAL_OVERLAY = 'bg-black/70';
 
 const TUTORIAL_DIALOG_CONTENT = [
   // For the wash, the highlight, and the z-index it puts on its children so
@@ -170,7 +174,7 @@ const INSET =
 
 /** The same card, offered to the pointer. */
 const INSET_HOVER =
-  'hover:border-border-strong hover:bg-secondary/50 dark:hover:border-white/20 dark:hover:bg-white/[0.07]';
+  'hover:border-border-strong hover:bg-secondary/50';
 
 /** A panel that is a note rather than a control — no hover, quieter fill. */
 const INSET_QUIET =
@@ -362,6 +366,9 @@ export interface RegistrationTutorialProps {
    * the registration, not a copy of it that has to be handed over later.
    */
   form: UseFormReturn<RegisterInput>;
+  /** The page's live checks, so an answer judged here stays judged there. */
+  checks: ServerChecks;
+  checkFields: (fields: readonly RegistrationField[]) => Promise<boolean>;
   /** Held on the page, because the upload needs a session that does not exist yet. */
   image: File | null;
   onImageChange: (file: File | null) => void;
@@ -378,6 +385,8 @@ export function RegistrationTutorial({
   open,
   onOpenChange,
   form,
+  checks,
+  checkFields,
   image,
   onImageChange,
   onSubmit,
@@ -483,13 +492,12 @@ export function RegistrationTutorial({
       try {
         /*
          * `registerSchema` is a `ZodEffects` — its cross-field rules live in a
-         * `superRefine`, so it cannot be picked apart per screen. `trigger`
-         * runs the whole resolver and reports only the named fields, which is
-         * exactly right: the driver rules fire against the full object and
-         * surface on the screen that owns the field.
+         * `superRefine`, so it cannot be picked apart per screen. This runs
+         * the whole resolver and reports only the named fields, which is
+         * exactly right: the rules fire against the full object and surface on
+         * the screen that owns the field.
          */
-        const ok = await form.trigger(step.fields, { shouldFocus: true });
-        if (!ok) return;
+        if (!(await checkFields(step.fields))) return;
         if (sendsCode && !(await emailCode.ensureSent())) return;
       } finally {
         setChecking(false);
@@ -684,6 +692,7 @@ export function RegistrationTutorial({
                     <QuestionScreen
                       question={step.question}
                       form={form}
+                      checks={checks}
                       image={image}
                       onImageChange={onImageChange}
                       wantsLogo={wantsLogo}
@@ -1025,12 +1034,14 @@ function ReadyScreen({
 function QuestionScreen({
   question,
   form,
+  checks,
   image,
   onImageChange,
   wantsLogo,
 }: {
   question: GuidedQuestion;
   form: UseFormReturn<RegisterInput>;
+  checks: ServerChecks;
   image: File | null;
   onImageChange: (file: File | null) => void;
   wantsLogo: boolean;
@@ -1050,81 +1061,58 @@ function QuestionScreen({
     >
       {question.id === 'name' ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <FormField
-            control={form.control}
+          <RegistrationTextField
+            form={form}
+            checks={checks}
             name="firstName"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel required>{t('First name')}</FormLabel>
-                <FormControl>
-                  <Input {...field} autoComplete="given-name" autoFocus className="h-11" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
+            label={t('First name')}
+            required
+            autoComplete="given-name"
+            autoFocus
+            className="h-11"
           />
-          <FormField
-            control={form.control}
+          <RegistrationTextField
+            form={form}
+            checks={checks}
             name="lastName"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel required>{t('Last name')}</FormLabel>
-                <FormControl>
-                  <Input {...field} autoComplete="family-name" className="h-11" />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
+            label={t('Last name')}
+            required
+            autoComplete="family-name"
+            className="h-11"
           />
         </div>
       ) : null}
 
       {question.id === 'email' ? (
-        <FormField
-          control={form.control}
+        <RegistrationTextField
+          form={form}
+          checks={checks}
           name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel required>{t('Email address')}</FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  autoFocus
-                  placeholder="you@company.com"
-                  className="h-11"
-                />
-              </FormControl>
-              <EmailVerificationHint />
-              <FormMessage />
-            </FormItem>
-          )}
+          label={t('Email address')}
+          required
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          autoFocus
+          placeholder="you@company.com"
+          className="h-11"
+          hint={<EmailVerificationHint />}
         />
       ) : null}
 
       {question.id === 'phone' ? (
-        <FormField
-          control={form.control}
+        <RegistrationTextField
+          form={form}
+          checks={checks}
           name="phone"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel required>{t('Mobile number')}</FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  type="tel"
-                  inputMode="tel"
-                  autoComplete="tel"
-                  autoFocus
-                  placeholder="9876543210"
-                  className="h-11"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+          label={t('Mobile number')}
+          required
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel"
+          autoFocus
+          placeholder="9876543210"
+          className="h-11"
         />
       ) : null}
 
@@ -1145,69 +1133,42 @@ function QuestionScreen({
       ) : null}
 
       {question.id === 'organization' ? (
-        <FormField
-          control={form.control}
+        <RegistrationTextField
+          form={form}
+          checks={checks}
           name="organizationName"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel required={!question.optional}>{t(question.label)}</FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  value={field.value ?? ''}
-                  autoComplete="organization"
-                  autoFocus
-                  placeholder={question.example ?? ''}
-                  className="h-11"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+          label={t(question.label)}
+          required={!question.optional}
+          autoComplete="organization"
+          autoFocus
+          placeholder={question.example ?? ''}
+          className="h-11"
         />
       ) : null}
 
       {question.id === 'fleet-code' ? (
-        <FormField
-          control={form.control}
+        <RegistrationTextField
+          form={form}
+          checks={checks}
           name="fleetInviteCode"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel required={!question.optional}>{t('Fleet invite code')}</FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  value={field.value ?? ''}
-                  autoFocus
-                  placeholder="SR-XXXXXX"
-                  className="h-11 font-mono uppercase tracking-wider"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+          label={t('Fleet invite code')}
+          required={!question.optional}
+          autoFocus
+          placeholder="SR-XXXXXX"
+          className="h-11 font-mono uppercase tracking-wider"
         />
       ) : null}
 
       {question.id === 'licence' ? (
-        <FormField
-          control={form.control}
+        <RegistrationTextField
+          form={form}
+          checks={checks}
           name="licenseNumber"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel required>{t('Driving licence number')}</FormLabel>
-              <FormControl>
-                <Input
-                  {...field}
-                  value={field.value ?? ''}
-                  autoFocus
-                  placeholder="DL-1420-20100000000"
-                  className="h-11"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+          label={t('Driving licence number')}
+          required
+          autoFocus
+          placeholder="DL-1420-20100000000"
+          className="h-11"
         />
       ) : null}
 

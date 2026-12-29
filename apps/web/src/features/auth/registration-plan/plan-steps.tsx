@@ -36,12 +36,14 @@ function PlanPrice({ tier }: { tier: PlanTier }) {
 
   // Zero is shown as "No charge": "₹0/month" reads like a trial about to end.
   if (price === 0) {
-    return <span className="block text-sm font-semibold">{t('No charge')}</span>;
+    return <span className="block text-lg font-bold">{t('No charge')}</span>;
   }
   return (
     <>
-      <span className="block text-sm font-semibold tabular-nums">{formatCurrency(price)}</span>
-      <span className="block text-2xs text-muted-foreground">{t('a month')}</span>
+      <span className="block text-[22px] font-bold leading-tight tracking-[-0.03em] tabular-nums">
+        {formatCurrency(price)}
+      </span>
+      <span className="block text-[13px] leading-tight opacity-80">{t('a month')}</span>
     </>
   );
 }
@@ -83,7 +85,7 @@ export function PlanStep({
       name="planTier"
       render={() => (
         <FormItem>
-          <FormLabel required>{t('Choose your plan')}</FormLabel>
+          <FormLabel className="sr-only">{t('Choose your plan')}</FormLabel>
           <FormDescription>
             {TRIAL_DAYS > 0
               ? t('Paid plans start with {days} days free. You can change plan later.', {
@@ -92,18 +94,16 @@ export function PlanStep({
               : t('You can change plan later.')}
           </FormDescription>
 
-          <ChoiceGroup label={t('Choose your plan')} className="pt-1">
+          <ChoiceGroup label={t('Choose your plan')}>
             {REGISTRATION_PLANS.map((option, index) => (
               <ChoiceCard
                 key={option.tier}
-                icon={option.icon}
                 title={t(PLAN_LABEL[option.tier])}
                 description={t(option.audience)}
                 meta={<PlanPrice tier={option.tier} />}
                 selected={plan === option.tier}
                 focusable={plan ? plan === option.tier : index === 0}
                 onSelect={() => onChoose(option.tier)}
-                index={index}
               />
             ))}
           </ChoiceGroup>
@@ -116,9 +116,9 @@ export function PlanStep({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2, ease: EASE }}
-                className="flex items-start gap-2 pt-1 text-xs leading-relaxed text-muted-foreground"
+                className="flex items-start gap-2 pt-1 text-sm leading-relaxed text-muted-foreground"
               >
-                <Info className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+                <Info className="mt-1 size-4 shrink-0" aria-hidden />
                 {planTerms(plan, t)}
               </motion.p>
             ) : null}
@@ -149,20 +149,18 @@ export function AccountTypeStep({
       name="role"
       render={({ field }) => (
         <FormItem>
-          <FormLabel required>{t(choice.question)}</FormLabel>
+          <FormLabel className="sr-only">{t(choice.question)}</FormLabel>
           {choice.hint ? <FormDescription>{t(choice.hint)}</FormDescription> : null}
 
-          <ChoiceGroup label={t(choice.question)} className="pt-1">
+          <ChoiceGroup label={t(choice.question)}>
             {choice.options.map((option, index) => (
               <ChoiceCard
                 key={option.role}
-                icon={option.icon}
                 title={t(option.title)}
                 description={t(option.description)}
                 selected={field.value === option.role}
                 focusable={field.value ? field.value === option.role : index === 0}
                 onSelect={() => onChoose(option.role)}
-                index={index}
               />
             ))}
           </ChoiceGroup>
@@ -183,12 +181,12 @@ export function PlanSummary({ tier, onChange }: { tier: PlanTier; onChange: () =
   const price = planMonthlyPrice(tier);
 
   return (
-    <div className="glass-inset flex items-center justify-between gap-3 px-3 py-2.5 lg:block">
+    <div className="glass-inset flex items-center justify-between gap-3 px-4 py-3">
       <div className="min-w-0">
         <p className="section-label">{t('Your plan')}</p>
-        <p className="mt-0.5 text-sm font-medium">
+        <p className="mt-0.5 font-semibold">
           {t(PLAN_LABEL[tier])}
-          <span className="ml-1.5 text-xs font-normal tabular-nums text-muted-foreground">
+          <span className="ml-1.5 text-sm font-normal tabular-nums text-muted-foreground">
             {price === 0
               ? t('No charge')
               : t('{price} a month', { price: formatCurrency(price) })}
@@ -200,7 +198,7 @@ export function PlanSummary({ tier, onChange }: { tier: PlanTier; onChange: () =
         variant="link"
         size="sm"
         onClick={onChange}
-        className="h-auto shrink-0 p-0 text-xs lg:mt-1"
+        className="h-auto shrink-0 p-0 text-sm"
       >
         {t('Change plan')}
       </Button>

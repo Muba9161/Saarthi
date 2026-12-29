@@ -2,10 +2,10 @@ import { queryOptions } from '@tanstack/react-query';
 import { absoluteApiUrl, api } from '@/lib/api-client';
 
 /**
- * The phone apps the public site offers as direct downloads.
+ * The phone apps offered as direct downloads.
  *
  * One place says where each app's public endpoint is and what it is called, so
- * the driver band and the mobile menu can never point at different builds.
+ * no two screens can point at different builds.
  */
 
 /** What a public endpoint says about the newest published build of an app. */
@@ -20,8 +20,9 @@ export interface PublicApp {
   id: 'driver' | 'owner';
   /** The public lookup; the APK itself is at `${path}/download`. */
   path: string;
-  /** The app's own name, exactly as the phone's home screen shows it once installed. */
   name: string;
+  /** What the phone's home screen calls it, where that is not `name`. */
+  installedAs?: string;
   /** Who it is for, so a visitor knows which of the two to take. */
   role: string;
 }
@@ -30,14 +31,15 @@ export const DRIVER_APP: PublicApp = {
   id: 'driver',
   path: '/driver-app/public',
   name: 'Humsafar',
-  role: 'Driver app',
+  role: 'For whoever is driving',
 };
 
 export const OWNER_APP: PublicApp = {
   id: 'owner',
   path: '/owner-app/public',
-  name: 'VorldX Saarthi',
-  role: 'Owner app',
+  name: 'Vahak owner app',
+  installedAs: 'VorldX Saarthi',
+  role: 'For owners, customers and sellers',
 };
 
 export const PUBLIC_APPS: readonly PublicApp[] = [DRIVER_APP, OWNER_APP];

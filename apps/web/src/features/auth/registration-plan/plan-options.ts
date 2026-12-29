@@ -1,16 +1,4 @@
 import {
-  Briefcase,
-  Bus,
-  Car,
-  Compass,
-  HandshakeIcon,
-  IdCard,
-  MapPin,
-  Package,
-  Truck,
-  type LucideIcon,
-} from 'lucide-react';
-import {
   PLAN_ACCOUNT_TYPES,
   PLAN_CATALOGUE,
   PLAN_TIERS,
@@ -37,17 +25,9 @@ import {
 
 export interface PlanOption {
   tier: PlanTier;
-  icon: LucideIcon;
   /** Who the plan is for, short enough to read at a glance. */
   audience: string;
 }
-
-const PLAN_ICON: Record<PlanTier, LucideIcon> = {
-  [PlanTier.FREE]: Compass,
-  [PlanTier.PERSONAL]: Car,
-  [PlanTier.SUPPLIER]: Package,
-  [PlanTier.BUSINESS]: Briefcase,
-};
 
 const PLAN_AUDIENCE: Record<PlanTier, string> = {
   [PlanTier.FREE]: 'Order and track, or drive for a fleet',
@@ -59,13 +39,11 @@ const PLAN_AUDIENCE: Record<PlanTier, string> = {
 /** In the pricing page's order, cheapest first, so the two read alike. */
 export const REGISTRATION_PLANS: readonly PlanOption[] = PLAN_TIER_ORDER.map((tier) => ({
   tier,
-  icon: PLAN_ICON[tier],
   audience: PLAN_AUDIENCE[tier],
 }));
 
 export interface AccountTypeOption {
   role: RegistrableRole;
-  icon: LucideIcon;
   title: string;
   description: string;
 }
@@ -93,13 +71,11 @@ const ACCOUNT_TYPE_CHOICES: Partial<Record<PlanTier, AccountTypeChoice>> = {
     options: [
       {
         role: RoleName.CUSTOMER,
-        icon: MapPin,
         title: 'I am not running a vehicle',
         description: 'Find what is nearby, order it and track it to your door.',
       },
       {
         role: RoleName.DRIVER,
-        icon: IdCard,
         title: 'I drive for a fleet',
         description: 'Your employer covers you. Nothing to pay.',
       },
@@ -114,19 +90,16 @@ const ACCOUNT_TYPE_CHOICES: Partial<Record<PlanTier, AccountTypeChoice>> = {
     options: [
       {
         role: RoleName.FLEET_OWNER,
-        icon: Truck,
         title: 'Fleet owner',
         description: 'You run trucks, win loads and manage drivers.',
       },
       {
         role: RoleName.MOBILITY_PROVIDER,
-        icon: Bus,
         title: 'Travel & tour operator',
         description: 'You run taxis, buses or tour packages.',
       },
       {
         role: RoleName.ASSOCIATION_ADMIN,
-        icon: HandshakeIcon,
         title: 'Truck association',
         description: 'You coordinate roadside help for a district.',
       },

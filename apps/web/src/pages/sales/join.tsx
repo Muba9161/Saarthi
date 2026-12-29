@@ -1,15 +1,15 @@
 import * as React from 'react';
-import { AuthLink } from '@/features/auth-modal';
+import { AuthLink } from '@/features/auth-views';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ArrowLeft, BadgeCheck, MailCheck } from 'lucide-react';
+import { ArrowLeft, MailCheck } from 'lucide-react';
 import {
   salesmanSignupSchema,
   type SalesmanSignupInput,
   type SalesmanSignupStarted,
 } from '@saarthi/shared';
 import { api, errorMessage } from '@/lib/api-client';
-import { AuthCard, AuthHeading, FieldIcon } from '@/features/auth/auth-card';
+import { AuthCard, AuthHeading } from '@/features/auth/auth-card';
 import { AnimatePresence, motion } from '@/components/motion';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
@@ -70,10 +70,10 @@ export function SalesJoinPage() {
             Not in your inbox? Check spam, or come back and send it again.
           </p>
           <div className="flex flex-col gap-2 sm:flex-row">
-            <Button variant="outline" size="lg" className="sm:flex-1" onClick={() => setSent(null)}>
+            <Button variant="outline" size="xl" className="sm:flex-1" onClick={() => setSent(null)}>
               Send again
             </Button>
-            <Button variant="outline" size="lg" className="sm:flex-1" asChild>
+            <Button variant="outline" size="xl" className="sm:flex-1" asChild>
               <AuthLink view="sign-in">
                 <ArrowLeft className="size-4" />
                 Back to sign in
@@ -111,26 +111,24 @@ export function SalesJoinPage() {
       </AnimatePresence>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="mt-5 space-y-5" noValidate>
           <FormField
             control={form.control}
             name="godId"
             render={({ field }) => (
               <FormItem>
                 <FormLabel required>GODID</FormLabel>
-                <FieldIcon icon={BadgeCheck}>
-                  <FormControl>
-                    <Input
-                      {...field}
-                      autoFocus
-                      autoCapitalize="characters"
-                      autoComplete="off"
-                      spellCheck={false}
-                      placeholder="GOD-7F42K"
-                      className="h-11 pl-10 uppercase"
-                    />
-                  </FormControl>
-                </FieldIcon>
+                <FormControl>
+                  <Input
+                    {...field}
+                    autoFocus
+                    autoCapitalize="characters"
+                    autoComplete="off"
+                    spellCheck={false}
+                    placeholder="GOD-7F42K"
+                    className="uppercase"
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -138,7 +136,7 @@ export function SalesJoinPage() {
           <Button
             type="submit"
             variant="gradient"
-            size="lg"
+            size="xl"
             className="w-full"
             loading={form.formState.isSubmitting}
           >
@@ -147,9 +145,12 @@ export function SalesJoinPage() {
         </form>
       </Form>
 
-      <p className="mt-5 text-center text-sm text-muted-foreground">
+      <p className="mt-5 text-[15px] text-muted-foreground">
         Already joined?{' '}
-        <AuthLink view="sign-in" className="font-medium text-primary hover:underline">
+        <AuthLink
+          view="sign-in"
+          className="font-semibold text-primary underline underline-offset-[3px]"
+        >
           Sign in
         </AuthLink>
       </p>

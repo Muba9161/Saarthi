@@ -1,15 +1,13 @@
 import * as React from 'react';
-import { Link } from 'react-router-dom';
 import { Clock, Gauge, MapPin, Route, WifiOff, Zap, type LucideIcon } from 'lucide-react';
 import {
   formatRegistrationNumber,
   type PublicLiveRide,
   type RideShareSummary,
 } from '@saarthi/shared';
-import { BRAND_NAME, SaarthiLogo } from '@/components/common/logo';
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent } from '@/components/ui/card';
-import { LanguageMenu, useT } from '@/features/i18n';
+import { useT } from '@/features/i18n';
 // The module itself rather than the maps barrel, which would also pull the
 // full fleet map into this page's bundle.
 import { LiveMarkerMap } from '@/features/maps/live-marker-map';
@@ -20,33 +18,18 @@ import { UpdatedAgo } from './updated-ago';
  * The pieces of the public live-ride page.
  *
  * Phone first: the link arrives on WhatsApp and is opened in its in-app
- * browser, usually by somebody who has never used Saarthi. So the chrome is a
- * logo and a language switch, the sentence that matters is the heading, and
- * the map takes most of the screen.
+ * browser, usually by somebody who has never used Vahak. So the chrome is the
+ * public header and nothing else (`PublicLayout` without its footer), the
+ * sentence that matters is the heading, and the map takes most of the screen.
  */
 
 export function LiveRideShell({ children }: { children: React.ReactNode }) {
   const t = useT();
 
   return (
-    <div className="min-h-dvh bg-muted/30">
-      <header className="border-b border-border bg-background">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
-          <Link to="/" className="flex min-w-0 items-center gap-2.5 rounded-lg">
-            <SaarthiLogo className="h-8" decorative />
-            <div className="min-w-0 leading-tight">
-              <p className="truncate text-sm font-semibold tracking-tight">{BRAND_NAME}</p>
-              <p className="text-2xs uppercase tracking-widest text-muted-foreground">
-                {t('Live ride')}
-              </p>
-            </div>
-          </Link>
-          {/* Family open this from WhatsApp in whatever language the app
-              defaulted to; the switch has to be on the page they land on. */}
-          <LanguageMenu />
-        </div>
-      </header>
-      <main className="mx-auto w-full max-w-3xl space-y-4 px-4 py-5">{children}</main>
+    <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-5">
+      <p className="section-label">{t('Live ride')}</p>
+      {children}
     </div>
   );
 }

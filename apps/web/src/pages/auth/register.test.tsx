@@ -1,8 +1,9 @@
 import { describe, expect, it, vi } from 'vitest';
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { LocaleProvider } from '@/features/i18n';
+import { api } from '@/lib/api-client';
 import { RegisterPage } from './register';
 
 /**
@@ -26,7 +27,7 @@ function renderAt(path: string) {
 }
 
 const stepCount = (count: number) =>
-  screen.getAllByText(`${count} short steps. Nothing is saved until the last one.`);
+  screen.getAllByText(`${count} short steps. Nothing is saved until the last one.`, { exact: false });
 
 async function continueOn(user: ReturnType<typeof userEvent.setup>) {
   await user.click(screen.getByRole('button', { name: 'Continue' }));
@@ -98,5 +99,56 @@ describe('registration plan and account type', () => {
     const plans = await screen.findByRole('radiogroup', { name: 'Choose your plan' });
     expect(within(plans).getByRole('radio', { name: /Personal/ })).toHaveAttribute('aria-checked', 'true');
     expect(screen.queryByRole('button', { name: 'Change plan' })).not.toBeInTheDocument();
+  });
+});
+
+describe('live checks on the details step', () => {
+  async function openDetails(path: string) {
+    const user = userEvent.setup();
+    renderAt(path);
+    await continueOn(user);
+    return { user, email: await screen.findByLabelText(/Email address/) };
+  }
+
+  it('judges a box as it is left, and clears it as it is corrected', async () => {
+    vi.spyOn(api, 'post').mockResolvedValue({ problems: {} });
+    const { user, email } = await openDetails('/register?plan=personal');
+
+    await user.type(email, 'you@');
+    expect(screen.queryByText('Enter a valid email address.')).not.toBeInTheDocument();
+    await user.tab();
+    expect(await screen.findByText('Enter a valid email address.')).toBeInTheDocument();
+
+    await user.type(email, 'company.com');
+    await waitFor(() => expect(email).toHaveAttribute('aria-invalid', 'false'));
+  });
+
+  it('says a number is taken beside its box, and stays on the step', async () => {
+    const taken = 'An account already exists for this mobile number.';
+    vi.spyOn(api, 'post').mockImplementation((_path, body) =>
+      Promise.resolve({ problems: 'phone' in (body as object) ? { phone: taken } : {} } as never),
+    );
+    const { user, email } = await openDetails('/register?plan=personal');
+
+    await user.type(screen.getByLabelText(/First name/), 'Ravi');
+    await user.type(screen.getByLabelText(/Last name/), 'Kumar');
+    await user.type(email, 'you@company.com');
+    await user.type(screen.getByLabelText(/Mobile number/), '9876543210');
+    await continueOn(user);
+
+    expect(await screen.findByText(taken)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/Password/)).not.toBeInTheDocument();
+  });
+
+  it('asks a business for its name on the same step', async () => {
+    vi.spyOn(api, 'post').mockResolvedValue({ problems: {} });
+    const { user } = await openDetails('/register?plan=supplier');
+
+    await continueOn(user);
+    expect(
+      await screen.findByText(
+        'A business or organization name is required for this account type.',
+      ),
+    ).toBeInTheDocument();
   });
 });

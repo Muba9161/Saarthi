@@ -4,7 +4,7 @@ import { useScroll, useTransform } from 'framer-motion';
 import { FEATURE_CATALOGUE, LANGUAGE_CATALOGUE } from '@saarthi/shared';
 import { Button } from '@/components/ui/button';
 import { AnimatedNumber, motion, useReducedMotion } from '@/components/motion';
-import { AuthLink } from '@/features/auth-modal';
+import { AuthLink } from '@/features/auth-views';
 import { FestiveParticles, FestiveWish } from '@/features/festive';
 import { Marquee, Reveal, RevealGroup, RevealItem } from './motion-extras';
 import { Backdrop, CutOut, MARKETING_IMAGE, STAGE } from './imagery';

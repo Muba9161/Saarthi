@@ -2,7 +2,7 @@ import * as React from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowLeft, Mail, MailCheck } from 'lucide-react';
+import { ArrowLeft, MailCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -14,8 +14,8 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { AuthCard, AuthHeading, FieldIcon } from '@/features/auth/auth-card';
-import { AuthLink } from '@/features/auth-modal';
+import { AuthCard, AuthHeading } from '@/features/auth/auth-card';
+import { AuthLink } from '@/features/auth-views';
 import { api, errorMessage } from '@/lib/api-client';
 import { AnimatePresence, motion } from '@/components/motion';
 import { useT } from '@/features/i18n';
@@ -86,7 +86,7 @@ export function ForgotPasswordPage() {
             </Alert>
           ) : null}
 
-          <Button variant="outline" size="lg" className="w-full" asChild>
+          <Button variant="outline" size="xl" className="w-full" asChild>
             <AuthLink view="sign-in" replace>
               <ArrowLeft className="size-4" />
               {t('Back to sign in')}
@@ -123,26 +123,23 @@ export function ForgotPasswordPage() {
       </AnimatePresence>
 
       <Form {...form}>
-        <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="mt-5 space-y-5" noValidate>
           <FormField
             control={form.control}
             name="email"
             render={({ field }) => (
               <FormItem>
                 <FormLabel required>{t('Email address')}</FormLabel>
-                <FieldIcon icon={Mail}>
-                  <FormControl>
-                    <Input
-                      {...field}
-                      type="email"
-                      inputMode="email"
-                      autoComplete="email"
-                      placeholder="you@company.com"
-                      autoFocus
-                      className="h-11 pl-10"
-                    />
-                  </FormControl>
-                </FieldIcon>
+                <FormControl>
+                  <Input
+                    {...field}
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    placeholder="you@company.com"
+                    autoFocus
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -150,7 +147,7 @@ export function ForgotPasswordPage() {
           <Button
             type="submit"
             variant="gradient"
-            size="lg"
+            size="xl"
             className="festive-cta w-full"
             loading={form.formState.isSubmitting}
           >
@@ -159,11 +156,11 @@ export function ForgotPasswordPage() {
         </form>
       </Form>
 
-      <p className="mt-6 text-center text-sm text-muted-foreground">
+      <p className="mt-6 text-[15px]">
         <AuthLink
           view="sign-in"
           replace
-          className="inline-flex items-center gap-1.5 rounded font-medium text-primary transition-colors hover:text-primary/80 hover:underline"
+          className="inline-flex items-center gap-1.5 font-semibold text-primary underline-offset-4 hover:underline"
         >
           <ArrowLeft className="size-3.5" />
           {t('Back to sign in')}

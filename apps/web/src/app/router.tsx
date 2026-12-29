@@ -9,15 +9,16 @@ import {
 } from 'react-router-dom';
 import { AppShell } from '@/layouts/app-shell';
 import { RunningCostsTabs } from '@/features/fleet/running-costs-tabs';
-import { AuthLayout } from '@/layouts/auth-layout';
+import { AuthLayout } from '@/layouts/auth/auth-layout';
+import { PublicLayout } from '@/layouts/public/public-layout';
 import { useAuth } from '@/features/auth/auth-context';
-import { AuthModalHost, safeNextPath, viewForPath } from '@/features/auth-modal';
+import { movedAuthHref } from '@/features/auth-views';
 import { useT } from '@/features/i18n';
 import { LoadingState } from '@/components/common/states';
 import { SplashScreen, useHoldBootSplash } from '@/components/common/splash';
 import { NotFoundPage } from '@/pages/not-found';
 import { RouteErrorPage } from '@/pages/route-error';
-import { LandingPage } from '@/pages/lazy-pages';
+import { ForgotPasswordPage, LoginPage, RegisterPage, ResetPasswordPage } from '@/pages/lazy-pages';
 import { NOT_FOUND_HANDLE, bindRouteSeo, isNotFoundHandle } from '@/features/seo';
 
 /**
@@ -47,33 +48,42 @@ const suspendedPage = (Component: React.ComponentType) => (
 const lazyPage = (loader: () => Promise<{ default: React.ComponentType }>) =>
   suspendedPage(React.lazy(loader));
 
+/** The address this page load arrived on, before the router moved anywhere. */
+const ARRIVED_AT = window.location.pathname;
+
 /**
- * The root path is the marketing site when signed out, the app when signed in.
+ * The root path: the public website when signed out, the app when signed in.
  *
- * It is also the page under the sign-in modal for `/login`, `/register`,
- * `/forgot-password` and `/reset-password`: one layout for all five, so moving
- * between `/` and `/login` keeps the landing page mounted and only the modal
- * (`AuthModalHost`) changes. A signed-in visitor on one of those addresses is
- * sent on to `?next=` or home.
+ * The website is a static page of its own (`apps/site`), which the server
+ * answers `/` with, so a signed-out visitor who comes back here leaves the app
+ * with a real page load. Where the server handed out the app itself for `/`,
+ * as the development server does, loading it again would go round in circles;
+ * they get the sign-in page instead.
  */
-function PublicHome() {
+function RootPage() {
   const { status } = useAuth();
-  const { pathname, search } = useLocation();
+  const leaving = status === 'unauthenticated' && ARRIVED_AT !== '/';
+
+  React.useEffect(() => {
+    if (leaving) window.location.assign('/');
+  }, [leaving]);
 
   // The boot splash has just handed over, so this continues it rather than
   // cutting to a spinner.
-  if (status === 'loading') return <SplashScreen />;
-  if (status === 'authenticated') {
-    if (viewForPath(pathname)) {
-      return <Navigate to={safeNextPath(new URLSearchParams(search).get('next')) ?? '/'} replace />;
-    }
-    return <HomeRedirect />;
-  }
-  return React.createElement(
-    React.Suspense,
-    { fallback: <PageLoading className="min-h-screen" /> },
-    React.createElement(LandingPage),
-  );
+  if (status === 'loading' || leaving) return <SplashScreen />;
+  return status === 'authenticated' ? <HomeRedirect /> : <Navigate to="/login" replace />;
+}
+
+/**
+ * Around every route: sends an older `?auth=` address, which opened the
+ * account forms over a page, on to the account pages.
+ */
+function RootLayout() {
+  const { status } = useAuth();
+  const movedTo = movedAuthHref(useLocation());
+
+  if (movedTo && status === 'unauthenticated') return <Navigate to={movedTo} replace />;
+  return <Outlet />;
 }
 
 function RequireAuth() {
@@ -128,104 +138,54 @@ function RouteError({ inline = false }: { inline?: boolean }) {
 
 export const router = createBrowserRouter([
   {
-    // Owns the sign-in modal, so it can open over whichever page this is.
-    element: <AuthModalHost />,
+    element: <RootLayout />,
     errorElement: <RouteError />,
     children: [
-      {
-        element: <PublicHome />,
-        errorElement: <RouteError />,
-        children: [
-          { path: '/' },
-          { path: '/login' },
-          { path: '/register' },
-          { path: '/forgot-password' },
-          { path: '/reset-password' },
-        ],
-      },
+      { path: '/', element: <RootPage />, errorElement: <RouteError /> },
 
       /*
-       * The QR scan target.
+       * Pages a stranger opens from a link or a sticker, with no account.
        *
-       * Registered here, outside `RequireAuth`, on purpose. A printed sticker is
-       * scanned by a traffic officer, a loading supervisor or a customer at a gate —
-       * people with no Saarthi account and no reason to make one. Before this route
-       * existed the path fell through to the catch-all inside the authenticated
-       * shell, so every scan redirected to /login and the printed code was useless
-       * to exactly the people it was printed for.
-       *
-       * Nothing is trusted to the client here: the API decides what an anonymous
-       * scan may see, and answers 404 for a code that has not opted into public
-       * resolution. Signing in widens the result rather than being a precondition
-       * for it, so one route serves both cases.
+       * Registered outside `RequireAuth` on purpose: sent to sign in first,
+       * these people would simply close the page. Nothing is trusted to the
+       * client on any of them; the API decides what an anonymous caller sees,
+       * and signing in only widens it.
        */
       {
-        path: '/q/:token',
-        element: lazyPage(() => import('@/pages/qr/public-scan')),
+        element: <PublicLayout footer={false} />,
         errorElement: <RouteError />,
-      },
-      /*
-       * The referral landing page.
-       *
-       * Registered here, outside `RequireAuth`, for the same reason `/q/:token` is:
-       * a referral link is shared on WhatsApp and opened by somebody who has no
-       * Saarthi account and has not decided to make one. Sending them to /login
-       * would waste the Saarthi Rahi's link.
-       *
-       * Nothing is trusted to the client. The page asks the API who the code
-       * belongs to and gets back a display name and whether it is real; the
-       * attribution itself is decided by the backend at registration, from the code
-       * it re-resolves — so a hand-edited URL credits nobody.
-       */
-      {
-        path: '/r/:code',
-        element: lazyPage(() => import('@/pages/sales/referral-landing')),
-        errorElement: <RouteError />,
-      },
-      /*
-       * The "Share my ride" live link.
-       *
-       * Outside `RequireAuth` for the same reason as `/q/:token` and `/r/:code`:
-       * a rider in a vehicle that is not on Saarthi sends it to family on
-       * WhatsApp, and they follow it with no account. The token is the only key
-       * and the API decides what it shows — a position only while sharing. Never
-       * indexed: `/live/` is marked noindex, nofollow in `features/seo`.
-       */
-      {
-        path: '/live/:token',
-        element: lazyPage(() => import('@/pages/live/live-ride')),
-        errorElement: <RouteError />,
-      },
-      /*
-       * The legal documents.
-       *
-       * Public, and outside `RequireAuth` deliberately. A person deciding whether
-       * to register has to be able to read what they are agreeing to before they
-       * have an account, the consent checkbox in the registration wizard links
-       * straight here, and a regulator or a customer's lawyer arrives with the URL
-       * and nothing else. Putting either behind a sign-in wall would defeat all
-       * three.
-       *
-       * They carry the public site's own chrome rather than the app shell, so
-       * arriving from the marketing footer stays on the same site.
-       */
-      {
-        path: '/terms',
-        element: lazyPage(() => import('@/pages/legal/terms')),
-        errorElement: <RouteError />,
+        children: [
+          // A vehicle's or driver's printed QR, scanned by an officer, a loading
+          // supervisor or a customer at a gate.
+          { path: '/q/:token', element: lazyPage(() => import('@/pages/qr/public-scan')) },
+          // "Share my ride", followed by family on WhatsApp. The token is the
+          // only key, and `/live/` is marked noindex in `features/seo`.
+          { path: '/live/:token', element: lazyPage(() => import('@/pages/live/live-ride')) },
+        ],
       },
       {
-        path: '/privacy',
-        element: lazyPage(() => import('@/pages/legal/privacy')),
+        element: <PublicLayout />,
         errorElement: <RouteError />,
+        children: [
+          // A Saarthi Rahi's referral link. Who is credited is decided by the
+          // API at registration, so a hand-edited address credits nobody.
+          { path: '/r/:code', element: lazyPage(() => import('@/pages/sales/referral-landing')) },
+          { path: '/apps', element: lazyPage(() => import('@/pages/apps')) },
+          // Read before joining, linked from the consent box in registration,
+          // and by a regulator or lawyer who has the address and nothing else.
+          { path: '/terms', element: lazyPage(() => import('@/pages/legal/terms')) },
+          { path: '/privacy', element: lazyPage(() => import('@/pages/legal/privacy')) },
+        ],
       },
       {
         element: <AuthLayout />,
         errorElement: <RouteError />,
         children: [
-          // A Saarthi Rahi joining with their GODID, on a page of its own: it is
-          // a different journey from signing in. Sign-in, registration and
-          // password reset open as a modal instead (see `PublicHome`).
+          { path: '/login', element: <LoginPage /> },
+          { path: '/register', element: <RegisterPage /> },
+          { path: '/forgot-password', element: <ForgotPasswordPage /> },
+          { path: '/reset-password', element: <ResetPasswordPage /> },
+          // A Saarthi Rahi joining with their GODID.
           { path: '/sales/join', element: lazyPage(() => import('@/pages/sales/join')) },
         ],
       },

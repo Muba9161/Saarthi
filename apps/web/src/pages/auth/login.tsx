@@ -1,10 +1,10 @@
 import * as React from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { AuthLink, safeNextPath } from '@/features/auth-modal';
+import { AuthLink, safeNextPath } from '@/features/auth-views';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { ArrowRight, Fingerprint, KeyRound, Mail } from 'lucide-react';
+import { ArrowUpRight, Fingerprint } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/password-input';
@@ -17,7 +17,7 @@ import {
   FormMessage,
 } from '@/components/ui/form';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { AuthCard, AuthDivider, AuthHeading, FieldIcon } from '@/features/auth/auth-card';
+import { AuthCard, AuthDivider, AuthHeading } from '@/features/auth/auth-card';
 import { useAuth } from '@/features/auth/auth-context';
 import {
   hasDevicePasskey,
@@ -25,7 +25,7 @@ import {
   useBiometricSupport,
 } from '@/features/secure-access/secure-access-api';
 import { ApiError } from '@/lib/api-client';
-import { AnimatePresence, Stagger, StaggerItem, motion } from '@/components/motion';
+import { AnimatePresence, motion } from '@/components/motion';
 import { useT } from '@/features/i18n';
 
 // Deliberately permissive: the server decides whether credentials are valid,
@@ -37,7 +37,7 @@ const schema = z.object({
 
 type FormValues = z.infer<typeof schema>;
 
-/** Sign-in: the first view of the sign-in modal (`features/auth-modal`). */
+/** Signing in, with a password or this device's fingerprint or face. */
 export function LoginPage() {
   const { login, loginWithPasskey } = useAuth();
   const biometrics = useBiometricSupport();
@@ -95,14 +95,12 @@ export function LoginPage() {
   };
 
   return (
-    <Stagger className="space-y-5">
-      <StaggerItem>
-        <AuthCard>
-          <AuthHeading
-            eyebrow={t('Welcome back')}
-            title={t('Sign in to Saarthi')}
-            description={t('Enter your details to reach your fleet.')}
-          />
+    <AuthCard>
+      <AuthHeading
+        eyebrow={t('Welcome back')}
+        title={t('Sign in to Vahak')}
+        description={t('Enter your details to reach your fleet.')}
+      />
 
       {/* Animated in and out so a failed attempt is noticed without the
               rest of the card jumping. */}
@@ -123,76 +121,70 @@ export function LoginPage() {
         ) : null}
       </AnimatePresence>
 
-          <Form {...form}>
-            <form onSubmit={form.handleSubmit(onSubmit)} className="mt-6 space-y-4" noValidate>
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel required>{t('Email address')}</FormLabel>
-                    <FieldIcon icon={Mail}>
-                      <FormControl>
-                        <Input
-                          {...field}
-                          type="email"
-                          inputMode="email"
-                          autoComplete="email"
-                          placeholder="you@company.com"
-                          autoFocus
-                          className="h-11 pl-10"
-                        />
-                      </FormControl>
-                    </FieldIcon>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+      <Form {...form}>
+        <form onSubmit={form.handleSubmit(onSubmit)} className="mt-5 space-y-5" noValidate>
+          <FormField
+            control={form.control}
+            name="email"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel required>{t('Email address')}</FormLabel>
+                <FormControl>
+                  <Input
+                    {...field}
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    placeholder="you@company.com"
+                    autoFocus
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-              <FormField
-                control={form.control}
-                name="password"
-                render={({ field }) => (
-                  <FormItem>
-                    <div className="flex items-center justify-between gap-3">
-                      <FormLabel required>{t('Password')}</FormLabel>
-                      <AuthLink
-                        view="forgot-password"
-                        replace
-                        className="rounded text-xs font-medium text-primary transition-colors hover:text-primary/80 hover:underline"
-                      >
-                        {t('Forgot password?')}
-                      </AuthLink>
-                    </div>
-                    <FieldIcon icon={KeyRound}>
-                      <FormControl>
-                        <PasswordInput
-                          {...field}
-                          autoComplete="current-password"
-                          placeholder="••••••••••"
-                          className="h-11 pl-10"
-                        />
-                      </FormControl>
-                    </FieldIcon>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
+          <FormField
+            control={form.control}
+            name="password"
+            render={({ field }) => (
+              <FormItem>
+                <div className="-mb-1.5 flex min-h-11 items-center justify-between gap-3">
+                  <FormLabel required>{t('Password')}</FormLabel>
+                  <AuthLink
+                    view="forgot-password"
+                    replace
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline-offset-4 hover:underline"
+                  >
+                    {t('Forgot password?')}
+                  </AuthLink>
+                </div>
+                <FormControl>
+                  <PasswordInput
+                    {...field}
+                    autoComplete="current-password"
+                    placeholder={t('Your password')}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
 
-              <Button
-                type="submit"
-                variant="gradient"
-                size="lg"
-                className="festive-cta group w-full"
-                loading={submitting}
-              >
-                {t('Sign in')}
-                {submitting ? null : (
-                  <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
-                )}
-              </Button>
-            </form>
-          </Form>
+          <Button
+            type="submit"
+            variant="gradient"
+            size="xl"
+            className="festive-cta group !mt-[26px] w-full"
+            loading={submitting}
+          >
+            {t('Sign in')}
+            {submitting ? null : (
+              <ArrowUpRight className="!size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            )}
+          </Button>
+        </form>
+      </Form>
 
       {/*
             Fingerprint / face sign-in — shown only once a fingerprint or face
@@ -200,47 +192,48 @@ export function LoginPage() {
             the device later cannot do it (the sensor was turned off), it stays
             visible but disabled, with a quiet reason.
           */}
-          {deviceHasPasskey ? (
-            <div className="mt-3 space-y-1.5">
-              <Button
-                type="button"
-                variant="outline"
-                size="lg"
-                className="w-full"
-                disabled={biometrics !== 'available' || submitting}
-                loading={biometricPending}
-                onClick={() => void signInWithBiometrics()}
-              >
-                <Fingerprint className="size-4" aria-hidden />
-                {t('Sign in with fingerprint or face')}
-              </Button>
-              {biometrics === 'unavailable' ? (
-                <p className="text-center text-xs text-muted-foreground">
-                  {t(
-                    'This device has no fingerprint or face sensor your browser can use, so sign in with your password.',
-                  )}
-                </p>
-              ) : null}
-            </div>
-          ) : null}
-
-          <div className="mt-6 space-y-4">
-            <AuthDivider>{t('New to Saarthi?')}</AuthDivider>
-            <Button variant="outline" size="lg" className="w-full" asChild>
-              <AuthLink view="create-account" replace>
-                {t('Create an account')}
-              </AuthLink>
-            </Button>
-            <p className="text-center text-sm text-muted-foreground">
-              Saarthi Rahi?{' '}
-              <Link to="/sales/join" className="font-medium text-primary hover:underline">
-                Join with your GODID
-              </Link>
+      {deviceHasPasskey ? (
+        <div className="mt-3.5 space-y-1.5">
+          <Button
+            type="button"
+            variant="outline"
+            size="xl"
+            className="w-full"
+            disabled={biometrics !== 'available' || submitting}
+            loading={biometricPending}
+            onClick={() => void signInWithBiometrics()}
+          >
+            <Fingerprint className="size-4" aria-hidden />
+            {t('Sign in with fingerprint or face')}
+          </Button>
+          {biometrics === 'unavailable' ? (
+            <p className="text-center text-xs text-muted-foreground">
+              {t(
+                'This device has no fingerprint or face sensor your browser can use, so sign in with your password.',
+              )}
             </p>
-          </div>
-        </AuthCard>
-      </StaggerItem>
-    </Stagger>
+          ) : null}
+        </div>
+      ) : null}
+
+      <div className="mt-6 space-y-3.5">
+        <AuthDivider>{t('New to Vahak?')}</AuthDivider>
+        <Button variant="outline" size="xl" className="w-full" asChild>
+          <AuthLink view="create-account" replace>
+            {t('Create an account')}
+          </AuthLink>
+        </Button>
+        <p className="pt-1 text-sm text-muted-foreground">
+          Saarthi Rahi?{' '}
+          <Link
+            to="/sales/join"
+            className="font-semibold text-primary underline underline-offset-[3px]"
+          >
+            Join with your GODID
+          </Link>
+        </p>
+      </div>
+    </AuthCard>
   );
 }
 

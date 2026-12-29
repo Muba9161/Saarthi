@@ -1,13 +1,12 @@
 import * as React from 'react';
 import { Navigate, useParams } from 'react-router-dom';
-import { AuthLink } from '@/features/auth-modal';
+import { AuthLink } from '@/features/auth-views';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ArrowRight, Check } from 'lucide-react';
 import { api } from '@/lib/api-client';
 import { useAuth } from '@/features/auth/auth-context';
 import { rememberReferralCode } from '@/features/sales/referral-code';
 import type { PublicReferralView } from '@/features/sales/types';
-import { SaarthiLogo } from '@/components/common/logo';
 import { LoadingState } from '@/components/common/states';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
@@ -72,14 +71,12 @@ export function ReferralLandingPage(): React.ReactElement {
   // exists, so their attribution — if any — was settled when they registered.
   if (status === 'authenticated') return <Navigate to="/" replace />;
 
-  if (referral.isLoading) return <LoadingState className="min-h-screen" />;
+  if (referral.isLoading) return <LoadingState className="min-h-[60vh]" />;
 
   const invitedBy = referral.data?.valid ? referral.data.salesmanName : null;
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col justify-center gap-6 px-5 py-12">
-      <SaarthiLogo className="h-9 w-auto self-start" />
-
+    <div className="mx-auto flex max-w-2xl flex-col gap-6 px-5 py-12">
       <div className="space-y-3">
         <p className="section-label">
           {invitedBy
@@ -88,9 +85,7 @@ export function ReferralLandingPage(): React.ReactElement {
               ? 'You were invited to Vahak'
               : 'Welcome to Vahak'}
         </p>
-        <h1 className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
-          Your vehicles, drivers and running costs in one place.
-        </h1>
+        <h1 className="display-title">Your vehicles, drivers and running costs in one place.</h1>
         <p className="text-muted-foreground">
           Vahak tracks where every vehicle is, warns you before a document expires, watches the
           engine for faults, and shows what each vehicle actually costs to run.
@@ -143,7 +138,7 @@ export function ReferralLandingPage(): React.ReactElement {
           you for a password, an OTP or a UPI PIN.
         </p>
       )}
-    </main>
+    </div>
   );
 }
 

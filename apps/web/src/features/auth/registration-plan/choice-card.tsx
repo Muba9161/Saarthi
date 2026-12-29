@@ -1,9 +1,5 @@
 import * as React from 'react';
-import { Check, type LucideIcon } from 'lucide-react';
-import { AnimatePresence, motion, useReducedMotion } from '@/components/motion';
 import { cn } from '@/lib/utils';
-
-const EASE = [0.16, 1, 0.3, 1] as const;
 
 /** Arrow keys move through a radio group, as they do through native radios. */
 const ARROW_STEP: Readonly<Record<string, number>> = {
@@ -50,7 +46,7 @@ export function ChoiceGroup({
       role="radiogroup"
       aria-label={label}
       onKeyDown={onKeyDown}
-      className={cn('grid grid-cols-1 gap-2', className)}
+      className={cn('grid grid-cols-1 gap-2.5', className)}
     >
       {children}
     </div>
@@ -58,93 +54,55 @@ export function ChoiceGroup({
 }
 
 /**
- * One answer in a `ChoiceGroup`: an icon, a name, one line under it and, for
- * a plan, its price on the right where prices line up to be compared.
+ * One answer in a `ChoiceGroup`: a name, one line under it and, for a plan,
+ * its price on the right where prices line up to be compared. The chosen one
+ * is filled in orange with a dark edge, so it is obvious in bright sunlight
+ * and to someone reading a script they are new to.
  */
 export function ChoiceCard({
-  icon: Icon,
   title,
   description,
   meta,
   selected,
   focusable,
   onSelect,
-  index,
 }: {
-  icon: LucideIcon;
   title: string;
   description: string;
   meta?: React.ReactNode;
   selected: boolean;
-  /** The one card Tab lands on — the selected one, or the first. */
+  /** The one card Tab lands on: the selected one, or the first. */
   focusable: boolean;
   onSelect: () => void;
-  /** Position in the list, for the entrance stagger. */
-  index: number;
 }) {
-  const reduced = useReducedMotion();
-
   return (
-    <motion.button
+    <button
       type="button"
       role="radio"
       aria-checked={selected}
       tabIndex={focusable ? 0 : -1}
       onClick={onSelect}
-      initial={reduced ? false : { opacity: 0, y: 6 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.28, delay: index * 0.04, ease: EASE }}
-      whileTap={reduced ? undefined : { scale: 0.985 }}
       className={cn(
-        'glass-inset flex w-full items-center gap-3 p-3 text-left',
-        'transition-[background-color,border-color,box-shadow] duration-200 ease-smooth',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-        selected ? 'glass-choice-selected' : 'hover:bg-white/60 dark:hover:bg-white/[0.06]',
+        'flex w-full items-center gap-4 border-l-[5px] py-4 pl-[18px] pr-[18px] text-left transition-colors duration-300',
+        'focus-visible:ring-inset focus-visible:ring-foreground focus-visible:ring-offset-0',
+        selected
+          ? 'border-foreground bg-primary text-primary-foreground'
+          : 'border-transparent bg-secondary hover:bg-border/70',
       )}
     >
-      <span
-        className={cn(
-          'flex size-9 shrink-0 items-center justify-center rounded-lg transition-colors duration-200',
-          selected
-            ? 'bg-primary/15 text-primary'
-            : 'bg-muted/60 text-muted-foreground dark:bg-white/[0.06]',
-        )}
-      >
-        <Icon className="size-4" aria-hidden />
-      </span>
-
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium">{title}</span>
-        <span className="mt-0.5 block text-xs leading-snug text-muted-foreground">
+        <span className="block text-[19px] font-bold leading-snug tracking-[-0.02em]">{title}</span>
+        <span
+          className={cn(
+            'mt-0.5 block text-[15px] leading-snug',
+            !selected && 'text-muted-foreground',
+          )}
+        >
           {description}
         </span>
       </span>
 
       {meta ? <span className="shrink-0 text-right">{meta}</span> : null}
-
-      {/* A filled mark, not just a tint: the chosen card has to be obvious in
-          bright sunlight and to someone reading a script they are new to. */}
-      <span
-        className={cn(
-          'flex size-[1.125rem] shrink-0 items-center justify-center rounded-full transition-colors duration-200',
-          selected ? 'bg-primary text-primary-foreground' : 'ring-1 ring-inset ring-border-strong',
-        )}
-        aria-hidden
-      >
-        <AnimatePresence initial={false}>
-          {selected ? (
-            <motion.span
-              key="tick"
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.5 }}
-              transition={{ duration: 0.18, ease: EASE }}
-            >
-              <Check className="size-3" strokeWidth={3.5} />
-            </motion.span>
-          ) : null}
-        </AnimatePresence>
-      </span>
-    </motion.button>
+    </button>
   );
 }

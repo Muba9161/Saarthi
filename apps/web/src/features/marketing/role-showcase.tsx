@@ -7,7 +7,7 @@ import { Section, SectionHeading } from './marketing-chrome';
 import { ROLE_PORTRAIT } from './imagery';
 import { ROLE_SHOWCASE, type RoleShowcase } from './feature-catalogue';
 import { AppDownload } from './app-downloads/app-download';
-import { OWNER_APP } from './app-downloads/public-apps';
+import { OWNER_APP } from '@/features/app-downloads/public-apps';
 import { cn } from '@/lib/utils';
 
 const EASE = [0.16, 1, 0.3, 1] as const;

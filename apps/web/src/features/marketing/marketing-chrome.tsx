@@ -7,11 +7,11 @@ import { ArrowRight, Menu } from 'lucide-react';
 import { useScroll, useSpring } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetClose, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { SaarthiLogo } from '@/components/common/logo';
+import { BrandMark } from '@/components/common/logo';
+import { useActiveSection } from '@/hooks/use-active-section';
 import { motion } from '@/components/motion';
-import { useTheme } from '@/features/theme/theme-context';
 import { AppearanceMenu } from '@/features/theme/appearance-menu';
-import { AuthLink } from '@/features/auth-modal';
+import { AuthLink } from '@/features/auth-views';
 import { FestiveBand } from '@/features/festive';
 import { AppDownloadLinks } from './app-downloads/app-download-links';
 import { Reveal, WordsReveal } from './motion-extras';
@@ -36,41 +36,6 @@ export const NAV_SECTIONS = [
   { id: 'pricing', label: 'Pricing' },
   { id: 'trackers', label: 'Trackers' },
 ] as const;
-
-/**
- * Which section the reader is in.
- *
- * The `rootMargin` pulls the top edge below the sticky header and the bottom
- * edge most of the way up, so exactly one section is ever active — the one
- * occupying the upper half of the viewport, which is the one a reader would
- * say they are looking at.
- */
-export function useActiveSection(ids: readonly string[]): string | null {
-  const [active, setActive] = React.useState<string | null>(null);
-
-  React.useEffect(() => {
-    if (typeof IntersectionObserver === 'undefined') return undefined;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: '-76px 0px -55% 0px', threshold: 0 },
-    );
-
-    const nodes = ids
-      .map((id) => document.getElementById(id))
-      .filter((node): node is HTMLElement => node !== null);
-    nodes.forEach((node) => observer.observe(node));
-
-    return () => observer.disconnect();
-  }, [ids]);
-
-  return active;
-}
 
 /** The header's own height, in px. Must track `h-[4.5rem]` below. */
 const HEADER_HEIGHT = 72;
@@ -190,7 +155,6 @@ export function MarketingNav() {
   const ids = React.useMemo(() => NAV_SECTIONS.map((section) => section.id), []);
   const active = useActiveSection(ids);
   const [scrolled, setScrolled] = React.useState(false);
-  const { resolvedTheme } = useTheme();
   const { pathname } = useLocation();
   const onLanding = pathname === '/';
 
@@ -271,7 +235,7 @@ export function MarketingNav() {
         >
           {/* The mark is navy on transparency, so it needs its white chip on
               the stage — and in the dark theme once the glass ground is up. */}
-          <SaarthiLogo className="h-8" decorative onDark={overStage || resolvedTheme === 'dark'} />
+          <BrandMark />
           {/*
            * The wordmark gives way below 380px rather than the menu button.
            * Mark, wordmark, the CTA and the menu need ~334px, and on a 320 or

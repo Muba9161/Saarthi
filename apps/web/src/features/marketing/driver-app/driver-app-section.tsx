@@ -8,7 +8,7 @@ import { STAGE } from '../imagery';
 import { cn } from '@/lib/utils';
 import { DRIVER_APP_MOMENTS, type DriverAppMoment } from './moments';
 import { AppDownload } from '../app-downloads/app-download';
-import { DRIVER_APP } from '../app-downloads/public-apps';
+import { DRIVER_APP } from '@/features/app-downloads/public-apps';
 import { PhoneFrame } from './phone-frame';
 
 const EASE = [0.16, 1, 0.3, 1] as const;

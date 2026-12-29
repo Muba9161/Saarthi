@@ -1,7 +1,6 @@
 import * as React from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
 import { toast } from 'sonner';
 import {
   BadgeIndianRupee,
@@ -12,7 +11,6 @@ import {
   KeyRound,
   Languages,
   MailCheck,
-  ShieldCheck,
   UserRound,
 } from 'lucide-react';
 import {
@@ -22,14 +20,11 @@ import {
   ORGANIZATION_NAME_REQUIRED_ROLES,
   PlanTier,
   RoleName,
-  registerSchema,
   registrationRole,
   type RegisterInput,
   type RegistrableRole,
   type SessionPayload,
 } from '@saarthi/shared';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { PasswordInput } from '@/components/ui/password-input';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -45,8 +40,7 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { FormWizard, type WizardStep } from '@/components/common/form-wizard';
 import { ImageCircleField } from '@/components/common/file-dropzone';
 import { PasswordStrength } from '@/components/common/password-strength';
-import { AuthDivider, AuthHeading, AuthSurfaceContext } from '@/features/auth/auth-card';
-import { AuthLink } from '@/features/auth-modal';
+import { AuthLink } from '@/features/auth-views';
 import {
   RegistrationTutorial,
   RegistrationTutorialLauncher,
@@ -76,6 +70,13 @@ import {
   VERIFY_EMAIL_STEP_ID,
   useRegistrationEmailCode,
 } from '@/features/auth/email-verification';
+import {
+  RegistrationTextField,
+  registrationResolver,
+  useLiveRegistrationChecks,
+  useServerChecks,
+  type RegistrationField,
+} from '@/features/auth/registration-checks';
 import { ApiError } from '@/lib/api-client';
 import { uploadImageOrWarn } from '@/features/media/upload-image';
 import { AnimatePresence, motion } from '@/components/motion';
@@ -131,7 +132,6 @@ const ACCOUNT_TYPE_STEP_ID = 'account-type';
 
 export function RegisterPage() {
   const { register, refreshSession } = useAuth();
-  const surface = React.useContext(AuthSurfaceContext);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const [formError, setFormError] = React.useState<string | null>(null);
@@ -182,8 +182,11 @@ export function RegisterPage() {
    */
   const referralCode = React.useMemo(() => resolveReferralCode(window.location.search), []);
 
+  const checks = useServerChecks();
   const form = useForm<RegisterInput>({
-    resolver: zodResolver(registerSchema),
+    resolver: registrationResolver(checks),
+    // Judged as each box is left, then on every key once it is wrong.
+    mode: 'onTouched',
     defaultValues: {
       firstName: '',
       lastName: '',
@@ -222,6 +225,7 @@ export function RegisterPage() {
 
   const role = form.watch('role');
   const planTier = form.watch('planTier');
+  const checkFields = useLiveRegistrationChecks(form, checks);
   /** Held here so the wizard and the guided tutorial share one live code. */
   const emailCode = useRegistrationEmailCode(form);
 
@@ -365,14 +369,14 @@ export function RegisterPage() {
       if (error instanceof ApiError) {
         // Re-attach server-side field errors to the matching inputs.
         const fields = error.fieldErrors;
-        let attached = false;
         for (const [field, messages] of Object.entries(fields)) {
           if (field in values && messages[0]) {
             form.setError(field as keyof RegisterInput, { message: messages[0] });
-            attached = true;
           }
         }
-        if (!attached) setFormError(error.message);
+        // Only the emailed code is on screen now, so anything else is also
+        // said above the form rather than only on a step that is not showing.
+        if (!fields.emailCode) setFormError(error.message);
       } else {
         setFormError('Unable to create your account right now. Please try again.');
       }
@@ -405,50 +409,32 @@ export function RegisterPage() {
               {/* Optional: a driver who has not been given a code yet still
                   gets an account, and enters one later from their own home
                   screen. Only the licence is actually required here. */}
-              <FormField
-                control={form.control}
+              <RegistrationTextField
+                form={form}
+                checks={checks}
                 name="fleetInviteCode"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>{t('Fleet joining code (optional)')}</FormLabel>
-                    <FormControl>
-                      <Input
-                        {...field}
-                        value={field.value ?? ''}
-                        placeholder="SR-XXXXXX"
-                        className="h-10 font-mono uppercase tracking-wider"
-                      />
-                    </FormControl>
-                    {/* Two sentences, two keys: the first is already
-                        translated in every language, and rewording it to carry
-                        the second would have orphaned all eighteen. */}
-                    <FormDescription>
-                      {t('Have a code from a fleet owner? Enter it to work under their fleet.')}{' '}
-                      {t(
-                        'Looking for work? Leave it blank - you can enter a code later, whenever a fleet takes you on.',
-                      )}
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                label={t('Fleet joining code (optional)')}
+                placeholder="SR-XXXXXX"
+                className="uppercase tracking-wider"
+                hint={
+                  // Two sentences, two keys: the first is already translated in
+                  // every language, and rewording it to carry the second would
+                  // have orphaned all eighteen.
+                  <FormDescription>
+                    {t('Have a code from a fleet owner? Enter it to work under their fleet.')}{' '}
+                    {t(
+                      'Looking for work? Leave it blank - you can enter a code later, whenever a fleet takes you on.',
+                    )}
+                  </FormDescription>
+                }
               />
-              <FormField
-                control={form.control}
+              <RegistrationTextField
+                form={form}
+                checks={checks}
                 name="licenseNumber"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel required>{t('Driving licence number')}</FormLabel>
-                    <FormControl>
-                      <Input
-                        {...field}
-                        value={field.value ?? ''}
-                        placeholder="DL-1420-20100000000"
-                        className="h-10"
-                      />
-                    </FormControl>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                label={t('Driving licence number')}
+                required
+                placeholder="DL-1420-20100000000"
               />
             </>
           ),
@@ -477,35 +463,23 @@ export function RegisterPage() {
                 />
               ) : null}
 
-              <FormField
-                control={form.control}
+              <RegistrationTextField
+                form={form}
+                checks={checks}
                 name="organizationName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel required={!isCustomer}>
-                      {t((role && ORGANIZATION_LABEL[role]) || 'Company name')}
-                    </FormLabel>
-                    <FormControl>
-                      <Input
-                        {...field}
-                        value={field.value ?? ''}
-                        autoComplete="organization"
-                        className="h-10"
-                        placeholder={
-                          (role && ORGANIZATION_PLACEHOLDER[role]) || 'Kumar Constructions'
-                        }
-                      />
-                    </FormControl>
-                    <FormDescription>
-                      {isCustomer
-                        ? t(
-                            'Leave this blank if you are booking for yourself - your account will simply carry your own name.',
-                          )
-                        : t('Saarthi creates this organization and makes you its administrator.')}
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
+                label={t((role && ORGANIZATION_LABEL[role]) || 'Company name')}
+                required={!isCustomer}
+                autoComplete="organization"
+                placeholder={(role && ORGANIZATION_PLACEHOLDER[role]) || 'Kumar Constructions'}
+                hint={
+                  <FormDescription>
+                    {isCustomer
+                      ? t(
+                          'Leave this blank if you are booking for yourself - your account will simply carry your own name.',
+                        )
+                      : t('Vahak creates this organization and makes you its administrator.')}
+                  </FormDescription>
+                }
               />
             </>
           ),
@@ -532,19 +506,16 @@ export function RegisterPage() {
           name="preferredLanguage"
           render={({ field }) => (
             <FormItem>
-              <FormLabel required>{t('Which language should Saarthi use?')}</FormLabel>
+              <LanguageGrid
+                value={field.value ?? locale}
+                onChange={(next) => {
+                  field.onChange(next);
+                  // Apply at once rather than on submit: the remaining steps
+                  // should already be in the language just chosen.
+                  setLocale(next);
+                }}
+              />
               <FormDescription>{t('You can change this later from your profile.')}</FormDescription>
-              <div className="pt-1">
-                <LanguageGrid
-                  value={field.value ?? locale}
-                  onChange={(next) => {
-                    field.onChange(next);
-                    // Apply at once rather than on submit: the remaining steps
-                    // should already be in the language just chosen.
-                    setLocale(next);
-                  }}
-                />
-              </div>
               <FormMessage />
             </FormItem>
           )}
@@ -572,7 +543,7 @@ export function RegisterPage() {
     accountTypeChoice
       ? {
           id: ACCOUNT_TYPE_STEP_ID,
-          title: t('Account type'),
+          title: t(accountTypeChoice.question),
           description: t(accountTypeChoice.summary),
           icon: Briefcase,
           fields: ['role'],
@@ -609,76 +580,50 @@ export function RegisterPage() {
           ) : null}
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <FormField
-              control={form.control}
+            <RegistrationTextField
+              form={form}
+              checks={checks}
               name="firstName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel required>{t('First name')}</FormLabel>
-                  <FormControl>
-                    <Input {...field} autoComplete="given-name" className="h-10" />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
+              label={t('First name')}
+              required
+              autoComplete="given-name"
             />
-            <FormField
-              control={form.control}
+            <RegistrationTextField
+              form={form}
+              checks={checks}
               name="lastName"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel required>{t('Last name')}</FormLabel>
-                  <FormControl>
-                    <Input {...field} autoComplete="family-name" className="h-10" />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
+              label={t('Last name')}
+              required
+              autoComplete="family-name"
             />
           </div>
 
-          <FormField
-            control={form.control}
+          <RegistrationTextField
+            form={form}
+            checks={checks}
             name="email"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel required>{t('Email address')}</FormLabel>
-                <FormControl>
-                  <Input
-                    {...field}
-                    type="email"
-                    inputMode="email"
-                    autoComplete="email"
-                    placeholder="you@company.com"
-                    className="h-10"
-                  />
-                </FormControl>
-                <EmailVerificationHint />
-                <FormMessage />
-              </FormItem>
-            )}
+            label={t('Email address')}
+            required
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="you@company.com"
+            hint={<EmailVerificationHint />}
           />
 
-          <FormField
-            control={form.control}
+          <RegistrationTextField
+            form={form}
+            checks={checks}
             name="phone"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel required>{t('Mobile number')}</FormLabel>
-                <FormControl>
-                  <Input
-                    {...field}
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    placeholder="9876543210"
-                    className="h-10"
-                  />
-                </FormControl>
-                <FormDescription>{t('Indian mobile number, with or without +91.')}</FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
+            label={t('Mobile number')}
+            required
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="9876543210"
+            hint={
+              <FormDescription>{t('Indian mobile number, with or without +91.')}</FormDescription>
+            }
           />
 
           {/* The questions only this kind of account is asked, on the same
@@ -712,12 +657,7 @@ export function RegisterPage() {
               <FormItem>
                 <FormLabel required>{t('Password')}</FormLabel>
                 <FormControl>
-                  <PasswordInput
-                    {...field}
-                    autoComplete="new-password"
-                    placeholder="••••••••••"
-                    className="h-10"
-                  />
+                  <PasswordInput {...field} autoComplete="new-password" placeholder="••••••••••" />
                 </FormControl>
                 {/* The rules as a live checklist rather than as a sentence the
                     person reads once and then fails four times. */}
@@ -739,18 +679,15 @@ export function RegisterPage() {
                     without that risk. */}
                 <div
                   className={cn(
-                    'glass-inset flex items-start gap-3 p-3',
-                    'transition-colors duration-200',
-                    field.value
-                      ? 'glass-choice-selected'
-                      : 'hover:border-white/70 hover:bg-white/60 dark:hover:bg-white/[0.06]',
+                    'glass-inset flex items-start gap-3 p-4 transition-colors duration-200',
+                    field.value ? 'glass-choice-selected' : 'hover:bg-border/70',
                   )}
                 >
                   <FormControl>
                     <Checkbox
                       checked={Boolean(field.value)}
                       onCheckedChange={(checked) => field.onChange(checked === true)}
-                      className="mt-0.5"
+                      className="size-6"
                     />
                   </FormControl>
                   {/* The documents, beside the sentence that agrees to them.
@@ -763,7 +700,7 @@ export function RegisterPage() {
                       away from it to read a legal document would discard
                       them. */}
                   <div className="min-w-0 space-y-1.5">
-                    <FormLabel className="cursor-pointer text-sm font-normal leading-snug text-muted-foreground">
+                    <FormLabel className="cursor-pointer !font-normal leading-snug">
                       {t('I agree to the VorldX Saarthi terms of service and privacy policy.')}
                     </FormLabel>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
@@ -811,14 +748,14 @@ export function RegisterPage() {
   /**
    * `registerSchema` is a `ZodEffects` — its cross-field rules live in a
    * `superRefine`, so it cannot be `.pick()`ed apart into per-step schemas.
-   * `trigger` runs the whole resolver and reports only the named fields, which
-   * is exactly right here: the driver rules fire against the full object and
-   * surface on the step that owns the field.
+   * `checkFields` runs the whole resolver and reports only the named fields,
+   * which is exactly right here: the rules fire against the full object and
+   * surface on the step that owns the field. It then waits for the server's
+   * verdict on them, so a taken number never gets past this step.
    */
   const validateStep = async (step: WizardStep, index: number): Promise<boolean> => {
     if (step.fields?.length) {
-      const ok = await form.trigger(step.fields as (keyof RegisterInput)[], { shouldFocus: true });
-      if (!ok) return false;
+      if (!(await checkFields(step.fields as RegistrationField[]))) return false;
     }
     // The schema lets a Free registration through without a role — it means a
     // customer — but this step is where they say customer or driver, so an
@@ -839,18 +776,7 @@ export function RegisterPage() {
     .map((step) => step.id);
 
   return (
-    <div className="space-y-5">
-      <AuthHeading
-        eyebrow={t('Getting set up')}
-        title={t('Create your account')}
-        description={t('Set up Saarthi for how you actually work.')}
-      />
-
-      {/* Offered once the reader has said they run a business, which is the
-          question this walkthrough answers — "which of these six am I?".
-          Before that there is nothing for it to explain. */}
-      {isBusiness ? <RegistrationTutorialLauncher onOpen={() => setTutorialOpen(true)} /> : null}
-
+    <div>
       {/* Handed the page's own form rather than one of its own: the guided
           route and the wizard below are the same registration, so answering a
           question in one fills it in on the other. */}
@@ -858,6 +784,8 @@ export function RegisterPage() {
         open={tutorialOpen}
         onOpenChange={closeTutorial}
         form={form}
+        checks={checks}
+        checkFields={checkFields}
         image={image}
         onImageChange={setImage}
         onSubmit={form.handleSubmit(onSubmit)}
@@ -870,9 +798,9 @@ export function RegisterPage() {
         {formError ? (
           <motion.div
             key="form-error"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, height: 0, marginBottom: 0 }}
+            animate={{ opacity: 1, height: 'auto', marginBottom: 20 }}
+            exit={{ opacity: 0, height: 0, marginBottom: 0 }}
             transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden"
           >
@@ -885,26 +813,13 @@ export function RegisterPage() {
 
       <Form {...form}>
         <FormWizard
-          // In the sign-in modal there is no room for the rail beside the
-          // fields, so the steps run as a strip above them.
-          variant={surface === 'modal' ? 'strip' : 'rail'}
+          variant="page"
           steps={steps}
-          title={t('Getting set up')}
-          // Counted from the steps themselves — the driver branch swaps a step
-          // rather than adding one, but a future branch that does add one must
-          // not leave this sentence lying.
-          description={t('{count} short steps. Nothing is saved until the last one.', {
-            count: steps.length,
-          })}
+          title={t('Create your account')}
           onValidateStep={validateStep}
           onSubmit={form.handleSubmit(onSubmit)}
           submitting={form.formState.isSubmitting}
-          submitLabel={
-            <>
-              <ShieldCheck className="size-4" />
-              {t('Create account')}
-            </>
-          }
+          submitLabel={t('Create account')}
           erroredStepIds={erroredStepIds}
           // "Change plan" brings the plan step back and opens it.
           resetKey={askPlan}
@@ -917,18 +832,28 @@ export function RegisterPage() {
         />
       </Form>
 
-      {/* The same divider-and-button shape sign-in uses for its route out, so
-          the two screens offer each other in one recognisable form. Held to
-          the width of a form column rather than the wizard's, which would
-          stretch a secondary action across the whole shell. */}
-      <div className="mx-auto w-full max-w-md space-y-4 pt-1">
-        <AuthDivider>{t('Already have an account?')}</AuthDivider>
-        <Button variant="outline" size="lg" className="w-full" asChild>
-          <AuthLink view="sign-in" replace>
-            {t('Sign in')}
-          </AuthLink>
-        </Button>
-      </div>
+      <p className="mt-5 text-sm leading-[1.55] text-muted-foreground">
+        {/* Counted from the steps themselves, so a branch that adds or drops
+            one never leaves this sentence lying. */}
+        {t('{count} short steps. Nothing is saved until the last one.', { count: steps.length })}{' '}
+        {t('Already have an account?')}{' '}
+        <AuthLink
+          view="sign-in"
+          replace
+          className="font-semibold text-primary underline underline-offset-[3px]"
+        >
+          {t('Sign in')}
+        </AuthLink>
+      </p>
+
+      {/* Offered once the reader has said they run a business, which is the
+          question this walkthrough answers: "which of these am I?". Before
+          that there is nothing for it to explain. */}
+      {isBusiness ? (
+        <div className="mt-5">
+          <RegistrationTutorialLauncher onOpen={() => setTutorialOpen(true)} />
+        </div>
+      ) : null}
     </div>
   );
 }

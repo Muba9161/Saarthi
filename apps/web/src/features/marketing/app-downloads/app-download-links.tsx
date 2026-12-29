@@ -9,7 +9,7 @@ import {
   publicAppQuery,
   type PublicApp,
   type PublicAppRelease,
-} from './public-apps';
+} from '@/features/app-downloads/public-apps';
 
 const APP_ICONS: Record<PublicApp['id'], LucideIcon> = {
   driver: CarFront,

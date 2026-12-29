@@ -2,11 +2,11 @@ import * as React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { ArrowUp, Instagram, Youtube } from 'lucide-react';
 import { useInView } from 'framer-motion';
-import { SaarthiLogo } from '@/components/common/logo';
+import { BrandMark } from '@/components/common/logo';
 import { motion, useReducedMotion } from '@/components/motion';
 import { LEGAL_LINKS } from '@/features/legal/legal-links';
 import { SITE } from '@/features/seo';
-import { AuthLink } from '@/features/auth-modal';
+import { AuthLink } from '@/features/auth-views';
 import { FestiveTurnOff } from '@/features/festive';
 import { NAV_SECTIONS, SectionLink } from './marketing-chrome';
 import { Reveal, useSpotlight } from './motion-extras';
@@ -239,7 +239,7 @@ export function MarketingFooter() {
           <div className="col-span-2 md:col-span-3 lg:col-span-2">
             <div className="flex items-center gap-2.5">
               {/* Navy on transparency — the chip keeps the V visible on the stage. */}
-              <SaarthiLogo className="h-7" decorative onDark />
+              <BrandMark />
               <p className="text-sm font-semibold">VorldX Saarthi</p>
             </div>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/55">

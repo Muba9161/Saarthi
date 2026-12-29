@@ -254,14 +254,14 @@ describe('driver app band', () => {
     );
     renderWithProviders(<AppDownloadLinks />);
 
-    // Each app goes by the name its icon carries once installed.
-    const link = await screen.findByRole('link', { name: /Download VorldX Saarthi/ });
+    // Each app goes by its own name.
+    const link = await screen.findByRole('link', { name: /Download Vahak owner app/ });
     expect(link.getAttribute('href')).toMatch(/\/api\/v1\/owner-app\/public\/download$/);
-    expect(within(link).getByText('Owner app · 47 MB')).toBeInTheDocument();
+    expect(within(link).getByText('For owners, customers and sellers · 47 MB')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Humsafar/ })).not.toBeInTheDocument();
   });
 
-  it('offers VorldX Saarthi beside the account types it serves', async () => {
+  it('offers the Vahak owner app beside the account types it serves', async () => {
     publishDriverApp({
       versionName: '0.1.0',
       versionCode: 1,

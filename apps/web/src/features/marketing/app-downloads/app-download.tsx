@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { Magnetic } from '../magnetic';
 import { Reveal } from '../motion-extras';
-import { apkMegabytes, publicAppDownloadUrl, publicAppQuery, type PublicApp } from './public-apps';
+import { apkMegabytes, publicAppDownloadUrl, publicAppQuery, type PublicApp } from '@/features/app-downloads/public-apps';
 
 /**
  * A band's "download the app" call to action, for either phone app.

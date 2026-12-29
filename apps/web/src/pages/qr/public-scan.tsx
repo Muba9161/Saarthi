@@ -1,6 +1,6 @@
 import * as React from 'react';
-import { Link, useParams } from 'react-router-dom';
-import { AuthLink } from '@/features/auth-modal';
+import { useParams } from 'react-router-dom';
+import { AuthLink } from '@/features/auth-views';
 import { useQuery } from '@tanstack/react-query';
 import {
   BadgeCheck,
@@ -21,7 +21,6 @@ import {
   type VehicleRcRecord,
 } from '@saarthi/shared';
 import { ApiError, apiRequest } from '@/lib/api-client';
-import { BRAND_NAME, SaarthiLogo } from '@/components/common/logo';
 import { LoadingState } from '@/components/common/states';
 import {
   LicenceClasses,
@@ -143,25 +142,15 @@ function formatMoment(iso: string): string {
 
 function ScanShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-full bg-muted/30">
-      <header className="border-b border-border bg-background">
-        <div className="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
-          <Link to="/" className="flex items-center gap-2.5">
-            <SaarthiLogo className="h-8" decorative />
-            <div className="leading-tight">
-              <p className="text-sm font-semibold tracking-tight">{BRAND_NAME}</p>
-              <p className="text-2xs uppercase tracking-widest text-muted-foreground">
-                Verified identity
-              </p>
-            </div>
-          </Link>
-          <Badge variant="secondary" size="sm" className="gap-1">
-            <ScanLine className="size-3" />
-            Scan
-          </Badge>
-        </div>
-      </header>
-      <main className="mx-auto w-full max-w-3xl space-y-4 px-4 py-5">{children}</main>
+    <div className="mx-auto w-full max-w-3xl space-y-4 px-4 py-5">
+      <div className="flex items-center justify-between gap-3">
+        <p className="section-label">Verified identity</p>
+        <Badge variant="secondary" size="sm" className="gap-1">
+          <ScanLine className="size-3" />
+          Scan
+        </Badge>
+      </div>
+      {children}
     </div>
   );
 }
