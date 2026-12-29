@@ -46,7 +46,15 @@ export class ApiError extends Error {
   get isNotFound(): boolean {
     return this.status === 404;
   }
+
+  /** The API never answered: no network, or nothing running behind the proxy. */
+  get isUnreachable(): boolean {
+    return this.code === NETWORK_ERROR;
+  }
 }
+
+/** Not one of the API's own codes, because the API never answered. */
+const NETWORK_ERROR = 'NETWORK_ERROR';
 
 /**
  * Is this URL one the current page could never reach?
@@ -196,6 +204,9 @@ interface RequestOptions {
 
 async function readEnvelope<T>(response: Response): Promise<ApiResponse<T>> {
   const text = await response.text();
+  // Our API explains every failure in JSON. A 5xx that does not came from the
+  // proxy in front of it, which found nothing running behind.
+  if (response.status >= 500 && !text.startsWith('{')) throw notAnswering(response.status);
   if (!text) {
     return response.ok
       ? ({ success: true, data: null as T } satisfies ApiResponse<T>)
@@ -220,11 +231,19 @@ async function readEnvelope<T>(response: Response): Promise<ApiResponse<T>> {
   }
 }
 
+function notAnswering(status: number): ApiError {
+  return new ApiError(
+    status,
+    NETWORK_ERROR,
+    'The Vahak server is not answering right now. Please try again in a few minutes.',
+  );
+}
+
 function networkError(): ApiError {
   return new ApiError(
     0,
-    'NETWORK_ERROR',
-    'Unable to reach the VorldX Saarthi server. Check that the API is running and try again.',
+    NETWORK_ERROR,
+    'Unable to reach the Vahak server. Check that the API is running and try again.',
   );
 }
 

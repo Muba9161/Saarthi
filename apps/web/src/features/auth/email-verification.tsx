@@ -177,6 +177,9 @@ export function EmailCodeStep({
                 <Input
                   {...field}
                   value={field.value ?? ''}
+                  // Leaving this box is going to the inbox for the code, not a
+                  // mistake to mark.
+                  onBlur={undefined}
                   onChange={(event) =>
                     field.onChange(
                       event.target.value.replace(/\D/g, '').slice(0, EMAIL_VERIFICATION_CODE_LENGTH),
