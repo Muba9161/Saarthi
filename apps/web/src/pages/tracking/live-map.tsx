@@ -1,27 +1,24 @@
 import * as React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useQuery } from '@tanstack/react-query';
 import { Car, Radio, Search, Truck } from 'lucide-react';
 import {
   Feature,
   OrganizationType,
   RealtimeChannel,
-  RealtimeEvent,
   compassDirection,
   formatSpeedKph,
   relativeTimeFrom,
 } from '@saarthi/shared';
-import { api } from '@/lib/api-client';
-import type { LiveTruckPosition } from '@/lib/api-types';
 import { useAuth } from '@/features/auth/auth-context';
-import { useChannels, useRealtime, useRealtimeEvent } from '@/hooks/use-realtime';
+import { useChannels, useRealtime } from '@/hooks/use-realtime';
 import { PageHeader } from '@/components/common/page-header';
 import { StatusBadge, StatusDot } from '@/components/common/status-badge';
 import { EmptyState, ErrorState, FeatureLockedState, LoadingState } from '@/components/common/states';
 import { Input } from '@/components/ui/input';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { FleetMap, type MapTruck } from '@/features/maps/fleet-map';
+import { FleetMap } from '@/features/maps/fleet-map';
+import { toMapTruck, useFleetPositions } from '@/features/tracking/use-fleet-positions';
 import { useCoveredTrail } from '@/features/tracking/use-covered-trail';
 import { cn } from '@/lib/utils';
 
@@ -47,53 +44,16 @@ export function LiveMapPage() {
 
   useChannels(organizationId ? [RealtimeChannel.fleet(organizationId)] : []);
 
-  const positions = useQuery({
-    queryKey: ['tracking', 'fleet', organizationId],
-    queryFn: () => api.get<LiveTruckPosition[]>('/tracking/fleet'),
-    enabled: Boolean(organizationId),
+  const { query: positions, positions: all } = useFleetPositions({
+    enabled: true,
     refetchInterval: 60_000,
-  });
-
-  const [live, setLive] = React.useState<Map<string, LiveTruckPosition>>(new Map());
-
-  React.useEffect(() => {
-    if (!positions.data) return;
-    setLive(new Map(positions.data.map((entry) => [entry.truckId, entry])));
-  }, [positions.data]);
-
-  useRealtimeEvent(RealtimeEvent.TRUCK_LOCATION, (message) => {
-    setLive((previous) => {
-      const existing = previous.get(message.payload.truckId);
-      if (!existing) return previous;
-      const next = new Map(previous);
-      next.set(message.payload.truckId, {
-        ...existing,
-        latitude: message.payload.latitude,
-        longitude: message.payload.longitude,
-        speedKph: message.payload.speedKph,
-        heading: message.payload.heading,
-        recordedAt: message.payload.recordedAt,
-        stale: false,
-      });
-      return next;
-    });
-  });
-
-  useRealtimeEvent(RealtimeEvent.TRUCK_STATUS, (message) => {
-    setLive((previous) => {
-      const existing = previous.get(message.payload.truckId);
-      if (!existing) return previous;
-      const next = new Map(previous);
-      next.set(message.payload.truckId, { ...existing, status: message.payload.status });
-      return next;
-    });
   });
 
   // The selected vehicle's covered path: from the start of the trip it is on,
   // or the day so far when it has none, growing with every fix that arrives.
   const trail = useCoveredTrail({
     truckId: selected,
-    tripId: selected ? (live.get(selected)?.trip?.id ?? null) : null,
+    tripId: all.find((position) => position.truckId === selected)?.trip?.id ?? null,
   });
 
   if (!hasFeature(Feature.TRACKING_LIVE)) {
@@ -105,7 +65,6 @@ export function LiveMapPage() {
     );
   }
 
-  const all = [...live.values()];
   const filtered = search
     ? all.filter(
         (position) =>
@@ -114,23 +73,7 @@ export function LiveMapPage() {
       )
     : all;
 
-  const mapTrucks: MapTruck[] = filtered.map((position) => ({
-    id: position.truckId,
-    registrationNumber: position.registrationNumber,
-    latitude: position.latitude,
-    longitude: position.longitude,
-    heading: position.heading,
-    speedKph: position.speedKph,
-    status: position.status,
-    driverName: position.driver?.name ?? null,
-    tripReference: position.trip?.reference ?? null,
-    stale: position.stale,
-    // The position's own provenance, not the environment's. Demo mode says a
-    // simulator is *available*; it says nothing about whether this particular
-    // truck's position came from one, and a real device reporting on a demo
-    // environment was being marked invented.
-    simulated: position.simulated,
-  }));
+  const mapTrucks = filtered.map(toMapTruck);
 
   const moving = all.filter((position) => (position.speedKph ?? 0) > 3).length;
   // How many of these positions were invented rather than measured.
@@ -207,7 +150,7 @@ export function LiveMapPage() {
                     variant="glass"
                     className={cn(
                       'cursor-pointer p-3 transition-all hover:-translate-y-0.5 hover:shadow-lifted',
-                      selected === position.truckId && 'ring-2 ring-primary/50 shadow-glow',
+                      selected === position.truckId && 'ring-2 ring-primary/50',
                     )}
                     onClick={() => setSelected(position.truckId)}
                   >

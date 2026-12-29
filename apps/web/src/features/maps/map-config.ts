@@ -334,17 +334,11 @@ export const TERRAIN_EXAGGERATION = 1.25;
 
 export const ROUTE_COLOURS = {
   /** The road still ahead. */
-  line: '#2563eb',
-  casing: '#0b2a63',
+  line: '#ff6200',
+  /** One white outline for the whole road, whatever the basemap under it. */
+  casing: '#ffffff',
   /** The road already covered, dimmed back. */
-  driven: '#7c8ba1',
-  /**
-   * Casing under the covered stretch.
-   *
-   * Needed as its own colour: dimming only the inner line left the navy casing
-   * showing through, so a road already driven still read as a live blue route.
-   */
-  drivenCasing: '#4a556b',
+  driven: '#a39a94',
   alternative: '#94a3b8',
 } as const;
 

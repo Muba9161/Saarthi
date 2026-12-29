@@ -46,14 +46,14 @@ export interface MapMarkerPoint {
 // ---------------------------------------------------------------------------
 
 const STATUS_COLOURS: Record<string, string> = {
-  ON_TRIP: '#1d4ed8',
+  ON_TRIP: '#ff6200',
   LOADING: '#0284c7',
   UNLOADING: '#0284c7',
-  AVAILABLE: '#15803d',
+  AVAILABLE: '#2f9e6b',
   ASSIGNED: '#0369a1',
   IDLE: '#64748b',
   OFFLINE: '#94a3b8',
-  MAINTENANCE: '#b45309',
+  MAINTENANCE: '#e0a100',
   EMERGENCY: '#b91c1c',
   SUSPENDED: '#b91c1c',
 };
@@ -71,7 +71,7 @@ export function buildTruckElement(): HTMLDivElement {
   element.innerHTML = `
     <div style="position:relative;display:flex;align-items:center;justify-content:center;width:34px;height:34px;">
       <div data-halo style="position:absolute;inset:0;border-radius:9999px;opacity:.28;"></div>
-      <div data-body style="position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9999px;border:2px solid #fff;box-shadow:0 2px 10px rgba(15,23,42,.42), 0 0 0 4px rgba(255,255,255,.28);">
+      <div data-body style="position:relative;display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9999px;border:2px solid #fff;box-shadow:0 2px 10px rgba(23,9,0,.42);">
         <svg data-arrow width="12" height="12" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
           <path d="M12 2 4.5 20l7.5-4 7.5 4z" />
         </svg>
@@ -100,8 +100,8 @@ export function paintTruckElement(
     body.style.background = colour;
     // The selected truck gets a heavier ring so it stays findable in a cluster.
     body.style.boxShadow = selected
-      ? '0 2px 12px rgba(15,23,42,.5), 0 0 0 5px rgba(37,99,235,.45)'
-      : '0 2px 10px rgba(15,23,42,.42), 0 0 0 4px rgba(255,255,255,.28)';
+      ? '0 0 0 4px #170900, 0 2px 12px rgba(23,9,0,.5)'
+      : '0 2px 10px rgba(23,9,0,.42)';
   }
   if (halo) {
     halo.style.background = colour;

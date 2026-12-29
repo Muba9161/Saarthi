@@ -330,7 +330,7 @@ function progressGradient(
 }
 
 const LINE_COLOURS = { driven: ROUTE_COLOURS.driven, ahead: ROUTE_COLOURS.line };
-const CASING_COLOURS = { driven: ROUTE_COLOURS.drivenCasing, ahead: ROUTE_COLOURS.casing };
+const CASING_COLOURS = { driven: ROUTE_COLOURS.casing, ahead: ROUTE_COLOURS.casing };
 
 /**
  * Each trail run's colour, read from the state `setTrailState` stamps on it.

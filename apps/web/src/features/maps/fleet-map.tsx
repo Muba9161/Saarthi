@@ -114,6 +114,8 @@ export interface FleetMapProps {
   /** Show the 2D/3D switch and default to the tilted camera — gated upstream. */
   allow3D?: boolean;
   className?: string;
+  /** Move the camera to a truck when it is selected. Off for a map that keeps the whole fleet in view. */
+  followSelection?: boolean;
   /** Re-frame the map when the first content arrives. */
   autoFit?: boolean;
   height?: string;
@@ -167,6 +169,7 @@ export function FleetMap({
   focusZoom = 12,
   allow3D = false,
   className,
+  followSelection = true,
   autoFit = true,
   height = '520px',
   navigation = false,
@@ -545,7 +548,9 @@ export function FleetMap({
       })
         .setLngLat([truck.longitude, truck.latitude])
         .setRotation(truck.heading ?? 0)
-        .setPopup(new maplibregl.Popup({ offset: 20, closeButton: false }).setHTML(popupHtml(truck)))
+        .setPopup(
+          new maplibregl.Popup({ offset: 20, closeButton: false }).setHTML(popupHtml(truck)),
+        )
         .addTo(map);
 
       truckMarkers.current.set(truck.id, marker);
@@ -755,13 +760,15 @@ export function FleetMap({
       });
       if (!fitted) return;
 
-    map.easeTo({
-      center: fitted.center ?? points[0]!,
-      zoom: fitted.zoom ?? map.getZoom(),
-      ...camera,
-      duration: 700,
-    });
-  }, [trucks, route, routedRoute, trail, markers, stations, livePosition]);
+      map.easeTo({
+        center: fitted.center ?? points[0]!,
+        zoom: fitted.zoom ?? map.getZoom(),
+        ...camera,
+        duration: 700,
+      });
+    },
+    [trucks, route, routedRoute, trail, markers, stations, livePosition],
+  );
 
   // Fit once the first content arrives, not on every tick — otherwise the
   // camera would fight the user while a simulation is running.
@@ -913,10 +920,10 @@ export function FleetMap({
   React.useEffect(() => {
     if (previousSelection.current === selectedTruckId) return;
     previousSelection.current = selectedTruckId;
-    if (selectedTruckId) {
+    if (selectedTruckId && followSelection) {
       setCameraMode((current) => (current === 'chase' ? current : 'follow'));
     }
-  }, [selectedTruckId]);
+  }, [selectedTruckId, followSelection]);
 
   // --- Search ------------------------------------------------------------
   const flyToSearchResult = React.useCallback((position: LatLng, label: string) => {
