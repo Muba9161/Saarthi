@@ -10,6 +10,7 @@ import { errors } from '../lib/errors';
 import { logger } from '../lib/logger';
 import { emailConfigured, sendEmail } from '../providers/email/smtp-email';
 import { codeEmail } from '../providers/email/code-email';
+import { assertEmailUnregistered } from './registration-check.service';
 
 /**
  * Registration email verification.
@@ -81,12 +82,7 @@ export async function sendRegistrationEmailCode(
 ): Promise<RegistrationEmailCodeResult> {
   const { email } = input;
 
-  const existing = await prisma.user.findUnique({ where: { email }, select: { id: true } });
-  if (existing) {
-    throw errors.duplicate('An account already exists for this email address.', {
-      fields: { email: ['An account already exists for this email address.'] },
-    });
-  }
+  await assertEmailUnregistered(email);
 
   const recent = await prisma.emailVerificationCode.findMany({
     where: { email, createdAt: { gte: new Date(Date.now() - SEND_WINDOW_MS) } },

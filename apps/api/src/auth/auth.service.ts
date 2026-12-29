@@ -52,6 +52,7 @@ import {
   consumeRegistrationEmailCode,
   verifyRegistrationEmailCode,
 } from './email-verification.service';
+import { assertEmailUnregistered, assertPhoneUnregistered } from './registration-check.service';
 
 /**
  * Authentication use-cases.
@@ -167,18 +168,8 @@ export async function register(input: RegisterInput, meta: RequestMeta) {
   const personalRegistration = isIndividualSeatRegistration(input);
 
   const result = await prisma.$transaction(async (tx) => {
-    const existingEmail = await tx.user.findUnique({ where: { email: input.email } });
-    if (existingEmail) {
-      throw errors.duplicate('An account already exists for this email address.', {
-        fields: { email: ['An account already exists for this email address.'] },
-      });
-    }
-    const existingPhone = await tx.user.findUnique({ where: { phone: input.phone } });
-    if (existingPhone) {
-      throw errors.duplicate('An account already exists for this mobile number.', {
-        fields: { phone: ['An account already exists for this mobile number.'] },
-      });
-    }
+    await assertEmailUnregistered(input.email, tx);
+    await assertPhoneUnregistered(input.phone, tx);
 
     const role = await tx.role.findUnique({ where: { name: registrantRole } });
     if (!role) throw errors.internal('Role catalogue is not seeded. Run `npm run db:seed`.');

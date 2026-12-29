@@ -5,6 +5,7 @@ import {
   loginSchema,
   passkeySignInSchema,
   registerSchema,
+  registrationCheckSchema,
   registrationEmailCodeRequestSchema,
   resetPasswordSchema,
   switchOrganizationSchema,
@@ -17,6 +18,7 @@ import { requireAuth } from '../server/guards';
 import { buildSessionPayload } from './session.service';
 import * as authService from './auth.service';
 import { sendRegistrationEmailCode } from './email-verification.service';
+import { checkRegistration } from './registration-check.service';
 import { AuditAction, auditFromRequest } from '../modules/audit/audit.service';
 import { publicAppUrl } from '../lib/public-url';
 import { emailConfigured } from '../providers/email/smtp-email';
@@ -85,6 +87,24 @@ export async function authRoutes(app: FastifyInstance): Promise<void> {
       timeWindow: config.rateLimit.authWindow,
     },
   };
+
+  /*
+   * Judges the answers only the server can, while the form is being filled in.
+   *
+   * Asked once per finished field rather than once per attempt, so it is
+   * allowed more often than the credential routes, but still limited: it says
+   * whether an address or a number has an account, as registering would.
+   */
+  app.post(
+    '/register/check',
+    {
+      config: { rateLimit: { ...authLimit.rateLimit, max: config.rateLimit.authMax * 3 } },
+    },
+    async (request, reply) => {
+      const input = parseBody(registrationCheckSchema, request.body);
+      return ok(reply, await checkRegistration(input));
+    },
+  );
 
   // Emails the one-time code the last registration step asks for.
   app.post('/register/email-code', { config: authLimit }, async (request, reply) => {
