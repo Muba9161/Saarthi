@@ -61,13 +61,15 @@
             <!--
                 A family member's live-ride link, sent on WhatsApp: opened here
                 rather than in the browser when the app is installed. Verified by
-                apps/web/public/.well-known/assetlinks.json on the site.
+                apps/web/public/.well-known/assetlinks.json on the site. Links shared
+                before Vahak had its own address carry the older one.
             -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="vorldxsaarthi.com" android:pathPrefix="/live/" />
+                <data android:host="vahak.vorldxsaarthi.com" />
             </intent-filter>
         </activity>
 
