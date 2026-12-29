@@ -22,24 +22,24 @@ describe('route SEO', () => {
 
   it('resolves a trailing slash to the same page and canonical', () => {
     expect(resolveRouteSeo('/terms/')).toBe(ROUTE_SEO['/terms']);
-    expect(canonicalUrl('/terms/')).toBe('https://vorldxsaarthi.com/terms');
-    expect(canonicalUrl('/')).toBe('https://vorldxsaarthi.com/');
+    expect(canonicalUrl('/terms/')).toBe('https://vahak.vorldxsaarthi.com/terms');
+    expect(canonicalUrl('/')).toBe('https://vahak.vorldxsaarthi.com/');
   });
 
   it('gives indexable pages a canonical and noindex pages none', () => {
     expect(find('/privacy', 'rel', 'canonical')?.attrs.href).toBe(
-      'https://vorldxsaarthi.com/privacy',
+      'https://vahak.vorldxsaarthi.com/privacy',
     );
     expect(find('/login', 'rel', 'canonical')).toBeUndefined();
   });
 
   it('keeps sign-in screens out of the sitemap', () => {
-    expect(indexableRoutes()).toEqual(['/', '/terms', '/privacy']);
+    expect(indexableRoutes()).toEqual(['/', '/terms', '/privacy', '/apps']);
   });
 
   it('keeps a private live-ride link out of search, links unfollowed and untitled by name', () => {
     const seo = resolveRouteSeo('/live/3f9c2a7b1d');
-    expect(seo.title).toBe('Live ride · Saarthi');
+    expect(seo.title).toBe('Live ride · Vahak');
     expect(seo.indexable).toBe(false);
     expect(find('/live/3f9c2a7b1d', 'name', 'robots')?.attrs.content).toBe('noindex, nofollow');
     expect(find('/live/3f9c2a7b1d', 'rel', 'canonical')).toBeUndefined();
@@ -83,16 +83,16 @@ describe('bindRouteSeo', () => {
 
     expect(head()).toMatchObject({
       title: ROUTE_SEO['/']?.title,
-      canonical: 'https://vorldxsaarthi.com/',
+      canonical: 'https://vahak.vorldxsaarthi.com/',
       robots: expect.stringMatching(/^index/),
     });
     const tagsPerPage = head().count;
 
     await router.navigate('/terms');
     expect(head()).toMatchObject({
-      title: 'Terms of Service | VorldX Saarthi',
-      canonical: 'https://vorldxsaarthi.com/terms',
-      ogUrl: 'https://vorldxsaarthi.com/terms',
+      title: 'Terms of Service | VorldX Vahak',
+      canonical: 'https://vahak.vorldxsaarthi.com/terms',
+      ogUrl: 'https://vahak.vorldxsaarthi.com/terms',
       count: tagsPerPage,
     });
 
@@ -101,7 +101,7 @@ describe('bindRouteSeo', () => {
     expect(head().robots).toMatch(/^noindex/);
 
     await router.navigate('/no-such-page');
-    expect(head().title).toBe('Page not found | VorldX Saarthi');
+    expect(head().title).toBe('Page not found | VorldX Vahak');
     expect(head().robots).toMatch(/^noindex/);
 
     unbind();

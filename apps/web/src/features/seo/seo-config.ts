@@ -16,18 +16,17 @@
  */
 
 export const SITE = {
-  name: 'VorldX Saarthi',
-  /** The canonical origin. nginx 301s http:// and www. here. */
-  url: 'https://vorldxsaarthi.com',
+  name: 'VorldX Vahak',
+  /** The canonical origin. nginx 301s http:// here. */
+  url: 'https://vahak.vorldxsaarthi.com',
   locale: 'en_IN',
   language: 'en-IN',
-  themeColor: '#011c45',
   /** 1200×630, under WhatsApp's 300 KB preview limit. */
   ogImage: {
     path: '/og-image.jpg',
     width: 1200,
     height: 630,
-    alt: 'VorldX Saarthi - smart fleet, safe journeys. A truck, cars and a bus on an Indian highway.',
+    alt: 'VorldX Vahak: a scooter, a motorcycle, an auto, a car, a taxi, a van, a bus and a truck side by side.',
   },
   logoPath: '/web-app-manifest-512x512.png',
   /** Official profiles. Also rendered as the footer's social links. */
@@ -38,7 +37,7 @@ export const SITE = {
 } as const;
 
 /** The tab title every private screen keeps. */
-export const APP_TITLE = 'VorldX Saarthi - Fleet Operations Platform';
+export const APP_TITLE = 'VorldX Vahak | Runs your vehicles';
 
 export interface RouteSeo {
   title: string;
@@ -53,53 +52,59 @@ export interface RouteSeo {
 }
 
 const HOME_DESCRIPTION =
-  'One app for trucks, buses and cars: live GPS tracking, trips, drivers, fuel and documents, ' +
-  'a freight marketplace and driver SOS - in Hindi, Tamil, Bengali and more Indian languages. Start free.';
+  'VorldX Vahak keeps the vehicle, the driver, the trip and the papers in one record, for every kind of ' +
+  'vehicle from a scooter to a truck. Live location, paper reminders and running costs, from ₹0.';
 
 /** Pages reachable without an account. The key is the exact pathname. */
 export const ROUTE_SEO: Readonly<Record<string, RouteSeo>> = {
   '/': {
-    title: 'Fleet Management & GPS Tracking Software in India | VorldX Saarthi',
+    title: 'VorldX Vahak | Vehicle and Fleet Management App for India',
     description: HOME_DESCRIPTION,
     indexable: true,
   },
   '/terms': {
-    title: 'Terms of Service | VorldX Saarthi',
+    title: 'Terms of Service | VorldX Vahak',
     description:
       'The agreement between you and VorldX Saarthi: what you may do with the platform, what we are responsible for, and what we are not.',
     indexable: true,
   },
   '/privacy': {
-    title: 'Privacy Policy | VorldX Saarthi',
+    title: 'Privacy Policy | VorldX Vahak',
     description:
       'What VorldX Saarthi collects about you and your vehicles, why, who sees it, how long it is kept, and how to get it changed or removed.',
     indexable: true,
   },
+  '/apps': {
+    title: 'Download the Vahak apps for Android | VorldX Vahak',
+    description:
+      'Get the Vahak owner app and Humsafar, the driver app, for your Android phone. Free to download, straight from VorldX.',
+    indexable: true,
+  },
   // Account screens: public, but a form is not a search result.
   '/login': {
-    title: 'Sign in | VorldX Saarthi',
-    description: 'Sign in to VorldX Saarthi to manage your fleet, trips and drivers.',
+    title: 'Sign in | VorldX Vahak',
+    description: 'Sign in to VorldX Vahak to manage your vehicles, trips and drivers.',
     indexable: false,
   },
   '/register': {
-    title: 'Create your free account | VorldX Saarthi',
+    title: 'Create your free account | VorldX Vahak',
     description:
-      'Create a free VorldX Saarthi account for fleet management, live tracking and the freight marketplace.',
+      'Create a free VorldX Vahak account to run your vehicles, follow them live and find work for them.',
     indexable: false,
   },
   '/forgot-password': {
-    title: 'Reset your password | VorldX Saarthi',
-    description: 'Reset the password for your VorldX Saarthi account.',
+    title: 'Reset your password | VorldX Vahak',
+    description: 'Reset the password for your VorldX Vahak account.',
     indexable: false,
   },
   '/reset-password': {
-    title: 'Choose a new password | VorldX Saarthi',
-    description: 'Choose a new password for your VorldX Saarthi account.',
+    title: 'Choose a new password | VorldX Vahak',
+    description: 'Choose a new password for your VorldX Vahak account.',
     indexable: false,
   },
   '/sales/join': {
-    title: 'Join as a Saarthi Rahi | VorldX Saarthi',
-    description: 'Join VorldX Saarthi as a Saarthi Rahi with your GODID.',
+    title: 'Join as a Saarthi Rahi | VorldX Vahak',
+    description: 'Join VorldX as a Saarthi Rahi with your GODID.',
     indexable: false,
   },
 };
@@ -117,8 +122,8 @@ export const TOKEN_PAGE_SEO: ReadonlyArray<{ prefix: string; seo: RouteSeo }> = 
     // "Share my ride": a rider's live position, sent to family on WhatsApp.
     prefix: '/live/',
     seo: {
-      title: 'Live ride · Saarthi',
-      description: 'A live ride location shared with you through VorldX Saarthi.',
+      title: 'Live ride · Vahak',
+      description: 'A live ride location shared with you through VorldX Vahak.',
       indexable: false,
       followLinks: false,
     },
@@ -126,7 +131,7 @@ export const TOKEN_PAGE_SEO: ReadonlyArray<{ prefix: string; seo: RouteSeo }> = 
 ];
 
 export const NOT_FOUND_SEO: RouteSeo = {
-  title: 'Page not found | VorldX Saarthi',
+  title: 'Page not found | VorldX Vahak',
   description: 'The page you are looking for does not exist.',
   indexable: false,
 };

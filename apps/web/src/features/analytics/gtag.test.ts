@@ -29,11 +29,13 @@ describe('analytics', () => {
         '/register',
         '?utm_source=whatsapp&utm_campaign=launch&plan=business&token=secret&gclid=abc',
       ),
-    ).toBe('https://vorldxsaarthi.com/register?utm_source=whatsapp&utm_campaign=launch&gclid=abc');
-    expect(sanitizedLocation('/login', '?next=%2Ffleet%2Fvehicles')).toBe(
-      'https://vorldxsaarthi.com/login',
+    ).toBe(
+      'https://vahak.vorldxsaarthi.com/register?utm_source=whatsapp&utm_campaign=launch&gclid=abc',
     );
-    expect(sanitizedLocation('/', '')).toBe('https://vorldxsaarthi.com/');
+    expect(sanitizedLocation('/login', '?next=%2Ffleet%2Fvehicles')).toBe(
+      'https://vahak.vorldxsaarthi.com/login',
+    );
+    expect(sanitizedLocation('/', '')).toBe('https://vahak.vorldxsaarthi.com/');
   });
 
   it('sends nothing outside a production build on the canonical host', () => {
