@@ -175,7 +175,12 @@ fun RowScope.PictureCard(label: String, @DrawableRes picture: Int, description: 
     }
 }
 
-/** One row of a card of rows: a round icon, a title with a line under it, and a word or an arrow at the end. */
+/**
+ * One row of a card of rows: a round icon, a title with a line under it, and a word or an arrow at the end.
+ *
+ * [onClick] stays last: a block written after the call is the press. Were
+ * [control] last, that block would be drawn instead, and run at once.
+ */
 @Composable
 fun InfoRow(
     icon: String,
@@ -186,8 +191,8 @@ fun InfoRow(
     endColor: Color = Saarthi.colors.fg,
     ink: Color = Saarthi.colors.primary,
     divider: Boolean = false,
-    onClick: (() -> Unit)? = null,
     control: (@Composable () -> Unit)? = null,
+    onClick: (() -> Unit)? = null,
 ) {
     val c = Saarthi.colors
     Row(
