@@ -48,7 +48,8 @@ export function AppDownloadCard({ app, points }: { app: PublicApp; points: reado
                 Download {app.name}
               </a>
             </Button>
-            <p className="mt-3 text-sm text-muted-foreground">
+            {/* Side by side, the same room under each button keeps the buttons level. */}
+            <p className="mt-3 text-sm text-muted-foreground md:min-h-[60px] lg:min-h-10">
               Version {release.data.versionName}, {apkMegabytes(release.data.sizeBytes)} MB. Android
               8 and later.
               {app.installedAs ? ` Your phone will show it as ${app.installedAs}.` : null}
