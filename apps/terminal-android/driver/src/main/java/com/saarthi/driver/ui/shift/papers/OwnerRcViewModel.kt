@@ -4,7 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.saarthi.driver.R
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.driver.DriverApp
 import com.saarthi.driver.network.DriverApi
 import com.saarthi.driver.network.OwnerRcApi
 import kotlinx.coroutines.Job
@@ -24,7 +24,7 @@ import kotlinx.coroutines.launch
  */
 class OwnerRcViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val app = application as SaarthiDriverApp
+    private val app = DriverApp.from(application)
     private val rc = OwnerRcApi(app.driverApi)
 
     enum class Stage { IDLE, CHECKING, NEEDS_PIN, SHOWING, NEEDS_OWNERSHIP, NO_PIN }

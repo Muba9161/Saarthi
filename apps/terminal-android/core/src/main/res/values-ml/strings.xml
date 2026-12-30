@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_text_paired">%1$s-ന്റെ ലൊക്കേഷനും വാഹന വിവരങ്ങളും അയയ്ക്കുന്നു.</string>
+    <string name="service_text_unpaired">ഒരു വാഹനവുമായും ബന്ധിപ്പിച്ചിട്ടില്ല.</string>
+    <string name="service_text_off_shift">%1$s-മായി ബന്ധിപ്പിച്ചിരിക്കുന്നു. ഷിഫ്റ്റ് അംഗീകരിക്കുന്നതുവരെ ഒന്നും അയയ്ക്കില്ല.</string>
+    <string name="service_text_camera_road">റോഡ് ക്യാമറ ലൈവാണ്. %1$s-ന്റെ വിവരങ്ങൾ അയയ്ക്കുന്നു.</string>
+    <string name="service_text_camera_cabin">ക്യാബിൻ ക്യാമറ ലൈവാണ്. %1$s-ന്റെ വിവരങ്ങൾ അയയ്ക്കുന്നു.</string>
+    <string name="service_action_stop">നിർത്തുക</string>
+</resources>

@@ -23,15 +23,15 @@ import androidx.compose.ui.unit.dp
 import com.saarthi.core.network.ScoreDisputeDto
 import com.saarthi.core.network.ScoreEventDto
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SaarthiCard
-import com.saarthi.driver.ui.design.bottomRule
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.rise
+import com.saarthi.design.IconWell
+import com.saarthi.design.pressable
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiCard
+import com.saarthi.design.bottomRule
+import com.saarthi.design.card
+import com.saarthi.design.rise
 import java.time.Instant
 
 /** The latest changes to the score, newest first, each disputable where the server allows it. */

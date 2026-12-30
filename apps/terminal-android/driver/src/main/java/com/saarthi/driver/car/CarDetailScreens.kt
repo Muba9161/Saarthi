@@ -1,6 +1,7 @@
 package com.saarthi.driver.car
 
 import android.Manifest
+import android.annotation.SuppressLint
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.location.Location
@@ -35,12 +36,12 @@ import com.saarthi.core.domain.DrivingHours
 import com.saarthi.core.network.NearbyPlaceDto
 import com.saarthi.core.network.RouteDto
 import com.saarthi.core.telemetry.Metric
-import com.saarthi.driver.SaarthiDriverApp
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.tasks.await
+import com.saarthi.driver.DriverApp
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
 
 /**
  * The car-screen detail views.
@@ -53,7 +54,7 @@ import java.time.format.DateTimeFormatter
 /** Where this vehicle is going, if anywhere. */
 class CarTripScreen(carContext: CarContext) : Screen(carContext) {
 
-    private val app = carContext.applicationContext as SaarthiDriverApp
+    private val app = DriverApp.from(carContext)
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
@@ -118,7 +119,7 @@ class CarTripScreen(carContext: CarContext) : Screen(carContext) {
  */
 class CarHealthScreen(carContext: CarContext) : Screen(carContext) {
 
-    private val app = carContext.applicationContext as SaarthiDriverApp
+    private val app = DriverApp.from(carContext)
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
@@ -264,7 +265,7 @@ internal class CarPlacesScreen(
     private val category: ServiceCategory,
 ) : Screen(carContext) {
 
-    private val app = carContext.applicationContext as SaarthiDriverApp
+    private val app = DriverApp.from(carContext)
 
     private var places: List<NearbyPlaceDto>? = null
     private var failure: String? = null
@@ -382,6 +383,7 @@ internal class CarPlacesScreen(
      * missing permission too — this is a fallback, and a fallback that throws
      * is worse than one that declines.
      */
+    @SuppressLint("MissingPermission") // Checked in the first lines; lint does not follow the check into runCatching.
     private suspend fun recentDeviceFix(): Location? = runCatching {
         if (
             ContextCompat.checkSelfPermission(
@@ -465,7 +467,7 @@ internal class CarRouteScreen(
     private val place: NearbyPlaceDto,
 ) : Screen(carContext) {
 
-    private val app = carContext.applicationContext as SaarthiDriverApp
+    private val app = DriverApp.from(carContext)
 
     private var route: RouteDto? = null
     private var failure: String? = null
@@ -582,7 +584,7 @@ internal class CarRouteScreen(
  */
 class CarSosScreen(carContext: CarContext) : Screen(carContext) {
 
-    private val app = carContext.applicationContext as SaarthiDriverApp
+    private val app = DriverApp.from(carContext)
 
     override fun onGetTemplate(): Template =
         MessageTemplate.Builder(

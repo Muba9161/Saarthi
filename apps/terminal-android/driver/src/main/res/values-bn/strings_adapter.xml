@@ -14,9 +14,9 @@
     <string name="adapter_no_radio_title">এই ফোনে ব্লুটুথ নেই</string>
     <string name="adapter_no_radio_body">এই ফোন গাড়ির অ্যাডাপ্টারের সঙ্গে যুক্ত হতে পারবে না।</string>
     <string name="adapter_permission_title">ব্লুটুথের অনুমতি দিন</string>
-    <string name="adapter_permission_body">অ্যাডাপ্টারের সঙ্গে কথা বলার আগে কাছের ডিভাইসের সঙ্গে যুক্ত হওয়ার অনুমতি হমসফরের দরকার।</string>
+    <string name="adapter_permission_body">অ্যাডাপ্টারের সঙ্গে কথা বলার আগে কাছের ডিভাইসের সঙ্গে যুক্ত হওয়ার অনুমতি বাহকের দরকার।</string>
     <string name="adapter_permission_allow">অনুমতি দিন</string>
-    <string name="adapter_permission_refused">অনুমতি দেওয়া হয়নি। ফোনের সেটিংসে হমসফরের জন্য Nearby devices-এর অনুমতি দিন।</string>
+    <string name="adapter_permission_refused">অনুমতি দেওয়া হয়নি। ফোনের সেটিংসে বাহকের জন্য Nearby devices-এর অনুমতি দিন।</string>
     <string name="adapter_open_app_settings">সেটিংস খুলুন</string>
     <string name="adapter_off_title">ব্লুটুথ বন্ধ আছে</string>
     <string name="adapter_off_body">অ্যাডাপ্টারের সঙ্গে যুক্ত হতে ব্লুটুথ চালু করুন।</string>

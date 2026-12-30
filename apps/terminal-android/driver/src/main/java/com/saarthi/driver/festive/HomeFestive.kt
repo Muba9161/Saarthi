@@ -7,8 +7,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import com.saarthi.core.festive.FestiveBandStyle
 import com.saarthi.core.festive.rememberFestiveLook
-import com.saarthi.driver.SaarthiDriverApp
-import com.saarthi.driver.ui.design.Saarthi
+import com.saarthi.driver.DriverApp
+import com.saarthi.design.Saarthi
 
 /**
  * What Home's header wears on a festival day: the wish addressed to the driver
@@ -28,7 +28,7 @@ class HomeFestive(val greeting: String, val color: Color, val band: FestiveBandS
  */
 @Composable
 fun rememberHomeFestive(name: String?, shown: Boolean): HomeFestive? {
-    val looks = (LocalContext.current.applicationContext as SaarthiDriverApp).festiveLooks
+    val looks = DriverApp.from(LocalContext.current).festiveLooks
     val on by looks.on.collectAsState()
     val look = rememberFestiveLook(enabled = on) ?: return null
     if (!shown) return null

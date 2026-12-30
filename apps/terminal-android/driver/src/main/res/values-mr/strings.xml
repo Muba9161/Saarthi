@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_channel_name">ट्रिप रिपोर्टिंग</string>
-    <string name="service_channel_description">तुम्ही साइन-ऑन केलेल्या गाडीची रिपोर्ट हमसफर पाठवत असताना दिसते.</string>
+    <string name="service_channel_description">तुम्ही साइन-ऑन केलेल्या गाडीची रिपोर्ट वाहक पाठवत असताना दिसते.</string>
 
     <string name="action_back">मागे</string>
     <string name="action_close">बंद करा</string>
@@ -13,41 +13,17 @@
     <string name="action_try_again">पुन्हा प्रयत्न करा</string>
     <string name="sos">SOS</string>
     <string name="sos_raise">इमर्जन्सी पाठवा</string>
-    <string name="field_password">पासवर्ड</string>
-    <string name="password_show">पासवर्ड दाखवा</string>
-    <string name="password_hide">पासवर्ड लपवा</string>
-    <string name="field_vehicle_number">गाडी नंबर</string>
-    <string name="pin_progress">%2$d पैकी %1$d अंक टाकले</string>
-    <string name="pin_delete">शेवटचा अंक पुसा</string>
 
-    <string name="language_sheet_title">भाषा निवडा</string>
-    <string name="language_sheet_blurb">या फोनवर हमसफर हीच भाषा बोलेल.</string>
-    <string name="language_phone_default">फोनची भाषा</string>
-    <string name="language_phone_default_sub">तुमच्या फोनप्रमाणे</string>
-
-    <string name="welcome_1_alt">केबिनमधून दिसणारा रात्रीचा हायवे</string>
-    <string name="welcome_1_eyebrow">हमसफरमध्ये तुमचे स्वागत आहे</string>
-    <string name="welcome_1_title">तुमची ड्युटी इथून सुरू</string>
-    <string name="welcome_1_body">एकदा साइन इन करा, हमसफर तुम्हाला लक्षात ठेवेल. पहाटे पाच वाजता यार्डमध्ये पासवर्ड टाकायची गरज नाही.</string>
-    <string name="welcome_2_alt">सजवलेल्या ट्रकजवळ फोन घेतलेला ड्रायव्हर</string>
-    <string name="welcome_2_eyebrow">हे कसे काम करते</string>
-    <string name="welcome_2_title">स्कॅन करा. मंजुरी मिळवा. गाडी चालवा.</string>
-    <string name="welcome_2_body">गाडीवरचा Saarthi कोड स्कॅन करा. ट्रिप सुरू होण्यापूर्वी तुमचा फ्लीट तुम्हाला मंजुरी देतो.</string>
-    <string name="welcome_3_alt">रात्री दिवे लावलेला ट्रक</string>
-    <string name="welcome_3_eyebrow">रस्त्यावर</string>
-    <string name="welcome_3_title">रस्त्यासाठी लागणारे सगळे</string>
-    <string name="welcome_3_body">लाइव्ह मॅप, जवळचे इंधन, ऑफलाइन कागदपत्रे आणि SOS - सगळे फक्त एका टॅपवर.</string>
-    <string name="welcome_previous">मागील</string>
-    <string name="welcome_next">पुढील</string>
+    <string name="welcome_title">तुमच्या सगळ्या गाड्या. एक सोपे अ‍ॅप.</string>
+    <string name="welcome_body">स्कूटर, ऑटो, कार, टॅक्सी, व्हॅन, बस किंवा ट्रक, मालकासाठी आणि ड्रायव्हरसाठीही.</string>
+    <string name="welcome_start">सुरू करा</string>
     <string name="welcome_sign_in">साइन इन करा</string>
     <string name="welcome_create">खाते तयार करा</string>
 
-    <string name="signin_bar">साइन इन, %2$d पैकी पायरी %1$d</string>
-    <string name="signin_eyebrow">साइन इन · %2$d पैकी पायरी %1$d</string>
     <string name="signin_email_title">पुन्हा स्वागत आहे</string>
-    <string name="signin_email_lead">ज्या ईमेलने खाते बनवले तोच वापरा. यानंतर हमसफर तुम्हाला लक्षात ठेवेल.</string>
-    <string name="signin_new_prompt">हमसफरवर नवीन आहात?</string>
-    <string name="signin_password_title">तुमचा पासवर्ड टाका</string>
+    <string name="signin_email_lead">मालक, कुटुंब, विक्रेते आणि ड्रायव्हर, सगळे इथेच साइन इन करतात.</string>
+    <string name="signin_home_note">यानंतर वाहक आपोआप तुमचे होम उघडते.</string>
+    <string name="signin_new_prompt">नवीन ड्रायव्हर आहात?</string>
     <string name="signin_forgot">पासवर्ड विसरलात?</string>
     <string name="signin_forgot_sending">रीसेट लिंक पाठवत आहे…</string>
     <string name="signin_forgot_sent">त्या ईमेल पत्त्यासाठी खाते असल्यास, आम्ही पासवर्ड रीसेट लिंक ईमेल केली आहे.</string>
@@ -60,15 +36,13 @@
     <string name="auth_working_create">तुमचे खाते तयार होत आहे…</string>
     <string name="auth_working_body">स्लो नेटवर्कवर याला थोडा वेळ लागू शकतो. ॲप उघडे ठेवा.</string>
 
-    <string name="register_bar">खाते तयार करा, %2$d पैकी पायरी %1$d</string>
-    <string name="register_eyebrow">खाते तयार करा · %2$d पैकी पायरी %1$d</string>
-    <string name="register_eyebrow_optional">खाते तयार करा · %2$d पैकी पायरी %1$d · ऐच्छिक</string>
+    <string name="register_step">%2$d पैकी पायरी %1$d</string>
+    <string name="register_step_optional">%2$d पैकी पायरी %1$d · ऐच्छिक</string>
     <string name="register_have_prompt">आधीच खाते आहे?</string>
     <string name="register_name_title">आम्ही तुम्हाला काय म्हणावे?</string>
     <string name="register_name_lead">हे फक्त एकदाच करायचे आहे. गाडी स्कॅन केल्यावर तुमचा फ्लीट तुम्हाला त्या गाडीशी जोडेल.</string>
     <string name="field_first_name">पहिले नाव</string>
     <string name="field_last_name">आडनाव</string>
-    <string name="register_mobile_title">तुमचा मोबाइल नंबर</string>
     <string name="register_mobile_lead">म्हणजे रस्त्यावर असताना तुमचा फ्लीट तुमच्याशी संपर्क करू शकेल.</string>
     <string name="field_mobile">मोबाइल नंबर</string>
     <string name="mobile_rule">भारतीय मोबाइल नंबर, 6 ते 9 ने सुरू होणारा.</string>
@@ -107,9 +81,7 @@
     <string name="email_code_resend_in">%1$d सेकंदांत नवीन कोड पाठवा</string>
     <string name="email_code_dev">टेस्ट बिल्ड: कोड %1$s आहे</string>
 
-
-    <string name="unlock_title">पुन्हा स्वागत आहे, %1$s</string>
-    <string name="unlock_lead">पुढे जाण्यासाठी हमसफर अनलॉक करा.</string>
+    <string name="unlock_lead">पुढे जाण्यासाठी वाहक अनलॉक करा.</string>
     <string name="unlock_biometric">फिंगरप्रिंट किंवा चेहरा वापरा</string>
     <string name="unlock_password">त्याऐवजी पासवर्ड वापरा</string>
     <string name="unlock_restoring">तुमचे सेशन परत आणत आहोत…</string>
@@ -134,7 +106,7 @@
     <string name="choose_scan_hint">दरवाजावर किंवा समोरच्या काचेवर लावलेल्या स्टिकरवर फोन स्थिर धरा.</string>
     <string name="choose_quick_on">चालू · बदला</string>
     <string name="choose_quick_off">बंद · सेट करा</string>
-    <string name="camera_needed_scan">गाडीवरचा कोड स्कॅन करण्यासाठी हमसफरला कॅमेरा लागतो.</string>
+    <string name="camera_needed_scan">गाडीवरचा कोड स्कॅन करण्यासाठी वाहकला कॅमेरा लागतो.</string>
     <string name="camera_allow">कॅमेऱ्याला परवानगी द्या</string>
     <string name="join_card_title">आधी तुमच्या फ्लीटमध्ये सामील व्हा</string>
     <string name="join_card_body">अजून फ्लीट नाही, त्यामुळे कोणतीही गाडी सापडू शकत नाही.</string>
@@ -162,7 +134,7 @@
     <string name="photo_take">फोटो घ्या</string>
     <string name="photo_taking">फोटो घेत आहे…</string>
     <string name="photo_failed">कॅमेरा फोटो घेऊ शकला नाही. पुन्हा प्रयत्न करा.</string>
-    <string name="camera_needed_photo">पोहोचल्याचा फोटो घेण्यासाठी हमसफरला कॅमेरा लागतो. कॅमेऱ्याला परवानगी द्या, मग परत या.</string>
+    <string name="camera_needed_photo">पोहोचल्याचा फोटो घेण्यासाठी वाहकला कॅमेरा लागतो. कॅमेऱ्याला परवानगी द्या, मग परत या.</string>
     <string name="photo_preview_title">तुमचा पोहोचल्याचा फोटो</string>
     <string name="photo_preview_alt">तुम्ही आत्ता घेतलेला फोटो</string>
     <string name="photo_retake">पुन्हा घ्या</string>
@@ -182,7 +154,7 @@
     <string name="awaiting_step_fleet">तुमच्या फ्लीटची वाट</string>
     <string name="awaiting_step_fleet_sub">ऑफिसमधील कोणीतरी तुमचा फोटो तपासते</string>
     <string name="awaiting_step_trip">ट्रिप सुरू</string>
-    <string name="awaiting_step_trip_sub">हमसफर तुमचा डॅशबोर्ड उघडतो</string>
+    <string name="awaiting_step_trip_sub">वाहक तुमचा डॅशबोर्ड उघडतो</string>
     <string name="awaiting_cancel">ही विनंती रद्द करा</string>
     <string name="rejected_eyebrow">तुमच्या फ्लीटने निर्णय घेतला</string>
     <string name="rejected_title">विनंती नाकारली</string>
@@ -225,19 +197,15 @@
     <string name="reporting_live">तुमच्या फ्लीटला लाइव्ह रिपोर्ट जात आहे</string>
     <string name="reporting_saved">सिग्नल परत येईपर्यंत या फोनवर सेव्ह आहे</string>
     <string name="reporting_connecting">तुमच्या फ्लीटशी जोडत आहे…</string>
-    <string name="reporting_live_short">फ्लीटला लाइव्ह</string>
     <string name="reporting_not_yet">अजून रिपोर्ट जात नाही</string>
 
     <string name="home_greeting">नमस्कार, %1$s</string>
-    <string name="home_current_tracking">सध्याचे ट्रॅकिंग</string>
     <string name="home_open_map">मॅप उघडा</string>
     <string name="hours_break_soon">तुम्ही %1$s गाडी चालवत आहात. लवकरच विश्रांतीची वेळ होईल - थांबण्यासाठी जागा शोधायला सुरुवात करा.</string>
     <string name="hours_break_due">तुम्ही विश्रांतीशिवाय %1$s गाडी चालवत आहात. सुरक्षित ठिकाणी थांबा आणि विश्रांती घ्या.</string>
     <string name="hours_shift_soon">आज %1$s स्टिअरिंगवर. तुमची रोजची मर्यादा जवळ आली आहे.</string>
     <string name="hours_shift_due">आज %1$s स्टिअरिंगवर. हीच मर्यादा आहे - सुरक्षित असेल तेव्हा ड्युटी संपवा.</string>
     <string name="stat_fuel">इंधन</string>
-    <string name="stat_today">आज</string>
-    <string name="stat_at_wheel">स्टिअरिंगवर</string>
     <string name="fuel_diesel">डिझेल</string>
     <string name="fuel_petrol">पेट्रोल</string>
     <string name="fuel_cng">CNG</string>
@@ -257,7 +225,7 @@
     <string name="dispatch_stops">थांबे</string>
     <string name="dispatch_from_fleet">तुमच्या फ्लीटकडून</string>
     <string name="dispatch_other_driver">तुमच्या फ्लीटने ही ट्रिप दुसऱ्या ड्रायव्हरला दिली आहे. निघण्यापूर्वी त्यांच्याशी बोलून घ्या.</string>
-    <string name="dispatch_no_route">हमसफरला अजून रस्ता काढता आला नाही. ही गाडी कुठे आहे हे त्याला कळायला हवे, म्हणून आकाश स्पष्ट दिसेल अशा ठिकाणी जा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="dispatch_no_route">वाहकला अजून रस्ता काढता आला नाही. ही गाडी कुठे आहे हे त्याला कळायला हवे, म्हणून आकाश स्पष्ट दिसेल अशा ठिकाणी जा आणि पुन्हा प्रयत्न करा.</string>
     <string name="dispatch_show_way">मला रस्ता दाखवा</string>
     <string name="dispatch_routing">रस्ता काढत आहे…</string>
     <string name="home_quick_actions">झटपट कामे</string>
@@ -269,7 +237,7 @@
     <string name="home_ready_body">तुमचा सेफ्टी चेक झाला आहे. निघताना स्लाइड करा.</string>
     <string name="slide_start_trip">ट्रिप सुरू करण्यासाठी स्लाइड करा</string>
     <string name="home_active_title">ट्रिप सुरू आहे</string>
-    <string name="home_active_body">हमसफर या गाडीची रिपोर्ट पाठवत आहे. मॅप आणि इंजिन रीडिंगसाठी लाइव्ह व्ह्यू उघडा.</string>
+    <string name="home_active_body">वाहक या गाडीची रिपोर्ट पाठवत आहे. मॅप आणि इंजिन रीडिंगसाठी लाइव्ह व्ह्यू उघडा.</string>
     <string name="slide_open_live">लाइव्ह व्ह्यू उघडण्यासाठी स्लाइड करा</string>
     <string name="home_next_step">पुढची पायरी</string>
     <string name="next_step_awaiting">तुमचा फ्लीट निर्णय घेत आहे. त्यांनी निर्णय घेताच ही स्क्रीन आपोआप पुढे जाईल.</string>
@@ -343,7 +311,7 @@
     <string name="offline_new_area">नवीन भाग सेव्ह करा</string>
     <string name="offline_delete">डिलीट करा</string>
     <string name="offline_failed">मॅप सेव्ह होऊ शकला नाही. %1$s</string>
-    <string name="offline_no_position">आधी तुम्ही कुठे आहात हे हमसफरला कळायला हवे. आकाश स्पष्ट दिसेल अशा ठिकाणी जा.</string>
+    <string name="offline_no_position">आधी तुम्ही कुठे आहात हे वाहकला कळायला हवे. आकाश स्पष्ट दिसेल अशा ठिकाणी जा.</string>
     <string name="shift_end_body">ट्रिप संपवल्यावर तुमच्या फ्लीटसाठी हा प्रवास बंद होतो.</string>
     <string name="slide_end_trip">ट्रिप संपवण्यासाठी स्लाइड करा</string>
     <string name="shift_checks_body">ट्रिप सुरू होण्यापूर्वी होममधून सेफ्टी चेक पूर्ण करा.</string>
@@ -360,7 +328,7 @@
     <string name="toast_trip_started">ट्रिप सुरू झाली. सुरक्षित चालवा.</string>
     <string name="toast_trip_ended">ट्रिप संपली. तुमच्या फ्लीटकडे नोंद आहे.</string>
     <string name="toast_route_drawn">%1$s पर्यंतचा रस्ता मॅपवर दाखवला आहे.</string>
-    <string name="toast_route_failed">हमसफरला तिथपर्यंतचा रस्ता काढता आला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
+    <string name="toast_route_failed">वाहकला तिथपर्यंतचा रस्ता काढता आला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
     <string name="toast_instruments_on">मीटर पुन्हा मॅपवर आले.</string>
     <string name="toast_instruments_off">मीटर मॅपवरून लपवले.</string>
     <string name="sos_title">इमर्जन्सी पाठवायची?</string>
@@ -405,15 +373,13 @@
     <string name="app_lock_prompt_title">ॲप लॉक चालू करा</string>
     <string name="app_lock_prompt_subtitle">हे तुम्हीच आहात याची खात्री करा</string>
     <string name="lock_prompt_subtitle">तुमचा फिंगरप्रिंट, चेहरा किंवा स्क्रीन लॉक वापरा</string>
-    <string name="lock_locked">लॉक आहे</string>
-    <string name="lock_unlock">अनलॉक करा</string>
     <string name="unreachable_title">कनेक्शन नाही</string>
-    <string name="unreachable_body">तुम्ही अजूनही साइन इन आहात. सिग्नल मिळताच हमसफर आपोआप पुढे जाईल.</string>
+    <string name="unreachable_body">तुम्ही अजूनही साइन इन आहात. सिग्नल मिळताच वाहक आपोआप पुढे जाईल.</string>
     <string name="profile_sign_out">या फोनवरून साइन आउट करा</string>
     <string name="profile_sign_out_note">परत येण्यासाठी तुम्हाला पासवर्ड लागेल.</string>
     <string name="sign_out_title">या फोनवरून साइन आउट करायचे?</string>
     <string name="sign_out_body">परत येण्यासाठी तुम्हाला पासवर्ड लागेल.</string>
-    <string name="biometric_unlock_title">हमसफर अनलॉक करा</string>
+    <string name="biometric_unlock_title">वाहक अनलॉक करा</string>
     <string name="biometric_unlock_sub">पुढे जाण्यासाठी फिंगरप्रिंट किंवा चेहरा वापरा</string>
     <string name="biometric_use_pin">तुमचा PIN वापरा</string>
 
@@ -491,145 +457,7 @@
     <!-- Fuel rate -->
     <string name="rate_state_average">%1$s ची सरासरी</string>
 
-    <!-- Expense slips -->
-    <string name="expense_title">खर्चाची पावती</string>
-    <string name="expense_lead">कोणत्याही पावतीचा फोटो घ्या — इंधन, टोल, पार्किंग, दुरुस्ती, जेवण — आणि किती खर्च आला ते टाका. आता कागद जपून ठेवायची गरज नाही.</string>
-    <string name="expense_step_details">तपशील</string>
-    <string name="expense_kind_label">हा खर्च कशासाठी होता?</string>
-    <string name="expense_cat_fuel">इंधन</string>
-    <string name="expense_cat_toll">टोल</string>
-    <string name="expense_cat_parking">पार्किंग</string>
-    <string name="expense_cat_repair">दुरुस्ती</string>
-    <string name="expense_cat_food">जेवण</string>
-    <string name="expense_cat_loading">लोडिंग</string>
-    <string name="expense_cat_challan">चलान</string>
-    <string name="expense_cat_other">इतर</string>
-    <string name="expense_vendor">कोणाला दिले</string>
-    <string name="expense_note">नोंद</string>
-
-    <!-- Up next and queued trips -->
-    <string name="trips_add">ट्रिप जोडा</string>
-    <string name="trips_up_next">पुढची</string>
-    <string name="trips_queued">रांगेत</string>
-    <string name="trips_from_fleet">तुमच्या फ्लीटकडून</string>
-    <string name="trips_added_by_you">तुम्ही जोडलेली</string>
-    <string name="trips_section_next">पुढची ट्रिप</string>
-    <string name="trips_section_queued">त्यानंतर रांगेत</string>
-    <string name="toast_trip_added">ट्रिप जोडली.</string>
-    <string name="toast_trip_queued">ट्रिप जोडली. ती तुमच्या फ्लीटच्या ट्रिपनंतर सुरू होईल.</string>
-
-    <!-- Adding a trip -->
-    <string name="add_trip_title">ट्रिप जोडा</string>
-    <string name="add_trip_lead">तुम्ही कुठे जात आहात ते निवडा. Saarthi रस्ता काढून तुमच्या फ्लीटला कळवेल.</string>
-    <string name="add_trip_from">कुठून</string>
-    <string name="add_trip_to">कुठे</string>
-    <string name="add_trip_here">तुम्ही आत्ता जिथे आहात</string>
-    <string name="add_trip_locating">तुमचे ठिकाण शोधत आहोत…</string>
-    <string name="add_trip_pick_destination">कुठे जात आहात ते निवडा</string>
-    <string name="add_trip_change">बदला</string>
-    <string name="add_trip_search_to">जिथे जात आहात ते ठिकाण शोधा</string>
-    <string name="add_trip_routing">रस्ता काढत आहे…</string>
-    <string name="add_trip_route_failed">आत्ता रस्ता काढता आला नाही. तरीही तुम्ही ट्रिप जोडू शकता.</string>
-    <string name="add_trip_notes">तुमच्या फ्लीटसाठी नोंद</string>
-    <string name="add_trip_queue_note">तुमच्या फ्लीटची ट्रिप आधी होईल. ती संपल्यावर ही ट्रिप सुरू होईल.</string>
-    <string name="add_trip_create">ट्रिप जोडा</string>
-    <string name="add_trip_queue">फ्लीटच्या ट्रिपनंतर जोडा</string>
-    <string name="add_trip_creating">जोडत आहे…</string>
-
-    <!-- Papers folders and register records -->
-    <string name="papers_folder_rc">रजिस्ट्रेशन (RC)</string>
-    <string name="papers_folder_insurance">विमा</string>
-    <string name="papers_folder_fitness">फिटनेस</string>
-    <string name="papers_folder_permit">परमिट</string>
-    <string name="papers_folder_puc">प्रदूषण (PUC)</string>
-    <string name="papers_folder_road_tax">रोड टॅक्स</string>
-    <string name="papers_folder_photos">फोटो</string>
-    <string name="papers_folder_qr">QR स्टिकर</string>
-    <string name="papers_folder_other">इतर फाइल्स</string>
-    <string name="papers_folder_licence">ड्रायव्हिंग लायसन्स</string>
-    <string name="papers_folder_identity">ओळखीचा पुरावा</string>
-    <string name="papers_folder_address">पत्त्याचा पुरावा</string>
-    <string name="papers_folder_aadhaar">आधार कार्ड</string>
-    <string name="papers_folder_pan">PAN कार्ड</string>
-    <string name="papers_folder_voter">मतदार ओळखपत्र</string>
-    <string name="papers_folder_photo">तुमचा फोटो</string>
-    <string name="papers_folder_medical">मेडिकल सर्टिफिकेट</string>
-    <string name="papers_folder_police">पोलीस व्हेरिफिकेशन</string>
-    <string name="papers_status_valid">वैध</string>
-    <string name="papers_status_expiring">लवकरच संपणार</string>
-    <string name="papers_status_expired">मुदत संपली</string>
-    <string name="papers_status_rejected">नामंजूर</string>
-    <string name="papers_status_missing">नाही</string>
-    <string name="papers_status_optional">ऐच्छिक</string>
-    <string name="papers_status_on_file">नोंदीत आहे</string>
-    <string name="papers_qr_meta">समोरच्या काचेवर लावलेला</string>
-    <string name="papers_from_rto">RTO कडून</string>
-    <string name="papers_folder_empty">या फोल्डरमध्ये अजून काही नाही. तुमचा फ्लीट वेबवरून कागदपत्रे जोडतो.</string>
-    <string name="papers_folder_no_scan">अजून स्कॅन केलेली प्रत नाही. वरची माहिती RTO रजिस्टरमधून आहे.</string>
-    <string name="papers_photos_none">या गाडीचे अजून फोटो नाहीत.</string>
-    <string name="papers_photo_alt">गाडीचा फोटो</string>
-    <string name="papers_qr_none">QR स्टिकर दाखवता आला नाही. सिग्नल असेल तिथे हे पुन्हा उघडा.</string>
-    <string name="papers_qr_body">हा कोड स्कॅन केल्यावर Saarthi वर ही गाडी उघडते.</string>
-    <string name="papers_register_title">RTO रजिस्टर</string>
-    <string name="papers_valid_till">%1$s पर्यंत वैध</string>
-    <string name="papers_till">%1$s पर्यंत</string>
-    <string name="papers_not_published">नोंद नाही</string>
-    <string name="papers_rc_title">व्हर्च्युअल RC</string>
-    <string name="papers_rc_verified">पडताळलेले</string>
-    <string name="papers_rc_fetched">RTO रजिस्टरमधून · %1$s</string>
-    <string name="papers_rc_validity">वैधता</string>
-    <string name="papers_rc_details">तपशील</string>
-    <string name="papers_rc_insurance">विमा</string>
-    <string name="papers_rc_puc">प्रदूषण (PUC)</string>
-    <string name="papers_rc_fitness">फिटनेस</string>
-    <string name="papers_rc_tax">रोड टॅक्स</string>
-    <string name="papers_rc_permit">परमिट</string>
-    <string name="papers_rc_national_permit">नॅशनल परमिट</string>
-    <string name="papers_rc_owner">मालक</string>
-    <string name="papers_rc_registered">नोंदणीची तारीख</string>
-    <string name="papers_rc_status">स्थिती</string>
-    <string name="papers_rc_class">वर्ग</string>
-    <string name="papers_rc_fuel">इंधन</string>
-    <string name="papers_rc_colour">रंग</string>
-    <string name="papers_rc_made">बनवल्याची तारीख</string>
-    <string name="papers_rc_chassis">चेसिस नंबर</string>
-    <string name="papers_rc_engine">इंजिन नंबर</string>
-    <string name="papers_rc_rto">नोंदणी करणारे कार्यालय</string>
-    <string name="papers_rc_seats">सीट</string>
-    <string name="papers_rc_weight">एकूण वजन</string>
-    <string name="papers_rc_financer">फायनान्स करणारे</string>
-    <string name="papers_rc_blacklist">ब्लॅकलिस्ट</string>
-    <string name="papers_rc_note">माहितीसाठी RTO नोंदीची प्रत. गाडी चालवताना मूळ RC किंवा तिची DigiLocker प्रत सोबत ठेवा.</string>
-    <string name="papers_licence_title">ड्रायव्हिंग लायसन्स</string>
-    <string name="papers_licence_verified">पडताळलेले</string>
-    <string name="papers_licence_from_rto">RTO रजिस्टरमधून</string>
-    <string name="papers_licence_from_profile">तुमच्या प्रोफाइलमध्ये टाकल्याप्रमाणे</string>
-    <string name="papers_licence_transport">ट्रान्सपोर्ट (कमर्शियल)</string>
-    <string name="papers_licence_non_transport">नॉन-ट्रान्सपोर्ट</string>
-    <string name="papers_licence_classes">गाडीचे वर्ग</string>
-    <string name="papers_licence_issued">जारी केल्याची तारीख</string>
-    <string name="papers_licence_authority">जारी करणारे</string>
-    <string name="papers_licence_dob">जन्मतारीख</string>
-    <string name="papers_licence_blood">रक्तगट</string>
-
-    <!-- File and photo counts -->
-    <plurals name="papers_files">
-        <item quantity="one">%d फाइल</item>
-        <item quantity="other">%d फाइल्स</item>
-    </plurals>
-    <plurals name="papers_photos">
-        <item quantity="one">%d फोटो</item>
-        <item quantity="other">%d फोटो</item>
-    </plurals>
-    <string name="papers_tile_checking">कागदपत्रे तपासत आहे…</string>
-    <string name="papers_tile_failed">लोड होऊ शकले नाही</string>
-    <string name="papers_tile_none">अजून कोणतेही कागद नाहीत</string>
-    <string name="papers_tile_all_valid">सर्व वैध</string>
-    <string name="papers_tile_next_due">पुढील: %1$s · %2$s</string>
-    <plurals name="papers_tile_on_file">
-        <item quantity="one">%d कागद नोंदवलेला</item>
-        <item quantity="other">%d कागद नोंदवलेले</item>
-    </plurals>
+<!-- File and photo counts -->
     <string name="profile_wake_word">“Hey Saarthi” ने बोलवा</string>
     <string name="profile_wake_word_on">ॲप उघडे असताना हात न लावता विचारा. ऐकताना माइकचे चिन्ह दिसते.</string>
     <string name="profile_wake_word_off">तुम्ही माइक दाबल्यावरच Saarthi ऐकतो</string>
@@ -647,4 +475,8 @@
     <string name="arrival_confirm">पोहोचलो</string>
     <string name="arrival_confirming">नोंद होत आहे…</string>
     <string name="arrival_failed">Saarthi शी संपर्क झाला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
+    <string name="profile_open_business">माझा व्यवसाय उघडा</string>
+    <string name="stat_at_wheel_today">आज गाडी चालवली</string>
+    <string name="home_live">लाइव्ह</string>
+    <string name="home_score_line">सुरक्षित ड्रायव्हिंग आणि बॅज</string>
 </resources>

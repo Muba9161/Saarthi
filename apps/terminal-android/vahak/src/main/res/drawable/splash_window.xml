@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The first frame of the splash, for the phones before Android 12 that show the window itself while the app starts. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/vahak_dawn" />
+    <item android:drawable="@drawable/splash_tile" />
+</layer-list>

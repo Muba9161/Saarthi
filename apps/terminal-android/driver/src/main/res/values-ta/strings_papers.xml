@@ -34,7 +34,7 @@
     <string name="papers_not_on_phone">இன்னும் இந்த போனில் இல்லை</string>
 
     <string name="papers_open_action">திற</string>
-    <string name="papers_opening">%1$s திறக்கப்படுகிறது.</string>
+    <string name="driver_papers_opening">%1$s திறக்கப்படுகிறது.</string>
     <string name="papers_not_saved">அது இன்னும் இந்த போனில் இல்லை. சிக்னல் உள்ள இடத்தில் ஒருமுறை திறந்தால் அது இங்கேயே இருக்கும்.</string>
     <string name="papers_no_viewer">இந்த வகை ஃபைலைத் திறக்க இந்த போனில் எதுவும் இல்லை. PDF அல்லது படம் பார்க்கும் ஆப்பை இன்ஸ்டால் செய்து, மீண்டும் முயலுங்கள்.</string>
 
@@ -92,18 +92,18 @@
     <string name="papers_rc_permit">பெர்மிட்</string>
     <string name="papers_rc_national_permit">நேஷனல் பெர்மிட்</string>
     <string name="papers_rc_owner">உரிமையாளர்</string>
-    <string name="papers_rc_registered">பதிவு செய்த தேதி</string>
+    <string name="driver_papers_rc_registered">பதிவு செய்த தேதி</string>
     <string name="papers_rc_status">நிலை</string>
     <string name="papers_rc_class">வகை</string>
     <string name="papers_rc_fuel">எரிபொருள்</string>
     <string name="papers_rc_colour">நிறம்</string>
-    <string name="papers_rc_made">தயாரித்த தேதி</string>
-    <string name="papers_rc_chassis">சேசிஸ் எண்</string>
-    <string name="papers_rc_engine">இன்ஜின் எண்</string>
-    <string name="papers_rc_rto">பதிவு செய்த அலுவலகம்</string>
+    <string name="driver_papers_rc_made">தயாரித்த தேதி</string>
+    <string name="driver_papers_rc_chassis">சேசிஸ் எண்</string>
+    <string name="driver_papers_rc_engine">இன்ஜின் எண்</string>
+    <string name="driver_papers_rc_rto">பதிவு செய்த அலுவலகம்</string>
     <string name="papers_rc_seats">இருக்கைகள்</string>
     <string name="papers_rc_weight">மொத்த எடை</string>
-    <string name="papers_rc_financer">ஃபைனான்ஸ் செய்தவர்</string>
+    <string name="driver_papers_rc_financer">ஃபைனான்ஸ் செய்தவர்</string>
     <string name="papers_rc_blacklist">பிளாக்லிஸ்ட்</string>
     <string name="papers_rc_note">தகவலுக்காக RTO பதிவின் நகல். வண்டி ஓட்டும்போது அசல் RC அல்லது அதன் DigiLocker நகலை வைத்திருங்கள்.</string>
     <string name="papers_licence_title">டிரைவிங் லைசென்ஸ்</string>

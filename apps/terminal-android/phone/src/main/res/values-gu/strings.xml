@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_phone_default">ફોનની ડિફૉલ્ટ</string>
+    <string name="language_phone_default_sub">તમારા ફોન મુજબ</string>
+    <string name="language_sheet_title">ભાષા પસંદ કરો</string>
+    <string name="language_sheet_blurb">વાહક આ ફોન પર આ ભાષામાં બોલશે.</string>
+    <string name="lock_welcome">ફરી સ્વાગત છે, %1$s</string>
+    <string name="lock_body">વાહક તમારી ફિંગરપ્રિન્ટ, ચહેરા કે સ્ક્રીન લૉકથી ખૂલે છે.</string>
+    <string name="lock_prompt_title">વાહક અનલૉક કરો</string>
+    <string name="lock_prompt_subtitle">તમારી ફિંગરપ્રિન્ટ, ચહેરો કે સ્ક્રીન લૉક વાપરો</string>
+    <string name="lock_locked">લૉક છે</string>
+    <string name="lock_unlock">અનલૉક કરો</string>
+</resources>

@@ -30,21 +30,21 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.saarthi.core.telemetry.BluetoothObdTelemetryProvider.ObdCandidate
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.MapInk
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.RingSpinner
-import com.saarthi.driver.ui.design.RippleRings
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SuccessDisc
-import com.saarthi.driver.ui.design.bottomRule
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.design.IconWell
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.MapInk
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.RingSpinner
+import com.saarthi.design.RippleRings
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SuccessDisc
+import com.saarthi.design.bottomRule
+import com.saarthi.design.pressable
 
 /** Lucide `bluetooth-off`, for the radio switched off. */
 private const val BLUETOOTH_OFF = "m17 17-5 5V12l-5 5M2 2l20 20M14.5 9.5 17 7l-5-5v4.5"

@@ -49,13 +49,13 @@ import com.saarthi.core.ui.MapPin
 import com.saarthi.core.ui.TerminalMap
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.MapInk
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.shift.map.HumsafarMapLook
+import com.saarthi.design.CircleButton
+import com.saarthi.design.LineIcon
+import com.saarthi.design.Lucide
+import com.saarthi.design.MapInk
+import com.saarthi.design.SType
+import com.saarthi.design.rise
+import com.saarthi.driver.ui.shift.map.VahakMapLook
 import com.saarthi.driver.ui.shift.map.MapCredits
 import androidx.lifecycle.viewmodel.compose.viewModel
 
@@ -157,7 +157,7 @@ private fun NearbyScreen(
                 driving = false,
                 followVehicle = false,
                 vehicleType = state.server?.vehicle?.vehicleType,
-                look = HumsafarMapLook,
+                look = VahakMapLook,
                 pins = pins,
                 onPinTapped = { index -> if (!searchingMode) picked = index },
                 framePinsRequest = frame,

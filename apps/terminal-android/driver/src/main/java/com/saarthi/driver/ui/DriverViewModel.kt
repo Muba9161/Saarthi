@@ -9,7 +9,7 @@ import com.saarthi.core.network.SaarthiApi
 import com.saarthi.core.ui.Language
 import com.saarthi.core.util.DebugLog
 import com.saarthi.driver.R
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.driver.DriverApp
 import com.saarthi.driver.data.DriverAccountStore
 import com.saarthi.driver.data.QuickLoginStore
 import com.saarthi.driver.network.DriverApi
@@ -17,8 +17,9 @@ import com.saarthi.driver.network.RideSharesApi
 import com.saarthi.driver.ride.NamedContactsStore
 import com.saarthi.driver.ride.RideSharePolicy
 import com.saarthi.driver.ui.ride.RideAccess
+import com.saarthi.driver.ui.ride.share.RideHost
 import com.saarthi.driver.ui.ride.share.RideShareActions
-import com.saarthi.driver.ui.lock.canLockApp
+import com.saarthi.phone.canLockApp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -42,9 +43,9 @@ import javax.crypto.Cipher
  * no back stack: a driver cannot press Back out of an approved session into the
  * scanner, because that would not mean anything to the fleet that approved them.
  */
-class DriverViewModel(application: Application) : AndroidViewModel(application) {
+class DriverViewModel(application: Application) : AndroidViewModel(application), RideHost {
 
-    private val app: SaarthiDriverApp = application as SaarthiDriverApp
+    private val app: DriverApp = DriverApp.from(application)
     private val api: DriverApi = app.driverApi
     private val shares = RideSharesApi(api)
 
@@ -78,6 +79,9 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
     /** The driver registered without a licence and has not added it yet. */
     val licenceMissing: StateFlow<Boolean> = api.licenceMissing
 
+    /** The business this driver also has, on the owner's side of Vahak. Null for a driver and nothing else. */
+    val business: StateFlow<DriverApi.Business?> = api.business
+
     /** Whether "How are you travelling?" is offered — and so the way back to it from the vehicle screen. */
     val rideAlong: StateFlow<Boolean> = rideAccess.allowed
 
@@ -100,7 +104,7 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
         /**
          * A credential still sealed by the retired Saarthi Quick Login.
          *
-         * Humsafar now opens straight away and guards the screen with App lock,
+         * Vahak now opens straight away and guards the screen with App lock,
          * as the owner app does. A driver who set a Quick Login PIN or
          * fingerprint before that change has their session sealed behind it,
          * so they unlock with it one last time. The session then moves to
@@ -126,10 +130,10 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
          * Riding along, step one: the vehicle's number, typed — no QR, which
          * names a driver's vehicle — so family know which vehicle to look for.
          */
-        data class ShareVehicle(val driver: DriverAccountStore.Account, val plate: String = "") : Stage
+        data class ShareVehicle(val plate: String = "") : Stage
 
         /** Riding along, step two: who should see where the rider is. */
-        data class ShareSetup(val driver: DriverAccountStore.Account, val plate: String) : Stage
+        data class ShareSetup(val plate: String) : Stage
 
         /** Shared: family can follow the phone live. [named] are the contacts typed on this phone. */
         data class Sharing(val share: RideSharesApi.ShareView, val named: List<String> = emptyList()) : Stage
@@ -160,11 +164,11 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
     val stage: StateFlow<Stage> = _stage.asStateFlow()
 
     private val _busy = MutableStateFlow(false)
-    val busy: StateFlow<Boolean> = _busy.asStateFlow()
+    override val busy: StateFlow<Boolean> = _busy.asStateFlow()
 
     /** The last refusal, in the server's own words. Cleared on the next attempt. */
     private val _error = MutableStateFlow<String?>(null)
-    val error: StateFlow<String?> = _error.asStateFlow()
+    override val error: StateFlow<String?> = _error.asStateFlow()
 
     /** One pairing at a time; see [pairToVehicle]. */
     private val pairingLock = Mutex()
@@ -184,16 +188,16 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     /** Riding along: naming the vehicle and family, sharing, and stopping. */
-    val sharing = RideShareActions(
+    override val sharing: RideShareActions = RideShareActions(
         shares = shares,
         access = rideAccess,
         named = NamedContactsStore(application),
         scope = viewModelScope,
-        stage = _stage,
+        shown = { _stage.value },
+        show = { _stage.value = it },
         busy = _busy,
         attempt = ::attempt,
-        account = { app.account.account.value },
-        home = ::noOpenWork,
+        leave = { _stage.value = noOpenWork() },
         notAllowed = ::notAllowed,
     )
 
@@ -259,11 +263,60 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
             return Stage.Unreachable
         } ?: return Stage.SignedOut
 
+        /*
+         * Somebody who does not drive, signed in here before both apps became
+         * one: a Personal owner who used the driver app to ride along. Their
+         * home is the owner's side, and riding along is there too.
+         */
+        val business = api.business.value
+        if (!api.drives && business != null) {
+            return try {
+                moveToOwnerSide(business)
+                Stage.SignedOut
+            } catch (failure: DriverApi.Failure) {
+                DebugLog.info(TAG, "Could not open the owner's side: ${failure.message}")
+                Stage.Unreachable
+            }
+        }
         return stageForOpenAssignment(driver)
     }
 
+    /** The one sign-in. Saarthi says whose account it is, and that side of Vahak opens. */
     fun signIn(email: String, password: String) {
-        attempt { _stage.value = afterSignIn(api.signIn(email.trim(), password)) }
+        attempt {
+            when (val entry = api.signIn(email.trim(), password)) {
+                is DriverApi.Entry.Driver -> _stage.value = afterSignIn(entry.account)
+                is DriverApi.Entry.Owner -> app.ownerSide.open(entry.refreshToken)
+            }
+        }
+    }
+
+    /**
+     * Open the driver's screens for somebody signed in on the owner's side who
+     * also drives. [onTaken] runs once the session is kept here, so the other
+     * side can let go of it.
+     */
+    fun openFor(refreshToken: String, onTaken: () -> Unit) {
+        attempt {
+            val driver = api.restoreWith(refreshToken) ?: throw DriverApi.Failure.SignedOut
+            _stage.value = Stage.Restoring
+            onTaken()
+            _stage.value = afterSignIn(driver)
+        }
+    }
+
+    /** Open this driver's own business, on the owner's side. The shift, if one is on, carries on. */
+    fun openBusiness() {
+        val business = api.business.value ?: return
+        attempt { moveToOwnerSide(business) }
+    }
+
+    /** The session goes over first and is forgotten here after, so a failure on the way loses nothing. */
+    private suspend fun moveToOwnerSide(business: DriverApi.Business) {
+        app.ownerSide.open(api.handOver(business))
+        rideAccess.forget()
+        api.forget()
+        _stage.value = Stage.SignedOut
     }
 
     fun register(request: DriverApi.RegisterRequest) {
@@ -410,7 +463,7 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
     fun chooseDriving() = moveOn(Stage::ChooseVehicle)
 
     /** "I'm riding along" — on to typing the vehicle's number. */
-    fun chooseRiding() = moveOn { Stage.ShareVehicle(it) }
+    fun chooseRiding() = moveOn { Stage.ShareVehicle() }
 
     /**
      * Back to "How are you travelling?" — from either branch, or once a share
@@ -421,6 +474,8 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
         _error.value = null
         viewModelScope.launch { _stage.value = home(driver) }
     }
+
+    override fun leaveRide() = chooseAgain()
 
     private fun moveOn(next: (DriverAccountStore.Account) -> Stage) {
         val driver = app.account.account.value ?: return
@@ -542,7 +597,7 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
             _error.value = text(R.string.session_expired)
             Stage.SignedOut
         } else {
-            if (canLockApp(app)) app.preferences.setAppLock(true)
+            if (canLockApp(getApplication())) app.phone.setAppLock(true)
             stageForOpenAssignment(driver)
         }
     }
@@ -607,7 +662,7 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
-    fun clearError() {
+    override fun clearError() {
         _error.value = null
     }
 
@@ -773,7 +828,7 @@ class DriverViewModel(application: Application) : AndroidViewModel(application) 
      * Through [Language.wrap] because only the activity's context carries the
      * in-app language; the application's own resources follow the phone.
      */
-    private fun text(@StringRes id: Int, vararg args: Any): String = Language.wrap(app).getString(id, *args)
+    private fun text(@StringRes id: Int, vararg args: Any): String = Language.wrap(getApplication()).getString(id, *args)
 
     private companion object {
         const val TAG = "DriverViewModel"

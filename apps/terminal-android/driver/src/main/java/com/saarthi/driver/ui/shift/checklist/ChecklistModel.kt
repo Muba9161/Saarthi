@@ -6,8 +6,8 @@ import androidx.compose.ui.graphics.Color
 import com.saarthi.core.network.ChecklistItemDto
 import com.saarthi.core.network.ChecklistResultDto
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.Saarthi
+import com.saarthi.design.Lucide
+import com.saarthi.design.Saarthi
 
 /**
  * The answers a driver can give, each with the status the server records.

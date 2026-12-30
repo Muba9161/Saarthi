@@ -30,21 +30,20 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.saarthi.driver.R
 import com.saarthi.driver.data.DriverAccountStore
 import com.saarthi.driver.data.DriverPreferences
 import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.design.AppName
+import com.saarthi.design.AppName
 import com.saarthi.driver.ui.common.rememberSaarthiPhoto
-import com.saarthi.driver.ui.design.Avatar
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.StepHeader
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.design.Avatar
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.StepHeader
+import com.saarthi.design.pressable
 import com.saarthi.driver.ui.profile.ProfileSheet
 
 /*
@@ -53,7 +52,7 @@ import com.saarthi.driver.ui.profile.ProfileSheet
  * show a refusal the same way.
  */
 
-/** The mark, where the driver is, and their avatar — which opens the profile. */
+/** Where the driver is, and their picture, which opens the profile. */
 @Composable
 internal fun StartHeader(
     driver: DriverAccountStore.Account,
@@ -64,10 +63,9 @@ internal fun StartHeader(
     StepHeader(eyebrow = AppName.APP, title = title, modifier = modifier) {
         Avatar(
             driver.name,
-            size = 44.dp,
+            size = 48.dp,
             brand = true,
-            fontSize = 15.sp,
-            photo = rememberSaarthiPhoto(driver.avatarUrl, 44.dp),
+            photo = rememberSaarthiPhoto(driver.avatarUrl, 48.dp),
             modifier = Modifier.pressable(scale = 0.94f, label = stringResource(R.string.profile_open), onClick = onProfile),
         )
     }

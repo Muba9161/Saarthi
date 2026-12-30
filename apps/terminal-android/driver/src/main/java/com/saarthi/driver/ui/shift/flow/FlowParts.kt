@@ -39,15 +39,16 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.RingSpinner
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SuccessDisc
-import com.saarthi.driver.ui.design.SystemBars
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.rise
+import com.saarthi.design.Ease
+import com.saarthi.design.LineIcon
+import com.saarthi.design.RingSpinner
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SuccessDisc
+import com.saarthi.design.SystemBars
+import com.saarthi.design.page
+import com.saarthi.design.popIn
+import com.saarthi.design.rise
 
 /**
  * A full-screen flow that rises over the shift: the safety check, the fuel slip.
@@ -86,7 +87,7 @@ internal fun FlowPanel(
         Column(
             Modifier
                 .fillMaxSize()
-                .background(c.canvas)
+                .page()
                 // A hit target of its own, so a tap on an empty part of the
                 // panel never reaches the tab underneath.
                 .pointerInput(Unit) {}

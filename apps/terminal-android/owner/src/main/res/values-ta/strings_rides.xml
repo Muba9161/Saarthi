@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rides_live_yours">உங்கள் பயணம்</string>
+    <string name="rides_along_title">உடன் பயணம்</string>
+    <string name="rides_along_detail">கேப், ஆட்டோ அல்லது வேறொருவரின் வண்டியில் பயணிக்கிறீர்களா? குடும்பத்தினர் உங்களை நேரலையில் பார்க்கலாம்.</string>
+    <string name="rides_along_on">உங்கள் பயணம் பகிரப்படுகிறது</string>
+    <string name="rides_along_on_detail">பார்க்க அல்லது பகிர்வதை நிறுத்த தட்டவும்</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The "+" in the bar and what it offers. -->
+    <string name="ui_quick_title">நீங்கள் என்ன செய்ய வேண்டும்?</string>
+    <string name="ui_quick_add">சேர்</string>
+    <string name="ui_quick_post">உங்கள் தேவையை பதிவிடுங்கள்</string>
+    <string name="ui_quick_ask_detail">பேசுங்கள் அல்லது எழுதுங்கள்</string>
+    <string name="ui_quick_listing_detail">பொருள், விலை, இருப்பு</string>
+    <string name="ui_quick_fuel_detail">பம்ப் ரசீதின் ஒரு படம்</string>
+    <string name="ui_quick_trip_detail">வாகனத்தையும் இடத்தையும் தேர்ந்தெடுங்கள்</string>
+    <string name="ui_quick_paper">ஆவணத்தைப் பதிவேற்று</string>
+    <string name="ui_quick_paper_detail">காப்பீடு, PUC, பெர்மிட்</string>
+    <string name="ui_quick_driver_detail">அவர்களின் போனுக்கான உள்நுழைவு</string>
+    <string name="ui_quick_service_detail">பில்லின் ஒரு படத்திலிருந்து</string>
+</resources>

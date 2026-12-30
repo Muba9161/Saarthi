@@ -55,19 +55,19 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.network.StreakDto
-import com.saarthi.core.ui.LocalReducedMotion
+import com.saarthi.design.LocalReducedMotion
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Brand
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rememberLoop
+import com.saarthi.design.Brand
+import com.saarthi.design.Ease
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.IconWell
+import com.saarthi.design.LineIcon
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.card
+import com.saarthi.design.pressable
+import com.saarthi.design.rememberLoop
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 
@@ -297,7 +297,7 @@ private fun TruckPin(modifier: Modifier = Modifier) {
             Modifier
                 .size(PIN_SIZE)
                 .clip(RoundedCornerShape(10.dp))
-                .background(Brush.linearGradient(listOf(Brand.navyBright, Brand.navy)))
+                .background(Brush.linearGradient(listOf(Brand.nightBright, Brand.night)))
                 .border(1.5.dp, Color.White.copy(alpha = 0.5f), RoundedCornerShape(10.dp)),
             contentAlignment = Alignment.Center,
         ) {
@@ -306,7 +306,7 @@ private fun TruckPin(modifier: Modifier = Modifier) {
         Box(
             Modifier
                 .size(width = 2.dp, height = PIN_STAND)
-                .background(Brand.navy.copy(alpha = 0.5f)),
+                .background(Brand.night.copy(alpha = 0.5f)),
         )
     }
 }

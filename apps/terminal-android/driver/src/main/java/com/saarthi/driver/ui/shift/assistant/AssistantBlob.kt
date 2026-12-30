@@ -30,12 +30,12 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.domain.AssistantState
-import com.saarthi.driver.ui.design.Brand
-import com.saarthi.driver.ui.design.DarkPalette
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.LightPalette
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.rememberLoop
+import com.saarthi.design.Brand
+import com.saarthi.design.DarkPalette
+import com.saarthi.design.Ease
+import com.saarthi.design.LightPalette
+import com.saarthi.design.Saarthi
+import com.saarthi.design.rememberLoop
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -318,4 +318,4 @@ private const val BARS = 5
 private const val DOTS = 3
 
 private val OuterColors = listOf(LightPalette.primary, DarkPalette.primary, Brand.saffron, Brand.green, LightPalette.primary)
-private val MiddleColors = listOf(DarkPalette.primary, Brand.saffron, Color(0xFF86ABF2), DarkPalette.primary)
+private val MiddleColors = listOf(DarkPalette.primary, Brand.saffron, Brand.saffronSoft, DarkPalette.primary)

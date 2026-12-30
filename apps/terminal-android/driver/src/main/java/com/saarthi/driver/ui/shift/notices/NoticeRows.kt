@@ -30,22 +30,22 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.network.DriverNotificationDto
-import com.saarthi.core.ui.LocalReducedMotion
+import com.saarthi.design.LocalReducedMotion
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Brand
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiCard
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.Skeleton
-import com.saarthi.driver.ui.design.bottomRule
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.rememberLoop
+import com.saarthi.design.Brand
+import com.saarthi.design.Ease
+import com.saarthi.design.IconWell
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiCard
+import com.saarthi.design.Saarthi
+import com.saarthi.design.Skeleton
+import com.saarthi.design.bottomRule
+import com.saarthi.design.card
+import com.saarthi.design.rememberLoop
 import java.time.Instant
 
 /** An unread notice, on its own card with an icon for what it is about. */

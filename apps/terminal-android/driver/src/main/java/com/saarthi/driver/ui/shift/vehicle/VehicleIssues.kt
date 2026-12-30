@@ -30,18 +30,18 @@ import androidx.compose.ui.unit.dp
 import com.saarthi.core.network.IssueDto
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.ChoiceChip
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.MapInk
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.NotesField
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.rise
+import com.saarthi.design.ChoiceChip
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.LinkButton
+import com.saarthi.design.MapInk
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.NotesField
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.Saarthi
+import com.saarthi.design.popIn
+import com.saarthi.design.rise
 import com.saarthi.driver.ui.shift.humanised
 
 /** The categories the server accepts for a reported problem, in the order the design shows them. */

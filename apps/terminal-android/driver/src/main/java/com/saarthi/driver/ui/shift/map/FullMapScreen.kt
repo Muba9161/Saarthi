@@ -37,13 +37,13 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.MapInk
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rememberLoop
-import com.saarthi.driver.ui.design.rise
+import com.saarthi.design.CircleButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.MapInk
+import com.saarthi.design.SType
+import com.saarthi.design.pressable
+import com.saarthi.design.rememberLoop
+import com.saarthi.design.rise
 import com.saarthi.driver.ui.shift.link
 import kotlin.math.roundToInt
 

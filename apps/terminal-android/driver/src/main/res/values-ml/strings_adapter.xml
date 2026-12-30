@@ -14,9 +14,9 @@
     <string name="adapter_no_radio_title">ഈ ഫോണിൽ ബ്ലൂടൂത്ത് ഇല്ല</string>
     <string name="adapter_no_radio_body">ഈ ഫോണിന് വാഹന അഡാപ്റ്ററുമായി കണക്റ്റ് ചെയ്യാനാവില്ല.</string>
     <string name="adapter_permission_title">ബ്ലൂടൂത്ത് അനുവദിക്കുക</string>
-    <string name="adapter_permission_body">അഡാപ്റ്ററുമായി സംസാരിക്കുന്നതിന് മുമ്പ് അടുത്തുള്ള ഉപകരണങ്ങളുമായി കണക്റ്റ് ചെയ്യാൻ ഹംസഫറിന് അനുമതി വേണം.</string>
+    <string name="adapter_permission_body">അഡാപ്റ്ററുമായി സംസാരിക്കുന്നതിന് മുമ്പ് അടുത്തുള്ള ഉപകരണങ്ങളുമായി കണക്റ്റ് ചെയ്യാൻ വാഹക്കിന് അനുമതി വേണം.</string>
     <string name="adapter_permission_allow">അനുവദിക്കുക</string>
-    <string name="adapter_permission_refused">അനുമതി നിഷേധിച്ചു. ഫോണിന്റെ സെറ്റിംഗ്സിൽ ഹംസഫറിന് അടുത്തുള്ള ഉപകരണങ്ങൾ (Nearby devices) അനുവദിക്കുക.</string>
+    <string name="adapter_permission_refused">അനുമതി നിഷേധിച്ചു. ഫോണിന്റെ സെറ്റിംഗ്സിൽ വാഹക്കിന് അടുത്തുള്ള ഉപകരണങ്ങൾ (Nearby devices) അനുവദിക്കുക.</string>
     <string name="adapter_open_app_settings">സെറ്റിംഗ്സ് തുറക്കുക</string>
     <string name="adapter_off_title">ബ്ലൂടൂത്ത് ഓഫ് ആണ്</string>
     <string name="adapter_off_body">അഡാപ്റ്ററുമായി കണക്റ്റ് ചെയ്യാൻ ബ്ലൂടൂത്ത് ഓണാക്കുക.</string>

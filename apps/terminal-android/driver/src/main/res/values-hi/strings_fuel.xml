@@ -8,7 +8,7 @@
     <string name="fuel_photograph">पर्ची की फ़ोटो लें</string>
     <string name="fuel_taking">फ़ोटो ली जा रही है…</string>
     <string name="fuel_photo_first">पहले पर्ची की फ़ोटो लें - यही आँकड़ों का सबूत है।</string>
-    <string name="fuel_camera_needed">पर्ची की फ़ोटो लेने के लिए हमसफ़र को कैमरा चाहिए। कैमरे की अनुमति दें, फिर वापस आएँ।</string>
+    <string name="fuel_camera_needed">पर्ची की फ़ोटो लेने के लिए वाहक को कैमरा चाहिए। कैमरे की अनुमति दें, फिर वापस आएँ।</string>
     <string name="fuel_open_settings">सेटिंग खोलें</string>
     <string name="fuel_photo_alt">आपकी खींची हुई पर्ची की फ़ोटो</string>
     <string name="fuel_retake">फिर से लें</string>

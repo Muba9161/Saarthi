@@ -1,3 +1,59 @@
+# Saarthi Android apps
+
+Two apps are built from this folder:
+
+| App | Module | Package | For |
+| --- | --- | --- | --- |
+| **Vahak** | `:vahak` | `com.saarthi.driver` | Everybody's own phone: owners and drivers in one app |
+| **Saarthi Terminal** | `:terminal` | `com.saarthi.terminal` | The tablet fitted in the vehicle |
+
+They share their modules:
+
+```
+:core      telemetry, map, cockpit, checklist, trips, updates
+:design    the Vahak look: colours, type, controls, pictures, splash
+:phone     choices kept on the phone: language, appearance, App lock, assistant face
+:driver    the driver's screens
+:owner     the owner's screens: fleet, personal, customer, seller, travel, association
+:vahak     the way in: one activity, the splash, sign in, and which side opens
+:terminal  the tablet's app
+```
+
+`:driver` and `:owner` never import each other. Anything both need belongs in
+`:phone`, `:design` or `:core`.
+
+---
+
+# Vahak
+
+One app replaces the two phone apps that came before it: Humsafar for drivers,
+and the owner app that lived in `apps/owner-android`. Everybody signs in on the
+same screen and the account decides what opens. Only a driver can create an
+account in the app; an owner signs up on the website.
+
+It keeps the package name and the signing key Humsafar was released with, so a
+phone that carries Humsafar is offered Vahak as an ordinary update. A phone with
+the old owner app has to install Vahak once: it is a different package.
+
+```bash
+./gradlew :vahak:assembleDebug        # talks to http://localhost:4000
+adb reverse tcp:4000 tcp:4000         # so that is the API on this computer
+
+./gradlew :vahak:assembleRelease \
+  -PreleaseStoreFile=... -PreleaseStorePassword=... \
+  -PreleaseKeyAlias=... -PreleaseKeyPassword=...
+
+./gradlew :core:testDebugUnitTest :driver:testDebugUnitTest :owner:testDebugUnitTest
+```
+
+Push notifications need the four `firebase...` settings named in
+`vahak/build.gradle.kts`; without them push is off and nothing else changes.
+
+The words exist in English and seven Indian languages.
+`driver/src/test/.../LanguageCoverageTest` fails when a language is missing one.
+
+---
+
 # Saarthi Terminal
 
 The driver-facing digital cockpit for a vehicle-mounted Android tablet.
@@ -63,13 +119,13 @@ this app could produce.
 ```bash
 # Point at your own API. The default is the emulator's host alias, which is
 # useless anywhere else — deliberately, so a mispointed build fails loudly.
-./gradlew assembleDebug -PsaarthiApiUrl=http://192.168.1.20:4000
+./gradlew :terminal:assembleDebug -PsaarthiApiUrl=http://192.168.1.20:4000
 
 # Or put it in local.properties:
 #   saarthiApiUrl=http://192.168.1.20:4000
 #   sdk.dir=C:/Users/you/AppData/Local/Android/Sdk
 
-./gradlew assembleRelease
+./gradlew :terminal:assembleRelease
 ./gradlew testDebugUnitTest
 ```
 

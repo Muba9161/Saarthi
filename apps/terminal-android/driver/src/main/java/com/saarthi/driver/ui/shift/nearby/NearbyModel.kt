@@ -7,7 +7,7 @@ import com.saarthi.core.domain.bearing
 import com.saarthi.core.network.NearbyPlaceDto
 import com.saarthi.core.telemetry.Position
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Lucide
+import com.saarthi.design.Lucide
 
 /** The kinds of place, keyed as the services endpoint names them. */
 internal enum class ServiceKind(val key: String, @StringRes val label: Int, @StringRes val title: Int, val icon: String) {

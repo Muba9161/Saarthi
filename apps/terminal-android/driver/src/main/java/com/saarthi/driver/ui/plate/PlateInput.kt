@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.saarthi.driver.ui.design.PlateField
+import com.saarthi.design.PlateField
 
 /**
  * The vehicle-number field, typed or read off the plate with the camera.

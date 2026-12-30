@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="people_gate_drivers_title">તમે આ વ્યવસાય માટે વાહન ચલાવો છો</string>
+    <string name="people_gate_drivers_lead">ટ્રિપ, કાગળો અને રસ્તો ડ્રાઇવર સ્ક્રીન પર છે. આ જ ખાતાથી તે ખોલો.</string>
+    <string name="people_driver_screens">ડ્રાઇવર સ્ક્રીન</string>
+    <string name="people_driver_screens_detail">વાહન પસંદ કરો અને ચલાવવાનું શરૂ કરો</string>
+    <string name="people_driver_screens_open">ડ્રાઇવર સ્ક્રીન ખોલો</string>
+</resources>

@@ -40,7 +40,7 @@ import java.util.concurrent.TimeUnit
 class DriverApi(
     baseUrl: String,
     private val account: DriverAccountStore,
-) {
+) : AccountCalls {
 
     @Volatile
     var baseUrl: String = baseUrl.trimEnd('/')
@@ -151,7 +151,12 @@ class DriverApi(
     )
 
     @Serializable
-    data class SessionOrganization(val id: String? = null, val name: String? = null)
+    data class SessionOrganization(
+        val id: String? = null,
+        val name: String? = null,
+        /** The person's role there. `DRIVER` is the one whose home is the driver's side. */
+        val membershipRole: String? = null,
+    )
 
     @Serializable
     data class SessionDriver(val awaitingFleet: Boolean = false, val licenseNumber: String? = null)
@@ -160,6 +165,8 @@ class DriverApi(
     data class SessionDto(
         val user: SessionUser? = null,
         val organization: SessionOrganization? = null,
+        /** Every business this person belongs to. */
+        val organizations: List<SessionOrganization> = emptyList(),
         val driver: SessionDriver? = null,
         val permissions: List<String> = emptyList(),
         /** The account's "Festive looks". A server too old to send it means on. */
@@ -192,7 +199,25 @@ class DriverApi(
     private val _seesFullRc = MutableStateFlow(false)
     val seesFullRc: StateFlow<Boolean> = _seesFullRc.asStateFlow()
 
+    /**
+     * The owner's side of Vahak, for a driver who also has a business there:
+     * [organizationId] is the business to move the session to first, or null
+     * when the session already acts for it. Null for a driver and nothing else.
+     */
+    class Business(val name: String?, val organizationId: String?)
+
+    private val _business = MutableStateFlow<Business?>(null)
+    val business: StateFlow<Business?> = _business.asStateFlow()
+
+    /** False once the session turns out to belong to somebody who does not drive at all. */
+    var drives: Boolean = true
+        private set
+
     private fun rememberSession(session: SessionDto?) {
+        if (session != null) {
+            drives = session.belongsToDriver() || session.driver != null
+            _business.value = session.business()
+        }
         if (session != null) _seesFullRc.value = FULL_RC_PERMISSION in session.permissions
         val driver = session?.driver ?: return
         _fleet.value = Fleet(
@@ -218,11 +243,46 @@ class DriverApi(
         val session: SessionDto? = null,
     )
 
-    suspend fun signIn(email: String, password: String): DriverAccountStore.Account =
-        authenticate(
-            "/api/v1/auth/login",
-            json.encodeToString(SignInRequest.serializer(), SignInRequest(email, password)),
-        )
+    /** Who signed in, and so which side of Vahak opens. */
+    sealed interface Entry {
+        /** A driver: the session is kept here. */
+        class Driver(val account: DriverAccountStore.Account) : Entry
+
+        /** Anybody else: nothing is kept here, and the owner's side takes [refreshToken] over. */
+        class Owner(val refreshToken: String) : Entry
+    }
+
+    /**
+     * The one sign-in, for everybody. Saarthi says whose account it is, never
+     * the phone: a driver's opens here, and any other is passed on.
+     */
+    suspend fun signIn(email: String, password: String): Entry {
+        val auth = tokens("/api/v1/auth/login", json.encodeToString(SignInRequest.serializer(), SignInRequest(email, password)))
+        val refresh = auth.refreshToken
+        return if (auth.session?.belongsToDriver() == false && refresh != null) Entry.Owner(refresh) else Entry.Driver(keep(auth))
+    }
+
+    /**
+     * Give this session up to the owner's side, moved to [business] first when
+     * it acts for the fleet the person drives for. The refresh token is
+     * returned and stays here until [forget], so nothing is lost if the other
+     * side cannot take it.
+     */
+    suspend fun handOver(business: Business): String {
+        business.organizationId?.let { id ->
+            val raw = send(
+                "POST",
+                "/api/v1/auth/switch-organization",
+                json.encodeToString(SwitchRequest.serializer(), SwitchRequest(id)),
+            )
+            val auth = json.decodeFromString(Envelope.serializer(AuthDto.serializer()), raw).data
+            account.account.value?.takeIf { auth != null }?.let { account.store(it, auth!!.accessToken, auth.expiresIn, auth.refreshToken) }
+        }
+        return account.refreshToken ?: throw Failure.SignedOut
+    }
+
+    @Serializable
+    private data class SwitchRequest(val organizationId: String)
 
     @Serializable
     private data class ForgotPasswordRequest(val email: String)
@@ -358,11 +418,16 @@ class DriverApi(
     private fun Failure.rejectsCredential(): Boolean =
         this is Failure.Refused && status in REJECTED_CREDENTIAL_STATUSES
 
-    private suspend fun authenticate(path: String, body: String): DriverAccountStore.Account {
-        val raw = send("POST", path, body, authenticated = false)
-        val auth = json.decodeFromString(Envelope.serializer(AuthDto.serializer()), raw).data
-            ?: throw Failure.Refused(200, "Saarthi answered but sent nothing back.")
+    private suspend fun authenticate(path: String, body: String): DriverAccountStore.Account = keep(tokens(path, body))
 
+    /** A new session, not yet kept anywhere. */
+    private suspend fun tokens(path: String, body: String): AuthDto {
+        val raw = send("POST", path, body, authenticated = false)
+        return json.decodeFromString(Envelope.serializer(AuthDto.serializer()), raw).data
+            ?: throw Failure.Refused(200, "Saarthi answered but sent nothing back.")
+    }
+
+    private fun keep(auth: AuthDto): DriverAccountStore.Account {
         val user = auth.session?.user
             ?: throw Failure.Refused(200, "Saarthi did not say who signed in.")
 
@@ -443,8 +508,15 @@ class DriverApi(
     /** Give up the session on this phone, and tell the server to forget it. */
     suspend fun signOut() {
         runCatching { send("POST", "/api/v1/auth/logout", "{}", authenticated = true) }
+        forget()
+    }
+
+    /** Forget the session here and nowhere else: it lives on, on the owner's side. */
+    fun forget() {
         account.clear()
+        drives = true
         _fleet.value = null
+        _business.value = null
         _licenceMissing.value = false
         _seesFullRc.value = false
     }
@@ -611,7 +683,7 @@ class DriverApi(
     private data class ApiError(val code: String? = null, val message: String? = null)
 
     /** A signed-in POST, for this client and the account's other features — see [OwnerRcApi]. */
-    internal suspend fun <T> post(path: String, body: String, serializer: KSerializer<T>): T {
+    override suspend fun <T> post(path: String, body: String, serializer: KSerializer<T>): T {
         val raw = send("POST", path, body)
         return json.decodeFromString(Envelope.serializer(serializer), raw).data
             ?: throw Failure.Refused(200, "Saarthi answered but sent nothing back.")
@@ -676,7 +748,7 @@ class DriverApi(
     }
 
     /** A signed-in GET, likewise. Null when the server answered with nothing. */
-    internal suspend fun <T> get(path: String, serializer: KSerializer<T>): T? {
+    override suspend fun <T> get(path: String, serializer: KSerializer<T>): T? {
         val raw = send("GET", path, null)
         return json.decodeFromString(Envelope.serializer(serializer), raw).data
     }
@@ -793,4 +865,19 @@ class DriverApi(
 
         val JSON_MEDIA = "application/json; charset=utf-8".toMediaType()
     }
+}
+
+/** The role whose home is the driver's side of Vahak. */
+private const val DRIVER_ROLE = "DRIVER"
+
+/** Whether this session is a driver's: they drive for the business it acts for, or have none. */
+internal fun DriverApi.SessionDto.belongsToDriver(): Boolean =
+    organization?.membershipRole?.let { it == DRIVER_ROLE } ?: (driver != null)
+
+/** The business this person has besides driving, if any: the one the session acts for first. */
+internal fun DriverApi.SessionDto.business(): DriverApi.Business? {
+    val now = organization
+    if (now?.membershipRole != null && now.membershipRole != DRIVER_ROLE) return DriverApi.Business(now.name, organizationId = null)
+    val other = organizations.firstOrNull { it.id != null && it.membershipRole != null && it.membershipRole != DRIVER_ROLE } ?: return null
+    return DriverApi.Business(other.name, other.id)
 }

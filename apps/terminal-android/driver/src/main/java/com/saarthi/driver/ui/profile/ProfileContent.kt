@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -35,33 +33,34 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.saarthi.core.voice.canListenQuietly
+import com.saarthi.design.Appearance
+import com.saarthi.design.Aurora
+import com.saarthi.design.Avatar
+import com.saarthi.design.Brand
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.GroupLabel
+import com.saarthi.design.InfoRow
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.LiveDot
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SaarthiSwitch
+import com.saarthi.design.brandGradient
+import com.saarthi.design.card
+import com.saarthi.design.pressable
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import com.saarthi.driver.R
 import com.saarthi.driver.data.DriverPreferences
 import com.saarthi.driver.festive.FestiveLooksSetting
 import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.common.LanguageRows
 import com.saarthi.driver.ui.common.rememberSaarthiPhoto
-import com.saarthi.driver.ui.design.Aurora
-import com.saarthi.driver.ui.design.Avatar
-import com.saarthi.driver.ui.design.Brand
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.GroupLabel
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.LiveDot
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.SaarthiSwitch
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.bottomRule
-import com.saarthi.driver.ui.design.brandGradient
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
 import com.saarthi.driver.ui.score.ScoreCard
+import com.saarthi.phone.LanguageRows
+import com.saarthi.phone.PhonePreferences
 
 /** What the profile shows about the shift, when there is one. */
 class ShiftDetails(val plate: String, val stateWord: String, val hoursToday: String)
@@ -93,9 +92,14 @@ fun ProfileContent(
     val account by driver.account.collectAsState()
     val fleet by driver.fleet.collectAsState()
     val licenceMissing by driver.licenceMissing.collectAsState()
+    val business by driver.business.collectAsState()
+    val busy by driver.busy.collectAsState()
+    val problem by driver.error.collectAsState()
     val instruments by preferences.instruments.collectAsState()
     val wakeWord by preferences.wakeWord.collectAsState()
-    val appearance by preferences.appearance.collectAsState()
+    val context = LocalContext.current
+    val phone = PhonePreferences.from(context)
+    val appearance by phone.appearance.collectAsState()
 
     Column(modifier, verticalArrangement = Arrangement.spacedBy(14.dp)) {
         BrandCard(
@@ -142,6 +146,21 @@ fun ProfileContent(
             }
         }
 
+        business?.let { own ->
+            Column(Modifier.card().rise(stagger(3))) {
+                SettingRow(
+                    icon = Lucide.briefcase,
+                    accent = true,
+                    title = stringResource(R.string.profile_open_business),
+                    subtitle = problem ?: own.name,
+                    divider = false,
+                    onClick = { if (!busy) driver.openBusiness() },
+                ) {
+                    LineIcon(Lucide.chevronRight, size = 18.dp, color = c.subtle)
+                }
+            }
+        }
+
         GroupLabel(stringResource(R.string.profile_map), Modifier.rise(stagger(3)))
         Column(Modifier.card().rise(stagger(3))) {
             val label = stringResource(R.string.profile_instruments)
@@ -178,7 +197,6 @@ fun ProfileContent(
             val onToast = stringResource(R.string.toast_wake_word_on)
             val offToast = stringResource(R.string.toast_wake_word_off)
             // Only phones with offline speech can listen for the phrase without chiming.
-            val context = LocalContext.current
             val possible = remember { canListenQuietly(context) }
             SettingRow(
                 icon = Lucide.mic,
@@ -201,14 +219,14 @@ fun ProfileContent(
         }
 
         GroupLabel(stringResource(R.string.profile_appearance), Modifier.rise(stagger(5)))
-        AppearancePicker(appearance, preferences::setAppearance, Modifier.rise(stagger(5)))
+        AppearancePicker(appearance, phone::setAppearance, Modifier.rise(stagger(5)))
         FestiveLooksSetting(actions.toast, Modifier.rise(stagger(5)))
 
         GroupLabel(stringResource(R.string.profile_language), Modifier.rise(stagger(6)))
-        LanguageRows(Modifier.card().rise(stagger(6)))
+        LanguageRows(Modifier.rise(stagger(6)))
 
         GroupLabel(stringResource(R.string.profile_security), Modifier.rise(stagger(7)))
-        SecurityCard(preferences, Modifier.rise(stagger(7)))
+        SecurityCard(phone, Modifier.rise(stagger(7)))
 
         SaarthiButton(
             stringResource(R.string.profile_sign_out),
@@ -343,35 +361,21 @@ private fun WorkRow(
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val c = Saarthi.colors
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = 64.dp)
-            .bottomRule(c.border)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        IconWell(
-            icon,
-            well = if (highlighted) c.successSoft else c.sunken,
-            ink = if (highlighted) c.success else c.muted,
-            size = 36.dp,
-            radius = 12.dp,
-            iconSize = 18.dp,
-        )
-        Column(Modifier.weight(1f)) {
-            Text(label, style = SType.small, color = c.muted)
-            Text(value, style = SType.rowTitle, color = c.fg)
-        }
-        trailing?.invoke()
-    }
+    InfoRow(
+        icon,
+        value,
+        label,
+        Modifier.padding(horizontal = 16.dp),
+        ink = if (highlighted) c.success else c.fg,
+        divider = true,
+        control = trailing,
+    )
 }
 
 /** A setting: icon, what it is, how it is set now, and its control. */
 @Composable
 internal fun SettingRow(
-    icon: String?,
+    icon: String,
     title: String,
     subtitle: String?,
     divider: Boolean,
@@ -380,41 +384,23 @@ internal fun SettingRow(
     control: @Composable () -> Unit,
 ) {
     val c = Saarthi.colors
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .defaultMinSize(minHeight = if (subtitle != null) 72.dp else 60.dp)
-            .bottomRule(c.border, show = divider)
-            .then(if (onClick != null) Modifier.pressable(label = title, scale = 0.99f, onClick = onClick) else Modifier)
-            .padding(horizontal = 16.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-    ) {
-        if (icon != null) {
-            IconWell(
-                icon,
-                well = if (accent) c.primarySoft else c.sunken,
-                ink = if (accent) c.primary else c.muted,
-                size = 36.dp,
-                radius = 12.dp,
-                iconSize = 18.dp,
-            )
-        } else {
-            Spacer(Modifier.width(36.dp))
-        }
-        Column(Modifier.weight(1f)) {
-            Text(title, style = SType.rowTitle, color = c.fg)
-            if (subtitle != null) Text(subtitle, style = SType.small, color = c.muted)
-        }
-        control()
-    }
+    InfoRow(
+        icon,
+        title,
+        subtitle,
+        Modifier.padding(horizontal = 16.dp),
+        ink = if (accent) c.primary else c.fg,
+        divider = divider,
+        onClick = onClick,
+        control = control,
+    )
 }
 
 /** Phone, Light or Dark — with a swatch of each, and a word on why the map stays dark. */
 @Composable
 private fun AppearancePicker(
-    current: DriverPreferences.Appearance,
-    onPick: (DriverPreferences.Appearance) -> Unit,
+    current: Appearance,
+    onPick: (Appearance) -> Unit,
     modifier: Modifier,
 ) {
     val c = Saarthi.colors
@@ -425,7 +411,7 @@ private fun AppearancePicker(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            DriverPreferences.Appearance.entries.forEach { option ->
+            Appearance.entries.forEach { option ->
                 val on = option == current
                 val shape = RoundedCornerShape(16.dp)
                 Column(
@@ -443,9 +429,9 @@ private fun AppearancePicker(
                     Text(
                         stringResource(
                             when (option) {
-                                DriverPreferences.Appearance.PHONE -> R.string.appearance_phone
-                                DriverPreferences.Appearance.LIGHT -> R.string.appearance_light
-                                DriverPreferences.Appearance.DARK -> R.string.appearance_dark
+                                Appearance.PHONE -> R.string.appearance_phone
+                                Appearance.LIGHT -> R.string.appearance_light
+                                Appearance.DARK -> R.string.appearance_dark
                             },
                         ),
                         style = SType.small.copy(fontWeight = if (on) FontWeight.SemiBold else FontWeight.Medium),
@@ -459,7 +445,7 @@ private fun AppearancePicker(
 }
 
 @Composable
-private fun Swatch(option: DriverPreferences.Appearance) {
+private fun Swatch(option: Appearance) {
     val shape = RoundedCornerShape(9.dp)
     val light = Color.White
     val dark = Color(0xFF161618)
@@ -469,9 +455,9 @@ private fun Swatch(option: DriverPreferences.Appearance) {
             .border(1.dp, Saarthi.colors.borderStrong, shape)
             .then(
                 when (option) {
-                    DriverPreferences.Appearance.LIGHT -> Modifier.background(light)
-                    DriverPreferences.Appearance.DARK -> Modifier.background(dark)
-                    DriverPreferences.Appearance.PHONE -> Modifier.background(
+                    Appearance.LIGHT -> Modifier.background(light)
+                    Appearance.DARK -> Modifier.background(dark)
+                    Appearance.PHONE -> Modifier.background(
                         Brush.linearGradient(
                             0.5f to light,
                             0.5f to dark,

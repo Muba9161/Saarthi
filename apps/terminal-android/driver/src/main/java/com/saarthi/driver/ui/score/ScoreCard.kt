@@ -24,13 +24,13 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.Skeleton
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.design.LineIcon
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.Skeleton
+import com.saarthi.design.card
+import com.saarthi.design.pressable
 
 /**
  * The way into My score from the Profile tab: the number on a small dial, its

@@ -27,19 +27,19 @@ import com.saarthi.driver.R
 import com.saarthi.driver.ui.DriverViewModel
 import com.saarthi.driver.ui.auth.LicenceCard
 import com.saarthi.driver.ui.auth.LicenceField
-import com.saarthi.driver.ui.design.BottomSheet
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SuccessDisc
-import com.saarthi.driver.ui.design.brandGradient
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
+import com.saarthi.design.BottomSheet
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SuccessDisc
+import com.saarthi.design.brandGradient
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 
 /**
  * Add the driving licence skipped at sign-up.

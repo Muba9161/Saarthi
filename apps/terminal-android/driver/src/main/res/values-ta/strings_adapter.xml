@@ -14,9 +14,9 @@
     <string name="adapter_no_radio_title">இந்த போனில் ப்ளூடூத் இல்லை</string>
     <string name="adapter_no_radio_body">இந்த போனால் வண்டி அடாப்டருடன் இணைக்க முடியாது.</string>
     <string name="adapter_permission_title">ப்ளூடூத்தை அனுமதி</string>
-    <string name="adapter_permission_body">அடாப்டருடன் பேசுவதற்கு முன், அருகிலுள்ள சாதனங்களுடன் இணைக்க ஹம்சஃபருக்கு அனுமதி தேவை.</string>
+    <string name="adapter_permission_body">அடாப்டருடன் பேசுவதற்கு முன், அருகிலுள்ள சாதனங்களுடன் இணைக்க வாஹக்குக்கு அனுமதி தேவை.</string>
     <string name="adapter_permission_allow">அனுமதி</string>
-    <string name="adapter_permission_refused">அனுமதி மறுக்கப்பட்டது. உங்கள் போன் செட்டிங்ஸில் ஹம்சஃபருக்கு அருகிலுள்ள சாதனங்கள் அனுமதியை வழங்குங்கள்.</string>
+    <string name="adapter_permission_refused">அனுமதி மறுக்கப்பட்டது. உங்கள் போன் செட்டிங்ஸில் வாஹக்குக்கு அருகிலுள்ள சாதனங்கள் அனுமதியை வழங்குங்கள்.</string>
     <string name="adapter_open_app_settings">செட்டிங்ஸைத் திற</string>
     <string name="adapter_off_title">ப்ளூடூத் ஆஃப் செய்யப்பட்டுள்ளது</string>
     <string name="adapter_off_body">அடாப்டருடன் இணைக்க ப்ளூடூத்தை ஆன் செய்யுங்கள்.</string>

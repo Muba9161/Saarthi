@@ -25,11 +25,11 @@ import androidx.compose.ui.unit.dp
 import com.saarthi.core.network.PaperFolderDto
 import com.saarthi.core.network.PapersWalletDto
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.StatusPill
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.StatusPill
+import com.saarthi.design.card
+import com.saarthi.design.pressable
 import java.time.LocalDate
 
 /**
@@ -169,7 +169,7 @@ private fun FolderTile(folder: PaperFolderDto, fromRegister: Boolean, onOpen: ()
     Column(
         modifier
             .heightIn(min = 132.dp)
-            .card(radius = 20.dp)
+            .card(radius = 26.dp)
             .pressable(scale = 0.97f, label = "$name, $meta", onClick = onOpen)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),

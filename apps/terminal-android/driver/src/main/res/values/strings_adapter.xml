@@ -15,9 +15,9 @@
     <string name="adapter_no_radio_title">No Bluetooth on this phone</string>
     <string name="adapter_no_radio_body">This phone cannot connect to a vehicle adapter.</string>
     <string name="adapter_permission_title">Allow Bluetooth</string>
-    <string name="adapter_permission_body">Humsafar needs permission to connect to nearby devices before it can talk to the adapter.</string>
+    <string name="adapter_permission_body">Vahak needs permission to connect to nearby devices before it can talk to the adapter.</string>
     <string name="adapter_permission_allow">Allow</string>
-    <string name="adapter_permission_refused">Permission was refused. Allow Nearby devices for Humsafar in your phone\'s settings.</string>
+    <string name="adapter_permission_refused">Permission was refused. Allow Nearby devices for Vahak in your phone\'s settings.</string>
     <string name="adapter_open_app_settings">Open settings</string>
     <string name="adapter_off_title">Bluetooth is off</string>
     <string name="adapter_off_body">Turn Bluetooth on to connect to the adapter.</string>

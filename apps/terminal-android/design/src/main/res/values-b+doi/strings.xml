@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_back">पिच्छें</string>
+    <string name="sos">SOS</string>
+    <string name="sos_raise">एमरजेंसी दस्सो</string>
+    <string name="field_password">पासवर्ड</string>
+    <string name="password_show">पासवर्ड दस्सो</string>
+    <string name="password_hide">पासवर्ड छपाओ</string>
+    <string name="field_vehicle_number">गड्डी नंबर</string>
+    <string name="pin_delete">आखरी अंक मटाओ</string>
+    <string name="pin_progress">%2$d चों %1$d अंक पाई दित्ते</string>
+    <string name="plate_scan_action">स्कैन</string>
+</resources>

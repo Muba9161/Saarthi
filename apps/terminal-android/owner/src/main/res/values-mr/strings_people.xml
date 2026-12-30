@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="people_gate_drivers_title">तुम्ही या व्यवसायासाठी गाडी चालवता</string>
+    <string name="people_gate_drivers_lead">ट्रिप, कागदपत्रे आणि रस्ता ड्रायव्हर स्क्रीनवर आहेत. याच खात्याने ते उघडा.</string>
+    <string name="people_driver_screens">ड्रायव्हर स्क्रीन</string>
+    <string name="people_driver_screens_detail">गाडी निवडा आणि चालवायला सुरुवात करा</string>
+    <string name="people_driver_screens_open">ड्रायव्हर स्क्रीन उघडा</string>
+</resources>

@@ -46,15 +46,15 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.network.AchievementDto
-import com.saarthi.core.ui.LocalReducedMotion
+import com.saarthi.design.LocalReducedMotion
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rememberLoop
+import com.saarthi.design.Ease
+import com.saarthi.design.LineIcon
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.pressable
+import com.saarthi.design.rememberLoop
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
 

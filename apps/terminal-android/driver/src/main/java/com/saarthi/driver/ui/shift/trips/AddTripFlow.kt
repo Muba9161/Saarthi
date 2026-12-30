@@ -35,24 +35,24 @@ import com.saarthi.core.network.TripPlaceDto
 import com.saarthi.core.ui.TerminalMap
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.InlineSpinner
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.NotesField
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.SaarthiField
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.bottomRule
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.design.IconWell
+import com.saarthi.design.InlineSpinner
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.NotesField
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SaarthiField
+import com.saarthi.design.Saarthi
+import com.saarthi.design.bottomRule
+import com.saarthi.design.card
+import com.saarthi.design.pressable
 import com.saarthi.driver.ui.shift.flow.FlowPanel
 import com.saarthi.driver.ui.shift.flow.FlowTopBar
-import com.saarthi.driver.ui.shift.map.HumsafarMapLook
+import com.saarthi.driver.ui.shift.map.VahakMapLook
 import com.saarthi.driver.ui.shift.map.mapStyleUrl
 import java.util.Locale
 
@@ -159,7 +159,7 @@ private fun Ends(ui: TripPlannerViewModel.Ui, onChangeDestination: () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .card(radius = 20.dp),
+            .card(radius = 26.dp),
     ) {
         EndRow(
             label = stringResource(R.string.add_trip_from),
@@ -259,7 +259,7 @@ private fun PlaceSearch(
         ui.searchFailure != null -> NoticeCard(ui.searchFailure, NoticeTone.WARNING)
         ui.query.trim().length >= 2 && ui.matches.isEmpty() ->
             Text(stringResource(R.string.nearby_search_none), style = SType.small, color = c.muted)
-        else -> Column(Modifier.fillMaxWidth().card(radius = 20.dp)) {
+        else -> Column(Modifier.fillMaxWidth().card(radius = 26.dp)) {
             ui.matches.forEachIndexed { index, match ->
                 Row(
                     Modifier
@@ -304,7 +304,7 @@ private fun RoutePreview(ui: TripPlannerViewModel.Ui, cockpit: TerminalViewModel
     Column(
         Modifier
             .fillMaxWidth()
-            .card(radius = 20.dp),
+            .card(radius = 26.dp),
     ) {
         Box(
             Modifier
@@ -322,7 +322,7 @@ private fun RoutePreview(ui: TripPlannerViewModel.Ui, cockpit: TerminalViewModel
                 destination = ui.to?.let { it.latitude to it.longitude },
                 frameRouteRequest = frame,
                 vehicleType = state.server?.vehicle?.vehicleType,
-                look = HumsafarMapLook,
+                look = VahakMapLook,
                 styleUrl = mapStyleUrl(),
                 modifier = Modifier.fillMaxWidth().height(190.dp),
             )

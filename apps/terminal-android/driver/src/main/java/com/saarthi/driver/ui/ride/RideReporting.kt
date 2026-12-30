@@ -6,6 +6,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
+import com.saarthi.driver.network.RideSharesApi
 import com.saarthi.driver.ride.RideLocationService
 import com.saarthi.driver.ui.DriverViewModel.Stage
 import com.saarthi.driver.ui.start.rememberLocationAccess
@@ -28,21 +29,24 @@ import com.saarthi.driver.ui.start.rememberLocationAccess
  * says the share is over.
  */
 @Composable
-internal fun RideReporting(stage: Stage) {
+internal fun RideReporting(stage: Stage) = RideReporting(
+    share = (stage as? Stage.Sharing)?.share,
+    // Out of signal is not "the share stopped": a share running when the app
+    // opened in a dead spot keeps reporting, queued until the signal returns.
+    settled = stage !is Stage.Restoring && stage !is Stage.Locked && stage !is Stage.Unreachable,
+)
+
+/** The same, for whoever is riding. [settled] is false while the app is still finding out whether a share is on. */
+@Composable
+internal fun RideReporting(share: RideSharesApi.ShareView?, settled: Boolean) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val location = rememberLocationAccess()
 
-    // Only the id and the key — a poll that refreshes the share restarts nothing.
-    val share = (stage as? Stage.Sharing)?.share
+    // Only the id and the key: a poll that refreshes the share restarts nothing.
     val shareId = share?.id
     val key = share?.reportingToken
-    val settledElsewhere = shareId == null &&
-        stage !is Stage.Restoring &&
-        stage !is Stage.Locked &&
-        // Out of signal is not "the share stopped": a share running when the app
-        // opened in a dead spot keeps reporting, queued until the signal returns.
-        stage !is Stage.Unreachable
+    val settledElsewhere = shareId == null && settled
 
     LaunchedEffect(shareId, key, location.granted, settledElsewhere) {
         when {

@@ -34,7 +34,7 @@
     <string name="papers_not_on_phone">अभी इस फ़ोन में नहीं</string>
 
     <string name="papers_open_action">खोलें</string>
-    <string name="papers_opening">%1$s खुल रहा है।</string>
+    <string name="driver_papers_opening">%1$s खुल रहा है।</string>
     <string name="papers_not_saved">यह अभी इस फ़ोन में नहीं है। सिग्नल वाली जगह पर इसे एक बार खोल लें, फिर यह फ़ोन में रहेगा।</string>
     <string name="papers_no_viewer">इस फ़ोन में ऐसी फ़ाइल खोलने वाला कोई ऐप नहीं है। कोई PDF या इमेज व्यूअर इंस्टॉल करें, फिर कोशिश करें।</string>
 
@@ -92,18 +92,18 @@
     <string name="papers_rc_permit">परमिट</string>
     <string name="papers_rc_national_permit">नेशनल परमिट</string>
     <string name="papers_rc_owner">मालिक</string>
-    <string name="papers_rc_registered">रजिस्ट्रेशन की तारीख़</string>
+    <string name="driver_papers_rc_registered">रजिस्ट्रेशन की तारीख़</string>
     <string name="papers_rc_status">स्थिति</string>
     <string name="papers_rc_class">क्लास</string>
     <string name="papers_rc_fuel">फ़्यूल</string>
     <string name="papers_rc_colour">रंग</string>
-    <string name="papers_rc_made">बनने की तारीख़</string>
-    <string name="papers_rc_chassis">चेसिस नंबर</string>
-    <string name="papers_rc_engine">इंजन नंबर</string>
-    <string name="papers_rc_rto">रजिस्टर करने वाला RTO</string>
+    <string name="driver_papers_rc_made">बनने की तारीख़</string>
+    <string name="driver_papers_rc_chassis">चेसिस नंबर</string>
+    <string name="driver_papers_rc_engine">इंजन नंबर</string>
+    <string name="driver_papers_rc_rto">रजिस्टर करने वाला RTO</string>
     <string name="papers_rc_seats">सीटें</string>
     <string name="papers_rc_weight">कुल वज़न</string>
-    <string name="papers_rc_financer">फ़ाइनेंस करने वाला</string>
+    <string name="driver_papers_rc_financer">फ़ाइनेंस करने वाला</string>
     <string name="papers_rc_blacklist">ब्लैकलिस्ट</string>
     <string name="papers_rc_note">जानकारी के लिए RTO रिकॉर्ड की एक कॉपी। गाड़ी चलाते समय असली RC या उसकी DigiLocker कॉपी साथ रखें।</string>
     <string name="papers_licence_title">ड्राइविंग लाइसेंस</string>

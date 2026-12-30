@@ -25,14 +25,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.data.OfflineMaps
 import com.saarthi.core.ui.TerminalViewModel
+import com.saarthi.design.Lucide
+import com.saarthi.design.MapInk
+import com.saarthi.design.popIn
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
+import com.saarthi.design.tabBarClearance
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.MapInk
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
 import com.saarthi.driver.ui.shift.link
-import com.saarthi.driver.ui.shift.tabBarClearance
 
 /** What the Map tab can ask the shell to do. */
 class MapActions(
@@ -131,7 +131,7 @@ fun MapTab(
             }
 
             Column(
-                Modifier.padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = tabBarClearance()),
+                Modifier.padding(start = 22.dp, end = 22.dp, top = 8.dp, bottom = tabBarClearance()),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
                 if (showInstruments) {

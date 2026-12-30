@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="people_gate_drivers_title">আপনি এই ব্যবসার জন্য গাড়ি চালান</string>
+    <string name="people_gate_drivers_lead">ট্রিপ, কাগজপত্র আর রাস্তা ড্রাইভার স্ক্রিনে আছে। এই অ্যাকাউন্ট দিয়েই সেগুলি খুলুন।</string>
+    <string name="people_driver_screens">ড্রাইভার স্ক্রিন</string>
+    <string name="people_driver_screens_detail">গাড়ি বেছে নিয়ে চালানো শুরু করুন</string>
+    <string name="people_driver_screens_open">ড্রাইভার স্ক্রিন খুলুন</string>
+</resources>

@@ -13,7 +13,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.saarthi.core.domain.TerminalState
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.driver.DriverApp
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
  */
 class CarHomeScreen(carContext: CarContext) : Screen(carContext) {
 
-    private val app = carContext.applicationContext as SaarthiDriverApp
+    private val app = DriverApp.from(carContext)
 
     init {
         /*

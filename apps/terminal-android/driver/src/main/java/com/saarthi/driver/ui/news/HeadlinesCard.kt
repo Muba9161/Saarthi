@@ -28,23 +28,22 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.saarthi.driver.R
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.driver.DriverApp
 import com.saarthi.driver.network.DriverApi
 import com.saarthi.driver.network.NewsApi
-import com.saarthi.driver.ui.common.currentLanguageTag
-import com.saarthi.driver.ui.design.ChoiceChip
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.Skeleton
-import com.saarthi.driver.ui.design.bottomRule
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.phone.Language
+import com.saarthi.design.ChoiceChip
+import com.saarthi.design.IconWell
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.Skeleton
+import com.saarthi.design.bottomRule
+import com.saarthi.design.card
+import com.saarthi.design.pressable
 import java.time.Instant
-import java.util.Locale
 
 /** At the top of Home: three, so the rest of Home still starts on the first screen. */
 private const val SHOWN = 3
@@ -72,11 +71,11 @@ private sealed interface Headlines {
 @Composable
 fun HeadlinesCard(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val app = context.applicationContext as SaarthiDriverApp
+    val app = DriverApp.from(context)
     val news = remember(app) { NewsApi(app.driverApi) }
     val c = Saarthi.colors
     var language by remember {
-        mutableStateOf(app.preferences.headlinesLanguage ?: defaultLanguage(context))
+        mutableStateOf(app.phone.headlinesLanguage ?: defaultLanguage(context))
     }
     var attempt by remember { mutableIntStateOf(0) }
     var shown by remember { mutableStateOf<Headlines>(Headlines.Loading) }
@@ -96,7 +95,7 @@ fun HeadlinesCard(modifier: Modifier = Modifier) {
     Column(
         modifier
             .fillMaxWidth()
-            .card(radius = 22.dp)
+            .card(radius = 26.dp)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -126,7 +125,7 @@ fun HeadlinesCard(modifier: Modifier = Modifier) {
                     onClick = {
                         if (language != tag) {
                             language = tag
-                            app.preferences.headlinesLanguage = tag
+                            app.phone.headlinesLanguage = tag
                         }
                     },
                     offColor = c.sunken,
@@ -218,10 +217,8 @@ private fun audienceLabel(audience: String?): String = stringResource(
 )
 
 /** Hindi for an app speaking Hindi, chosen or followed from the phone; English otherwise. */
-private fun defaultLanguage(context: Context): String {
-    val spoken = currentLanguageTag(context).ifEmpty { Locale.getDefault().language }
-    return if (spoken.startsWith("hi")) "hi" else "en"
-}
+private fun defaultLanguage(context: Context): String =
+    if (Language.spoken(context).startsWith("hi")) "hi" else "en"
 
 /** The article in the phone's browser. Only web links, though the server already sends nothing else. */
 private fun openArticle(context: Context, url: String) {

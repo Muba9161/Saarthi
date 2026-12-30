@@ -1,9 +1,6 @@
 package com.saarthi.driver.ui.auth
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -14,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -26,41 +22,33 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.saarthi.design.BrandMark
+import com.saarthi.design.BrandSpinner
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.PinDots
+import com.saarthi.design.PinKeypad
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.page
+import com.saarthi.design.popIn
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import com.saarthi.driver.R
 import com.saarthi.driver.data.QuickLoginPolicy
 import com.saarthi.driver.data.QuickLoginStore
 import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.design.Aurora
-import com.saarthi.driver.ui.design.Avatar
-import com.saarthi.driver.ui.design.BrandLockup
-import com.saarthi.driver.ui.design.BrandSpinner
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.PinDots
-import com.saarthi.driver.ui.design.PinKeypad
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SystemBars
-import com.saarthi.driver.ui.design.brandGradient
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.rememberLoop
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
+import com.saarthi.phone.R as PhoneR
 
 /**
  * The one last unlock of a credential the retired Quick Login sealed.
@@ -114,55 +102,32 @@ fun UnlockScreen(viewModel: DriverViewModel, methods: QuickLoginStore.Enabled) {
     Column(
         Modifier
             .fillMaxSize()
-            .background(c.canvas)
+            .page()
             .windowInsetsPadding(WindowInsets.navigationBars)
             .padding(bottom = 20.dp),
     ) {
-        SystemBars(lightContent = true)
-        Box(
+        Column(
             Modifier
                 .fillMaxWidth()
-                .brandGradient(RoundedCornerShape(bottomStart = 32.dp, bottomEnd = 32.dp))
-                .rise(),
+                .windowInsetsPadding(WindowInsets.statusBars)
+                .padding(start = 22.dp, end = 22.dp, top = 28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Aurora()
-            Column(
-                Modifier
-                    .fillMaxWidth()
-                    .windowInsetsPadding(WindowInsets.statusBars)
-                    .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 26.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(14.dp),
-            ) {
-                BrandLockup(height = 52.dp, plated = true, modifier = Modifier.align(Alignment.Start))
-                Box(
-                    Modifier
-                        .padding(top = 4.dp)
-                        .size(84.dp)
-                        .popIn(stagger(2)),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    OrbitRing(Modifier.size(100.dp))
-                    Avatar(name.ifBlank { "S" }, size = 84.dp, fontSize = 28.sp)
-                }
-                Column(
-                    Modifier.rise(stagger(3)),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        stringResource(R.string.unlock_title, firstName),
-                        style = SType.title.copy(letterSpacing = (-0.03).em),
-                        color = Color.White,
-                        textAlign = TextAlign.Center,
-                    )
-                    Text(
-                        stringResource(R.string.unlock_lead),
-                        style = SType.body,
-                        color = Color.White.copy(alpha = 0.78f),
-                        modifier = Modifier.padding(top = 4.dp),
-                    )
-                }
-            }
+            BrandMark(74.dp, Modifier.rise())
+            Text(
+                stringResource(PhoneR.string.lock_welcome, firstName),
+                style = SType.display,
+                color = c.fg,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 26.dp).rise(stagger(1)),
+            )
+            Text(
+                stringResource(R.string.unlock_lead),
+                style = SType.lead,
+                color = c.muted,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.padding(top = 10.dp).rise(stagger(2)),
+            )
         }
 
         Column(
@@ -218,30 +183,6 @@ fun UnlockScreen(viewModel: DriverViewModel, methods: QuickLoginStore.Enabled) {
     }
 }
 
-/**
- * The ring that turns around the driver's initials on the unlock header —
- * white into saffron into green, as the design's `.orbit` does.
- */
-@Composable
-private fun OrbitRing(modifier: Modifier) {
-    val turn by rememberLoop(3_200, label = "orbit", rest = 0f)
-    Canvas(modifier) {
-        rotate(turn * 360f) {
-            drawCircle(
-                Brush.sweepGradient(
-                    0f to Color.White.copy(alpha = 0f),
-                    0.25f to Color.White.copy(alpha = 0.9f),
-                    0.5f to Color(0xFFFE5D09),
-                    0.75f to Color(0xE6028C48),
-                    1f to Color.White.copy(alpha = 0f),
-                ),
-                radius = size.minDimension / 2f - 1.5.dp.toPx(),
-                style = Stroke(3.dp.toPx()),
-            )
-        }
-    }
-}
-
 /** "Restoring your session…" while an unlocked credential is checked with the server. */
 @Composable
 internal fun RestoringScreen() {
@@ -249,7 +190,7 @@ internal fun RestoringScreen() {
     Column(
         Modifier
             .fillMaxSize()
-            .background(c.canvas),
+            .page(),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(26.dp, Alignment.CenterVertically),
     ) {

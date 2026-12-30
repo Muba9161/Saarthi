@@ -98,7 +98,7 @@ internal class PhonePublisher(context: Context) {
         val created = enumerator.createCapturer(name, null)
             ?: throw WhipClient.Refusal(0, "The phone's camera could not be opened.")
 
-        val helper = SurfaceTextureHelper.create("HumsafarCapture", eglBase.eglBaseContext)
+        val helper = SurfaceTextureHelper.create("VahakCapture", eglBase.eglBaseContext)
         val videoSource = factory.createVideoSource(false)
         created.initialize(helper, appContext, videoSource.capturerObserver)
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_phone_default">ഫോണിലെ ഡിഫോൾട്ട്</string>
+    <string name="language_phone_default_sub">നിങ്ങളുടെ ഫോണിലെ ഭാഷ പിന്തുടരും</string>
+    <string name="language_sheet_title">ഭാഷ തിരഞ്ഞെടുക്കുക</string>
+    <string name="language_sheet_blurb">ഈ ഫോണിൽ വാഹക് ഈ ഭാഷ സംസാരിക്കും.</string>
+    <string name="lock_welcome">വീണ്ടും സ്വാഗതം, %1$s</string>
+    <string name="lock_body">നിങ്ങളുടെ വിരലടയാളം, മുഖം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ഉപയോഗിച്ചാണ് വാഹക് തുറക്കുന്നത്.</string>
+    <string name="lock_prompt_title">വാഹക് അൺലോക്ക് ചെയ്യുക</string>
+    <string name="lock_prompt_subtitle">നിങ്ങളുടെ വിരലടയാളം, മുഖം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ഉപയോഗിക്കുക</string>
+    <string name="lock_locked">ലോക്ക് ചെയ്തിരിക്കുന്നു</string>
+    <string name="lock_unlock">അൺലോക്ക് ചെയ്യുക</string>
+</resources>

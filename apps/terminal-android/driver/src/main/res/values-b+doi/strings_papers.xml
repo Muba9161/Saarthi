@@ -34,7 +34,7 @@
     <string name="papers_not_on_phone">अजें इस फ़ोन पर नेईं</string>
 
     <string name="papers_open_action">खोह्लो</string>
-    <string name="papers_opening">%1$s खुल्ला करदा ऐ.</string>
+    <string name="driver_papers_opening">%1$s खुल्ला करदा ऐ.</string>
     <string name="papers_not_saved">एह् अजें इस फ़ोन पर नेईं ऐ. जित्थै सिग्नल होऐ उत्थै इक बारी खोह्लो, फ्ही एह् फ़ोन पर रेही जाग.</string>
     <string name="papers_no_viewer">इस फ़ोन पर इस किस्म दी फ़ाइल खोह्लने आह्ला कोई ऐप नेईं. कोई PDF जां फ़ोटो व्यूअर इंस्टॉल करो, फ्ही कोशश करो.</string>
 
@@ -92,18 +92,18 @@
     <string name="papers_rc_permit">परमिट</string>
     <string name="papers_rc_national_permit">नेशनल परमिट</string>
     <string name="papers_rc_owner">मालक</string>
-    <string name="papers_rc_registered">रजिस्ट्रेशन दी तरीक</string>
+    <string name="driver_papers_rc_registered">रजिस्ट्रेशन दी तरीक</string>
     <string name="papers_rc_status">स्थिति</string>
     <string name="papers_rc_class">क्लास</string>
     <string name="papers_rc_fuel">तेल</string>
     <string name="papers_rc_colour">रंग</string>
-    <string name="papers_rc_made">बनने दी तरीक</string>
-    <string name="papers_rc_chassis">चेसिस नंबर</string>
-    <string name="papers_rc_engine">इंजन नंबर</string>
-    <string name="papers_rc_rto">रजिस्टर करने आह्ला दफ़्तर</string>
+    <string name="driver_papers_rc_made">बनने दी तरीक</string>
+    <string name="driver_papers_rc_chassis">चेसिस नंबर</string>
+    <string name="driver_papers_rc_engine">इंजन नंबर</string>
+    <string name="driver_papers_rc_rto">रजिस्टर करने आह्ला दफ़्तर</string>
     <string name="papers_rc_seats">सीटां</string>
     <string name="papers_rc_weight">कुल भार</string>
-    <string name="papers_rc_financer">फ़ाइनेंस करने आह्ला</string>
+    <string name="driver_papers_rc_financer">फ़ाइनेंस करने आह्ला</string>
     <string name="papers_rc_blacklist">ब्लैकलिस्ट</string>
     <string name="papers_rc_note">जानकारी आस्तै RTO रिकॉर्ड दी इक कॉपी. गड्डी चलांदे बेलै असली RC जां उसदी DigiLocker कॉपी कोल रक्खो.</string>
     <string name="papers_licence_title">ड्राइविंग लाइसेंस</string>

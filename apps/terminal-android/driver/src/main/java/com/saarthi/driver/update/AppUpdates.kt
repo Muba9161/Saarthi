@@ -8,7 +8,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Humsafar keeping itself current.
+ * Vahak keeping itself current.
  *
  * Held by the application, not a screen, so a download carries on while the
  * person moves around the app. The shared [UpdateManager] does the work —

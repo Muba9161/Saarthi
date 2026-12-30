@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="warning_overspeed_figures">ઝડપ ઓછી કરો. તમારી ઝડપ %1$d છે. મર્યાદા %2$d છે.</string>
+    <string name="warning_overspeed">ઝડપ ઓછી કરો. તમે ઝડપ મર્યાદાથી ઉપર છો.</string>
+    <string name="warning_harsh_braking">જોરથી બ્રેક લાગી. સુરક્ષિત અંતર રાખો અને ધીમેથી બ્રેક મારો.</string>
+    <string name="warning_harsh_acceleration">અચાનક ઝડપ વધી. ધીમે ધીમે ઝડપ વધારો.</string>
+    <string name="warning_geofence_left_named">તમે %1$sની બહાર નીકળી ગયા છો.</string>
+    <string name="warning_geofence_left">તમે મંજૂર વિસ્તારની બહાર નીકળી ગયા છો.</string>
+    <string name="warning_geofence_entered_named">તમે %1$sમાં આવી ગયા છો. આ પ્રતિબંધિત વિસ્તાર છે.</string>
+    <string name="warning_geofence_entered">તમે પ્રતિબંધિત વિસ્તારમાં આવી ગયા છો.</string>
+    <string name="warning_engine_hot">એન્જિનનું તાપમાન વધારે છે. સુરક્ષિત જગ્યાએ ઊભા રહો અને એન્જિન ઠંડું થવા દો.</string>
+    <string name="warning_not_charging">બૅટરી ચાર્જ થતી નથી. વાહન બંધ પડે તે પહેલાં વર્કશૉપ પર જાઓ.</string>
+    <string name="warning_fault_code">વાહને એક ખામી બતાવી છે. જલદી તપાસ કરાવો.</string>
+</resources>

@@ -37,26 +37,26 @@ import com.saarthi.core.domain.TerminalState
 import com.saarthi.core.telemetry.Metric
 import com.saarthi.core.telemetry.TelemetrySnapshot
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.ArcGauge
-import com.saarthi.driver.ui.design.Brand
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.SaarthiCard
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SlideToAct
-import com.saarthi.driver.ui.design.StatusPill
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rememberLoop
+import com.saarthi.design.ArcGauge
+import com.saarthi.design.Brand
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.IconWell
+import com.saarthi.design.LineIcon
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SaarthiCard
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SlideToAct
+import com.saarthi.design.StatusPill
+import com.saarthi.design.Ease
+import com.saarthi.design.card
+import com.saarthi.design.popIn
+import com.saarthi.design.pressable
+import com.saarthi.design.rememberLoop
 import com.saarthi.driver.ui.shift.driverWord
 import java.text.NumberFormat
 import java.util.Locale
@@ -133,7 +133,7 @@ fun InstrumentsHiddenNote(modifier: Modifier = Modifier) {
     Row(
         modifier
             .fillMaxWidth()
-            .card(radius = 16.dp, elevated = false)
+            .card(radius = 18.dp, elevated = false)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -163,7 +163,7 @@ private fun GaugeTile(
     val shown by animateIntAsState((value ?: 0.0).roundToInt(), tween(1_400, 300), label = "instrument")
     Row(
         modifier
-            .card(radius = 20.dp, elevated = false)
+            .card(radius = 26.dp, elevated = false)
             .padding(14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -258,7 +258,7 @@ private fun ControlTile(
     Row(
         modifier
             .defaultMinSize(minHeight = 76.dp)
-            .card(radius = 20.dp, ring = if (highlighted) c.primaryRing else c.ring, elevated = false)
+            .card(radius = 26.dp, ring = if (highlighted) c.primaryRing else c.ring, elevated = false)
             .pressable(label = stringResource(title), onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -284,7 +284,7 @@ private fun WideControl(icon: String, title: Int, subtitle: Int, onClick: () -> 
         Modifier
             .fillMaxWidth()
             .defaultMinSize(minHeight = 72.dp)
-            .card(radius = 20.dp, elevated = false)
+            .card(radius = 26.dp, elevated = false)
             .pressable(label = stringResource(title), onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,

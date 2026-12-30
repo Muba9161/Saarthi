@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_channel_name">ટ્રિપ રિપોર્ટિંગ</string>
-    <string name="service_channel_description">તમે જે વાહન પર સાઇન ઑન છો તેના માટે હમસફર રિપોર્ટ કરે ત્યારે દેખાય છે.</string>
+    <string name="service_channel_description">તમે જે વાહન પર સાઇન ઑન છો તેના માટે વાહક રિપોર્ટ કરે ત્યારે દેખાય છે.</string>
 
     <string name="action_back">પાછળ</string>
     <string name="action_close">બંધ કરો</string>
@@ -13,41 +13,17 @@
     <string name="action_try_again">ફરી પ્રયાસ કરો</string>
     <string name="sos">SOS</string>
     <string name="sos_raise">ઇમરજન્સી જાહેર કરો</string>
-    <string name="field_password">પાસવર્ડ</string>
-    <string name="password_show">પાસવર્ડ બતાવો</string>
-    <string name="password_hide">પાસવર્ડ છુપાવો</string>
-    <string name="field_vehicle_number">વાહન નંબર</string>
-    <string name="pin_progress">%2$d માંથી %1$d અંક નાખ્યા</string>
-    <string name="pin_delete">છેલ્લો અંક ભૂંસો</string>
 
-    <string name="language_sheet_title">ભાષા પસંદ કરો</string>
-    <string name="language_sheet_blurb">હમસફર આ ફોન પર આ ભાષામાં બોલશે.</string>
-    <string name="language_phone_default">ફોનની ડિફૉલ્ટ</string>
-    <string name="language_phone_default_sub">તમારા ફોન મુજબ</string>
-
-    <string name="welcome_1_alt">કેબમાંથી દેખાતો રાતનો હાઇવે</string>
-    <string name="welcome_1_eyebrow">હમસફરમાં તમારું સ્વાગત છે</string>
-    <string name="welcome_1_title">તમારી શિફ્ટ અહીંથી શરૂ થાય છે</string>
-    <string name="welcome_1_body">એક વાર સાઇન ઇન કરો, પછી હમસફર તમને યાદ રાખશે. સવારે પાંચ વાગ્યે યાર્ડમાં પાસવર્ડની ઝંઝટ નહીં.</string>
-    <string name="welcome_2_alt">સજાવેલા ટ્રકની બાજુમાં ફોન સાથે એક ડ્રાઇવર</string>
-    <string name="welcome_2_eyebrow">કેવી રીતે ચાલે છે</string>
-    <string name="welcome_2_title">સ્કૅન કરો. મંજૂરી મેળવો. ચલાવો.</string>
-    <string name="welcome_2_body">વાહન પરનો Saarthi કોડ સ્કૅન કરો. ટ્રિપ શરૂ થાય તે પહેલાં તમારો ફ્લીટ તમને મંજૂરી આપે છે.</string>
-    <string name="welcome_3_alt">રાત્રે લાઇટ ચાલુ હોય એવો ટ્રક</string>
-    <string name="welcome_3_eyebrow">રસ્તા પર</string>
-    <string name="welcome_3_title">રસ્તા પર જોઈતું બધું</string>
-    <string name="welcome_3_body">લાઇવ મૅપ, નજીકનું ઈંધણ, ઑફલાઇન તમારા કાગળો અને SOS - બધું એક ટૅપ દૂર.</string>
-    <string name="welcome_previous">પાછલું</string>
-    <string name="welcome_next">આગળ</string>
+    <string name="welcome_title">તમારાં બધાં વાહનો. એક સરળ ઍપ.</string>
+    <string name="welcome_body">સ્કૂટર, ઑટો, કાર, ટૅક્સી, વૅન, બસ કે ટ્રક, માલિક માટે પણ અને ડ્રાઇવર માટે પણ.</string>
+    <string name="welcome_start">શરૂ કરો</string>
     <string name="welcome_sign_in">સાઇન ઇન</string>
     <string name="welcome_create">એકાઉન્ટ બનાવો</string>
 
-    <string name="signin_bar">સાઇન ઇન, %2$d માંથી પગલું %1$d</string>
-    <string name="signin_eyebrow">સાઇન ઇન · %2$d માંથી પગલું %1$d</string>
     <string name="signin_email_title">ફરી સ્વાગત છે</string>
-    <string name="signin_email_lead">જે ઈમેલથી સાઇન અપ કર્યું હતું તે વાપરો. આ પછી હમસફર તમને યાદ રાખશે.</string>
-    <string name="signin_new_prompt">હમસફર પર નવા છો?</string>
-    <string name="signin_password_title">તમારો પાસવર્ડ નાખો</string>
+    <string name="signin_email_lead">માલિક, પરિવાર, વેચનાર અને ડ્રાઇવર, બધા અહીં જ સાઇન ઇન કરે છે.</string>
+    <string name="signin_home_note">આ પછી વાહક આપોઆપ તમારું હોમ ખોલે છે.</string>
+    <string name="signin_new_prompt">નવા ડ્રાઇવર છો?</string>
     <string name="signin_forgot">પાસવર્ડ ભૂલી ગયા?</string>
     <string name="signin_forgot_sending">રીસેટ લિંક મોકલી રહ્યાં છીએ…</string>
     <string name="signin_forgot_sent">એ ઈમેલ સરનામાનું એકાઉન્ટ હશે, તો અમે તેના પર પાસવર્ડ બદલવાની લિંક ઈમેલ કરી છે.</string>
@@ -60,15 +36,13 @@
     <string name="auth_working_create">તમારું એકાઉન્ટ બની રહ્યું છે…</string>
     <string name="auth_working_body">ધીમા નેટવર્ક પર થોડી વાર લાગી શકે. ઍપ ખુલ્લી રાખો.</string>
 
-    <string name="register_bar">એકાઉન્ટ બનાવો, %2$d માંથી પગલું %1$d</string>
-    <string name="register_eyebrow">એકાઉન્ટ બનાવો · %2$d માંથી પગલું %1$d</string>
-    <string name="register_eyebrow_optional">એકાઉન્ટ બનાવો · %2$d માંથી પગલું %1$d · વૈકલ્પિક</string>
+    <string name="register_step">%2$d માંથી પગલું %1$d</string>
+    <string name="register_step_optional">%2$d માંથી પગલું %1$d · વૈકલ્પિક</string>
     <string name="register_have_prompt">પહેલેથી એકાઉન્ટ છે?</string>
     <string name="register_name_title">તમને શું કહીને બોલાવીએ?</string>
     <string name="register_name_lead">આ ફક્ત એક જ વાર કરવાનું છે. તમે વાહન સ્કૅન કરો પછી તમારો ફ્લીટ તમને તેની સાથે જોડે છે.</string>
     <string name="field_first_name">પહેલું નામ</string>
     <string name="field_last_name">અટક</string>
-    <string name="register_mobile_title">તમારો મોબાઇલ નંબર</string>
     <string name="register_mobile_lead">જેથી રસ્તા પર તમારો ફ્લીટ તમારો સંપર્ક કરી શકે.</string>
     <string name="field_mobile">મોબાઇલ નંબર</string>
     <string name="mobile_rule">ભારતીય મોબાઇલ નંબર, જે 6 થી 9 થી શરૂ થાય.</string>
@@ -107,9 +81,7 @@
     <string name="email_code_resend_in">%1$d સેકન્ડમાં નવો કોડ મોકલો</string>
     <string name="email_code_dev">ટેસ્ટ બિલ્ડ: કોડ %1$s છે</string>
 
-
-    <string name="unlock_title">ફરી સ્વાગત છે, %1$s</string>
-    <string name="unlock_lead">આગળ વધવા હમસફર અનલૉક કરો.</string>
+    <string name="unlock_lead">આગળ વધવા વાહક અનલૉક કરો.</string>
     <string name="unlock_biometric">ફિંગરપ્રિન્ટ અથવા ચહેરો વાપરો</string>
     <string name="unlock_password">તેના બદલે પાસવર્ડ વાપરો</string>
     <string name="unlock_restoring">તમારું સેશન પાછું લાવી રહ્યા છીએ…</string>
@@ -134,7 +106,7 @@
     <string name="choose_scan_hint">દરવાજા કે વિન્ડસ્ક્રીન પરના સ્ટીકર ઉપર ફોન સ્થિર રાખો.</string>
     <string name="choose_quick_on">ચાલુ · બદલો</string>
     <string name="choose_quick_off">બંધ · સેટ કરો</string>
-    <string name="camera_needed_scan">વાહન પરનો કોડ સ્કૅન કરવા હમસફરને કૅમેરાની જરૂર છે.</string>
+    <string name="camera_needed_scan">વાહન પરનો કોડ સ્કૅન કરવા વાહકને કૅમેરાની જરૂર છે.</string>
     <string name="camera_allow">કૅમેરાની મંજૂરી આપો</string>
     <string name="join_card_title">પહેલાં તમારા ફ્લીટમાં જોડાઓ</string>
     <string name="join_card_body">હજી કોઈ ફ્લીટ નથી, તેથી કોઈ વાહન મળી શકતું નથી.</string>
@@ -162,7 +134,7 @@
     <string name="photo_take">ફોટો લો</string>
     <string name="photo_taking">ફોટો લઈ રહ્યા છીએ…</string>
     <string name="photo_failed">કૅમેરા ફોટો ન લઈ શક્યો. ફરી પ્રયાસ કરો.</string>
-    <string name="camera_needed_photo">તમારો પહોંચ્યાનો ફોટો લેવા હમસફરને કૅમેરાની જરૂર છે. કૅમેરાની મંજૂરી આપો, પછી પાછા આવો.</string>
+    <string name="camera_needed_photo">તમારો પહોંચ્યાનો ફોટો લેવા વાહકને કૅમેરાની જરૂર છે. કૅમેરાની મંજૂરી આપો, પછી પાછા આવો.</string>
     <string name="photo_preview_title">તમારો પહોંચ્યાનો ફોટો</string>
     <string name="photo_preview_alt">તમે હમણાં લીધેલો ફોટો</string>
     <string name="photo_retake">ફરી લો</string>
@@ -182,7 +154,7 @@
     <string name="awaiting_step_fleet">તમારા ફ્લીટની રાહ</string>
     <string name="awaiting_step_fleet_sub">ઑફિસમાં કોઈ તમારો ફોટો તપાસે છે</string>
     <string name="awaiting_step_trip">ટ્રિપ શરૂ થાય છે</string>
-    <string name="awaiting_step_trip_sub">હમસફર તમારું ડૅશબોર્ડ ખોલે છે</string>
+    <string name="awaiting_step_trip_sub">વાહક તમારું ડૅશબોર્ડ ખોલે છે</string>
     <string name="awaiting_cancel">આ વિનંતી રદ કરો</string>
     <string name="rejected_eyebrow">તમારા ફ્લીટે નિર્ણય લીધો</string>
     <string name="rejected_title">વિનંતી નામંજૂર</string>
@@ -225,19 +197,15 @@
     <string name="reporting_live">તમારા ફ્લીટને લાઇવ રિપોર્ટ થઈ રહ્યું છે</string>
     <string name="reporting_saved">સિગ્નલ પાછું આવે ત્યાં સુધી આ ફોન પર સેવ</string>
     <string name="reporting_connecting">તમારા ફ્લીટ સુધી પહોંચી રહ્યા છીએ…</string>
-    <string name="reporting_live_short">ફ્લીટને લાઇવ</string>
     <string name="reporting_not_yet">હજી રિપોર્ટ થતું નથી</string>
 
     <string name="home_greeting">નમસ્તે, %1$s</string>
-    <string name="home_current_tracking">હાલનું ટ્રૅકિંગ</string>
     <string name="home_open_map">મૅપ ખોલો</string>
     <string name="hours_break_soon">તમે %1$s થી ચલાવી રહ્યા છો. જલદી બ્રેક લેવાનો છે - ઊભા રહેવાની જગ્યા શોધવાનું શરૂ કરો.</string>
     <string name="hours_break_due">તમે બ્રેક વગર %1$s થી ચલાવી રહ્યા છો. કોઈ સલામત જગ્યાએ ઊભા રહીને આરામ કરો.</string>
     <string name="hours_shift_soon">આજે %1$s સ્ટિયરિંગ પર. તમારી રોજની મર્યાદા નજીક છે.</string>
     <string name="hours_shift_due">આજે %1$s સ્ટિયરિંગ પર. આ મર્યાદા છે - સલામત રીતે શક્ય હોય ત્યારે શિફ્ટ પૂરી કરો.</string>
     <string name="stat_fuel">ઈંધણ</string>
-    <string name="stat_today">આજે</string>
-    <string name="stat_at_wheel">સ્ટિયરિંગ પર</string>
     <string name="fuel_diesel">ડીઝલ</string>
     <string name="fuel_petrol">પેટ્રોલ</string>
     <string name="fuel_cng">CNG</string>
@@ -257,7 +225,7 @@
     <string name="dispatch_stops">સ્ટૉપ</string>
     <string name="dispatch_from_fleet">તમારા ફ્લીટ તરફથી</string>
     <string name="dispatch_other_driver">તમારા ફ્લીટે આ ટ્રિપ બીજા ડ્રાઇવરને સોંપી છે. નીકળતાં પહેલાં તેમની સાથે વાત કરી લો.</string>
-    <string name="dispatch_no_route">હમસફર હજી રૂટ શોધી શક્યું નથી. તેને આ વાહન ક્યાં છે તે જાણવું જરૂરી છે, તેથી ખુલ્લા આકાશ નીચે જાઓ અને ફરી પ્રયાસ કરો.</string>
+    <string name="dispatch_no_route">વાહક હજી રૂટ શોધી શક્યું નથી. તેને આ વાહન ક્યાં છે તે જાણવું જરૂરી છે, તેથી ખુલ્લા આકાશ નીચે જાઓ અને ફરી પ્રયાસ કરો.</string>
     <string name="dispatch_show_way">મને રસ્તો બતાવો</string>
     <string name="dispatch_routing">રૂટ શોધી રહ્યા છીએ…</string>
     <string name="home_quick_actions">ઝડપી કામ</string>
@@ -269,7 +237,7 @@
     <string name="home_ready_body">તમારી સેફ્ટી તપાસ થઈ ગઈ. નીકળો ત્યારે સ્લાઇડ કરો.</string>
     <string name="slide_start_trip">ટ્રિપ શરૂ કરવા સ્લાઇડ કરો</string>
     <string name="home_active_title">ટ્રિપ ચાલુ છે</string>
-    <string name="home_active_body">હમસફર આ વાહન માટે રિપોર્ટ કરી રહ્યું છે. મૅપ અને એન્જિનના રીડિંગ માટે લાઇવ વ્યૂ ખોલો.</string>
+    <string name="home_active_body">વાહક આ વાહન માટે રિપોર્ટ કરી રહ્યું છે. મૅપ અને એન્જિનના રીડિંગ માટે લાઇવ વ્યૂ ખોલો.</string>
     <string name="slide_open_live">લાઇવ વ્યૂ ખોલવા સ્લાઇડ કરો</string>
     <string name="home_next_step">આગળનું પગલું</string>
     <string name="next_step_awaiting">તમારો ફ્લીટ નિર્ણય લઈ રહ્યો છે. તેઓ નિર્ણય લે કે તરત આ સ્ક્રીન જાતે આગળ વધશે.</string>
@@ -343,7 +311,7 @@
     <string name="offline_new_area">નવો વિસ્તાર સેવ કરો</string>
     <string name="offline_delete">ડિલીટ કરો</string>
     <string name="offline_failed">મૅપ સેવ ન થઈ શક્યો. %1$s</string>
-    <string name="offline_no_position">પહેલાં હમસફરને તમે ક્યાં છો તે જાણવું જરૂરી છે. ખુલ્લા આકાશ નીચે જાઓ.</string>
+    <string name="offline_no_position">પહેલાં વાહકને તમે ક્યાં છો તે જાણવું જરૂરી છે. ખુલ્લા આકાશ નીચે જાઓ.</string>
     <string name="shift_end_body">ટ્રિપ પૂરી કરવાથી તમારા ફ્લીટ માટે આ મુસાફરી બંધ થાય છે.</string>
     <string name="slide_end_trip">ટ્રિપ પૂરી કરવા સ્લાઇડ કરો</string>
     <string name="shift_checks_body">ટ્રિપ શરૂ થાય તે પહેલાં હોમ પરથી સેફ્ટી તપાસ પૂરી કરો.</string>
@@ -360,7 +328,7 @@
     <string name="toast_trip_started">ટ્રિપ શરૂ થઈ. સલામત રીતે ચલાવો.</string>
     <string name="toast_trip_ended">ટ્રિપ પૂરી થઈ. તમારા ફ્લીટ પાસે તેનો રેકોર્ડ છે.</string>
     <string name="toast_route_drawn">%1$s સુધીનો રૂટ મૅપ પર દોર્યો.</string>
-    <string name="toast_route_failed">હમસફર ત્યાં સુધીનો રૂટ શોધી શક્યું નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.</string>
+    <string name="toast_route_failed">વાહક ત્યાં સુધીનો રૂટ શોધી શક્યું નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.</string>
     <string name="toast_instruments_on">મીટર ફરી મૅપ પર છે.</string>
     <string name="toast_instruments_off">મીટર મૅપ પરથી છુપાવ્યા.</string>
     <string name="sos_title">ઇમરજન્સી જાહેર કરશો?</string>
@@ -405,15 +373,13 @@
     <string name="app_lock_prompt_title">ઍપ લૉક ચાલુ કરો</string>
     <string name="app_lock_prompt_subtitle">ખાતરી કરો કે આ તમે જ છો</string>
     <string name="lock_prompt_subtitle">તમારી ફિંગરપ્રિન્ટ, ચહેરો અથવા સ્ક્રીન લૉક વાપરો</string>
-    <string name="lock_locked">લૉક છે</string>
-    <string name="lock_unlock">અનલૉક કરો</string>
     <string name="unreachable_title">કનેક્શન નથી</string>
-    <string name="unreachable_body">તમે હજુ પણ સાઇન ઇન છો. સિગ્નલ મળતાં જ હમસફર આપમેળે આગળ વધશે.</string>
+    <string name="unreachable_body">તમે હજુ પણ સાઇન ઇન છો. સિગ્નલ મળતાં જ વાહક આપમેળે આગળ વધશે.</string>
     <string name="profile_sign_out">આ ફોનમાંથી સાઇન આઉટ કરો</string>
     <string name="profile_sign_out_note">પાછા અંદર આવવા તમારે પાસવર્ડ જોઈશે.</string>
     <string name="sign_out_title">આ ફોનમાંથી સાઇન આઉટ કરશો?</string>
     <string name="sign_out_body">પાછા અંદર આવવા તમારે પાસવર્ડ જોઈશે.</string>
-    <string name="biometric_unlock_title">હમસફર અનલૉક કરો</string>
+    <string name="biometric_unlock_title">વાહક અનલૉક કરો</string>
     <string name="biometric_unlock_sub">આગળ વધવા તમારી ફિંગરપ્રિન્ટ કે ચહેરો વાપરો</string>
     <string name="biometric_use_pin">તમારો PIN વાપરો</string>
 
@@ -507,4 +473,8 @@
     <string name="arrival_confirm">પહોંચી ગયા</string>
     <string name="arrival_confirming">નોંધાઈ રહ્યું છે…</string>
     <string name="arrival_failed">Saarthi સાથે સંપર્ક ન થયો. થોડી વારમાં ફરી પ્રયાસ કરો.</string>
+    <string name="profile_open_business">મારો વ્યવસાય ખોલો</string>
+    <string name="stat_at_wheel_today">આજે ગાડી ચલાવી</string>
+    <string name="home_live">લાઇવ</string>
+    <string name="home_score_line">સુરક્ષિત ડ્રાઇવિંગ અને બેજ</string>
 </resources>

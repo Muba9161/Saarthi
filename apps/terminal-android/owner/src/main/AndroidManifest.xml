@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What the owner's side of Vahak brings to the app.
+
+  It reads a business, and reports from a vehicle only while its owner drives it.
+  What is asked for, each only on the tap that needs it: the microphone, to ask
+  Saarthi a question out loud; a one-time location, to fill a place with where
+  the person stands; and, for an owner who drives, location while the Drive
+  screen starts a trip, kept running by a visible "Driving" notification
+  (a location foreground service, which Play asks to be declared). There is no
+  background location. The activity and the launcher entry are `:vahak`'s.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+
+    <!-- Cashfree's checkout hands a UPI payment to the payer's own UPI app. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="upi" />
+        </intent>
+        <!-- The phone's speech recogniser and voice, for asking Saarthi out loud. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application>
+
+        <!-- Payment receipts, shared from the app's cache on phones older than Android 10. -->
+        <provider
+            android:name=".ui.payments.ReceiptFiles"
+            android:authorities="${applicationId}.receipts"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/receipt_paths" />
+        </provider>
+        <!-- An owner driving their own vehicle: the phone's fixes while a trip runs. -->
+        <service
+            android:name=".drive.DrivingService"
+            android:exported="false"
+            android:foregroundServiceType="location" />
+        <!-- Push notifications from Firebase: new tokens and incoming messages. -->
+        <service
+            android:name=".push.OwnerMessagingService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

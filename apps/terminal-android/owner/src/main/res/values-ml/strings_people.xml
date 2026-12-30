@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="people_gate_drivers_title">നിങ്ങൾ ഈ ബിസിനസ്സിനായി വാഹനം ഓടിക്കുന്നു</string>
+    <string name="people_gate_drivers_lead">ട്രിപ്പുകളും പേപ്പറുകളും റോഡും ഡ്രൈവർ സ്ക്രീനുകളിലാണ്. ഇതേ അക്കൗണ്ട് ഉപയോഗിച്ച് അവ തുറക്കുക.</string>
+    <string name="people_driver_screens">ഡ്രൈവർ സ്ക്രീനുകൾ</string>
+    <string name="people_driver_screens_detail">വാഹനം തിരഞ്ഞെടുത്ത് ഓടിച്ചു തുടങ്ങുക</string>
+    <string name="people_driver_screens_open">ഡ്രൈവർ സ്ക്രീനുകൾ തുറക്കുക</string>
+</resources>

@@ -45,23 +45,23 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.saarthi.core.ui.LocalReducedMotion
+import com.saarthi.design.LocalReducedMotion
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.ButtonRow
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.CompactField
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.EqualRow
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.design.ButtonRow
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.CompactField
+import com.saarthi.design.Ease
+import com.saarthi.design.EqualRow
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.LineIcon
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.Saarthi
+import com.saarthi.design.card
+import com.saarthi.design.pressable
 import com.saarthi.driver.ui.shift.flow.FlowOutcome
 import com.saarthi.driver.ui.shift.flow.OutcomeTone
 
@@ -213,7 +213,7 @@ private fun FuelFigures(draft: ExpenseSlipDraft) {
     Column(
         Modifier
             .fillMaxWidth()
-            .card(radius = 20.dp)
+            .card(radius = 26.dp)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -284,7 +284,7 @@ private fun ExpenseFigures(draft: ExpenseSlipDraft) {
     Column(
         Modifier
             .fillMaxWidth()
-            .card(radius = 20.dp)
+            .card(radius = 26.dp)
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
