@@ -183,16 +183,18 @@ private fun AssignForm(app: OwnerApp, account: SessionStore.Account, vehicle: Ve
             is Loadable.Ready -> {
                 val self = shown.value.self
                 val canAddSelf = account.can(DriversApi.CAN_MANAGE)
+                val selfOffered = self != null || canAddSelf
+                val selfFree = selfOffered && selfAssignable(self, vehicle)
                 Column(
                     Modifier.fillMaxWidth().heightIn(max = 380.dp).verticalScroll(rememberScrollState()),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    if (self != null || canAddSelf) {
+                    if (selfOffered) {
                         ChoiceRow(
                             stringResource(R.string.fleet_assign_myself),
                             selfLine(self, vehicle),
                             selected = chosen == SELF,
-                            enabled = selfAssignable(self, vehicle),
+                            enabled = selfFree,
                             photoUrl = account.avatarUrl,
                         ) { chosen = SELF }
                     }
@@ -204,7 +206,7 @@ private fun AssignForm(app: OwnerApp, account: SessionStore.Account, vehicle: Ve
                             photoUrl = driver.avatarUrl,
                         ) { chosen = driver.id }
                     }
-                    if (shown.value.drivers.isEmpty()) {
+                    if (shown.value.drivers.isEmpty() && !selfFree) {
                         Text(stringResource(R.string.fleet_assign_none_free), style = SType.small, color = c.muted)
                     }
                 }
