@@ -51,6 +51,13 @@
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
 
     <!--
+      For the same updater: is this Wi-Fi, and look again after a restart. Both
+      are in :core too; named here because lint checks each module on its own.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
       The owner opening this phone's camera in Saarthi, during an approved shift.
 
       Android 14 requires a foreground service that uses the camera to say so
