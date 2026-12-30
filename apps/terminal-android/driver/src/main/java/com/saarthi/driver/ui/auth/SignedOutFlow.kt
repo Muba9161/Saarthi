@@ -250,6 +250,7 @@ internal fun AuthStepFrame(
         Column(
             Modifier
                 .weight(1f)
+                .padding(bottom = 12.dp)
                 .verticalScroll(rememberScrollState()),
         ) {
             Column(
