@@ -42,9 +42,12 @@ private const val HOME_REFRESH_MS = 30_000L
  * Travel homes this is usually empty. Each opens the live view. Draws nothing
  * while nobody is sharing; a failed read stays quiet and the next one tries
  * again.
+ *
+ * [hideOwn] while this phone is the one sharing and Home already carries the
+ * way back to that ride: one ride, one card.
  */
 @Composable
-fun LiveRidesOnHome(app: OwnerApp, modifier: Modifier = Modifier) {
+fun LiveRidesOnHome(app: OwnerApp, modifier: Modifier = Modifier, hideOwn: Boolean = false) {
     val navigator = LocalNavigator.current
     var rides by remember { mutableStateOf<List<LiveRidesApi.RideSharedWithMe>>(emptyList()) }
 
@@ -55,9 +58,10 @@ fun LiveRidesOnHome(app: OwnerApp, modifier: Modifier = Modifier) {
         }
     }
 
-    if (rides.isEmpty()) return
+    val shown = if (hideOwn) rides.filterNot { it.mine } else rides
+    if (shown.isEmpty()) return
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        rides.forEach { ride ->
+        shown.forEach { ride ->
             LiveRideCard(ride) { navigator.push("live-${ride.token}") { LiveRideScreen(app, ride.token, ride.mine) } }
         }
     }

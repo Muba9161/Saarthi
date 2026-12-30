@@ -23,6 +23,9 @@ import kotlinx.coroutines.launch
 /** The window the Expenses tile adds up, as the web's cost cards do. */
 private const val SPEND_DAYS = 30
 
+/** The alert sent when a driver asks for a vehicle. */
+private const val DRIVER_REQUEST = "TERMINAL_DRIVER_REQUEST"
+
 /** Everything the fleet's home shows, read in one go. */
 data class FleetHome(
     val dashboard: FleetApi.Dashboard?,
@@ -113,9 +116,9 @@ class FleetHomeModel(
             positions = positions.await(),
             approvals = approvals.await().orEmpty(),
             fastags = fastags.await().orEmpty(),
-            // An open SOS has its own card above; a closed one needs nobody.
+            // An open SOS and a waiting driver each have a card of their own; once settled, neither needs anybody.
             topAlert = page.await()?.items
-                ?.filter { it.readAt == null && !it.type.startsWith("SOS") }
+                ?.filter { it.readAt == null && !it.type.startsWith("SOS") && it.type != DRIVER_REQUEST }
                 ?.minByOrNull { priorityRank(it.priority) },
             emptySoon = risks.await().orEmpty().filter { !it.hasReturnLoad && (it.emptyReturnKm ?: 0.0) >= 20 },
             sos = emergencies.await().orEmpty(),

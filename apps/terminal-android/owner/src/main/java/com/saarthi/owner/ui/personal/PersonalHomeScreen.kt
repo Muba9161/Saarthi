@@ -73,6 +73,7 @@ import com.saarthi.owner.ui.rides.LiveRidesOnHome
 import com.saarthi.owner.ui.rides.RideAlongCard
 import com.saarthi.owner.ui.sharing.InvitationsOnHome
 import com.saarthi.owner.ui.sharing.SharingScreen
+import com.saarthi.owner.ui.shell.LocalAppDoors
 import com.saarthi.owner.ui.shell.LocalNavigator
 import com.saarthi.owner.ui.shell.ShellActions
 import kotlinx.coroutines.delay
@@ -132,7 +133,7 @@ fun PersonalHomeScreen(app: OwnerApp, account: SessionStore.Account, actions: Sh
             Loadable.Loading -> SkeletonCards()
             is Loadable.Failed -> FailedCard(shown.message, { model.refresh() })
             is Loadable.Ready -> {
-                LiveRidesOnHome(app, Modifier.rise())
+                LiveRidesOnHome(app, Modifier.rise(), hideOwn = LocalAppDoors.current.sharingRide)
                 InvitationsOnHome(app, account, Modifier.rise())
                 DriveCard(app, account, Modifier.rise())
                 RideAlongCard(Modifier.rise())
