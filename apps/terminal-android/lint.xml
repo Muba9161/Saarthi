@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Android lint is told about every module here, and why. -->
+<lint>
+    <!-- The driver's words must exist in every language (LanguageCoverageTest).
+         The owner's fall back to English where a language is not finished yet. -->
+    <issue id="MissingTranslation" severity="warning" />
+    <!-- "One paper", "the item left": never shown for zero, so the number needs no digit. -->
+    <issue id="ImpliedQuantity" severity="ignore" />
+    <!-- False alarms: each of these producers does assign `value`, from a call that suspends. -->
+    <issue id="ProduceStateDoesNotAssignValue" severity="ignore" />
+</lint>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Names, the same in every language. Every other word belongs to the module whose screen shows it. -->
+<resources>
+    <string name="app_name" translatable="false">VorldX Vahak</string>
+    <!-- Over the shared default, which names the fitted unit. -->
+    <string name="service_title" translatable="false">Vahak</string>
+</resources>

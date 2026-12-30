@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The system splash, from Android 12 onwards.
+
+  Android draws this itself before the process is ready, so it cannot be a
+  Compose screen and it cannot be skipped. Left unconfigured it paints the
+  launcher icon on the platform's own background, a second splash before the
+  app's. It is given the first frame of `SplashScreen` instead, the mark on its
+  tile over the same colour, so the two are one.
+-->
+<resources>
+    <style name="Theme.Vahak" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/vahak_dawn</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <!-- See values/themes.xml: the app paints its own themes. -->
+        <item name="android:forceDarkAllowed">false</item>
+
+        <item name="android:windowSplashScreenBackground">@color/vahak_dawn</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_tile</item>
+    </style>
+</resources>
