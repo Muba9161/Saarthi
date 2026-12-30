@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_back">ফিরে যান</string>
+    <string name="sos">SOS</string>
+    <string name="sos_raise">ইমার্জেন্সি জানান</string>
+    <string name="field_password">পাসওয়ার্ড</string>
+    <string name="password_show">পাসওয়ার্ড দেখান</string>
+    <string name="password_hide">পাসওয়ার্ড লুকান</string>
+    <string name="field_vehicle_number">গাড়ির নম্বর</string>
+    <string name="pin_delete">শেষ ডিজিটটি মুছুন</string>
+    <string name="pin_progress">%2$d-টির মধ্যে %1$d-টি ডিজিট দেওয়া হয়েছে</string>
+    <string name="plate_scan_action">স্ক্যান</string>
+</resources>
