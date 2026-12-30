@@ -42,7 +42,6 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.saarthi.core.network.UpdateOfferDto
-import com.saarthi.core.update.UpdateInstaller
 import com.saarthi.core.update.UpdateManager.State
 import com.saarthi.driver.R
 import com.saarthi.driver.DriverApp
@@ -65,10 +64,11 @@ import kotlinx.coroutines.delay
  *
  * Asks on every return to the app (throttled) and every half hour while it
  * stays open, so a build published from the admin console reaches the phone
- * without anybody reinstalling anything. When one is offered, a card with an
- * Update button; one tap and the app downloads, verifies and installs itself
- * while a progress screen says so. The person can carry on using the app while
- * it downloads.
+ * without anybody reinstalling anything. On Wi-Fi it is fetched unseen and the
+ * card offers it once it is ready; on mobile data the card asks first. One tap
+ * and the app updates itself while a progress screen says so, and the person
+ * can carry on using it while it downloads. If they never tap, it goes in by
+ * itself while the app is not in use; see `AutoUpdateJob`.
  */
 @Composable
 fun BoxScope.AppUpdateHost() {
@@ -79,7 +79,11 @@ fun BoxScope.AppUpdateHost() {
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) updates.check()
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> updates.check()
+                Lifecycle.Event.ON_STOP -> updates.left()
+                else -> Unit
+            }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
@@ -90,18 +94,13 @@ fun BoxScope.AppUpdateHost() {
             updates.check()
         }
     }
-    // Android's answer to the install, including its confirmation when it asks.
-    DisposableEffect(context) {
-        val receiver = UpdateInstaller.observe(context, updates::installFailed)
-        onDispose { runCatching { context.unregisterReceiver(receiver) } }
-    }
     // One tap: the verified build installs the moment it is ready.
     LaunchedEffect(state) {
         if (state is State.Ready && updates.installWhenReady) updates.install()
     }
 
     var hidden by rememberSaveable { mutableStateOf(false) }
-    val working = state is State.Downloading || state is State.Installing ||
+    val working = (state is State.Downloading && updates.asked) || state is State.Installing ||
         (state is State.Ready && updates.installWhenReady)
 
     when (val current = state) {
@@ -109,7 +108,9 @@ fun BoxScope.AppUpdateHost() {
         is State.Ready -> if (!working) {
             OfferCard(current.offer, ready = true, onUpdate = updates::start, onDismiss = updates::dismiss)
         }
-        is State.Failed -> FailedCard(current, onRetry = updates::start, onDismiss = updates::dismiss)
+        is State.Failed -> if (updates.asked || current.offer.mandatory) {
+            FailedCard(current, onRetry = updates::start, onDismiss = updates::dismiss)
+        }
         else -> Unit
     }
 

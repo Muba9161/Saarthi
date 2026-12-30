@@ -43,9 +43,9 @@
 
     <!--
       Updating Vahak without a second confirmation (Android 14+ requires it
-      to be declared). Only ever an update of this app, only after the person
-      tapped Update, and only once this app installed the build it replaces;
-      otherwise Android shows its own dialog as before. REQUEST_INSTALL_PACKAGES
+      to be declared). Only ever an update of this app, and only after the
+      person tapped Update or while the app is not in use; where Android will
+      not allow it, its own dialog shows as before. REQUEST_INSTALL_PACKAGES
       comes from :core.
     -->
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
@@ -164,7 +164,13 @@
                 android:resource="@xml/paper_paths" />
         </provider>
 
-        <!-- "Vahak updated, tap to open" after the app replaced itself. -->
+        <!-- A few times a day on Wi-Fi: fetch a newer Vahak, and put it in while the app is not in use. -->
+        <service
+            android:name=".update.AutoUpdateJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- "Vahak updated, tap to open" after an update the person asked for. -->
         <receiver
             android:name=".update.AppUpdatedReceiver"
             android:exported="false">

@@ -23,11 +23,10 @@ import java.io.File
  * A session reports what became of itself, which is the difference between a
  * bug you can act on and a bug a driver reports as "the button does nothing".
  *
- * The install is still the user's decision. Android shows its own confirmation
- * and there is no way around that for an ordinary app, nor should there be:
- * silent installation is a device-owner capability, and a fleet tablet that can
- * be updated without anybody agreeing is a fleet tablet that can be
- * *downgraded* without anybody agreeing.
+ * On a fitted tablet the install is still the user's decision: Android shows
+ * its own confirmation, because a fleet tablet that can be updated without
+ * anybody agreeing is one that can be broken without anybody there to notice.
+ * A phone app replacing itself may ask to go without; see [install].
  */
 class UpdateInstaller(private val context: Context) {
 
@@ -53,10 +52,10 @@ class UpdateInstaller(private val context: Context) {
         /**
          * Ask Android to skip its confirmation (Android 12+).
          *
-         * Granted only for an update of this same app that this app installed
-         * last time; otherwise Android shows its dialog anyway, through the
-         * same `STATUS_PENDING_USER_ACTION` path. Phone apps pass true, where
-         * the tap on Update is the person's decision. The terminal does not.
+         * Granted only for an app updating itself; where Android will not, it
+         * shows its dialog anyway, through the same
+         * `STATUS_PENDING_USER_ACTION` path. Phone apps pass true, where the
+         * person tapped Update or is not using the app. The terminal does not.
          */
         unattended: Boolean = false,
     ): Outcome = withContext(Dispatchers.IO) {
@@ -93,6 +92,8 @@ class UpdateInstaller(private val context: Context) {
             }
         }
 
+        clearUnfinished(installer)
+
         val sessionId = try {
             installer.createSession(params)
         } catch (error: Exception) {
@@ -118,6 +119,18 @@ class UpdateInstaller(private val context: Context) {
         }
 
         Outcome.AwaitingUser
+    }
+
+    /**
+     * Give up sessions whose file never arrived whole, because the app was
+     * closed while handing it over. Each holds up to a whole build's worth of
+     * storage until Android clears it out days later.
+     */
+    private fun clearUnfinished(installer: PackageInstaller) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) return
+        installer.mySessions.filterNot { it.isCommitted }.forEach { session ->
+            runCatching { installer.abandonSession(session.sessionId) }
+        }
     }
 
     private fun pendingIntent(sessionId: Int): PendingIntent {
@@ -150,9 +163,14 @@ class UpdateInstaller(private val context: Context) {
          * `STATUS_PENDING_USER_ACTION` is not a failure — it is Android asking
          * to show its confirmation dialog, and the intent it hands back is the
          * dialog. Treating it as an error is the classic way to build an update
-         * button that reports failure while working perfectly.
+         * button that reports failure while working perfectly. [onConfirm] is
+         * given that dialog, and a way to give the session up instead.
          */
-        fun observe(context: Context, onFailure: (String) -> Unit): BroadcastReceiver {
+        fun observe(
+            context: Context,
+            onConfirm: (dialog: Intent, abandon: () -> Unit) -> Unit = { dialog, _ -> context.startActivity(dialog) },
+            onFailure: (String) -> Unit,
+        ): BroadcastReceiver {
             val receiver = object : BroadcastReceiver() {
                 override fun onReceive(context: Context, intent: Intent) {
                     val status = intent.getIntExtra(
@@ -168,7 +186,10 @@ class UpdateInstaller(private val context: Context) {
                             intent.getParcelableExtra<Intent>(Intent.EXTRA_INTENT)
                         }
                         confirm?.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                        confirm?.let(context::startActivity)
+                        confirm?.let { dialog ->
+                            val session = intent.getIntExtra(PackageInstaller.EXTRA_SESSION_ID, -1)
+                            onConfirm(dialog) { runCatching { context.packageManager.packageInstaller.abandonSession(session) } }
+                        }
                         return
                     }
 
@@ -198,14 +219,14 @@ class UpdateInstaller(private val context: Context) {
          */
         private fun explain(status: Int, message: String?): String = when (status) {
             PackageInstaller.STATUS_FAILURE_STORAGE ->
-                "There is not enough free space on this tablet to install the update."
+                "There is not enough free space on this device to install the update."
 
             PackageInstaller.STATUS_FAILURE_INCOMPATIBLE ->
-                "This update is not compatible with this tablet."
+                "This update is not compatible with this device."
 
             PackageInstaller.STATUS_FAILURE_CONFLICT ->
-                "The update could not replace the installed app. Call the office - the " +
-                    "terminal may need reinstalling by hand. ($message)"
+                "The update could not replace the installed app. It may need " +
+                    "reinstalling by hand. ($message)"
 
             PackageInstaller.STATUS_FAILURE_ABORTED ->
                 "The update was cancelled."

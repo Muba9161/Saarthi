@@ -20,7 +20,8 @@ import java.io.File
  * The whole point is that nobody has to visit the truck. Saarthi publishes a
  * build, the terminal notices, and the driver taps a button at a moment that
  * suits them — which is never mid-trip, and is why this is a button rather than
- * something automatic.
+ * something automatic. A phone, which spends most of the day unused, may do
+ * better: the phone app decides when, and this class does the same work.
  *
  * Four things it is careful about, each of which is a way a naive version
  * strands a vehicle:
@@ -48,7 +49,7 @@ class UpdateManager(
      * Install without Android's confirmation where Android allows it.
      *
      * A phone app sets this: the person already chose to update by tapping the
-     * button, and asking again is a second dialog for one decision. The fitted
+     * button, or is not there to be asked. The fitted
      * terminal does not — see [UpdateInstaller] for why its installs stay
      * confirmed.
      */
@@ -91,14 +92,16 @@ class UpdateManager(
      * Called on the heartbeat cadence. Deliberately silent about failure: a
      * terminal that cannot reach Saarthi has bigger problems already on screen,
      * and "could not check for updates" on top of "offline" is noise in a cab.
+     *
+     * @return the check under way, or null where there is nothing to ask.
      */
-    fun check(source: UpdateSource) {
+    fun check(source: UpdateSource): Job? {
         // A download in flight must not be interrupted by a routine check, and
         // a driver looking at a Ready card must not have it swapped underneath
         // them by the same build being re-offered.
-        if (_state.value !is State.Idle && _state.value !is State.Available) return
+        if (_state.value !is State.Idle && _state.value !is State.Available) return null
 
-        scope.launch {
+        return scope.launch {
             val offer = try {
                 source.checkForUpdate()
             } catch (error: Exception) {
@@ -123,8 +126,7 @@ class UpdateManager(
              * way the bytes are already here and already verified, and asking a
              * truck on a fleet SIM to fetch them again is the wrong answer.
              */
-            val cached = fileFor(offer)
-            _state.value = if (cached.isFile && cached.length() == offer.sizeBytes) {
+            _state.value = if (isHere(offer)) {
                 State.Ready(offer)
             } else {
                 State.Available(offer)
@@ -137,17 +139,26 @@ class UpdateManager(
      *
      * Only from `Available` or `Failed`: tapping the card twice must not start a
      * second download alongside the first.
+     *
+     * @return the download under way, this one or an earlier one still running.
      */
-    fun download(source: UpdateSource) {
+    @Synchronized
+    fun download(source: UpdateSource): Job? {
         val offer = when (val current = _state.value) {
             is State.Available -> current.offer
             is State.Failed -> current.offer
-            else -> return
+            else -> return work
         }
 
-        if (work?.isActive == true) return
+        if (work?.isActive == true) return work
 
-        work = scope.launch {
+        // Already here and verified: an install that was refused or put off costs no second download.
+        if (isHere(offer)) {
+            _state.value = State.Ready(offer)
+            return null
+        }
+
+        return scope.launch {
             _state.value = State.Downloading(offer, null)
             val target = fileFor(offer)
             val partial = File(target.path + ".part")
@@ -192,14 +203,14 @@ class UpdateManager(
                     "The update could not be downloaded. Check the connection and try again.",
                 )
             }
-        }
+        }.also { work = it }
     }
 
     /** Hand the verified file to Android, which asks the driver to confirm. */
-    fun install() {
-        val offer = (_state.value as? State.Ready)?.offer ?: return
+    fun install(): Job? {
+        val offer = (_state.value as? State.Ready)?.offer ?: return null
 
-        scope.launch {
+        return scope.launch {
             _state.value = State.Installing(offer)
             when (val outcome = UpdateInstaller(context).install(fileFor(offer), unattended)) {
                 is UpdateInstaller.Outcome.AwaitingUser -> Unit
@@ -225,6 +236,11 @@ class UpdateManager(
         _state.value = State.Failed(offer, reason)
     }
 
+    /** The install was not gone through with; the verified file waits for the next try. */
+    fun putBack() {
+        (_state.value as? State.Installing)?.let { _state.value = State.Ready(it.offer) }
+    }
+
     /**
      * Put the card away.
      *
@@ -247,6 +263,8 @@ class UpdateManager(
     /** The cache file a given build downloads to. Named by version, not by date. */
     private fun fileFor(offer: UpdateOfferDto): File =
         File(downloads, "saarthi-terminal-${offer.versionCode}.apk")
+
+    private fun isHere(offer: UpdateOfferDto): Boolean = fileFor(offer).let { it.isFile && it.length() == offer.sizeBytes }
 
     /** Delete every cached download except the one still wanted. */
     private fun sweep(keep: File?) {

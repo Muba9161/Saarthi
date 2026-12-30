@@ -10,6 +10,7 @@ import com.saarthi.design.R as DesignR
 import com.saarthi.driver.DriverApp
 import com.saarthi.driver.DriverHost
 import com.saarthi.driver.R as DriverR
+import com.saarthi.driver.update.AutoUpdateJob
 import com.saarthi.owner.OwnerApp
 import com.saarthi.owner.OwnerBuild
 import com.saarthi.owner.OwnerHost
@@ -114,6 +115,7 @@ class VahakApp : Application(), SaarthiApp, OwnerHost, DriverHost {
         Words.bind(Language.wrap(this))
         Push.start(this, firebase)
         createReportingChannel()
+        AutoUpdateJob.schedule(this)
 
         DebugLog.info("app", "Vahak ${BuildConfig.VERSION_NAME} starting against ${BuildConfig.SAARTHI_API_URL}")
     }
