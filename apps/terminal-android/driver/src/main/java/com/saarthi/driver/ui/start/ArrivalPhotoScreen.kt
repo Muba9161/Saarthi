@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
@@ -285,7 +284,10 @@ private fun CaptureScreen(
     }
 }
 
-/** The dashed saffron oval that turns slowly — where a face goes. A guide, never a check. */
+/** How many dashes pass a point in one loop; whole, so the loop has no jump. */
+private const val FACE_GUIDE_DASHES = 36
+
+/** The dashed saffron oval, its dashes running slowly round — where a face goes. A guide, never a check. */
 @Composable
 private fun BoxScope.FaceGuide() {
     val turn by rememberLoop(14_000, label = "face-guide", rest = 0f)
@@ -295,17 +297,18 @@ private fun BoxScope.FaceGuide() {
             .padding(bottom = 30.dp)
             .size(width = 200.dp, height = 260.dp),
     ) {
-        rotate(turn * 360f) {
-            drawOval(
-                color = Brand.saffron,
-                topLeft = Offset(5.dp.toPx(), 5.dp.toPx()),
-                size = Size(size.width - 10.dp.toPx(), size.height - 10.dp.toPx()),
-                style = Stroke(
-                    width = 3.dp.toPx(),
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(10.dp.toPx(), 8.dp.toPx())),
-                ),
-            )
-        }
+        val dash = 10.dp.toPx()
+        val gap = 8.dp.toPx()
+        drawOval(
+            color = Brand.saffron,
+            topLeft = Offset(5.dp.toPx(), 5.dp.toPx()),
+            size = Size(size.width - 10.dp.toPx(), size.height - 10.dp.toPx()),
+            style = Stroke(
+                width = 3.dp.toPx(),
+                // The dashes run round; the oval itself stays upright, the way a face is.
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, gap), -turn * FACE_GUIDE_DASHES * (dash + gap)),
+            ),
+        )
     }
 }
 
