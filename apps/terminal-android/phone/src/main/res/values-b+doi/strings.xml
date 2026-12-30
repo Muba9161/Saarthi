@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_phone_default">फ़ोन दी भाशा</string>
+    <string name="language_phone_default_sub">तुंदे फ़ोन मताबक</string>
+    <string name="language_sheet_title">भाशा चुनो</string>
+    <string name="language_sheet_blurb">वाहक इस फ़ोन पर एह् भाशा बोलग.</string>
+    <string name="lock_welcome">फ्ही स्वागत ऐ, %1$s</string>
+    <string name="lock_body">वाहक तुंदे फ़िंगरप्रिंट, चेहरे जां स्क्रीन लॉक कन्नै खुʼल्लदा ऐ.</string>
+    <string name="lock_prompt_title">वाहक अनलॉक करो</string>
+    <string name="lock_prompt_subtitle">अपना फ़िंगरप्रिंट, चेहरा जां स्क्रीन लॉक बरतो</string>
+    <string name="lock_locked">लॉक ऐ</string>
+    <string name="lock_unlock">अनलॉक करो</string>
+</resources>
