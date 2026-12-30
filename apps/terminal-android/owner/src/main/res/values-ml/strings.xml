@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Words the shared design components draw themselves. -->
+    <string name="action_back">പിന്നോട്ട്</string>
+</resources>

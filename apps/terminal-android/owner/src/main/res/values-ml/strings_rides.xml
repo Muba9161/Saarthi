@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rides_live_yours">നിങ്ങളുടെ യാത്ര</string>
+    <string name="rides_along_title">കൂടെ യാത്ര</string>
+    <string name="rides_along_detail">ക്യാബിലോ ഓട്ടോയിലോ മറ്റൊരാളുടെ വാഹനത്തിലോ യാത്ര ചെയ്യുകയാണോ? കുടുംബത്തിന് നിങ്ങളെ ലൈവായി കാണാം.</string>
+    <string name="rides_along_on">നിങ്ങളുടെ യാത്ര പങ്കിടുന്നു</string>
+    <string name="rides_along_on_detail">കാണാനോ പങ്കിടൽ നിർത്താനോ ടാപ്പ് ചെയ്യുക</string>
+</resources>

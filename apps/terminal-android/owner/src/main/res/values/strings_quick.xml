@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The "+" in the bar and what it offers. -->
+    <string name="ui_quick_title">What do you want to do?</string>
+    <string name="ui_quick_add">Add</string>
+    <string name="ui_quick_post">Post what you need</string>
+    <string name="ui_quick_ask_detail">Speak or type</string>
+    <string name="ui_quick_listing_detail">What it is, the price and the stock</string>
+    <string name="ui_quick_fuel_detail">One photo of the pump slip</string>
+    <string name="ui_quick_trip_detail">Choose the vehicle and the place</string>
+    <string name="ui_quick_paper">Upload a paper</string>
+    <string name="ui_quick_paper_detail">Insurance, PUC, permit</string>
+    <string name="ui_quick_driver_detail">A login for their phone</string>
+    <string name="ui_quick_service_detail">From one photo of the bill</string>
+</resources>

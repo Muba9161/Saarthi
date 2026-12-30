@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The "+" in the bar and what it offers. -->
+    <string name="ui_quick_title">आप क्या करना चाहते हैं?</string>
+    <string name="ui_quick_add">जोड़ें</string>
+    <string name="ui_quick_post">अपनी ज़रूरत पोस्ट करें</string>
+    <string name="ui_quick_ask_detail">बोलें या लिखें</string>
+    <string name="ui_quick_listing_detail">सामान, दाम और स्टॉक</string>
+    <string name="ui_quick_fuel_detail">पंप की पर्ची की एक फ़ोटो</string>
+    <string name="ui_quick_trip_detail">गाड़ी और जगह चुनें</string>
+    <string name="ui_quick_paper">कागज़ अपलोड करें</string>
+    <string name="ui_quick_paper_detail">बीमा, PUC, परमिट</string>
+    <string name="ui_quick_driver_detail">उनके फ़ोन के लिए लॉगिन</string>
+    <string name="ui_quick_service_detail">बिल की एक फ़ोटो से</string>
+</resources>

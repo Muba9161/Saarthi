@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The "+" in the bar and what it offers. -->
+    <string name="ui_quick_title">तुस केह् करना चांह्‌दे ओ?</string>
+    <string name="ui_quick_add">जोड़ो</string>
+    <string name="ui_quick_post">अपनी लोड़ पोस्ट करो</string>
+    <string name="ui_quick_ask_detail">बोलो जां लिखो</string>
+    <string name="ui_quick_listing_detail">समान, मुल्ल ते स्टाक</string>
+    <string name="ui_quick_fuel_detail">पंप दी पर्ची दी इक फोटो</string>
+    <string name="ui_quick_trip_detail">गड्डी ते थाह्‌र चुनो</string>
+    <string name="ui_quick_paper">कागज अपलोड करो</string>
+    <string name="ui_quick_paper_detail">बीमा, PUC, परमिट</string>
+    <string name="ui_quick_driver_detail">उंʼदे फोन आस्तै लॉगिन</string>
+    <string name="ui_quick_service_detail">बिल दी इक फोटो थमां</string>
+</resources>

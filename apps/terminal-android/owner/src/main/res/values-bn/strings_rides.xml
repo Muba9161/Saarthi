@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rides_live_yours">আপনার যাত্রা</string>
+    <string name="rides_along_title">সঙ্গে যাত্রা</string>
+    <string name="rides_along_detail">ক্যাব, অটো বা অন্য কারও গাড়িতে যাচ্ছেন? পরিবার আপনাকে লাইভ দেখতে পাবে।</string>
+    <string name="rides_along_on">আপনার যাত্রা শেয়ার হচ্ছে</string>
+    <string name="rides_along_on_detail">দেখতে বা শেয়ার বন্ধ করতে ট্যাপ করুন</string>
+</resources>
