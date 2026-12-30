@@ -208,7 +208,8 @@ fun MorningTiles(home: FleetHome, modifier: Modifier = Modifier, onTrips: (() ->
             label = stringResource(R.string.fleet_cards_trips),
             value = (trips?.active ?: home.onTrip).toString(),
             line = when {
-                trips == null -> stringResource(R.string.fleet_cards_on_the_road)
+                // With an SOS open, "all on time" would be the wrong thing to say.
+                trips == null || home.sos.isNotEmpty() -> stringResource(R.string.fleet_cards_on_the_road)
                 trips.delayed > 0 -> stringResource(R.string.fleet_cards_late, trips.delayed)
                 else -> stringResource(R.string.fleet_cards_all_on_time)
             },
