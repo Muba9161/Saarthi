@@ -1,5 +1,6 @@
 package com.saarthi.design
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
@@ -229,8 +230,9 @@ fun StatusBarSpace() = Box(Modifier.windowInsetsTopHeight(WindowInsets.statusBar
  * A sheet that rises over a scrim.
  *
  * Tapping the scrim closes it, as a driver reaching past a panel to get back to
- * the map expects. Content that must stay dark whatever the theme (anything
- * over the map) passes its own [background].
+ * the map expects; Back does the same, and leaves the screen underneath alone.
+ * Content that must stay dark whatever the theme (anything over the map) passes
+ * its own [background].
  */
 @Composable
 fun BottomSheet(
@@ -246,6 +248,7 @@ fun BottomSheet(
 ) {
     val c = Saarthi.colors
     val sheet = remember(c) { Brush.linearGradient(listOf(c.sheetTop, c.sheetEnd)) }
+    BackHandler(enabled = visible, onBack = onDismiss)
     Box(Modifier.fillMaxSize()) {
         AnimatedVisibility(
             visible = visible,
