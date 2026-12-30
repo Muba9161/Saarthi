@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
@@ -137,9 +138,11 @@ fun SellerOrderScreen(app: OwnerApp, seller: SellerOrder, onChanged: () -> Unit)
                     listOfNotNull(
                         order.assignedDriver?.name?.let { stringResource(R.string.market_seller_load_driver, it) },
                         clockOf(order.pickupAt)?.let { stringResource(R.string.market_seller_load_due, it) },
-                    ).joinToString(" · "),
+                    ).joinToString("\n"),
                     style = SType.small,
                     color = Color.White.copy(alpha = 0.8f),
+                    // Two short lines beside the truck, never across it.
+                    modifier = Modifier.widthIn(max = 160.dp),
                 )
             }
         }

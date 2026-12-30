@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /*
  * What every home is made of, the driver's and the owners' alike: one large
@@ -82,16 +83,22 @@ fun HeroCard(
         Column(Modifier.fillMaxSize().padding(start = 22.dp, end = 20.dp, top = 18.dp, bottom = 18.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(figure, style = figureStyle, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Figure(figure, figureStyle)
                     Text(line, style = SType.body, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 corner?.invoke()
             }
             // Beside the vehicle, never across it.
-            foot?.let { Text(it, style = SType.rowTitle, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(158.dp)) }
+            foot?.let { Text(it, style = SType.rowTitle, color = Color.White, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(112.dp)) }
         }
     }
 }
+
+/** The card's figure on one line, smaller where it would not fit: a number plate with its end cut off names no vehicle. */
+@Composable
+private fun Figure(text: String, style: TextStyle) = FitText(text, style, Color.White, SMALLEST_FIGURE)
+
+private val SMALLEST_FIGURE = 15.sp
 
 /** Figures standing side by side, all as tall as the tallest. */
 @Composable
@@ -208,8 +215,8 @@ fun InfoRow(
     ) {
         IconWell(icon, well = c.primarySoft, ink = ink)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = SType.rowTitle, color = c.fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            detail?.let { Text(it, style = SType.small, color = c.muted, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+            Text(title, style = SType.rowTitle, color = c.fg, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            detail?.let { Text(it, style = SType.small, color = c.muted, maxLines = 3, overflow = TextOverflow.Ellipsis) }
         }
         when {
             control != null -> control()

@@ -9,6 +9,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -230,6 +232,7 @@ private fun GrowingBar(fraction: Float, color: Color, delayMs: Int, modifier: Mo
  * when it began — and, under it, what the driver can do with it. Anything the
  * server did not say is left out, not guessed.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun OpenTripCard(
     trip: OpenTrip,
@@ -250,7 +253,8 @@ internal fun OpenTripCard(
             .padding(horizontal = 18.dp, vertical = 16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        // Pills first; the reference and the plate drop to their own line rather than losing their end.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             trip.position?.let { PositionDisc(it) }
             when (trip.stage) {
                 TripStage.UNDER_WAY ->
@@ -269,20 +273,19 @@ internal fun OpenTripCard(
                     dot = false,
                 )
             }
-            Spacer(Modifier.weight(1f))
-            trip.reference?.let { Text(it, style = SType.mono(12.sp, tracking = 0.em), color = c.subtle, maxLines = 1) }
+            trip.reference?.let { Text(it, style = SType.mono(12.sp, tracking = 0.em), color = c.subtle, maxLines = 1, modifier = Modifier.align(Alignment.CenterVertically)) }
         }
         if (trip.origin != null || trip.destination != null) {
             RouteLines(trip.origin, trip.destination)
         }
         if (trip.plannedKm != null || started != null || trip.registration != null) {
-            Row(
+            FlowRow(
                 Modifier
                     .fillMaxWidth()
                     .topRule(c.border)
                     .padding(top = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 trip.plannedKm?.let {
                     Text(emphasised(R.string.trips_planned, kilometres(it)), style = SType.small, color = c.muted, maxLines = 1)
@@ -290,8 +293,7 @@ internal fun OpenTripCard(
                 started?.let {
                     Text(emphasised(R.string.trips_started, it), style = SType.small, color = c.muted, maxLines = 1)
                 }
-                Spacer(Modifier.weight(1f))
-                trip.registration?.let { Text(it, style = SType.mono(12.sp, tracking = 0.em), color = c.muted, maxLines = 1) }
+                trip.registration?.let { Text(it, style = SType.mono(12.sp, tracking = 0.em), color = c.muted, maxLines = 1, modifier = Modifier.align(Alignment.CenterVertically)) }
             }
         }
         if (actions != null) {
@@ -413,7 +415,7 @@ private fun FinishedRow(trip: DriverTripDto, divider: Boolean) {
     ) {
         IconWell(Lucide.check, well = c.successBg, ink = c.success, size = 36.dp, radius = 12.dp, iconSize = 16.dp, stroke = 2.4f)
         Column(Modifier.weight(1f)) {
-            Text(routeTitle(trip), style = SType.bodyStrong, color = c.fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(routeTitle(trip), style = SType.bodyStrong, color = c.fg, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (details.isNotEmpty()) {
                 Text(
                     details,

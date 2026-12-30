@@ -5,6 +5,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -162,6 +164,7 @@ internal fun rupeesShort(amount: Double): String = when {
 }
 
 /** One fleet's truck coming for its order: paid or not, and when. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun LoadRow(seller: SellerOrder, onOpen: () -> Unit) {
     val c = Saarthi.colors
@@ -182,14 +185,14 @@ internal fun LoadRow(seller: SellerOrder, onOpen: () -> Unit) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(order.what, style = SType.bodyStrong, color = c.fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(order.fleetName ?: stringResource(R.string.market_seller_a_fleet), style = SType.caption, color = c.muted, maxLines = 1)
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 when {
                     seller.paid -> Pill(seller.amount?.let { stringResource(R.string.market_seller_paid_amount, rupees(it)) } ?: stringResource(R.string.market_seller_paid), c.successBg, c.success)
                     seller.outsideApp -> Pill(seller.amount?.let(::rupees) ?: stringResource(R.string.market_seller_sold), c.sunken, c.muted)
                     else -> Pill(stringResource(R.string.market_seller_payment_due), c.warningBg, c.warning)
                 }
                 (if (seller.comingToLoad) clockOf(order.pickupAt)?.let { stringResource(R.string.market_seller_truck_at, it) } else dayOf(order.pickupAt)?.let { stringResource(R.string.market_seller_picked_up, it) })?.let {
-                    Text(it, style = SType.caption, color = c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                    Text(it, style = SType.caption, color = c.muted, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.align(Alignment.CenterVertically))
                 }
             }
         }

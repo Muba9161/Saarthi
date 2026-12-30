@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -85,9 +86,10 @@ fun SlideToAct(
 
         Text(
             label,
-            style = SType.button.copy(fontSize = 18.sp),
+            style = SType.button.copy(fontSize = 18.sp, lineHeight = 21.sp),
             color = c.fg,
-            maxLines = 1,
+            maxLines = 2,
+            textAlign = TextAlign.Center,
             modifier = Modifier
                 .align(Alignment.Center)
                 .padding(start = 68.dp, end = 20.dp)

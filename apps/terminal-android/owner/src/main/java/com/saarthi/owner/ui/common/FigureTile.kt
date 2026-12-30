@@ -2,6 +2,8 @@ package com.saarthi.owner.ui.common
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -27,7 +29,8 @@ fun FigureRow(modifier: Modifier = Modifier, content: @Composable RowScope.() ->
     Row(modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp), content = content)
 }
 
-/** One figure in a small card: what it is, the number, and its unit beside it. */
+/** One figure in a small card: what it is, the number, and its unit beside it, or under it where the two do not fit. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FigureTile(label: String, value: String, unit: String, modifier: Modifier = Modifier) {
     val c = Saarthi.colors
@@ -40,10 +43,12 @@ fun FigureTile(label: String, value: String, unit: String, modifier: Modifier = 
     ) {
         Eyebrow(label, maxLines = 2)
         Spacer(Modifier.weight(1f))
-        Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(value, style = SType.headerTitle.copy(fontSize = 18.sp), color = c.fg, maxLines = 1)
             // A unit is never broken across lines ("k" over "m").
-            if (unit.isNotEmpty()) Text(unit, style = SType.caption, color = c.muted, maxLines = 1, softWrap = false, modifier = Modifier.padding(bottom = 2.dp))
+            if (unit.isNotEmpty()) {
+                Text(unit, style = SType.caption, color = c.muted, maxLines = 1, softWrap = false, modifier = Modifier.align(Alignment.Bottom).padding(bottom = 2.dp))
+            }
         }
     }
 }

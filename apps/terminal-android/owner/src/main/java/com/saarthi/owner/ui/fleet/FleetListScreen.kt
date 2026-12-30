@@ -226,16 +226,18 @@ fun FleetListScreen(app: OwnerApp, account: SessionStore.Account, onOpenMap: (()
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            if (sharedOffered) {
-                                val waiting = (shared as? Loadable.Ready)?.value?.invitations?.size ?: 0
-                                ChoiceChip(stringResource(R.string.fleet_list_mine), selected = !showingShared, onClick = { sharedScope = false })
-                                ChoiceChip(
-                                    if (waiting > 0) stringResource(R.string.fleet_list_shared_count, waiting) else stringResource(R.string.fleet_list_shared),
-                                    selected = showingShared,
-                                    onClick = { sharedScope = true },
-                                )
+                            // The chips give way on a narrow phone, so the map and layout buttons are never cut off.
+                            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                if (sharedOffered) {
+                                    val waiting = (shared as? Loadable.Ready)?.value?.invitations?.size ?: 0
+                                    ChoiceChip(stringResource(R.string.fleet_list_mine), selected = !showingShared, onClick = { sharedScope = false })
+                                    ChoiceChip(
+                                        if (waiting > 0) stringResource(R.string.fleet_list_shared_count, waiting) else stringResource(R.string.fleet_list_shared),
+                                        selected = showingShared,
+                                        onClick = { sharedScope = true },
+                                    )
+                                }
                             }
-                            Box(Modifier.weight(1f))
                             // Where the account has no Map tab of its own, the map opens from here.
                             onOpenMap?.let { CircleButton(Lucide.map, stringResource(R.string.fleet_list_open_map), it, size = 40.dp, iconSize = 18.dp, elevated = false) }
                             // Shared vehicles are drawn as the owner's are, in whichever layout is chosen.

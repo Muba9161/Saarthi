@@ -40,7 +40,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -54,6 +57,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.saarthi.design.R
 
 /**
@@ -173,12 +177,15 @@ fun StepHeader(
     ) {
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Eyebrow(eyebrow, Modifier.rise(), color = eyebrowColor, maxLines = 1)
+            // A long title (a festival greeting beside three buttons) takes two smaller lines rather than losing its end.
+            var long by remember(title) { mutableStateOf(false) }
             Text(
                 title,
-                style = SType.homeTitle,
+                style = if (long) SType.rowTitle.copy(lineHeight = 19.sp) else SType.homeTitle,
                 color = titleColor,
-                maxLines = 1,
+                maxLines = if (long) 2 else 1,
                 overflow = TextOverflow.Ellipsis,
+                onTextLayout = { if (!long && it.hasVisualOverflow) long = true },
                 modifier = Modifier.rise(stagger(1)),
             )
         }

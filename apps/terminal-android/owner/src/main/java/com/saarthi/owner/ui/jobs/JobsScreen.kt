@@ -7,6 +7,8 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -252,6 +254,7 @@ private fun photoFor(kind: String): Int = when (kind) {
     else -> vehiclePicture("BUS")
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun JobCard(job: RequirementsApi.Requirement, modifier: Modifier = Modifier, onBid: () -> Unit) {
     val c = Saarthi.colors
@@ -303,7 +306,7 @@ private fun JobCard(job: RequirementsApi.Requirement, modifier: Modifier = Modif
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Pill(if (job.bidCount == 0) stringResource(R.string.market_jobs_no_bids) else pluralStringResource(R.plurals.market_jobs_bids_so_far, job.bidCount, job.bidCount), c.sunken, c.fg)
             job.distanceToOriginKm?.let { Pill(stringResource(R.string.market_jobs_km_away, it.toInt()), c.sunken, c.muted) }
             mine?.let { Pill(stringResource(R.string.market_jobs_your_bid_amount, rupees(it.price)), c.successBg, c.success) }

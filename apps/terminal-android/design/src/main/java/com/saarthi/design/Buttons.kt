@@ -30,9 +30,9 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.saarthi.design.R
 
 /** How a full-width button is painted. */
@@ -102,12 +102,11 @@ fun SaarthiButton(
             LineIcon(leading, size = 20.dp, color = leadingTint ?: ink)
             Spacer(Modifier.width(8.dp))
         }
-        Text(
+        FitText(
             if (busy) busyText ?: text else text,
             style = textStyle,
             color = ink,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+            smallest = SMALLEST_LABEL,
             modifier = Modifier.weight(1f, fill = false),
         )
         if (!busy && trailing != null) {
@@ -116,6 +115,8 @@ fun SaarthiButton(
         }
     }
 }
+
+private val SMALLEST_LABEL = 13.sp
 
 /** `.link` — a word that acts, 44 tall so a thumb can find it. */
 @Composable
