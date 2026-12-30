@@ -4,7 +4,6 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -33,6 +32,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.saarthi.design.AlwaysDark
 import com.saarthi.design.BrandMark
+import com.saarthi.design.Garland
 import com.saarthi.design.LineIcon
 import com.saarthi.design.Lucide
 import com.saarthi.design.R as DesignR
@@ -57,7 +57,7 @@ import com.saarthi.phone.R as PhoneR
 fun WelcomeScreen(
     onStart: () -> Unit,
     onLanguage: () -> Unit,
-    garland: @Composable BoxScope.() -> Unit = {},
+    garland: Garland? = null,
 ) = AlwaysDark {
     SystemBars(lightContent = true)
     val c = Saarthi.colors
@@ -89,13 +89,13 @@ fun WelcomeScreen(
                 .background(Brush.verticalGradient(0f to Color.Transparent, 0.24f to c.canvas, 1f to c.pageEnd)),
         )
 
-        garland()
+        garland?.draw?.invoke(this)
 
         Row(
             Modifier
                 .fillMaxWidth()
                 .windowInsetsPadding(WindowInsets.statusBars)
-                .padding(start = 24.dp, end = 22.dp, top = 14.dp),
+                .padding(start = 24.dp, end = 22.dp, top = 14.dp + (garland?.height ?: 0.dp)),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {

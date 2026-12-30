@@ -9,7 +9,6 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
@@ -38,6 +37,7 @@ import androidx.compose.ui.unit.sp
 import com.saarthi.design.BottomSheet
 import com.saarthi.design.BrandSpinner
 import com.saarthi.design.Ease
+import com.saarthi.design.Garland
 import com.saarthi.design.LinkButton
 import com.saarthi.design.NoticeCard
 import com.saarthi.design.NoticeTone
@@ -95,7 +95,7 @@ internal class AuthForm {
  * are still the same two calls, and the server is still the authority on both.
  */
 @Composable
-fun SignedOutFlow(viewModel: DriverViewModel, garland: @Composable BoxScope.() -> Unit = {}) {
+fun SignedOutFlow(viewModel: DriverViewModel, garland: Garland? = null) {
     val busy by viewModel.busy.collectAsState()
     val error by viewModel.error.collectAsState()
     var step by rememberSaveable { mutableStateOf(AuthStep.WELCOME) }
