@@ -65,7 +65,7 @@
     <string name="register_fleet_title">কোনো ফ্লিটে যোগ দিচ্ছেন?</string>
     <string name="register_fleet_lead">আপনার ফ্লিটের জয়েনিং কোড দিন, সঙ্গে সঙ্গে তাদের গাড়িগুলো আপনার জন্য খুলে যাবে।</string>
     <string name="field_joining_code">জয়েনিং কোড</string>
-    <string name="register_fleet_note">আপনার ফ্লিট মালিক Saarthi-র ড্রাইভার পেজে কোডটি পাবেন। এখনও কোড নেই? এটা বাদ দিন - পরে গাড়ির স্ক্রিন থেকে যোগ দিতে পারবেন।</string>
+    <string name="register_fleet_note">আপনার ফ্লিট মালিক Vahak-র ড্রাইভার পেজে কোডটি পাবেন। এখনও কোড নেই? এটা বাদ দিন - পরে গাড়ির স্ক্রিন থেকে যোগ দিতে পারবেন।</string>
     <string name="action_skip">এখন বাদ দিন</string>
     <string name="review_title">আপনার তথ্য মিলিয়ে নিন</string>
     <string name="review_name">নাম</string>
@@ -98,11 +98,11 @@
     <string name="choose_header">আপনার শিফট শুরু করুন</string>
     <string name="profile_open">আপনার প্রোফাইল</string>
     <string name="choose_title">আপনার গাড়ি বেছে নিন</string>
-    <string name="choose_lead">গাড়িতে লাগানো Saarthi কোড স্ক্যান করুন, বা গাড়ির নম্বর দিন। ট্রিপ শুরুর আগে আপনার ফ্লিট আপনাকে অনুমোদন দেবে।</string>
+    <string name="choose_lead">গাড়িতে লাগানো Vahak কোড স্ক্যান করুন, বা গাড়ির নম্বর দিন। ট্রিপ শুরুর আগে আপনার ফ্লিট আপনাকে অনুমোদন দেবে।</string>
     <string name="choose_scan">কোড স্ক্যান করুন</string>
     <string name="choose_number">নম্বর দিন</string>
     <string name="choose_request">এই গাড়ির জন্য অনুরোধ করুন</string>
-    <string name="choose_scan_label">Saarthi কোড স্ক্যান করুন</string>
+    <string name="choose_scan_label">Vahak কোড স্ক্যান করুন</string>
     <string name="choose_scan_hint">দরজা বা উইন্ডস্ক্রিনের স্টিকারের উপর ফোনটি স্থির করে ধরুন।</string>
     <string name="choose_quick_on">চালু · বদলান</string>
     <string name="choose_quick_off">বন্ধ · সেট করুন</string>
@@ -117,7 +117,7 @@
 
     <string name="join_title">আপনার ফ্লিটে যোগ দিন</string>
     <string name="join_subtitle">তারপর তাদের গাড়িগুলো আপনার জন্য খুলে যাবে</string>
-    <string name="join_lead">আপনার ফ্লিট মালিকের কাছে তাঁদের জয়েনিং কোড চেয়ে নিন। তাঁরা Saarthi-র ড্রাইভার পেজে এটি পাবেন।</string>
+    <string name="join_lead">আপনার ফ্লিট মালিকের কাছে তাঁদের জয়েনিং কোড চেয়ে নিন। তাঁরা Vahak-র ড্রাইভার পেজে এটি পাবেন।</string>
     <string name="join_note">আপনার কাগজপত্র আর QR ব্যাজ আপনার সঙ্গেই যাবে। যোগ দেওয়ার পর শুধু আপনার ফ্লিটই আপনাকে ছাড়তে পারবে।</string>
     <string name="join_action">ফ্লিটে যোগ দিন</string>
     <string name="join_working">যোগ দেওয়া হচ্ছে…</string>
@@ -318,11 +318,10 @@
     <string name="shift_finished_body">এই ট্রিপ বন্ধ হয়েছে। গাড়ি ফেরত দেওয়ার সময় সাইন অফ করুন।</string>
     <string name="shift_sign_off">সাইন অফ</string>
     <string name="sign_off_title">এই গাড়ি থেকে সাইন অফ করবেন?</string>
-    <string name="sign_off_body">আপনার ফ্লিট দেখবে যে আপনি %1$s ছেড়ে গেছেন। আবার সাইন অন করতে এর Saarthi কোড স্ক্যান করুন।</string>
+    <string name="sign_off_body">আপনার ফ্লিট দেখবে যে আপনি %1$s ছেড়ে গেছেন। আবার সাইন অন করতে এর Vahak কোড স্ক্যান করুন।</string>
 
     <string name="header_trips">আপনার ট্রিপ</string>
     <string name="header_papers">আপনার কাগজপত্র</string>
-    <string name="header_papers_eyebrow">এই ফোনে রাখা</string>
     <string name="header_profile">প্রোফাইল ও সেটিংস</string>
     <string name="toast_check_done">সেফটি চেক হয়ে গেছে। আপনি ট্রিপ শুরু করতে পারেন।</string>
     <string name="toast_trip_started">ট্রিপ শুরু হয়েছে। সাবধানে চালান।</string>
@@ -443,7 +442,7 @@
     <string name="nearby_truck_diesel">ট্রাকের ডিজেল</string>
     <string name="nearby_failed_offline">এখন সিগন্যাল নেই। ফোন আবার অনলাইন হলেই জায়গাগুলো লোড হবে।</string>
     <string name="nearby_failed_busy">ম্যাপের জায়গার তালিকা এখন ব্যস্ত। এক মিনিট পরে আবার চেষ্টা করুন।</string>
-    <string name="nearby_stale">জায়গার লাইভ তালিকায় পৌঁছানো গেল না, তাই এগুলো সেই জায়গা যা Saarthi শেষবার এখানে দেখেছিল।</string>
+    <string name="nearby_stale">জায়গার লাইভ তালিকায় পৌঁছানো গেল না, তাই এগুলো সেই জায়গা যা Vahak শেষবার এখানে দেখেছিল।</string>
     <string name="nearby_footnote_pumps">ফুয়েল স্টেশনের তথ্য তেল কোম্পানিগুলোর আউটলেট তালিকা থেকে।</string>
     <string name="nearby_call_place">%1$s-এ ফোন করুন</string>
 
@@ -465,14 +464,14 @@
     <string name="nav_google_open">Google Maps-এ নেভিগেট করুন</string>
     <string name="nav_google_reopen">Google Maps খুলুন</string>
     <string name="nav_google_title">Google Maps পথ দেখাচ্ছে</string>
-    <string name="nav_google_sub">Saarthi রেকর্ড করে চলবে · %1$s</string>
-    <string name="nav_use_saarthi">Saarthi-তে ফিরুন</string>
+    <string name="nav_google_sub">Vahak রেকর্ড করে চলবে · %1$s</string>
+    <string name="nav_use_saarthi">Vahak-তে ফিরুন</string>
     <string name="arrival_reached">আপনি %1$s পৌঁছে গেছেন</string>
     <string name="arrival_since">আপনার GPS আপনাকে %1$s থেকে এখানে দেখাচ্ছে। নিশ্চিত করুন, যাতে ফ্লিটের কাছে সঠিক সময় থাকে।</string>
     <string name="arrival_confirm_body">আপনার GPS আপনাকে গন্তব্যে দেখাচ্ছে। নিশ্চিত করুন, যাতে ফ্লিটের কাছে সঠিক সময় থাকে।</string>
     <string name="arrival_confirm">পৌঁছে গেছি</string>
     <string name="arrival_confirming">জমা হচ্ছে…</string>
-    <string name="arrival_failed">Saarthi-র সঙ্গে যোগাযোগ হলো না। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="arrival_failed">Vahak-র সঙ্গে যোগাযোগ হলো না। একটু পরে আবার চেষ্টা করুন।</string>
     <string name="profile_open_business">আমার ব্যবসা খুলুন</string>
     <string name="stat_at_wheel_today">আজ গাড়ি চালানো</string>
     <string name="home_live">লাইভ</string>

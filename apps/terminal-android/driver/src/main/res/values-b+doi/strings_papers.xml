@@ -75,7 +75,7 @@
     <string name="papers_photos_none">इस गड्डी दी अजें कोई फ़ोटो नेईं.</string>
     <string name="papers_photo_alt">गड्डी दी फ़ोटो</string>
     <string name="papers_qr_none">QR स्टिकर नेईं दस्सेआ जाई सकेआ. जित्थै सिग्नल होऐ उत्थै इसगी फ्ही खोह्लो.</string>
-    <string name="papers_qr_body">इस कोड गी स्कैन करने पर Saarthi पर एह् गड्डी खुलदी ऐ.</string>
+    <string name="papers_qr_body">इस कोड गी स्कैन करने पर Vahak पर एह् गड्डी खुलदी ऐ.</string>
     <string name="papers_register_title">RTO रजिस्टर</string>
     <string name="papers_valid_till">%1$s तगर वैध</string>
     <string name="papers_till">%1$s तगर</string>

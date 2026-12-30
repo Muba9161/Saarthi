@@ -80,7 +80,7 @@
     <string name="papers_photos_none">No photographs of this vehicle yet.</string>
     <string name="papers_photo_alt">Vehicle photograph</string>
     <string name="papers_qr_none">The QR sticker could not be shown. Open this again where there is a signal.</string>
-    <string name="papers_qr_body">A scan of this code opens this vehicle on Saarthi.</string>
+    <string name="papers_qr_body">A scan of this code opens this vehicle on Vahak.</string>
     <string name="papers_register_title">RTO register</string>
     <string name="papers_valid_till">Valid till %1$s</string>
     <string name="papers_till">Till %1$s</string>

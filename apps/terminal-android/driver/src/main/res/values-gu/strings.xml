@@ -65,7 +65,7 @@
     <string name="register_fleet_title">ફ્લીટમાં જોડાઓ છો?</string>
     <string name="register_fleet_lead">તમારા ફ્લીટનો જોડાવાનો કોડ નાખો, તેનાં વાહનો તરત તમારા માટે ખુલી જશે.</string>
     <string name="field_joining_code">જોડાવાનો કોડ</string>
-    <string name="register_fleet_note">તમારા ફ્લીટ માલિકને આ કોડ Saarthi માં ડ્રાઇવર્સ પેજ પર મળશે. હજી કોડ નથી? આ છોડી દો - તમે પછી વાહન સ્ક્રીન પરથી જોડાઈ શકો છો.</string>
+    <string name="register_fleet_note">તમારા ફ્લીટ માલિકને આ કોડ Vahak માં ડ્રાઇવર્સ પેજ પર મળશે. હજી કોડ નથી? આ છોડી દો - તમે પછી વાહન સ્ક્રીન પરથી જોડાઈ શકો છો.</string>
     <string name="action_skip">હમણાં છોડો</string>
     <string name="review_title">તમારી વિગતો તપાસો</string>
     <string name="review_name">નામ</string>
@@ -98,11 +98,11 @@
     <string name="choose_header">તમારી શિફ્ટ શરૂ કરો</string>
     <string name="profile_open">તમારી પ્રોફાઇલ</string>
     <string name="choose_title">તમારું વાહન પસંદ કરો</string>
-    <string name="choose_lead">વાહન પરનો Saarthi કોડ સ્કૅન કરો, અથવા તેનો નંબર નાખો. ટ્રિપ શરૂ થાય તે પહેલાં તમારો ફ્લીટ તમને મંજૂરી આપે છે.</string>
+    <string name="choose_lead">વાહન પરનો Vahak કોડ સ્કૅન કરો, અથવા તેનો નંબર નાખો. ટ્રિપ શરૂ થાય તે પહેલાં તમારો ફ્લીટ તમને મંજૂરી આપે છે.</string>
     <string name="choose_scan">કોડ સ્કૅન કરો</string>
     <string name="choose_number">નંબર નાખો</string>
     <string name="choose_request">આ વાહન માગો</string>
-    <string name="choose_scan_label">Saarthi કોડ સ્કૅન કરો</string>
+    <string name="choose_scan_label">Vahak કોડ સ્કૅન કરો</string>
     <string name="choose_scan_hint">દરવાજા કે વિન્ડસ્ક્રીન પરના સ્ટીકર ઉપર ફોન સ્થિર રાખો.</string>
     <string name="choose_quick_on">ચાલુ · બદલો</string>
     <string name="choose_quick_off">બંધ · સેટ કરો</string>
@@ -117,7 +117,7 @@
 
     <string name="join_title">તમારા ફ્લીટમાં જોડાઓ</string>
     <string name="join_subtitle">પછી તેનાં વાહનો તમારા માટે ખુલી જશે</string>
-    <string name="join_lead">તમારા ફ્લીટ માલિક પાસેથી તેમનો જોડાવાનો કોડ માગો. તેમને તે Saarthi માં ડ્રાઇવર્સ પેજ પર મળશે.</string>
+    <string name="join_lead">તમારા ફ્લીટ માલિક પાસેથી તેમનો જોડાવાનો કોડ માગો. તેમને તે Vahak માં ડ્રાઇવર્સ પેજ પર મળશે.</string>
     <string name="join_note">તમારા કાગળો અને QR બૅજ તમારી સાથે રહે છે. જોડાયા પછી ફક્ત તમારો ફ્લીટ જ તમને છૂટા કરી શકે.</string>
     <string name="join_action">ફ્લીટમાં જોડાઓ</string>
     <string name="join_working">જોડાઈ રહ્યા છીએ…</string>
@@ -318,11 +318,10 @@
     <string name="shift_finished_body">આ ટ્રિપ બંધ થઈ ગઈ છે. વાહન પાછું સોંપો ત્યારે સાઇન ઑફ કરો.</string>
     <string name="shift_sign_off">સાઇન ઑફ</string>
     <string name="sign_off_title">આ વાહનમાંથી સાઇન ઑફ કરશો?</string>
-    <string name="sign_off_body">તમારા ફ્લીટને દેખાશે કે તમે %1$s છોડી દીધું છે. ફરી સાઇન ઑન કરવા તેનો Saarthi કોડ સ્કૅન કરો.</string>
+    <string name="sign_off_body">તમારા ફ્લીટને દેખાશે કે તમે %1$s છોડી દીધું છે. ફરી સાઇન ઑન કરવા તેનો Vahak કોડ સ્કૅન કરો.</string>
 
     <string name="header_trips">તમારી ટ્રિપ</string>
     <string name="header_papers">તમારા કાગળો</string>
-    <string name="header_papers_eyebrow">આ ફોન પર રાખેલા</string>
     <string name="header_profile">પ્રોફાઇલ અને સેટિંગ્સ</string>
     <string name="toast_check_done">સેફ્ટી તપાસ થઈ ગઈ. તમે ટ્રિપ શરૂ કરી શકો છો.</string>
     <string name="toast_trip_started">ટ્રિપ શરૂ થઈ. સલામત રીતે ચલાવો.</string>
@@ -443,7 +442,7 @@
     <string name="nearby_truck_diesel">ટ્રક ડીઝલ</string>
     <string name="nearby_failed_offline">અત્યારે સિગ્નલ નથી. ફોન ફરી ઑનલાઇન થશે એટલે જગ્યાઓ લોડ થશે.</string>
     <string name="nearby_failed_busy">મૅપની જગ્યાઓની યાદી અત્યારે વ્યસ્ત છે. એક મિનિટ પછી ફરી પ્રયાસ કરો.</string>
-    <string name="nearby_stale">જગ્યાઓની લાઇવ યાદી સુધી પહોંચી શકાયું નહીં, તેથી આ એ જગ્યાઓ છે જે Saarthi એ અહીં છેલ્લે જોઈ હતી.</string>
+    <string name="nearby_stale">જગ્યાઓની લાઇવ યાદી સુધી પહોંચી શકાયું નહીં, તેથી આ એ જગ્યાઓ છે જે Vahak એ અહીં છેલ્લે જોઈ હતી.</string>
     <string name="nearby_footnote_pumps">ફ્યુઅલ પંપની માહિતી ઑઇલ કંપનીઓની આઉટલેટ યાદીમાંથી છે.</string>
     <string name="nearby_call_place">%1$s ને ફોન કરો</string>
 
@@ -465,14 +464,14 @@
     <string name="nav_google_open">Google Maps માં નેવિગેટ કરો</string>
     <string name="nav_google_reopen">Google Maps ખોલો</string>
     <string name="nav_google_title">Google Maps રસ્તો બતાવે છે</string>
-    <string name="nav_google_sub">Saarthi રેકોર્ડ કરતું રહેશે · %1$s</string>
-    <string name="nav_use_saarthi">Saarthi પર પાછા</string>
+    <string name="nav_google_sub">Vahak રેકોર્ડ કરતું રહેશે · %1$s</string>
+    <string name="nav_use_saarthi">Vahak પર પાછા</string>
     <string name="arrival_reached">તમે %1$s પહોંચી ગયા છો</string>
     <string name="arrival_since">તમારું GPS તમને %1$s થી અહીં બતાવે છે. ખાતરી કરો જેથી ફ્લીટ પાસે સાચો સમય રહે.</string>
     <string name="arrival_confirm_body">તમારું GPS તમને મંઝિલ પર બતાવે છે. ખાતરી કરો જેથી ફ્લીટ પાસે સાચો સમય રહે.</string>
     <string name="arrival_confirm">પહોંચી ગયા</string>
     <string name="arrival_confirming">નોંધાઈ રહ્યું છે…</string>
-    <string name="arrival_failed">Saarthi સાથે સંપર્ક ન થયો. થોડી વારમાં ફરી પ્રયાસ કરો.</string>
+    <string name="arrival_failed">Vahak સાથે સંપર્ક ન થયો. થોડી વારમાં ફરી પ્રયાસ કરો.</string>
     <string name="profile_open_business">મારો વ્યવસાય ખોલો</string>
     <string name="stat_at_wheel_today">આજે ગાડી ચલાવી</string>
     <string name="home_live">લાઇવ</string>

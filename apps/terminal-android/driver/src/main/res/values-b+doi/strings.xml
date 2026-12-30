@@ -65,7 +65,7 @@
     <string name="register_fleet_title">फ़्लीट च जुड़ना ऐ?</string>
     <string name="register_fleet_lead">अपनी फ़्लीट दा जॉइनिंग कोड पाओ ते उसदियां गड्डियां फौरन तुंदे आस्तै खुल्ली जाङन.</string>
     <string name="field_joining_code">जॉइनिंग कोड</string>
-    <string name="register_fleet_note">तुंदे फ़्लीट मालक गी एह् कोड Saarthi दे ड्राइवर्स पेज पर मिलदा ऐ. अजें कोड नेईं ऐ? इसगी छोड़ो - तुस बाद च गड्डी आह्ली स्क्रीन थमां जुड़ी सकदे ओ.</string>
+    <string name="register_fleet_note">तुंदे फ़्लीट मालक गी एह् कोड Vahak दे ड्राइवर्स पेज पर मिलदा ऐ. अजें कोड नेईं ऐ? इसगी छोड़ो - तुस बाद च गड्डी आह्ली स्क्रीन थमां जुड़ी सकदे ओ.</string>
     <string name="action_skip">हून छोड़ो</string>
     <string name="review_title">अपनी जानकारी जांची लैओ</string>
     <string name="review_name">नां</string>
@@ -98,11 +98,11 @@
     <string name="choose_header">अपनी शिफ्ट शुरू करो</string>
     <string name="profile_open">तुंदी प्रोफ़ाइल</string>
     <string name="choose_title">अपनी गड्डी चुनो</string>
-    <string name="choose_lead">गड्डी पर लगे दा Saarthi कोड स्कैन करो, जां उसदा नंबर पाओ. ट्रिप शुरू होने शा पैह्लें तुंदी फ़्लीट तुसेंगी मंज़ूरी दिंदी ऐ.</string>
+    <string name="choose_lead">गड्डी पर लगे दा Vahak कोड स्कैन करो, जां उसदा नंबर पाओ. ट्रिप शुरू होने शा पैह्लें तुंदी फ़्लीट तुसेंगी मंज़ूरी दिंदी ऐ.</string>
     <string name="choose_scan">कोड स्कैन करो</string>
     <string name="choose_number">नंबर पाओ</string>
     <string name="choose_request">एह् गड्डी मंगो</string>
-    <string name="choose_scan_label">Saarthi कोड स्कैन करो</string>
+    <string name="choose_scan_label">Vahak कोड स्कैन करो</string>
     <string name="choose_scan_hint">फ़ोन गी दरवाज़े जां अगले शीशे पर लगे दे स्टिकर उप्पर टिकाइयै रक्खो.</string>
     <string name="choose_quick_on">चालू · बदलो</string>
     <string name="choose_quick_off">बंद · सेट करो</string>
@@ -117,7 +117,7 @@
 
     <string name="join_title">अपनी फ़्लीट च जुड़ो</string>
     <string name="join_subtitle">फ्ही उसदियां गड्डियां तुंदे आस्तै खुल्ली जंदियां न</string>
-    <string name="join_lead">अपने फ़्लीट मालक शा उंदा जॉइनिंग कोड मंगो. ओह् इसगी Saarthi दे ड्राइवर्स पेज पर लब्भी सकदे न.</string>
+    <string name="join_lead">अपने फ़्लीट मालक शा उंदा जॉइनिंग कोड मंगो. ओह् इसगी Vahak दे ड्राइवर्स पेज पर लब्भी सकदे न.</string>
     <string name="join_note">तुंदे कागज़ ते QR बैज तुंदे कन्नै चलदे न. जुड़ने दे बाद सिर्फ तुंदी फ़्लीट गै तुसेंगी फ़ारग करी सकदी ऐ.</string>
     <string name="join_action">फ़्लीट च जुड़ो</string>
     <string name="join_working">जोड़ेआ जा करदा ऐ…</string>
@@ -318,11 +318,10 @@
     <string name="shift_finished_body">एह् ट्रिप बंद होई गेई ऐ. गड्डी वापस सौंपदे बेलै साइन ऑफ़ करो.</string>
     <string name="shift_sign_off">साइन ऑफ़</string>
     <string name="sign_off_title">इस गड्डी थमां साइन ऑफ़ करना ऐ?</string>
-    <string name="sign_off_body">तुंदी फ़्लीट दिक्खग जे तुसें %1$s छोड़ी दित्ती ऐ. फ्ही साइन ऑन करने आस्तै उसदा Saarthi कोड स्कैन करो.</string>
+    <string name="sign_off_body">तुंदी फ़्लीट दिक्खग जे तुसें %1$s छोड़ी दित्ती ऐ. फ्ही साइन ऑन करने आस्तै उसदा Vahak कोड स्कैन करो.</string>
 
     <string name="header_trips">तुंदियां ट्रिपां</string>
     <string name="header_papers">तुंदे कागज़</string>
-    <string name="header_papers_eyebrow">इस फ़ोन पर रक्खे दे</string>
     <string name="header_profile">प्रोफ़ाइल ते सेटिंग</string>
     <string name="toast_check_done">सेफ्टी चेक होई गेआ. तुस अपनी ट्रिप शुरू करी सकदे ओ.</string>
     <string name="toast_trip_started">ट्रिप शुरू होई गेई. ध्यान कन्नै चलाओ.</string>
@@ -443,7 +442,7 @@
     <string name="nearby_truck_diesel">ट्रक डीज़ल</string>
     <string name="nearby_failed_offline">इस बेलै सिग्नल नेईं. फ़ोन फ्ही ऑनलाइन होंदे गै जगहां लोड होई जाङन.</string>
     <string name="nearby_failed_busy">मैप दी जगहें दी लिस्ट इस बेलै बिज़ी ऐ. इक मिनट बाद फ्ही कोशश करो.</string>
-    <string name="nearby_stale">जगहें दी लाइव लिस्ट तगर नेईं पुज्जी सके, इस आस्तै एह् ओह् जगहां न जेह्ड़ियां Saarthi नै इत्थै पिछली बारी दिक्खियां हियां.</string>
+    <string name="nearby_stale">जगहें दी लाइव लिस्ट तगर नेईं पुज्जी सके, इस आस्तै एह् ओह् जगहां न जेह्ड़ियां Vahak नै इत्थै पिछली बारी दिक्खियां हियां.</string>
     <string name="nearby_footnote_pumps">पेट्रोल पंपें दी जानकारी तेल कंपनियें दी आउटलेट लिस्ट थमां ऐ.</string>
     <string name="nearby_call_place">%1$s गी फ़ोन करो</string>
 
@@ -465,14 +464,14 @@
     <string name="nav_google_open">Google Maps च नेविगेट करो</string>
     <string name="nav_google_reopen">Google Maps खोल्लो</string>
     <string name="nav_google_title">Google Maps रस्ता दस्सा करदा ऐ</string>
-    <string name="nav_google_sub">Saarthi रिकॉर्ड करदा रौह्ग · %1$s</string>
-    <string name="nav_use_saarthi">Saarthi पर परतो</string>
+    <string name="nav_google_sub">Vahak रिकॉर्ड करदा रौह्ग · %1$s</string>
+    <string name="nav_use_saarthi">Vahak पर परतो</string>
     <string name="arrival_reached">तुस %1$s पुज्जी गे ओ</string>
     <string name="arrival_since">तुंदा GPS तुसेंगी %1$s थमां इत्थै दस्सा करदा ऐ. पक्का करो तां जे फ़्लीट कोल ठीक बेल्ला र्हे.</string>
     <string name="arrival_confirm_body">तुंदा GPS तुसेंगी मंज़िल पर दस्सा करदा ऐ. पक्का करो तां जे फ़्लीट कोल ठीक बेल्ला र्हे.</string>
     <string name="arrival_confirm">पुज्जी गे</string>
     <string name="arrival_confirming">दर्ज होआ करदा ऐ…</string>
-    <string name="arrival_failed">Saarthi कन्नै राबता नेईं होई सकेआ. थोड़ी देर बाद फ्ही कोशश करो.</string>
+    <string name="arrival_failed">Vahak कन्नै राबता नेईं होई सकेआ. थोड़ी देर बाद फ्ही कोशश करो.</string>
     <string name="profile_open_business">मेरा कारोबार खोह्लो</string>
     <string name="stat_at_wheel_today">अज्ज गड्डी चलाई</string>
     <string name="home_live">लाइव</string>

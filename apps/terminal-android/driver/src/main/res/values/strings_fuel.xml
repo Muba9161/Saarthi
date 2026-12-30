@@ -27,7 +27,7 @@
     <string name="fuel_add_another">Add another</string>
 
     <string name="expense_title">Expense slip</string>
-    <string name="expense_lead">Photograph any slip — fuel, toll, parking, repairs, food — and type what it came to. No more paper to keep.</string>
+    <string name="expense_lead">Photograph any slip (fuel, toll, parking, repairs, food) and type what it came to. No more paper to keep.</string>
     <string name="expense_step_details">Details</string>
     <string name="expense_kind_label">What was it for?</string>
     <string name="expense_cat_fuel">Fuel</string>

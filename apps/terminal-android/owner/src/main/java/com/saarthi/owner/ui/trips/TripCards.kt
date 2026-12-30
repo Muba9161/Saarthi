@@ -24,6 +24,14 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.saarthi.design.Avatar
+import com.saarthi.design.CircleButton
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiCard
+import com.saarthi.design.rememberPhoto
 import com.saarthi.owner.R
 import com.saarthi.owner.network.TripsApi
 import com.saarthi.owner.ui.common.PlateChip
@@ -32,16 +40,8 @@ import com.saarthi.owner.ui.common.clockOf
 import com.saarthi.owner.ui.common.dial
 import com.saarthi.owner.ui.common.km
 import com.saarthi.owner.ui.common.minutesSpan
-import com.saarthi.owner.ui.common.rememberPhoto
 import com.saarthi.owner.ui.common.rupees
 import com.saarthi.owner.ui.common.vehiclePhotoOf
-import com.saarthi.design.Avatar
-import com.saarthi.design.CircleButton
-import com.saarthi.design.Eyebrow
-import com.saarthi.design.Lucide
-import com.saarthi.design.SType
-import com.saarthi.design.Saarthi
-import com.saarthi.design.SaarthiCard
 
 /**
  * The cards a trip is told in, below its map: the figures, the money, how it

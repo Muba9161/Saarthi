@@ -43,12 +43,19 @@
 
     <!--
       Updating Vahak without a second confirmation (Android 14+ requires it
-      to be declared). Only ever an update of this app, only after the person
-      tapped Update, and only once this app installed the build it replaces;
-      otherwise Android shows its own dialog as before. REQUEST_INSTALL_PACKAGES
+      to be declared). Only ever an update of this app, and only after the
+      person tapped Update or while the app is not in use; where Android will
+      not allow it, its own dialog shows as before. REQUEST_INSTALL_PACKAGES
       comes from :core.
     -->
     <uses-permission android:name="android.permission.UPDATE_PACKAGES_WITHOUT_USER_ACTION" />
+
+    <!--
+      For the same updater: is this Wi-Fi, and look again after a restart. Both
+      are in :core too; named here because lint checks each module on its own.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <!--
       The owner opening this phone's camera in Saarthi, during an approved shift.
@@ -164,7 +171,13 @@
                 android:resource="@xml/paper_paths" />
         </provider>
 
-        <!-- "Vahak updated, tap to open" after the app replaced itself. -->
+        <!-- A few times a day on Wi-Fi: fetch a newer Vahak, and put it in while the app is not in use. -->
+        <service
+            android:name=".update.AutoUpdateJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!-- "Vahak updated, tap to open" after an update the person asked for. -->
         <receiver
             android:name=".update.AppUpdatedReceiver"
             android:exported="false">

@@ -7,6 +7,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -16,6 +17,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * A stroked line icon, drawn from the same SVG path data the design uses.
@@ -38,8 +40,8 @@ fun LineIcon(
     fill: String? = null,
     description: String? = null,
 ) {
-    val outline = remember(path) { PathParser().parsePathString(path).toPath() }
-    val solid = remember(fill) { fill?.let { PathParser().parsePathString(it).toPath() } }
+    val outline = remember(path) { drawnPath(path) }
+    val solid = remember(fill) { fill?.let(::drawnPath) }
     Canvas(
         modifier
             .size(size)
@@ -61,6 +63,11 @@ fun LineIcon(
         }
     }
 }
+
+/** Each icon worked out once and shared: a screen of rows asks for the same few again and again. */
+private val DrawnPaths = ConcurrentHashMap<String, Path>()
+
+private fun drawnPath(data: String): Path = DrawnPaths.getOrPut(data) { PathParser().parsePathString(data).toPath() }
 
 /** The icon paths, lifted from the design files. */
 object Lucide {

@@ -27,7 +27,7 @@
 
     <!-- Expense slips -->
     <string name="expense_title">ખર્ચની સ્લિપ</string>
-    <string name="expense_lead">કોઈ પણ સ્લિપનો ફોટો પાડો — ઈંધણ, ટોલ, પાર્કિંગ, રિપેર, ખાવાનું — અને કેટલા થયા તે લખો. હવે કાગળ સાચવવાની જરૂર નહીં.</string>
+    <string name="expense_lead">કોઈ પણ સ્લિપનો ફોટો પાડો (ઈંધણ, ટોલ, પાર્કિંગ, રિપેર, ખાવાનું) અને કેટલા થયા તે લખો. હવે કાગળ સાચવવાની જરૂર નહીં.</string>
     <string name="expense_step_details">વિગતો</string>
     <string name="expense_kind_label">શેના માટે હતું?</string>
     <string name="expense_cat_fuel">ઈંધણ</string>

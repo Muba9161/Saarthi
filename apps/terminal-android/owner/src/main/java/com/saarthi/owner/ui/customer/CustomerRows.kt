@@ -84,9 +84,9 @@ fun RequestRow(request: RequirementsApi.Requirement, modifier: Modifier = Modifi
             }
             Text(
                 listOfNotNull(
-                    request.destinationAddress?.substringBefore(',') ?: request.originAddress.substringBefore(','),
                     request.lowestBid?.let { stringResource(R.string.customer_from_price, rupees(it)) },
-                ).joinToString(" · "),
+                    request.destinationAddress?.substringBefore(',') ?: request.originAddress.substringBefore(','),
+                ).joinToString(" · ").replaceFirstChar(Char::uppercase),
                 style = SType.caption,
                 color = c.muted,
                 maxLines = 1,

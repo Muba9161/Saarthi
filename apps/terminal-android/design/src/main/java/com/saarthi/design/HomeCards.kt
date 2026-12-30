@@ -27,12 +27,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 
 /*
  * What every home is made of, the driver's and the owners' alike: one large
@@ -68,9 +68,9 @@ fun HeroCard(
             .border(1.dp, Color.White.copy(alpha = 0.07f), shape)
             .then(if (onClick != null) Modifier.pressable(scale = 0.98f, label = description, onClick = onClick) else Modifier),
     ) {
-        picture?.let {
+        picture?.let { rememberPhoto(it) }?.let {
             Image(
-                painterResource(it),
+                it,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 alignment = Alignment.BottomEnd,
@@ -83,16 +83,22 @@ fun HeroCard(
         Column(Modifier.fillMaxSize().padding(start = 22.dp, end = 20.dp, top = 18.dp, bottom = 18.dp), verticalArrangement = Arrangement.SpaceBetween) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(figure, style = figureStyle, color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Figure(figure, figureStyle)
                     Text(line, style = SType.body, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 corner?.invoke()
             }
             // Beside the vehicle, never across it.
-            foot?.let { Text(it, style = SType.rowTitle, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(158.dp)) }
+            foot?.let { Text(it, style = SType.rowTitle, color = Color.White, maxLines = 3, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(112.dp)) }
         }
     }
 }
+
+/** The card's figure on one line, smaller where it would not fit: a number plate with its end cut off names no vehicle. */
+@Composable
+private fun Figure(text: String, style: TextStyle) = FitText(text, style, Color.White, SMALLEST_FIGURE)
+
+private val SMALLEST_FIGURE = 15.sp
 
 /** Figures standing side by side, all as tall as the tallest. */
 @Composable
@@ -162,20 +168,27 @@ fun RowScope.PictureCard(label: String, @DrawableRes picture: Int, description: 
             .pressable(scale = 0.97f, label = description ?: label, onClick = onClick),
     ) {
         Text(label, style = SType.cardTitle, color = Saarthi.colors.fg, maxLines = 1, modifier = Modifier.padding(start = 16.dp, top = 14.dp))
-        Image(
-            painterResource(picture),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            alignment = Alignment.BottomEnd,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 10.dp, bottom = 10.dp)
-                .size(width = 120.dp, height = 86.dp),
-        )
+        rememberPhoto(picture)?.let {
+            Image(
+                it,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                alignment = Alignment.BottomEnd,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 10.dp, bottom = 10.dp)
+                    .size(width = 120.dp, height = 86.dp),
+            )
+        }
     }
 }
 
-/** One row of a card of rows: a round icon, a title with a line under it, and a word or an arrow at the end. */
+/**
+ * One row of a card of rows: a round icon, a title with a line under it, and a word or an arrow at the end.
+ *
+ * [onClick] stays last: a block written after the call is the press. Were
+ * [control] last, that block would be drawn instead, and run at once.
+ */
 @Composable
 fun InfoRow(
     icon: String,
@@ -186,8 +199,8 @@ fun InfoRow(
     endColor: Color = Saarthi.colors.fg,
     ink: Color = Saarthi.colors.primary,
     divider: Boolean = false,
-    onClick: (() -> Unit)? = null,
     control: (@Composable () -> Unit)? = null,
+    onClick: (() -> Unit)? = null,
 ) {
     val c = Saarthi.colors
     Row(
@@ -202,8 +215,8 @@ fun InfoRow(
     ) {
         IconWell(icon, well = c.primarySoft, ink = ink)
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            Text(title, style = SType.rowTitle, color = c.fg, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            detail?.let { Text(it, style = SType.small, color = c.muted, maxLines = 2, overflow = TextOverflow.Ellipsis) }
+            Text(title, style = SType.rowTitle, color = c.fg, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            detail?.let { Text(it, style = SType.small, color = c.muted, maxLines = 3, overflow = TextOverflow.Ellipsis) }
         }
         when {
             control != null -> control()

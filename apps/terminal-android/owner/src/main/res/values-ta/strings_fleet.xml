@@ -103,7 +103,7 @@
     <string name="fleet_approval_experience">%1$s ஓட்டும் அனுபவம் · %2$s</string>
     <string name="fleet_approval_vehicle">வண்டி</string>
     <string name="fleet_approval_awaiting_you">உங்களுக்காகக் காத்திருக்கிறது</string>
-    <string name="fleet_approval_never_automatic">யாரும் தானாக அனுமதிக்கப்படுவதில்லை — இது உங்களுக்காகக் காத்திருக்கும்.</string>
+    <string name="fleet_approval_never_automatic">யாரும் தானாக அனுமதிக்கப்படுவதில்லை, இது உங்களுக்காகக் காத்திருக்கும்.</string>
     <string name="fleet_approval_why_title">ஏன்? %1$s இதைப் பார்ப்பார்</string>
     <string name="fleet_approval_own_words">அல்லது உங்கள் வார்த்தைகளில் சொல்லுங்கள்</string>
     <string name="fleet_approval_turn_down">நிராகரி</string>
@@ -268,7 +268,7 @@
     <string name="fleet_backhaul_running_empty">விரைவில் காலியாக ஓடும்</string>
     <string name="fleet_backhaul_drops">%1$s-இல் இறக்கும்</string>
     <!-- %1$s is the drop town, %2$s the empty kilometres back. -->
-    <string name="fleet_backhaul_hero_line">%1$s — %2$s km காலியாகத் திரும்பும்</string>
+    <string name="fleet_backhaul_hero_line">%1$s: %2$s km காலியாகத் திரும்பும்</string>
     <plurals name="fleet_backhaul_loads_match">
         <item quantity="one">திரும்பும் வழிக்கு %d லோடு பொருந்துகிறது</item>
         <item quantity="other">திரும்பும் வழிக்கு %d லோடுகள் பொருந்துகின்றன</item>
@@ -305,7 +305,7 @@
     <string name="fleet_home_intro_seller_line">உங்கள் ஸ்டாக், அதை லோடு செய்ய வரும் லாரிகள்.</string>
     <string name="fleet_home_intro_association_eyebrow">சங்கம்</string>
     <string name="fleet_home_intro_association_line">உங்கள் உறுப்பினர்கள், சாலையில் உதவி தேவைப்படும் எவரும்.</string>
-    <string name="fleet_home_intro_other_line">Saarthi-இல் உங்கள் வணிகம்.</string>
+    <string name="fleet_home_intro_other_line">Vahak-இல் உங்கள் வணிகம்.</string>
     <string name="fleet_home_latest">சமீபத்தியவை</string>
     <string name="fleet_home_nothing_new">புதிதாக எதுவும் இல்லை. உங்கள் வணிகம் பற்றிய அறிவிப்புகள் இங்கே காட்டப்படும்.</string>
     <string name="fleet_home_see_all_alerts">எல்லா அறிவிப்புகளையும் பார்</string>
@@ -318,7 +318,7 @@
     <string name="fleet_personal_header_your_papers">உங்கள் ஆவணங்கள்</string>
 
     <!-- Personal: home and papers. -->
-    <string name="fleet_personal_no_vehicle">இந்தக் கணக்கில் இன்னும் வண்டி இல்லை. Saarthi இணையதளத்திலிருந்து ஒன்றைச் சேருங்கள்.</string>
+    <string name="fleet_personal_no_vehicle">இந்தக் கணக்கில் இன்னும் வண்டி இல்லை. Vahak இணையதளத்திலிருந்து ஒன்றைச் சேருங்கள்.</string>
     <string name="fleet_personal_vehicle">வண்டி</string>
     <string name="fleet_personal_insurance">இன்சூரன்ஸ்</string>
     <string name="fleet_personal_expired">காலாவதியானது</string>

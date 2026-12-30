@@ -55,6 +55,7 @@ import com.saarthi.design.StatusPill
 import com.saarthi.design.brandGradient
 import com.saarthi.design.card
 import com.saarthi.design.pressable
+import com.saarthi.design.rememberPhoto
 import com.saarthi.design.rise
 import com.saarthi.design.stagger
 import com.saarthi.owner.OwnerApp
@@ -78,7 +79,6 @@ import com.saarthi.owner.ui.common.formatPlate
 import com.saarthi.owner.ui.common.isNow
 import com.saarthi.owner.ui.common.km
 import com.saarthi.owner.ui.common.readable
-import com.saarthi.owner.ui.common.rememberPhoto
 import com.saarthi.owner.ui.common.shortCount
 import com.saarthi.owner.ui.common.vehiclePhotoOf
 import com.saarthi.owner.ui.costs.CostAccess
@@ -97,6 +97,7 @@ import com.saarthi.owner.ui.trips.NewTripScreen
 import com.saarthi.owner.ui.trips.TripScreen
 import com.saarthi.owner.ui.trips.VehicleTripsCard
 import com.saarthi.owner.ui.trips.VehicleTripsScreen
+import com.saarthi.owner.ui.trips.tripStatusLook
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -384,6 +385,9 @@ internal fun TrackingPanel(vehicle: VehiclesApi.Vehicle, onLiveView: () -> Unit,
     }
 }
 
+/** Trip states in which being on time is not the news. */
+private val HALTED = setOf("EMERGENCY", "SUSPENDED")
+
 /** The trip the vehicle is on: from, to, when, and how far along. */
 @Composable
 private fun TripCard(trip: TripsApi.Trip, modifier: Modifier = Modifier) {
@@ -391,10 +395,16 @@ private fun TripCard(trip: TripsApi.Trip, modifier: Modifier = Modifier) {
     SaarthiCard(modifier = modifier.fillMaxWidth(), padding = androidx.compose.foundation.layout.PaddingValues(18.dp), spacing = 14.dp) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.fleet_vehicle_current_trip), style = SType.cardTitle, color = c.fg, modifier = Modifier.weight(1f))
+            // An emergency or a pause matters more than the clock.
+            val halted = trip.status.takeIf { it in HALTED }?.let { tripStatusLook(it) }
             StatusPill(
-                if (trip.late) stringResource(R.string.fleet_vehicle_min_late, trip.delayMinutes) else stringResource(R.string.fleet_vehicle_on_time),
-                background = if (trip.late) c.warningBg else c.successBg,
-                ink = if (trip.late) c.warning else c.success,
+                when {
+                    halted != null -> halted.word
+                    trip.late -> stringResource(R.string.fleet_vehicle_min_late, trip.delayMinutes)
+                    else -> stringResource(R.string.fleet_vehicle_on_time)
+                },
+                background = halted?.ground ?: if (trip.late) c.warningBg else c.successBg,
+                ink = halted?.ink ?: if (trip.late) c.warning else c.success,
                 dot = false,
             )
         }

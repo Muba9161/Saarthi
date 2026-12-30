@@ -7,9 +7,9 @@
     <string name="adapter_connecting">%1$s સાથે જોડાઈ રહ્યું છે…</string>
     <string name="adapter_generic_name">એડેપ્ટર</string>
     <string name="adapter_failed">%1$s સાથે જોડાઈ શક્યું નહીં. તે લગાવેલું છે અને ઇગ્નિશન ચાલુ છે તે તપાસો, પછી ફરી પસંદ કરો.</string>
-    <string name="adapter_connected">જોડાઈ ગયું. Saarthi આ વાહનનું એન્જિન સીધું વાંચી રહ્યું છે.</string>
+    <string name="adapter_connected">જોડાઈ ગયું. Vahak આ વાહનનું એન્જિન સીધું વાંચી રહ્યું છે.</string>
     <string name="adapter_connected_note">દર વખતે તમે વાહન ચાલુ કરશો ત્યારે તે જાતે ફરી જોડાઈ જશે. કંઈ બંધ કરવાનું નથી.</string>
-    <string name="adapter_engine_asleep">એડેપ્ટર જોડાયેલું છે, પણ એન્જિન હજી જવાબ નથી આપતું. ઇગ્નિશન ચાલુ કરો, પછી Saarthi તેને વાંચવાનું શરૂ કરશે.</string>
+    <string name="adapter_engine_asleep">એડેપ્ટર જોડાયેલું છે, પણ એન્જિન હજી જવાબ નથી આપતું. ઇગ્નિશન ચાલુ કરો, પછી Vahak તેને વાંચવાનું શરૂ કરશે.</string>
 
     <string name="adapter_no_radio_title">આ ફોનમાં બ્લૂટૂથ નથી</string>
     <string name="adapter_no_radio_body">આ ફોન વાહન એડેપ્ટર સાથે જોડાઈ શકતો નથી.</string>

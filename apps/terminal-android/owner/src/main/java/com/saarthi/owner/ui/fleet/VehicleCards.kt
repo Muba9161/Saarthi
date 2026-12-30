@@ -23,12 +23,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.saarthi.owner.R
-import com.saarthi.owner.network.PreferencesApi
-import com.saarthi.owner.network.VehiclesApi
-import com.saarthi.owner.ui.common.PlateChip
-import com.saarthi.owner.ui.common.rememberPhoto
-import com.saarthi.owner.ui.common.vehiclePhotoOf
 import com.saarthi.design.Eyebrow
 import com.saarthi.design.LineIcon
 import com.saarthi.design.Lucide
@@ -37,6 +31,12 @@ import com.saarthi.design.Saarthi
 import com.saarthi.design.StatusPill
 import com.saarthi.design.card
 import com.saarthi.design.pressable
+import com.saarthi.design.rememberPhoto
+import com.saarthi.owner.R
+import com.saarthi.owner.network.PreferencesApi
+import com.saarthi.owner.network.VehiclesApi
+import com.saarthi.owner.ui.common.PlateChip
+import com.saarthi.owner.ui.common.vehiclePhotoOf
 
 /*
  * The Vehicles list's second layout: one card per vehicle with its picture and

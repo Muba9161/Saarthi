@@ -35,7 +35,7 @@
     <string name="market_fleet_order_earnings_estimate">तुंदी कमाई · अंदाज़न</string>
     <string name="market_fleet_order_agreed">ग्राहक कन्नै तै होआ</string>
     <string name="market_fleet_order_paid_to_seller">सेलर गी दित्ता</string>
-    <string name="market_fleet_order_commission">Saarthi कमीशन (%1$s%%)</string>
+    <string name="market_fleet_order_commission">Vahak कमीशन (%1$s%%)</string>
     <string name="market_fleet_order_you_keep">तुंदे कोल रौह्ग</string>
     <string name="market_fleet_order_customer_paid">%1$s नै %2$d%% दित्ता</string>
     <string name="market_fleet_order_customer_paid_unnamed">ग्राहक नै %1$d%% दित्ता</string>
@@ -48,8 +48,8 @@
     <!-- Orders: handover codes (Handover). -->
     <string name="market_handover_your_delivery_code">तुंदा डिलीवरी कोड</string>
     <string name="market_handover_your_pickup_code">तुंदा पिकअप कोड</string>
-    <string name="market_handover_delivery_give">एह् ड्राइवर गी तां गै देओ जिसलै तुंदा माल तुंदे तगर पुज्जी जा — इस कन्नै डिलीवरी पक्की होंदी ऐ.</string>
-    <string name="market_handover_pickup_tell">ड्राइवर दे औने पर उसगी एह् दस्सो — कोड पांदे गै सफ़र शुरू होई जंदा ऐ.</string>
+    <string name="market_handover_delivery_give">एह् ड्राइवर गी तां गै देओ जिसलै तुंदा माल तुंदे तगर पुज्जी जा: इस कन्नै डिलीवरी पक्की होंदी ऐ.</string>
+    <string name="market_handover_pickup_tell">ड्राइवर दे औने पर उसगी एह् दस्सो: कोड पांदे गै सफ़र शुरू होई जंदा ऐ.</string>
     <string name="market_handover_delivery_verified">ड्राइवर नै तुंदे कोड कन्नै डिलीवरी पक्की कीती.</string>
     <string name="market_handover_pickup_verified">ड्राइवर नै तुंदे कोड कन्नै सफ़र शुरू कीता.</string>
     <string name="market_handover_delivery_overridden">ऑपरेटर नै तुंदे कोड दे बगैर डिलीवरी पक्की कीती.</string>
@@ -72,8 +72,8 @@
     <string name="market_handover_override_pickup_button">कोड दे बगैर शुरू करो</string>
     <string name="market_handover_customer_delivery_code">ग्राहक दा डिलीवरी कोड</string>
     <string name="market_handover_passenger_pickup_code">सवारी दा पिकअप कोड</string>
-    <string name="market_handover_ask_customer">ग्राहक कोला उंदे Saarthi ऐप जां SMS च आए दा 4 अंकें दा कोड पुच्छो. कोड पांदे गै डिलीवरी पूरी होई जंदी ऐ.</string>
-    <string name="market_handover_ask_passenger">सवारी कोला उंदे Saarthi ऐप जां SMS च आए दा 4 अंकें दा कोड पुच्छो. कोड पांदे गै सफ़र शुरू होई जंदा ऐ.</string>
+    <string name="market_handover_ask_customer">ग्राहक कोला उंदे Vahak ऐप जां SMS च आए दा 4 अंकें दा कोड पुच्छो. कोड पांदे गै डिलीवरी पूरी होई जंदी ऐ.</string>
+    <string name="market_handover_ask_passenger">सवारी कोला उंदे Vahak ऐप जां SMS च आए दा 4 अंकें दा कोड पुच्छो. कोड पांदे गै सफ़र शुरू होई जंदा ऐ.</string>
     <string name="market_handover_code_label">4 अंकें दा कोड</string>
     <string name="market_handover_complete_delivery">डिलीवरी पूरी करो</string>
     <string name="market_handover_start_ride">सफ़र शुरू करो</string>
@@ -135,7 +135,7 @@
     <string name="market_seller_load_sold_to_unnamed">फ़्लीट गी बेचेआ</string>
     <string name="market_seller_load_waiting_pay">%1$s दी पेमेंट दा इंतज़ार</string>
     <string name="market_seller_load_waiting_pay_unnamed">फ़्लीट दी पेमेंट दा इंतज़ार</string>
-    <string name="market_seller_load_not_through_saarthi">Saarthi राहें पेमेंट नेईं होई</string>
+    <string name="market_seller_load_not_through_saarthi">Vahak राहें पेमेंट नेईं होई</string>
     <string name="market_seller_load_once_paid">पेमेंट होने दे बाद गै लोड करो</string>
     <string name="market_seller_load_truck_collecting">ट्रक %1$s माल लैने आवा करदा ऐ</string>
     <string name="market_seller_load_fleet_names_truck">फ़्लीट अपना ट्रक दस्सदी ऐ</string>
@@ -154,7 +154,7 @@
         <item quantity="one">%2$d फ़्लीट थमां %1$d ऑर्डर</item>
         <item quantity="other">%2$d फ़्लीटें थमां %1$d ऑर्डर</item>
     </plurals>
-    <string name="market_seller_money_connect_bank">जिस बैंक खाते च तुसेंगी पैसे मिलदे न, उसगी वेब पर Saarthi थमां जोड़ो.</string>
+    <string name="market_seller_money_connect_bank">जिस बैंक खाते च तुसेंगी पैसे मिलदे न, उसगी वेब पर Vahak थमां जोड़ो.</string>
     <string name="market_seller_money_awaiting">पेमेंट दा इंतज़ार</string>
     <string name="market_seller_money_nothing_owed">इस बेलै किश बाकी नेईं.</string>
     <string name="market_seller_money_received_empty">फ़्लीटें दियां पेमेंटां इत्थै दिसदियां न.</string>
@@ -173,7 +173,7 @@
     <string name="market_stock_price">रेट (₹)</string>
     <string name="market_stock_notes_optional">खरीदने आह्ले गी होर किश दस्सना ऐ? (जरूरी नेईं)</string>
     <string name="market_stock_photos_next">लिस्ट होने दे बाद, फ़ोटो अगले पेज पर जोड़ियां जंदियां न.</string>
-    <string name="market_stock_add_field">लिस्ट करने आस्तै %1$s लिखो.</string>
+    <string name="market_stock_add_field">अजें बाकी ऐ: %1$s</string>
 
     <!-- Seller: one listing (ListingScreen). -->
     <string name="market_listing_unit_tonnes">टन</string>
@@ -222,8 +222,8 @@
     <string name="market_commerce_no_match">इस नां दा किश नेईं. कोई छोटा लफ़्ज़ अजमाओ.</string>
     <string name="market_commerce_detected">पछानेआ गेआ</string>
     <string name="market_commerce_reading">पता लाया जा करदा ऐ जे एह् केह् ऐ…</string>
-    <string name="market_commerce_read_failed">Saarthi इस बेलै एह् नेईं पढ़ी सकेआ. कैटेगरी चुनो.</string>
-    <string name="market_commerce_unknown">Saarthi नेईं दस्सी सकेआ जे एह् केह् ऐ. सब्भनें शा नेड़ै दी कैटेगरी चुनो.</string>
+    <string name="market_commerce_read_failed">Vahak इस बेलै एह् नेईं पढ़ी सकेआ. कैटेगरी चुनो.</string>
+    <string name="market_commerce_unknown">Vahak नेईं दस्सी सकेआ जे एह् केह् ऐ. सब्भनें शा नेड़ै दी कैटेगरी चुनो.</string>
     <string name="market_commerce_is_this_right">केह् एह् ठीक ऐ? नेईं ऐ तां बदलो.</string>
     <string name="market_commerce_choose">चुनो</string>
     <string name="market_commerce_change">बदलो</string>
@@ -255,7 +255,7 @@
     <string name="market_jobs_section_open">खुल्ले कम्म</string>
     <string name="market_jobs_section_orders">ऑर्डर</string>
     <string name="market_jobs_section_trips">ट्रिपां</string>
-    <string name="market_jobs_orders_empty">जेह्ड़े ऑर्डर तुस जित्तगे ओ ओह् इत्थै दिसङन — हर इक चों सेलर गी पेमेंट करो ते ट्रक भेजो.</string>
+    <string name="market_jobs_orders_empty">जेह्ड़े ऑर्डर तुस जित्तगे ओ ओह् इत्थै दिसङन: हर इक चों सेलर गी पेमेंट करो ते ट्रक भेजो.</string>
     <string name="market_jobs_in_progress">चला करदे</string>
     <string name="market_jobs_earlier">पैह्लें दे</string>
 
@@ -275,7 +275,7 @@
     <string name="market_bid_send_amount">बोली भेजो · %1$s</string>
     <string name="market_bid_send">बोली भेजो</string>
     <string name="market_bid_sending">भेजेआ जा करदा ऐ…</string>
-    <string name="market_bid_connect_bank">माल पर बोली लाने शा पैह्लें वेब पर Saarthi च अपना बिज़नेस बैंक खाता जोड़ो ते वेरिफ़ाई करो. ग्राहक दा %1$d%% उस्सै च औंदा ऐ.</string>
+    <string name="market_bid_connect_bank">माल पर बोली लाने शा पैह्लें वेब पर Vahak च अपना बिज़नेस बैंक खाता जोड़ो ते वेरिफ़ाई करो. ग्राहक दा %1$d%% उस्सै च औंदा ऐ.</string>
     <string name="market_bid_seller_hidden">ग्राहक सेलर गी कदें नेईं दिक्खदा. तुस माल खरीददे ओ, लोड करदे ओ ते डिलीवरी करदे ओ.</string>
     <string name="market_bid_no_sellers">साइट दे नेड़ै कुसै सेलर कोल अजें एह् स्टॉक च नेईं. जिसलै गै कोई लिस्ट करग, तुस बोली लाई सकगे ओ. ओह् तुसेंगी इत्थै दिसङन.</string>
     <plurals name="market_bid_sellers_with_stock">

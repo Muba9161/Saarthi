@@ -1,9 +1,14 @@
 package com.saarthi.driver.ui.auth
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.ime
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalDensity
 
 /**
  * The server's floor for a new password, so a refusal never arrives after typing.
@@ -20,10 +25,19 @@ internal fun looksLikeEmail(value: String): Boolean {
     return at > 0 && trimmed.indexOf('.', at) > at + 1 && !trimmed.endsWith('.')
 }
 
-/** Put the cursor in a step's field as it arrives, so the keyboard is already up. */
+/** Put the cursor in a step's field as it arrives, so the keyboard is already up, unless [open] says to wait. */
 @Composable
-internal fun rememberAutoFocus(): FocusRequester {
+internal fun rememberAutoFocus(open: Boolean = true): FocusRequester {
     val requester = remember { FocusRequester() }
-    LaunchedEffect(Unit) { runCatching { requester.requestFocus() } }
+    LaunchedEffect(Unit) { if (open) runCatching { requester.requestFocus() } }
     return requester
+}
+
+/** Whether the keyboard is up. Read as one yes or no, so its slide does not redraw the screen frame by frame. */
+@Composable
+internal fun rememberKeyboardOpen(): Boolean {
+    val density = LocalDensity.current
+    val keyboard = WindowInsets.ime
+    val open by remember(density, keyboard) { derivedStateOf { keyboard.getBottom(density) > 0 } }
+    return open
 }

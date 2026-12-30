@@ -56,7 +56,7 @@
     <string name="customer_bids_hours_left">%1$d घैंटे बाकी</string>
     <string name="customer_bids_material_note">हर रेट च माल ते डिलीवरी दोऐ शामल न. पक्का करने आस्तै %1$d%% देओ, डिलीवरी दे बाद %2$d%%.</string>
     <string name="customer_bids_job_note">हर रेट उस फ़्लीट दा पूरे कम्म दा रेट ऐ. पक्का करने आस्तै इक चुनो.</string>
-    <string name="customer_bids_none_yet">अजें कोई बोली नेईं. साइट दे नेड़ै दियां फ़्लीटां दिक्खा करदियां न — बोली औंदे गै तुसेंगी अलर्ट मिलग.</string>
+    <string name="customer_bids_none_yet">अजें कोई बोली नेईं. साइट दे नेड़ै दियां फ़्लीटां दिक्खा करदियां न, बोली औंदे गै तुसेंगी अलर्ट मिलग.</string>
     <string name="customer_bids_withdraw_request">एह् मंग वापस लैओ</string>
     <string name="customer_bids_choose_for">%1$s गी %2$s च चुनना ऐ?</string>
     <string name="customer_bids_choose_material_note">पक्का करने आस्तै तुस %1$d%% (%2$s) देगे ओ ते बाकी डिलीवरी दे बाद. इस मंग पर बाकी सारियां बोलियां नामंज़ूर होई जाङन.</string>

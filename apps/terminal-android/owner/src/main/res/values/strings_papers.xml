@@ -35,7 +35,7 @@
 
     <!-- One folder, opened (PaperFolderScreen.kt) -->
     <string name="papers_folder_gone">This folder is no longer on file.</string>
-    <string name="papers_folder_no_rc_record">No RTO record has been fetched for this vehicle yet. Fetch it from the vehicle\'s Registration tab on the Saarthi website and the virtual RC appears here.</string>
+    <string name="papers_folder_no_rc_record">No RTO record has been fetched for this vehicle yet. Fetch it from the vehicle\'s Registration tab on the Vahak website and the virtual RC appears here.</string>
     <string name="papers_folder_uploaded">Uploaded and filed in this folder.</string>
     <string name="papers_folder_photo_removed">Photo removed.</string>
     <string name="papers_files_register_only">No scan uploaded. The dates above come from the RTO register.</string>
@@ -53,7 +53,7 @@
     <string name="papers_opening">Opening…</string>
 
     <!-- QR sticker (PaperFolderScreen.kt) -->
-    <string name="papers_sticker_vehicle_caption">A scan of this sticker opens this vehicle in Saarthi. Print it from Saarthi on the web.</string>
+    <string name="papers_sticker_vehicle_caption">A scan of this sticker opens this vehicle in Vahak. Print it from Vahak on the web.</string>
     <string name="papers_sticker_not_issued">No QR code has been issued yet.</string>
     <string name="papers_sticker_load_failed">The QR sticker could not be loaded.</string>
     <string name="papers_sticker_description">QR sticker</string>
@@ -109,12 +109,12 @@
     <string name="papers_rc_till">Till %1$s</string>
     <string name="papers_rc_lifetime_tax">Lifetime tax</string>
     <string name="papers_rc_not_published">Not published</string>
-    <string name="papers_rc_masked_ownership">Owner details are masked because this account has not confirmed it owns the vehicle. The RC owner\'s name has to match a verified PAN, Voter ID or business GSTIN on the account. The vehicle\'s Ownership card on the Saarthi website shows where it stands.</string>
+    <string name="papers_rc_masked_ownership">Owner details are masked because this account has not confirmed it owns the vehicle. The RC owner\'s name has to match a verified PAN, Voter ID or business GSTIN on the account. The vehicle\'s Ownership card on the Vahak website shows where it stands.</string>
     <string name="papers_rc_masked_role">Owner details, engine number and chassis number are hidden. Your role does not include access to personal vehicle data.</string>
 
     <!-- Secure PIN unlock (PaperRecords.kt) -->
     <string name="papers_pin_title">Owner details are masked</string>
-    <string name="papers_pin_body">Enter your Secure PIN to see them in full and download the certificate. It is the same 4-digit PIN you use on the Saarthi website.</string>
+    <string name="papers_pin_body">Enter your Secure PIN to see them in full and download the certificate. It is the same 4-digit PIN you use on the Vahak website.</string>
     <string name="papers_pin_label">Secure PIN</string>
     <string name="papers_pin_show">Show full RC</string>
     <string name="papers_checking">Checking…</string>
@@ -151,7 +151,7 @@
     <string name="papers_spin_video_no_length">That video has no readable length. Try recording it again.</string>
     <string name="papers_spin_video_too_short">That video is under %1$d seconds. Walk slowly all the way round the vehicle.</string>
     <string name="papers_spin_video_too_little">Not enough of that video could be read. Record it again in the phone\'s standard format.</string>
-    <string name="papers_spin_photos_too_few">Choose at least %1$d photos — the front, both sides and the back at the very least.</string>
+    <string name="papers_spin_photos_too_few">Choose at least %1$d photos: the front, both sides and the back at the very least.</string>
     <string name="papers_spin_photo_unreadable">One of those photos could not be read. Choose them again.</string>
     <string name="papers_spin_photo_bad_format">One of those photos could not be read. Use JPEG or PNG photos.</string>
 
@@ -179,7 +179,7 @@
     <string name="papers_spin_guide_stand_title">Stand about two metres away</string>
     <string name="papers_spin_guide_stand_body">The whole vehicle in frame, phone held at chest height.</string>
     <string name="papers_spin_guide_walk_title">Walk one slow circle</string>
-    <string name="papers_spin_guide_walk_body">A 20–40 second video, or a photo every few steps — %1$d to %2$d in all.</string>
+    <string name="papers_spin_guide_walk_body">A 20–40 second video, or a photo every few steps, %1$d to %2$d in all.</string>
     <string name="papers_spin_guide_centre_title">Keep it centred</string>
     <string name="papers_spin_guide_centre_body">Finish where you started, so the turn closes without a jump.</string>
     <string name="papers_percent">%1$d%%</string>
@@ -205,7 +205,7 @@
     <string name="papers_spin_drag_hint">Drag to turn · %1$d/%2$d</string>
 
     <!-- Payment outcome and checkout (payments/Checkout.kt) -->
-    <string name="papers_payments_outcome_succeeded">%1$s — payment received.</string>
+    <string name="papers_payments_outcome_succeeded">%1$s: payment received.</string>
     <string name="papers_payments_outcome_failed">The payment did not go through. Nothing was charged.</string>
     <string name="papers_payments_outcome_pending">Payment not completed yet. You can finish it any time.</string>
     <string name="papers_payments_close">Close payment</string>
@@ -246,12 +246,12 @@
     <string name="papers_sos_needs_help">Your driver needs help</string>
     <string name="papers_sos_resolved">Resolved</string>
     <plurals name="papers_sos_trucks_alerted">
-        <item quantity="one">%d Saarthi truck alerted nearby</item>
-        <item quantity="other">%d Saarthi trucks alerted nearby</item>
+        <item quantity="one">%d Vahak vehicle alerted nearby</item>
+        <item quantity="other">%d Vahak vehicles alerted nearby</item>
     </plurals>
     <plurals name="papers_sos_trucks_were_alerted">
-        <item quantity="one">%d Saarthi truck was alerted nearby</item>
-        <item quantity="other">%d Saarthi trucks were alerted nearby</item>
+        <item quantity="one">%d Vahak vehicle was alerted nearby</item>
+        <item quantity="other">%d Vahak vehicles were alerted nearby</item>
     </plurals>
     <string name="papers_sos_within_km">Within %1$d km</string>
     <string name="papers_sos_nearby">Nearby</string>
@@ -269,7 +269,7 @@
     <string name="papers_sos_open_map">Open on map</string>
     <string name="papers_sos_mark_resolved_link">Mark as resolved</string>
     <string name="papers_sos_what_happened">What happened?</string>
-    <string name="papers_sos_note_label">A line for the record — it goes to everyone who answered</string>
+    <string name="papers_sos_note_label">A line for the record, it goes to everyone who answered</string>
     <string name="papers_sos_mark_resolved">Mark resolved</string>
 
     <!-- SOS card on Home (sos/SosAlertScreen.kt) -->

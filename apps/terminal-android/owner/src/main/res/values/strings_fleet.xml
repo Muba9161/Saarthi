@@ -109,7 +109,7 @@
     <string name="fleet_approval_experience">%1$s driving · %2$s</string>
     <string name="fleet_approval_vehicle">Vehicle</string>
     <string name="fleet_approval_awaiting_you">Awaiting you</string>
-    <string name="fleet_approval_never_automatic">Nobody is approved automatically — this waits for you.</string>
+    <string name="fleet_approval_never_automatic">Nobody is approved automatically. This waits for you.</string>
     <string name="fleet_approval_why_title">Why? %1$s will see this</string>
     <string name="fleet_approval_own_words">Or say it in your words</string>
     <string name="fleet_approval_turn_down">Turn down</string>
@@ -274,7 +274,7 @@
     <string name="fleet_backhaul_running_empty">Running empty soon</string>
     <string name="fleet_backhaul_drops">Drops %1$s</string>
     <!-- %1$s is the drop town, %2$s the empty kilometres back. -->
-    <string name="fleet_backhaul_hero_line">%1$s — would run %2$s km back empty</string>
+    <string name="fleet_backhaul_hero_line">%1$s would run %2$s km back empty</string>
     <plurals name="fleet_backhaul_loads_match">
         <item quantity="one">%d load match the way back</item>
         <item quantity="other">%d loads match the way back</item>
@@ -311,7 +311,7 @@
     <string name="fleet_home_intro_seller_line">Your stock, and the trucks coming to load it.</string>
     <string name="fleet_home_intro_association_eyebrow">Association</string>
     <string name="fleet_home_intro_association_line">Your members, and anyone who needs help on the road.</string>
-    <string name="fleet_home_intro_other_line">Your business on Saarthi.</string>
+    <string name="fleet_home_intro_other_line">Your business on Vahak.</string>
     <string name="fleet_home_latest">Latest</string>
     <string name="fleet_home_nothing_new">Nothing new. Alerts about your business show up here.</string>
     <string name="fleet_home_see_all_alerts">See all alerts</string>
@@ -324,7 +324,7 @@
     <string name="fleet_personal_header_your_papers">Your papers</string>
 
     <!-- Personal: home and papers. -->
-    <string name="fleet_personal_no_vehicle">No vehicle on this account yet. Add one from Saarthi on the web.</string>
+    <string name="fleet_personal_no_vehicle">No vehicle on this account yet. Add one from Vahak on the web.</string>
     <string name="fleet_personal_vehicle">Vehicle</string>
     <string name="fleet_personal_insurance">Insurance</string>
     <string name="fleet_personal_expired">Expired</string>

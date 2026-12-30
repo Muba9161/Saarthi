@@ -12,10 +12,10 @@
     <string name="camera_waiting">ক্যামেরা থেকে ভিডিও আসার অপেক্ষা করা হচ্ছে…</string>
     <string name="camera_reconnecting">ভিডিও থেমে গেছে। আবার যুক্ত হচ্ছে…</string>
     <string name="camera_failed_generic">ক্যামেরা খোলা গেল না।</string>
-    <string name="camera_failed_no_gateway">এখানে Saarthi-র ভিডিও গেটওয়ে সেট করা নেই, তাই দেখানোর কিছু নেই।</string>
+    <string name="camera_failed_no_gateway">এখানে Vahak-র ভিডিও গেটওয়ে সেট করা নেই, তাই দেখানোর কিছু নেই।</string>
     <string name="camera_failed_insecure">ভিডিও গেটওয়ে সাধারণ HTTP-তে আছে, যার সঙ্গে এই অ্যাপ যুক্ত হয় না। এর HTTPS দরকার।</string>
     <string name="camera_failed_unreachable">ভিডিও গেটওয়েতে পৌঁছানো গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন।</string>
-    <string name="camera_failed_refused">Saarthi এই দেখার সেশন ফিরিয়ে দিয়েছে। হয়তো এর মেয়াদ শেষ। আবার চেষ্টা করুন।</string>
+    <string name="camera_failed_refused">Vahak এই দেখার সেশন ফিরিয়ে দিয়েছে। হয়তো এর মেয়াদ শেষ। আবার চেষ্টা করুন।</string>
     <string name="camera_failed_not_streaming">এই ক্যামেরা এখন ভিডিও পাঠাচ্ছে না। গাড়ির ফোন এটি চালু করলে আবার চেষ্টা করুন।</string>
     <string name="camera_failed_phone_not_started">চালকের ফোন ক্যামেরা চালু করেনি। তাতে বাহক চালু থাকতে হবে, শিফট অনুমোদিত হতে হবে এবং ক্যামেরার অনুমতি দেওয়া থাকতে হবে।</string>
     <string name="camera_failed_lost">ভিডিও আসেনি, বা থেমে গেছে। গাড়ির ফোনের সিগন্যাল হয়তো চলে গেছে।</string>

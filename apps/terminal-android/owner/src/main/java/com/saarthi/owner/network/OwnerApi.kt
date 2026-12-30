@@ -162,8 +162,15 @@ class OwnerApi(
      * refusal that says nothing about the credential. The refresh route is
      * rate-limited and can fail like any other, and a 429 or 5xx used to clear
      * the session, signing the owner out because the server was briefly busy.
+     *
+     * One at a time with every other refresh: the token works once, so the
+     * launch and a request that left at the same moment would otherwise both
+     * spend it, and the one that came second would sign the person out.
      */
-    suspend fun restore(): SessionStore.Account? {
+    suspend fun restore(): SessionStore.Account? = refreshLock.withLock { restoreHeld() }
+
+    /** [restore], for a caller already holding [refreshLock]: `Mutex` is not re-entrant. */
+    private suspend fun restoreHeld(): SessionStore.Account? {
         val refresh = session.refreshToken ?: return null
         return try {
             authenticate(
@@ -328,7 +335,7 @@ class OwnerApi(
             response.code == 401
         }
         if (!rejected || !retryAfterRefresh) return null
-        refreshLock.withLock { restore() } ?: return null
+        restore() ?: return null
         return fetchImage(url, retryAfterRefresh = false)
     }
 
@@ -380,7 +387,7 @@ class OwnerApi(
             return json.decodeFromString(Envelope.serializer(serializer), raw).data
         } catch (error: Failure.SignedOut) {
             if (!retryAfterRefresh) throw error
-            refreshLock.withLock { restore() } ?: throw error
+            restore() ?: throw error
             return upload(path, fields, fileField, file, serializer, extraFiles, retryAfterRefresh = false)
         }
     }
@@ -429,7 +436,7 @@ class OwnerApi(
             }
         } catch (error: Failure.SignedOut) {
             if (!retryAfterRefresh) throw error
-            refreshLock.withLock { restore() } ?: throw error
+            restore() ?: throw error
             download(path, into, retryAfterRefresh = false)
         }
     }
@@ -439,7 +446,7 @@ class OwnerApi(
         if (session.hasUsableAccessToken()) return session.accessToken!!
         refreshLock.withLock {
             if (session.hasUsableAccessToken()) return session.accessToken!!
-            restore() ?: throw Failure.SignedOut
+            restoreHeld() ?: throw Failure.SignedOut
         }
         return session.accessToken ?: throw Failure.SignedOut
     }
@@ -471,7 +478,7 @@ class OwnerApi(
             if (!authenticated || !retryAfterRefresh) throw error
             // Exactly one retry: a loop that refreshes on every 401 hammers the
             // auth endpoint for a session that was revoked on purpose.
-            refreshLock.withLock { restore() } ?: throw error
+            restore() ?: throw error
             send(method, path, body, authenticated, retryAfterRefresh = false)
         }
     }

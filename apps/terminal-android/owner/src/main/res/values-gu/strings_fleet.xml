@@ -103,7 +103,7 @@
     <string name="fleet_approval_experience">%1$s ડ્રાઇવિંગ · %2$s</string>
     <string name="fleet_approval_vehicle">વાહન</string>
     <string name="fleet_approval_awaiting_you">તમારી રાહ</string>
-    <string name="fleet_approval_never_automatic">કોઈને આપમેળે મંજૂરી મળતી નથી — આ તમારી રાહ જુએ છે.</string>
+    <string name="fleet_approval_never_automatic">કોઈને આપમેળે મંજૂરી મળતી નથી, આ તમારી રાહ જુએ છે.</string>
     <string name="fleet_approval_why_title">કેમ? %1$s આ જોશે</string>
     <string name="fleet_approval_own_words">અથવા તમારા શબ્દોમાં કહો</string>
     <string name="fleet_approval_turn_down">નામંજૂર કરો</string>
@@ -268,7 +268,7 @@
     <string name="fleet_backhaul_running_empty">જલદી ખાલી ફરશે</string>
     <string name="fleet_backhaul_drops">%1$s ડ્રૉપ</string>
     <!-- %1$s is the drop town, %2$s the empty kilometres back. -->
-    <string name="fleet_backhaul_hero_line">%1$s — %2$s km ખાલી પાછો ફરશે</string>
+    <string name="fleet_backhaul_hero_line">%1$s: %2$s km ખાલી પાછો ફરશે</string>
     <plurals name="fleet_backhaul_loads_match">
         <item quantity="one">પાછા ફરતા રસ્તે %d લોડ મેળ ખાય છે</item>
         <item quantity="other">પાછા ફરતા રસ્તે %d લોડ મેળ ખાય છે</item>
@@ -305,7 +305,7 @@
     <string name="fleet_home_intro_seller_line">તમારો સ્ટૉક, અને તે લોડ કરવા આવતા ટ્રક.</string>
     <string name="fleet_home_intro_association_eyebrow">એસોસિએશન</string>
     <string name="fleet_home_intro_association_line">તમારા સભ્યો, અને રસ્તા પર જેને મદદ જોઈએ તે બધા.</string>
-    <string name="fleet_home_intro_other_line">Saarthi પર તમારો બિઝનેસ.</string>
+    <string name="fleet_home_intro_other_line">Vahak પર તમારો બિઝનેસ.</string>
     <string name="fleet_home_latest">તાજું</string>
     <string name="fleet_home_nothing_new">કંઈ નવું નથી. તમારા બિઝનેસના ઍલર્ટ અહીં દેખાશે.</string>
     <string name="fleet_home_see_all_alerts">બધા ઍલર્ટ જુઓ</string>
@@ -318,7 +318,7 @@
     <string name="fleet_personal_header_your_papers">તમારા કાગળો</string>
 
     <!-- Personal: home and papers. -->
-    <string name="fleet_personal_no_vehicle">આ એકાઉન્ટમાં હજી કોઈ વાહન નથી. વેબ પર Saarthi માંથી ઉમેરો.</string>
+    <string name="fleet_personal_no_vehicle">આ એકાઉન્ટમાં હજી કોઈ વાહન નથી. વેબ પર Vahak માંથી ઉમેરો.</string>
     <string name="fleet_personal_vehicle">વાહન</string>
     <string name="fleet_personal_insurance">વીમો</string>
     <string name="fleet_personal_expired">મુદત પૂરી</string>

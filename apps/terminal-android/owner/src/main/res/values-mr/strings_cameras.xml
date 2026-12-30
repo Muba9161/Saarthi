@@ -12,10 +12,10 @@
     <string name="camera_waiting">कॅमेरा व्हिडिओ पाठवेपर्यंत थांबत आहोत…</string>
     <string name="camera_reconnecting">व्हिडिओ थांबला. पुन्हा जोडत आहोत…</string>
     <string name="camera_failed_generic">कॅमेरा उघडता आला नाही.</string>
-    <string name="camera_failed_no_gateway">इथे Saarthi चा व्हिडिओ गेटवे सेट केलेला नाही, त्यामुळे दाखवण्यासारखे काही नाही.</string>
+    <string name="camera_failed_no_gateway">इथे Vahak चा व्हिडिओ गेटवे सेट केलेला नाही, त्यामुळे दाखवण्यासारखे काही नाही.</string>
     <string name="camera_failed_insecure">व्हिडिओ गेटवे साध्या HTTP वर आहे, ज्याशी हे ॲप जोडत नाही. त्याला HTTPS हवे.</string>
     <string name="camera_failed_unreachable">व्हिडिओ गेटवेपर्यंत पोहोचता आले नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा.</string>
-    <string name="camera_failed_refused">Saarthi ने हे पाहण्याचे सत्र नाकारले. कदाचित त्याची मुदत संपली. पुन्हा प्रयत्न करा.</string>
+    <string name="camera_failed_refused">Vahak ने हे पाहण्याचे सत्र नाकारले. कदाचित त्याची मुदत संपली. पुन्हा प्रयत्न करा.</string>
     <string name="camera_failed_not_streaming">हा कॅमेरा आत्ता व्हिडिओ पाठवत नाही. वाहनातील फोनने तो सुरू केल्यावर पुन्हा प्रयत्न करा.</string>
     <string name="camera_failed_phone_not_started">ड्रायव्हरच्या फोनने कॅमेरा सुरू केला नाही. त्यावर वाहक चालू असावे, शिफ्ट मंजूर असावी आणि कॅमेऱ्याची परवानगी दिलेली असावी.</string>
     <string name="camera_failed_lost">व्हिडिओ आला नाही, किंवा थांबला. वाहनातील फोनचा सिग्नल कदाचित गेला आहे.</string>

@@ -186,8 +186,8 @@
     <string name="costs_loan_not_found">यह लोन नहीं मिला।</string>
     <string name="costs_loan_record_payment">पेमेंट दर्ज करें</string>
     <plurals name="costs_loan_overdue_notice">
-        <item quantity="one">%1$d EMI का समय निकल गया है — कुल %2$s।</item>
-        <item quantity="other">%1$d EMI का समय निकल गया है — कुल %2$s।</item>
+        <item quantity="one">%1$d EMI का समय निकल गया है, कुल %2$s।</item>
+        <item quantity="other">%1$d EMI का समय निकल गया है, कुल %2$s।</item>
     </plurals>
     <string name="costs_loan_next_due">अगली किस्त</string>
     <string name="costs_loan_repaid">चुकाया</string>
@@ -282,7 +282,7 @@
 
     <!-- Drive: whether the phone records the road. -->
     <string name="costs_drive_gps_recording">आपकी ट्रिप का रास्ता दर्ज हो रहा है</string>
-    <string name="costs_drive_gps_off">Saarthi के लिए लोकेशन बंद है</string>
+    <string name="costs_drive_gps_off">Vahak के लिए लोकेशन बंद है</string>
     <string name="costs_drive_gps_paused">आपने अपनी लोकेशन शेयर करना रोक दिया है</string>
     <string name="costs_drive_gps_not_yet">अभी दर्ज नहीं हो रहा</string>
     <string name="costs_drive_gps_idle">आपकी लोकेशन सिर्फ़ ट्रिप चलते समय शेयर होती है</string>

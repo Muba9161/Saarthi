@@ -53,17 +53,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.saarthi.owner.OwnerApp
-import com.saarthi.owner.R
-import com.saarthi.owner.data.SessionStore
-import com.saarthi.owner.network.VehiclesApi
-import com.saarthi.owner.ui.common.Loadable
-import com.saarthi.owner.ui.common.PlateChip
-import com.saarthi.owner.ui.common.ago
-import com.saarthi.owner.ui.common.isNow
-import com.saarthi.owner.ui.common.rememberPhoto
-import com.saarthi.design.tabBarClearance
-import com.saarthi.owner.ui.common.vehiclePhotoOf
 import com.saarthi.design.CircleButton
 import com.saarthi.design.Ease
 import com.saarthi.design.LineIcon
@@ -76,11 +65,22 @@ import com.saarthi.design.Saarthi
 import com.saarthi.design.SaarthiButton
 import com.saarthi.design.card
 import com.saarthi.design.pressable
+import com.saarthi.design.rememberPhoto
+import com.saarthi.design.tabBarClearance
+import com.saarthi.owner.OwnerApp
+import com.saarthi.owner.R
+import com.saarthi.owner.data.SessionStore
+import com.saarthi.owner.network.VehiclesApi
+import com.saarthi.owner.ui.common.Loadable
+import com.saarthi.owner.ui.common.PlateChip
+import com.saarthi.owner.ui.common.ago
+import com.saarthi.owner.ui.common.isNow
+import com.saarthi.owner.ui.common.vehiclePhotoOf
 import com.saarthi.owner.ui.map.MarkerState
 import com.saarthi.owner.ui.map.OverlayInk
-import com.saarthi.owner.ui.tracking.mapMarker
 import com.saarthi.owner.ui.map.VehicleMap
 import com.saarthi.owner.ui.shell.LocalNavigator
+import com.saarthi.owner.ui.tracking.mapMarker
 import kotlinx.coroutines.delay
 
 private const val REFRESH_MS = 15_000L

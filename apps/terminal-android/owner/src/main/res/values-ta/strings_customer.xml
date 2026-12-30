@@ -24,7 +24,7 @@
     <string name="customer_home_title">எதைக் கொண்டு செல்ல வேண்டும்?</string>
     <string name="customer_home_book_ready_trip">ரெடிமேட் ட்ரிப்பை புக் செய்</string>
     <string name="customer_book_a_trip">ட்ரிப் புக் செய்</string>
-    <string name="customer_home_trips_line">டூர்கள், ஏர்போர்ட் பயணங்கள், வெளியூர் ட்ரிப்கள் — விலை முன்பே தெரியும்</string>
+    <string name="customer_home_trips_line">டூர்கள், ஏர்போர்ட் பயணங்கள், வெளியூர் ட்ரிப்கள், விலை முன்பே தெரியும்</string>
     <string name="customer_home_all">அனைத்தும் %1$d</string>
     <string name="customer_home_empty">இன்னும் எதுவும் இல்லை. உங்களுக்குத் தேவையானதைப் போஸ்ட் செய்யுங்கள், அருகிலுள்ள ஃப்ளீட்கள் பிட் செய்யும்.</string>
 
@@ -56,7 +56,7 @@
     <string name="customer_bids_hours_left">%1$d மணி நேரம் உள்ளது</string>
     <string name="customer_bids_material_note">ஒவ்வொரு விலையிலும் மெட்டீரியலும் டெலிவரியும் அடங்கும். உறுதிசெய்ய %1$d%% செலுத்துங்கள், டெலிவரிக்குப் பின் %2$d%%.</string>
     <string name="customer_bids_job_note">ஒவ்வொரு விலையும் அந்த ஃப்ளீட்டின் முழு வேலைக்கானது. உறுதிசெய்ய ஒன்றைத் தேர்ந்தெடுங்கள்.</string>
-    <string name="customer_bids_none_yet">இன்னும் பிட்கள் இல்லை. இடத்துக்கு அருகிலுள்ள ஃப்ளீட்கள் பார்க்கின்றன — ஒன்று வந்ததும் உங்களுக்கு அறிவிப்பு வரும்.</string>
+    <string name="customer_bids_none_yet">இன்னும் பிட்கள் இல்லை. இடத்துக்கு அருகிலுள்ள ஃப்ளீட்கள் பார்க்கின்றன, ஒன்று வந்ததும் உங்களுக்கு அறிவிப்பு வரும்.</string>
     <string name="customer_bids_withdraw_request">இந்தக் கோரிக்கையைத் திரும்பப்பெறு</string>
     <string name="customer_bids_choose_for">%1$s-ஐ %2$s-க்குத் தேர்ந்தெடுக்கவா?</string>
     <string name="customer_bids_choose_material_note">உறுதிசெய்ய %1$d%% (%2$s) செலுத்துங்கள், மீதியை டெலிவரிக்குப் பின். இந்தக் கோரிக்கையில் உள்ள மற்ற எல்லா பிட்களும் நிராகரிக்கப்படும்.</string>

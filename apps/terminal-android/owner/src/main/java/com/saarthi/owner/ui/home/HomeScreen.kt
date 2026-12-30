@@ -83,7 +83,7 @@ private fun introFor(type: AccountType): Intro = when (type) {
     AccountType.CUSTOMER -> Intro(R.drawable.photo_role_customer, Words.get(R.string.fleet_home_intro_customer_eyebrow), Words.get(R.string.fleet_home_intro_customer_line))
     AccountType.SELLER -> Intro(R.drawable.photo_role_seller, Words.get(R.string.fleet_home_intro_seller_eyebrow), Words.get(R.string.fleet_home_intro_seller_line))
     AccountType.ASSOCIATION -> Intro(R.drawable.photo_role_association, Words.get(R.string.fleet_home_intro_association_eyebrow), Words.get(R.string.fleet_home_intro_association_line))
-    else -> Intro(R.drawable.photo_role_fleet, "Saarthi", Words.get(R.string.fleet_home_intro_other_line))
+    else -> Intro(R.drawable.photo_role_fleet, "Vahak", Words.get(R.string.fleet_home_intro_other_line))
 }
 
 /**

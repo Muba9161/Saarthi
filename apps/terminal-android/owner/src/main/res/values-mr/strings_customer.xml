@@ -56,7 +56,7 @@
     <string name="customer_bids_hours_left">%1$d ता बाकी</string>
     <string name="customer_bids_material_note">प्रत्येक किमतीत मटेरियल आणि डिलिव्हरी दोन्ही आहे. निश्चित करण्यासाठी %1$d%% भरा, डिलिव्हरीनंतर %2$d%%.</string>
     <string name="customer_bids_job_note">प्रत्येक किंमत त्या फ्लीटकडून पूर्ण कामाची आहे. निश्चित करण्यासाठी एक निवडा.</string>
-    <string name="customer_bids_none_yet">अजून बोली नाही. साइटजवळचे फ्लीट पाहत आहेत — बोली आली की तुम्हाला अलर्ट मिळेल.</string>
+    <string name="customer_bids_none_yet">अजून बोली नाही. साइटजवळचे फ्लीट पाहत आहेत, बोली आली की तुम्हाला अलर्ट मिळेल.</string>
     <string name="customer_bids_withdraw_request">ही विनंती मागे घ्या</string>
     <string name="customer_bids_choose_for">%2$s मध्ये %1$s निवडायचे?</string>
     <string name="customer_bids_choose_material_note">निश्चित करण्यासाठी तुम्ही %1$d%% (%2$s) भरता आणि बाकी डिलिव्हरीनंतर. या विनंतीवरच्या इतर सर्व बोली नाकारल्या जातात.</string>

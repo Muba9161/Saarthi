@@ -97,19 +97,23 @@ internal fun RegisterStep(
         AuthStep.NAME -> {
             val focus = rememberAutoFocus()
             val ready = nameReady(form) && mobileReady(form)
+            val typing = rememberKeyboardOpen()
             AuthStepFrame(
                 current = number, stepLabel = label,
                 title = stringResource(R.string.register_name_title),
-                lead = stringResource(R.string.register_name_lead),
+                // Makes room for every field above the keyboard: one hidden below it leaves Continue dim for no reason seen.
+                lead = if (typing) null else stringResource(R.string.register_name_lead),
                 onBack = back,
                 footer = {
                     ContinueButton(ready) { onGo(AuthStep.LICENCE, true) }
-                    OtherDoor(
-                        stringResource(R.string.register_have_prompt),
-                        stringResource(R.string.welcome_sign_in),
-                        onSignIn,
-                        Modifier.rise(stagger(6)),
-                    )
+                    if (!typing) {
+                        OtherDoor(
+                            stringResource(R.string.register_have_prompt),
+                            stringResource(R.string.welcome_sign_in),
+                            onSignIn,
+                            Modifier.rise(stagger(6)),
+                        )
+                    }
                 },
             ) {
                 Column(
@@ -119,21 +123,25 @@ internal fun RegisterStep(
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
                     val words = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next)
-                    SaarthiField(
-                        value = form.firstName,
-                        onValueChange = { form.firstName = it },
-                        label = stringResource(R.string.field_first_name),
-                        valid = form.firstName.trim().length >= 2,
-                        focus = focus,
-                        keyboardOptions = words,
-                    )
-                    SaarthiField(
-                        value = form.lastName,
-                        onValueChange = { form.lastName = it },
-                        label = stringResource(R.string.field_last_name),
-                        valid = form.lastName.isNotBlank(),
-                        keyboardOptions = words,
-                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        SaarthiField(
+                            value = form.firstName,
+                            onValueChange = { form.firstName = it },
+                            label = stringResource(R.string.field_first_name),
+                            valid = form.firstName.trim().length >= 2,
+                            focus = focus,
+                            keyboardOptions = words,
+                            modifier = Modifier.weight(1f),
+                        )
+                        SaarthiField(
+                            value = form.lastName,
+                            onValueChange = { form.lastName = it },
+                            label = stringResource(R.string.field_last_name),
+                            valid = form.lastName.isNotBlank(),
+                            keyboardOptions = words,
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
                     MobileField(form) { if (ready) onGo(AuthStep.LICENCE, true) }
                 }
             }

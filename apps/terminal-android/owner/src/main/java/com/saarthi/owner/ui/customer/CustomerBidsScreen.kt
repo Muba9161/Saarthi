@@ -42,6 +42,7 @@ import com.saarthi.design.SType
 import com.saarthi.design.Saarthi
 import com.saarthi.design.SaarthiButton
 import com.saarthi.design.card
+import com.saarthi.design.rememberPhoto
 import com.saarthi.design.rise
 import com.saarthi.design.stagger
 import com.saarthi.design.vehiclePicture
@@ -55,7 +56,6 @@ import com.saarthi.owner.ui.common.SkeletonCards
 import com.saarthi.owner.ui.common.Words
 import com.saarthi.owner.ui.common.clockOf
 import com.saarthi.owner.ui.common.readable
-import com.saarthi.owner.ui.common.rememberPhoto
 import com.saarthi.owner.ui.common.rupees
 import com.saarthi.owner.ui.jobs.Pill
 import com.saarthi.owner.ui.shell.LocalNavigator

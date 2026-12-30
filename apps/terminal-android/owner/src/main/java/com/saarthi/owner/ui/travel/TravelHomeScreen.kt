@@ -38,6 +38,7 @@ import com.saarthi.design.StatCard
 import com.saarthi.design.StatRow
 import com.saarthi.design.card
 import com.saarthi.design.pressable
+import com.saarthi.design.rememberPhoto
 import com.saarthi.design.rise
 import com.saarthi.design.stagger
 import com.saarthi.design.tabBarClearance
@@ -51,7 +52,6 @@ import com.saarthi.owner.ui.common.FailedCard
 import com.saarthi.owner.ui.common.Loadable
 import com.saarthi.owner.ui.common.SkeletonCards
 import com.saarthi.owner.ui.common.headerClearance
-import com.saarthi.owner.ui.common.rememberPhoto
 import com.saarthi.owner.ui.common.vehiclePhotoOf
 import com.saarthi.owner.ui.drive.DriveCard
 import com.saarthi.owner.ui.festive.FestiveGreeting

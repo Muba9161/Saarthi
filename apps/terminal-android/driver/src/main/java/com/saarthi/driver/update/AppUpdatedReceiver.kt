@@ -22,8 +22,8 @@ import com.saarthi.driver.R
  * not let an app open itself from the background either. So the new build
  * says it is ready the one way it can: a notification that opens it.
  *
- * Only after an update the app started itself ([AppUpdates.consumeUpdated]); a
- * reinstall from a browser or a developer's machine stays quiet.
+ * Only after an update the person asked for ([AppUpdates.consumeUpdated]); one
+ * that went in by itself, or a reinstall from a browser, stays quiet.
  */
 class AppUpdatedReceiver : BroadcastReceiver() {
 

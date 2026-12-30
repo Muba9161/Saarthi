@@ -35,8 +35,8 @@
     <string name="checklist_back_to_check">চেকে ফিরে যান</string>
     <string name="checklist_send_failed_title">চেক পাঠানো যায়নি</string>
     <string name="checklist_send_offline">আপনি অফলাইন আছেন। আপনার উত্তর রাখা আছে - সিগন্যাল পেলে আবার চেষ্টা করুন।</string>
-    <string name="checklist_send_failed">Saarthi আপনার ফ্লিটের কাছে পৌঁছাতে পারেনি। আপনার উত্তর রাখা আছে, শুধু আবার চেষ্টা করুন।</string>
+    <string name="checklist_send_failed">Vahak আপনার ফ্লিটের কাছে পৌঁছাতে পারেনি। আপনার উত্তর রাখা আছে, শুধু আবার চেষ্টা করুন।</string>
     <string name="checklist_load_failed_title">চেকলিস্ট লোড হয়নি</string>
     <string name="checklist_load_offline">আপনি অফলাইন আছেন। সিগন্যাল পেলে আবার চেষ্টা করুন।</string>
-    <string name="checklist_load_failed">Saarthi এই গাড়ির চেকলিস্ট আনতে পারেনি। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="checklist_load_failed">Vahak এই গাড়ির চেকলিস্ট আনতে পারেনি। একটু পরে আবার চেষ্টা করুন।</string>
 </resources>

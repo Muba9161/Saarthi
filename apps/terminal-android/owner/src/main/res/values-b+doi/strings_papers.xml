@@ -35,7 +35,7 @@
 
     <!-- One folder, opened (PaperFolderScreen.kt) -->
     <string name="papers_folder_gone">एह् फ़ोल्डर हून रिकॉर्ड च नेईं ऐ.</string>
-    <string name="papers_folder_no_rc_record">इस गड्डी दा अजें कोई RTO रिकॉर्ड नेईं मंगवाया गेआ. Saarthi वेबसाइट पर गड्डी दे रजिस्ट्रेशन टैब थमां इसगी मंगवाओ, फ्ही वर्चुअल RC इत्थै दिसग.</string>
+    <string name="papers_folder_no_rc_record">इस गड्डी दा अजें कोई RTO रिकॉर्ड नेईं मंगवाया गेआ. Vahak वेबसाइट पर गड्डी दे रजिस्ट्रेशन टैब थमां इसगी मंगवाओ, फ्ही वर्चुअल RC इत्थै दिसग.</string>
     <string name="papers_folder_uploaded">अपलोड होई गेआ ते इस फ़ोल्डर च रक्खी दित्ता.</string>
     <string name="papers_folder_photo_removed">फ़ोटो हटाई दित्ती.</string>
     <string name="papers_files_register_only">कोई स्कैन अपलोड नेईं. उप्पर दियां तरीकां RTO रजिस्टर थमां न.</string>
@@ -53,7 +53,7 @@
     <string name="papers_opening">खुल्ला करदा ऐ…</string>
 
     <!-- QR sticker (PaperFolderScreen.kt) -->
-    <string name="papers_sticker_vehicle_caption">इस स्टिकर गी स्कैन करने पर Saarthi च एह् गड्डी खुलदी ऐ. इसगी वेब पर Saarthi थमां प्रिंट करो.</string>
+    <string name="papers_sticker_vehicle_caption">इस स्टिकर गी स्कैन करने पर Vahak च एह् गड्डी खुलदी ऐ. इसगी वेब पर Vahak थमां प्रिंट करो.</string>
     <string name="papers_sticker_not_issued">अजें कोई QR कोड जारी नेईं होआ.</string>
     <string name="papers_sticker_load_failed">QR स्टिकर लोड नेईं होई सकेआ.</string>
     <string name="papers_sticker_description">QR स्टिकर</string>
@@ -109,12 +109,12 @@
     <string name="papers_rc_till">%1$s तगर</string>
     <string name="papers_rc_lifetime_tax">लाइफ़टाइम टैक्स</string>
     <string name="papers_rc_not_published">दर्ज नेईं</string>
-    <string name="papers_rc_masked_ownership">मालक दी जानकारी छपाई गेदी ऐ, कीजे इस खाते नै अजें पक्का नेईं कीता जे गड्डी इसदी ऐ. RC मालक दा नां खाते पर वेरिफ़ाई होए दे PAN, वोटर ID जां बिज़नेस GSTIN कन्नै मेल खाना चाहिदा. Saarthi वेबसाइट पर गड्डी दा मालकी कार्ड दस्सदा ऐ जे गल्ल कुत्थें तगर पुज्जी ऐ.</string>
+    <string name="papers_rc_masked_ownership">मालक दी जानकारी छपाई गेदी ऐ, कीजे इस खाते नै अजें पक्का नेईं कीता जे गड्डी इसदी ऐ. RC मालक दा नां खाते पर वेरिफ़ाई होए दे PAN, वोटर ID जां बिज़नेस GSTIN कन्नै मेल खाना चाहिदा. Vahak वेबसाइट पर गड्डी दा मालकी कार्ड दस्सदा ऐ जे गल्ल कुत्थें तगर पुज्जी ऐ.</string>
     <string name="papers_rc_masked_role">मालक दी जानकारी, इंजन नंबर ते चेसिस नंबर छपाए गेदे न. तुंदे रोल च गड्डी दी निजी जानकारी दिक्खने दी इजाज़त नेईं.</string>
 
     <!-- Secure PIN unlock (PaperRecords.kt) -->
     <string name="papers_pin_title">मालक दी जानकारी छपाई गेदी ऐ</string>
-    <string name="papers_pin_body">पूरी जानकारी दिक्खने ते सर्टिफ़िकेट डाउनलोड करने आस्तै अपना Secure PIN पाओ. एह् ओह्ये 4 अंकें दा PIN ऐ जेह्ड़ा तुस Saarthi वेबसाइट पर बरतदे ओ.</string>
+    <string name="papers_pin_body">पूरी जानकारी दिक्खने ते सर्टिफ़िकेट डाउनलोड करने आस्तै अपना Secure PIN पाओ. एह् ओह्ये 4 अंकें दा PIN ऐ जेह्ड़ा तुस Vahak वेबसाइट पर बरतदे ओ.</string>
     <string name="papers_pin_label">Secure PIN</string>
     <string name="papers_pin_show">पूरी RC दिक्खो</string>
     <string name="papers_checking">जांच होआ करदी ऐ…</string>
@@ -151,7 +151,7 @@
     <string name="papers_spin_video_no_length">उस वीडियो दी लंबाई नेईं पढ़ोई सकी. फ्ही रिकॉर्ड करियै दिक्खो.</string>
     <string name="papers_spin_video_too_short">ओह् वीडियो %1$d सकिंटें शा छोटी ऐ. गड्डी दे चौनें पास्सै होली-होली पूरा चक्कर लाओ.</string>
     <string name="papers_spin_video_too_little">उस वीडियो दा मता हिस्सा नेईं पढ़ोई सकेआ. फ़ोन दे आम फ़ॉर्मेट च फ्ही रिकॉर्ड करो.</string>
-    <string name="papers_spin_photos_too_few">घट्टो-घट्ट %1$d फ़ोटो चुनो — घट्टो-घट्ट अगला पास्सा, दोऐ बक्खियां ते पिछला पास्सा.</string>
+    <string name="papers_spin_photos_too_few">घट्टो-घट्ट %1$d फ़ोटो चुनो: घट्टो-घट्ट अगला पास्सा, दोऐ बक्खियां ते पिछला पास्सा.</string>
     <string name="papers_spin_photo_unreadable">उनें चों इक फ़ोटो नेईं पढ़ोई सकी. फ़ोटो फ्ही चुनो.</string>
     <string name="papers_spin_photo_bad_format">उनें चों इक फ़ोटो नेईं पढ़ोई सकी. JPEG जां PNG फ़ोटो बरतो.</string>
 
@@ -179,7 +179,7 @@
     <string name="papers_spin_guide_stand_title">लगभग दो मीटर दूर खड़ोओ</string>
     <string name="papers_spin_guide_stand_body">पूरी गड्डी फ़्रेम च होऐ, फ़ोन छाती दी उंचाई पर फड़ो.</string>
     <string name="papers_spin_guide_walk_title">होली-होली इक चक्कर लाओ</string>
-    <string name="papers_spin_guide_walk_body">20–40 सकिंटें दी वीडियो, जां हर किश कदमें पर इक फ़ोटो — कुल %1$d थमां %2$d.</string>
+    <string name="papers_spin_guide_walk_body">20–40 सकिंटें दी वीडियो, जां हर किश कदमें पर इक फ़ोटो, कुल %1$d थमां %2$d.</string>
     <string name="papers_spin_guide_centre_title">गड्डी गी बिच्च रक्खो</string>
     <string name="papers_spin_guide_centre_body">उत्थै गै खत्म करो जित्थुआं शुरू कीता हा, तां जे चक्कर बिना झटके दे पूरा होऐ.</string>
     <string name="papers_percent">%1$d%%</string>
@@ -205,7 +205,7 @@
     <string name="papers_spin_drag_hint">घुमाने आस्तै खिच्चो · %1$d/%2$d</string>
 
     <!-- Payment outcome and checkout (payments/Checkout.kt) -->
-    <string name="papers_payments_outcome_succeeded">%1$s — पेमेंट मिली गेई.</string>
+    <string name="papers_payments_outcome_succeeded">%1$s: पेमेंट मिली गेई.</string>
     <string name="papers_payments_outcome_failed">पेमेंट नेईं होई. कोई पैसा नेईं कट्टेआ गेआ.</string>
     <string name="papers_payments_outcome_pending">पेमेंट अजें पूरी नेईं होई. तुस इसगी कदें बी पूरा करी सकदे ओ.</string>
     <string name="papers_payments_close">पेमेंट बंद करो</string>
@@ -246,12 +246,12 @@
     <string name="papers_sos_needs_help">तुंदे ड्राइवर गी मदद चाहिदी ऐ</string>
     <string name="papers_sos_resolved">हल होई गेआ</string>
     <plurals name="papers_sos_trucks_alerted">
-        <item quantity="one">नेड़ै दे %d Saarthi ट्रक गी अलर्ट भेजेआ</item>
-        <item quantity="other">नेड़ै दे %d Saarthi ट्रकें गी अलर्ट भेजेआ</item>
+        <item quantity="one">नेड़ै दे %d Vahak गड्डी गी अलर्ट भेजेआ</item>
+        <item quantity="other">नेड़ै दे %d Vahak गड्डियें गी अलर्ट भेजेआ</item>
     </plurals>
     <plurals name="papers_sos_trucks_were_alerted">
-        <item quantity="one">नेड़ै दे %d Saarthi ट्रक गी अलर्ट भेजेआ गेआ हा</item>
-        <item quantity="other">नेड़ै दे %d Saarthi ट्रकें गी अलर्ट भेजेआ गेआ हा</item>
+        <item quantity="one">नेड़ै दे %d Vahak गड्डी गी अलर्ट भेजेआ गेआ हा</item>
+        <item quantity="other">नेड़ै दे %d Vahak गड्डियें गी अलर्ट भेजेआ गेआ हा</item>
     </plurals>
     <string name="papers_sos_within_km">%1$d km दे अंदर</string>
     <string name="papers_sos_nearby">नेड़ै</string>
@@ -269,7 +269,7 @@
     <string name="papers_sos_open_map">मैप पर खोह्लो</string>
     <string name="papers_sos_mark_resolved_link">हल होई गेआ मार्क करो</string>
     <string name="papers_sos_what_happened">केह् होआ?</string>
-    <string name="papers_sos_note_label">रिकॉर्ड आस्तै इक लाइन — एह् जवाब देने आह्ले हर इक गी जंदी ऐ</string>
+    <string name="papers_sos_note_label">रिकॉर्ड आस्तै इक लाइन, एह् जवाब देने आह्ले हर इक गी जंदी ऐ</string>
     <string name="papers_sos_mark_resolved">हल मार्क करो</string>
 
     <!-- SOS card on Home (sos/SosAlertScreen.kt) -->

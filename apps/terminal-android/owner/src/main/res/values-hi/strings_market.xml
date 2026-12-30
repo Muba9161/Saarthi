@@ -35,7 +35,7 @@
     <string name="market_fleet_order_earnings_estimate">आपकी कमाई · अंदाज़न</string>
     <string name="market_fleet_order_agreed">ग्राहक से तय हुआ</string>
     <string name="market_fleet_order_paid_to_seller">सेलर को दिया</string>
-    <string name="market_fleet_order_commission">Saarthi कमीशन (%1$s%%)</string>
+    <string name="market_fleet_order_commission">Vahak कमीशन (%1$s%%)</string>
     <string name="market_fleet_order_you_keep">आपके पास बचेगा</string>
     <string name="market_fleet_order_customer_paid">%1$s ने %2$d%% दिया</string>
     <string name="market_fleet_order_customer_paid_unnamed">ग्राहक ने %1$d%% दिया</string>
@@ -48,8 +48,8 @@
     <!-- Orders: handover codes (Handover). -->
     <string name="market_handover_your_delivery_code">आपका डिलीवरी कोड</string>
     <string name="market_handover_your_pickup_code">आपका पिकअप कोड</string>
-    <string name="market_handover_delivery_give">यह ड्राइवर को तभी दें जब आपका माल आप तक पहुँच जाए — इससे डिलीवरी पक्की होती है।</string>
-    <string name="market_handover_pickup_tell">ड्राइवर के पहुँचने पर उन्हें यह बताएँ — इसे डालते ही सफ़र शुरू होगा।</string>
+    <string name="market_handover_delivery_give">यह ड्राइवर को तभी दें जब आपका माल आप तक पहुँच जाए: इससे डिलीवरी पक्की होती है।</string>
+    <string name="market_handover_pickup_tell">ड्राइवर के पहुँचने पर उन्हें यह बताएँ: इसे डालते ही सफ़र शुरू होगा।</string>
     <string name="market_handover_delivery_verified">ड्राइवर ने आपके कोड से डिलीवरी पक्की की।</string>
     <string name="market_handover_pickup_verified">ड्राइवर ने आपके कोड से सफ़र शुरू किया।</string>
     <string name="market_handover_delivery_overridden">ऑपरेटर ने आपके कोड के बिना डिलीवरी पक्की की।</string>
@@ -72,8 +72,8 @@
     <string name="market_handover_override_pickup_button">कोड के बिना शुरू करें</string>
     <string name="market_handover_customer_delivery_code">ग्राहक का डिलीवरी कोड</string>
     <string name="market_handover_passenger_pickup_code">यात्री का पिकअप कोड</string>
-    <string name="market_handover_ask_customer">ग्राहक से उनके Saarthi ऐप या SMS में आया 4 अंकों का कोड माँगें। कोड डालते ही डिलीवरी पूरी हो जाएगी।</string>
-    <string name="market_handover_ask_passenger">यात्री से उनके Saarthi ऐप या SMS में आया 4 अंकों का कोड माँगें। कोड डालते ही सफ़र शुरू हो जाएगा।</string>
+    <string name="market_handover_ask_customer">ग्राहक से उनके Vahak ऐप या SMS में आया 4 अंकों का कोड माँगें। कोड डालते ही डिलीवरी पूरी हो जाएगी।</string>
+    <string name="market_handover_ask_passenger">यात्री से उनके Vahak ऐप या SMS में आया 4 अंकों का कोड माँगें। कोड डालते ही सफ़र शुरू हो जाएगा।</string>
     <string name="market_handover_code_label">4 अंकों का कोड</string>
     <string name="market_handover_complete_delivery">डिलीवरी पूरी करें</string>
     <string name="market_handover_start_ride">सफ़र शुरू करें</string>
@@ -135,7 +135,7 @@
     <string name="market_seller_load_sold_to_unnamed">फ़्लीट को बेचा</string>
     <string name="market_seller_load_waiting_pay">%1$s के पेमेंट का इंतज़ार</string>
     <string name="market_seller_load_waiting_pay_unnamed">फ़्लीट के पेमेंट का इंतज़ार</string>
-    <string name="market_seller_load_not_through_saarthi">Saarthi से पेमेंट नहीं हुआ</string>
+    <string name="market_seller_load_not_through_saarthi">Vahak से पेमेंट नहीं हुआ</string>
     <string name="market_seller_load_once_paid">पेमेंट होने के बाद ही लोड करें</string>
     <string name="market_seller_load_truck_collecting">ट्रक %1$s माल ले रहा है</string>
     <string name="market_seller_load_fleet_names_truck">फ़्लीट अपना ट्रक बताएगा</string>
@@ -154,7 +154,7 @@
         <item quantity="one">%2$d फ़्लीट से %1$d ऑर्डर</item>
         <item quantity="other">%2$d फ़्लीट से %1$d ऑर्डर</item>
     </plurals>
-    <string name="market_seller_money_connect_bank">जिस बैंक खाते में आपको पेमेंट मिलता है, उसे वेब पर Saarthi से जोड़ें।</string>
+    <string name="market_seller_money_connect_bank">जिस बैंक खाते में आपको पेमेंट मिलता है, उसे वेब पर Vahak से जोड़ें।</string>
     <string name="market_seller_money_awaiting">पेमेंट का इंतज़ार</string>
     <string name="market_seller_money_nothing_owed">अभी कुछ बकाया नहीं।</string>
     <string name="market_seller_money_received_empty">फ़्लीट से आए पेमेंट यहाँ दिखते हैं।</string>
@@ -173,7 +173,7 @@
     <string name="market_stock_price">दाम (₹)</string>
     <string name="market_stock_notes_optional">ख़रीदार को और कुछ बताना है? (ज़रूरी नहीं)</string>
     <string name="market_stock_photos_next">लिस्ट होने के बाद अगले पेज पर फ़ोटो जोड़ी जाती हैं।</string>
-    <string name="market_stock_add_field">लिस्ट करने के लिए %1$s लिखें।</string>
+    <string name="market_stock_add_field">अभी बाकी है: %1$s</string>
 
     <!-- Seller: one listing (ListingScreen). -->
     <string name="market_listing_unit_tonnes">टन</string>
@@ -222,8 +222,8 @@
     <string name="market_commerce_no_match">इस नाम से कुछ नहीं मिला। छोटा शब्द आज़माएँ।</string>
     <string name="market_commerce_detected">पहचाना गया</string>
     <string name="market_commerce_reading">पहचान रहे हैं कि यह क्या है…</string>
-    <string name="market_commerce_read_failed">Saarthi अभी इसे पढ़ नहीं सका। कैटेगरी चुनें।</string>
-    <string name="market_commerce_unknown">Saarthi पहचान नहीं सका कि यह क्या है। सबसे मिलती-जुलती कैटेगरी चुनें।</string>
+    <string name="market_commerce_read_failed">Vahak अभी इसे पढ़ नहीं सका। कैटेगरी चुनें।</string>
+    <string name="market_commerce_unknown">Vahak पहचान नहीं सका कि यह क्या है। सबसे मिलती-जुलती कैटेगरी चुनें।</string>
     <string name="market_commerce_is_this_right">क्या यह सही है? नहीं तो बदल दें।</string>
     <string name="market_commerce_choose">चुनें</string>
     <string name="market_commerce_change">बदलें</string>
@@ -255,7 +255,7 @@
     <string name="market_jobs_section_open">खुले काम</string>
     <string name="market_jobs_section_orders">ऑर्डर</string>
     <string name="market_jobs_section_trips">ट्रिप</string>
-    <string name="market_jobs_orders_empty">जो ऑर्डर आप जीतेंगे, वे यहाँ दिखेंगे — हर एक से सेलर को पेमेंट करें और ट्रक भेजें।</string>
+    <string name="market_jobs_orders_empty">जो ऑर्डर आप जीतेंगे, वे यहाँ दिखेंगे: हर एक से सेलर को पेमेंट करें और ट्रक भेजें।</string>
     <string name="market_jobs_in_progress">चल रहे</string>
     <string name="market_jobs_earlier">पहले के</string>
 
@@ -275,7 +275,7 @@
     <string name="market_bid_send_amount">बोली भेजें · %1$s</string>
     <string name="market_bid_send">बोली भेजें</string>
     <string name="market_bid_sending">भेज रहे हैं…</string>
-    <string name="market_bid_connect_bank">मटीरियल पर बोली लगाने से पहले वेब पर Saarthi में अपना बिज़नेस बैंक खाता जोड़ें और वेरिफ़ाई करें। ग्राहक का %1$d%% उसी में आता है।</string>
+    <string name="market_bid_connect_bank">मटीरियल पर बोली लगाने से पहले वेब पर Vahak में अपना बिज़नेस बैंक खाता जोड़ें और वेरिफ़ाई करें। ग्राहक का %1$d%% उसी में आता है।</string>
     <string name="market_bid_seller_hidden">ग्राहक को सेलर कभी नहीं दिखता। आप ख़रीदते हैं, लोड करते हैं और डिलीवर करते हैं।</string>
     <string name="market_bid_no_sellers">साइट के पास अभी किसी सेलर के स्टॉक में यह नहीं है। जैसे ही कोई लिस्ट करेगा, आप बोली लगा सकेंगे। वे आपको यहाँ दिखेंगे।</string>
     <plurals name="market_bid_sellers_with_stock">

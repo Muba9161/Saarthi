@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- OwnerApi: failures shown on screen. -->
-    <string name="net_error_offline">Saarthi कन्नै कनेक्शन नेईं. इंटरनेट दिक्खो ते फ्ही कोशश करो.</string>
+    <string name="net_error_offline">Vahak कन्नै कनेक्शन नेईं. इंटरनेट दिक्खो ते फ्ही कोशश करो.</string>
     <string name="net_error_signed_out">किरपा करियै फ्ही साइन इन करो.</string>
-    <string name="net_error_empty_reply">Saarthi नै जवाब दित्ता पर किश बी वापस नेईं भेजेआ.</string>
-    <string name="net_error_no_user">Saarthi नै नेईं दस्सेआ जे कुन साइन इन होआ.</string>
-    <string name="net_error_empty_file">Saarthi नै खाली फ़ाइल भेजी.</string>
+    <string name="net_error_empty_reply">Vahak नै जवाब दित्ता पर किश बी वापस नेईं भेजेआ.</string>
+    <string name="net_error_no_user">Vahak नै नेईं दस्सेआ जे कुन साइन इन होआ.</string>
+    <string name="net_error_empty_file">Vahak नै खाली फ़ाइल भेजी.</string>
     <string name="net_error_wrong_password">ईमेल जां पासवर्ड गलत ऐ.</string>
-    <string name="net_error_refused">Saarthi नै एह् मंग नामंज़ूर करी दित्ती.</string>
+    <string name="net_error_refused">Vahak नै एह् मंग नामंज़ूर करी दित्ती.</string>
 
     <!-- PapersApi: a 360° spin upload. -->
-    <string name="net_error_spin_frame_not_kept">Saarthi नै जवाब दित्ता पर कोई फ़्रेम नेईं रक्खेआ.</string>
+    <string name="net_error_spin_frame_not_kept">Vahak नै जवाब दित्ता पर कोई फ़्रेम नेईं रक्खेआ.</string>
 
     <!-- PlacesApi: address search. -->
     <string name="net_error_address_search_down">पता लब्भने आह्ली सेवा जवाब नेईं देआ करदी. फ्ही कोशश करो.</string>
@@ -125,10 +125,10 @@
     <!-- DrivingService: the notification while a trip is recorded. -->
     <string name="net_driving_title">ड्राइविंग</string>
     <string name="net_driving_title_plate">%1$s चला करदे ओ</string>
-    <string name="net_driving_text">Saarthi इस ट्रिप दा रस्ता दर्ज करा करदा ऐ.</string>
+    <string name="net_driving_text">Vahak इस ट्रिप दा रस्ता दर्ज करा करदा ऐ.</string>
     <string name="net_driving_stop">शेयर करना बंद करो</string>
     <string name="net_driving_channel">ड्राइविंग</string>
-    <string name="net_driving_channel_about">जिसलै Saarthi तुंदी चलाई जा करदी ट्रिप दर्ज करदा ऐ, उसलै दिसदा ऐ.</string>
+    <string name="net_driving_channel_about">जिसलै Vahak तुंदी चलाई जा करदी ट्रिप दर्ज करदा ऐ, उसलै दिसदा ऐ.</string>
 
     <!-- Trips: list and filters. -->
     <string name="net_trips_trips">ट्रिपां</string>

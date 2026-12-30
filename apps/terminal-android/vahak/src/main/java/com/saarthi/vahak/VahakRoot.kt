@@ -6,7 +6,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBars
@@ -29,6 +28,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.design.Ease
+import com.saarthi.design.Garland
 import com.saarthi.design.Saarthi
 import com.saarthi.design.splash.SplashScreen
 import com.saarthi.design.splash.splashLift
@@ -41,6 +41,7 @@ import com.saarthi.owner.data.AccountType
 import com.saarthi.owner.data.SessionStore
 import com.saarthi.owner.ui.OwnerRoot
 import com.saarthi.owner.ui.festive.FestiveBand
+import com.saarthi.owner.ui.festive.FestiveBandHeight
 import com.saarthi.owner.ui.shell.AppDoors
 import com.saarthi.owner.ui.shell.LocalAppDoors
 import com.saarthi.phone.Language
@@ -83,8 +84,8 @@ fun VahakRoot(app: VahakApp, driver: DriverViewModel) {
         if (!driverSignedIn) lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { owner.festive.keepCurrent(language) }
     }
     val look by owner.festive.look.collectAsStateWithLifecycle()
-    val garland: @Composable BoxScope.() -> Unit = {
-        look?.kit?.let { kit ->
+    val garland = look?.kit?.takeIf { it.motif != null }?.let { kit ->
+        Garland(FestiveBandHeight) {
             FestiveBand(kit, Modifier.align(Alignment.TopCenter).windowInsetsPadding(WindowInsets.statusBars))
         }
     }
@@ -137,7 +138,7 @@ private fun OwnerSideHost(
     driver: DriverViewModel,
     ride: RideAlongViewModel,
     account: SessionStore.Account,
-    garland: @Composable BoxScope.() -> Unit,
+    garland: Garland?,
 ) {
     val session = app.owner.session
     val busy by driver.busy.collectAsStateWithLifecycle()

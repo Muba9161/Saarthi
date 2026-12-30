@@ -75,7 +75,7 @@
     <string name="papers_photos_none">இந்த வண்டியின் போட்டோக்கள் இன்னும் இல்லை.</string>
     <string name="papers_photo_alt">வண்டியின் போட்டோ</string>
     <string name="papers_qr_none">QR ஸ்டிக்கரைக் காட்ட முடியவில்லை. சிக்னல் உள்ள இடத்தில் மீண்டும் திறங்கள்.</string>
-    <string name="papers_qr_body">இந்தக் குறியீட்டை ஸ்கேன் செய்தால் Saarthi-இல் இந்த வண்டி திறக்கும்.</string>
+    <string name="papers_qr_body">இந்தக் குறியீட்டை ஸ்கேன் செய்தால் Vahak-இல் இந்த வண்டி திறக்கும்.</string>
     <string name="papers_register_title">RTO பதிவேடு</string>
     <string name="papers_valid_till">%1$s வரை செல்லும்</string>
     <string name="papers_till">%1$s வரை</string>

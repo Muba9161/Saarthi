@@ -51,6 +51,7 @@ import com.saarthi.design.SaarthiField
 import com.saarthi.design.bottomRule
 import com.saarthi.design.brandGradient
 import com.saarthi.design.card
+import com.saarthi.design.rememberPhoto
 import com.saarthi.design.rise
 import com.saarthi.design.stagger
 import com.saarthi.owner.OwnerApp
@@ -62,7 +63,6 @@ import com.saarthi.owner.ui.common.RevealedNotice
 import com.saarthi.owner.ui.common.Words
 import com.saarthi.owner.ui.common.formatPlate
 import com.saarthi.owner.ui.common.readable
-import com.saarthi.owner.ui.common.rememberPhoto
 import com.saarthi.owner.ui.common.vehiclePhotoOf
 import kotlinx.coroutines.launch
 

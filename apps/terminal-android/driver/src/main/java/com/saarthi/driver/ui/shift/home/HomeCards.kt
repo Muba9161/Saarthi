@@ -6,7 +6,9 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -253,16 +255,16 @@ internal fun DispatchSection(
                     dot = false,
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 FactBox(
                     stringResource(if (job.underway) R.string.dispatch_distance else R.string.dispatch_distance_planned),
                     (if (job.underway) job.actualDistanceKm else planned)?.let { "%,.0f km".format(it) } ?: "–",
-                    Modifier.weight(1f),
+                    Modifier.weight(1f).fillMaxHeight(),
                 )
                 FactBox(
                     stringResource(R.string.dispatch_stops),
                     job.stops.size.takeIf { it > 0 }?.toString() ?: "–",
-                    Modifier.weight(1f),
+                    Modifier.weight(1f).fillMaxHeight(),
                 )
             }
             job.notes?.takeIf { it.isNotBlank() }?.let { note ->

@@ -5,10 +5,10 @@
     <string name="trips_km_unit">km</string>
     <string name="trips_km">%1$s km</string>
     <plurals name="trips_measured_across">
-        <item quantity="one">Across %d finished trip that Saarthi measured. Trips under way are not counted.</item>
-        <item quantity="other">Across %d finished trips that Saarthi measured. Trips under way are not counted.</item>
+        <item quantity="one">Across %d finished trip that Vahak measured. Trips under way are not counted.</item>
+        <item quantity="other">Across %d finished trips that Vahak measured. Trips under way are not counted.</item>
     </plurals>
-    <string name="trips_none_measured">Saarthi has not measured the distance of a finished trip yet. Trips under way are not counted.</string>
+    <string name="trips_none_measured">Vahak has not measured the distance of a finished trip yet. Trips under way are not counted.</string>
 
     <!-- Filter -->
     <string name="trips_filter_all">All</string>
@@ -35,11 +35,11 @@
     <!-- States -->
     <string name="trips_loading">Loading your trips</string>
     <string name="trips_empty_title">No trips yet</string>
-    <string name="trips_empty_body">Trips you finish will show here, with the distance Saarthi measured on each.</string>
+    <string name="trips_empty_body">Trips you finish will show here, with the distance Vahak measured on each.</string>
     <string name="trips_offline_title">No signal</string>
     <string name="trips_offline_body">Your trips need a signal to load. They will show here once the phone reconnects.</string>
     <string name="trips_error_title">Could not load your trips</string>
-    <string name="trips_error_body">Saarthi could not reach your fleet just now. Try again in a moment.</string>
+    <string name="trips_error_body">Vahak could not reach your fleet just now. Try again in a moment.</string>
     <string name="trips_retry">Try again</string>
 
     <string name="trips_add">Add a trip</string>
@@ -52,7 +52,7 @@
     <string name="toast_trip_added">Trip added.</string>
     <string name="toast_trip_queued">Trip added. It starts after your fleet\'s trip.</string>
     <string name="add_trip_title">Add a trip</string>
-    <string name="add_trip_lead">Pick where you are going. Saarthi works out the road and tells your fleet.</string>
+    <string name="add_trip_lead">Pick where you are going. Vahak works out the road and tells your fleet.</string>
     <string name="add_trip_from">From</string>
     <string name="add_trip_to">To</string>
     <string name="add_trip_here">Where you are now</string>

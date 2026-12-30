@@ -35,7 +35,7 @@
 
     <!-- One folder, opened (PaperFolderScreen.kt) -->
     <string name="papers_folder_gone">આ ફોલ્ડર હવે રેકોર્ડમાં નથી.</string>
-    <string name="papers_folder_no_rc_record">આ વાહનનો RTO રેકોર્ડ હજી લાવવામાં આવ્યો નથી. Saarthi વેબસાઇટ પર વાહનના રજિસ્ટ્રેશન ટૅબમાંથી લાવો, પછી વર્ચ્યુઅલ RC અહીં દેખાશે.</string>
+    <string name="papers_folder_no_rc_record">આ વાહનનો RTO રેકોર્ડ હજી લાવવામાં આવ્યો નથી. Vahak વેબસાઇટ પર વાહનના રજિસ્ટ્રેશન ટૅબમાંથી લાવો, પછી વર્ચ્યુઅલ RC અહીં દેખાશે.</string>
     <string name="papers_folder_uploaded">અપલોડ થયું અને આ ફોલ્ડરમાં મુકાયું.</string>
     <string name="papers_folder_photo_removed">ફોટો કાઢ્યો.</string>
     <string name="papers_files_register_only">કોઈ સ્કૅન અપલોડ નથી. ઉપરની તારીખો RTO રજિસ્ટરમાંથી છે.</string>
@@ -53,7 +53,7 @@
     <string name="papers_opening">ખુલી રહ્યું છે…</string>
 
     <!-- QR sticker (PaperFolderScreen.kt) -->
-    <string name="papers_sticker_vehicle_caption">આ સ્ટીકર સ્કૅન કરવાથી Saarthi માં આ વાહન ખૂલે છે. વેબ પર Saarthi માંથી પ્રિન્ટ કરો.</string>
+    <string name="papers_sticker_vehicle_caption">આ સ્ટીકર સ્કૅન કરવાથી Vahak માં આ વાહન ખૂલે છે. વેબ પર Vahak માંથી પ્રિન્ટ કરો.</string>
     <string name="papers_sticker_not_issued">હજી કોઈ QR કોડ આપવામાં આવ્યો નથી.</string>
     <string name="papers_sticker_load_failed">QR સ્ટીકર લોડ ન થઈ શક્યું.</string>
     <string name="papers_sticker_description">QR સ્ટીકર</string>
@@ -109,12 +109,12 @@
     <string name="papers_rc_till">%1$s સુધી</string>
     <string name="papers_rc_lifetime_tax">લાઇફટાઇમ ટૅક્સ</string>
     <string name="papers_rc_not_published">નોંધાયેલું નથી</string>
-    <string name="papers_rc_masked_ownership">માલિકની વિગતો છુપાવેલી છે કારણ કે આ એકાઉન્ટે હજી ખાતરી કરી નથી કે વાહન તેનું છે. RC માલિકનું નામ એકાઉન્ટ પરના ચકાસાયેલા PAN, ચૂંટણી કાર્ડ કે બિઝનેસ GSTIN સાથે મેળ ખાવું જોઈએ. Saarthi વેબસાઇટ પર વાહનના માલિકી કાર્ડમાં તેની સ્થિતિ દેખાય છે.</string>
+    <string name="papers_rc_masked_ownership">માલિકની વિગતો છુપાવેલી છે કારણ કે આ એકાઉન્ટે હજી ખાતરી કરી નથી કે વાહન તેનું છે. RC માલિકનું નામ એકાઉન્ટ પરના ચકાસાયેલા PAN, ચૂંટણી કાર્ડ કે બિઝનેસ GSTIN સાથે મેળ ખાવું જોઈએ. Vahak વેબસાઇટ પર વાહનના માલિકી કાર્ડમાં તેની સ્થિતિ દેખાય છે.</string>
     <string name="papers_rc_masked_role">માલિકની વિગતો, એન્જિન નંબર અને ચેસિસ નંબર છુપાવેલા છે. તમારા રોલમાં વાહનની અંગત માહિતી જોવાની મંજૂરી નથી.</string>
 
     <!-- Secure PIN unlock (PaperRecords.kt) -->
     <string name="papers_pin_title">માલિકની વિગતો છુપાવેલી છે</string>
-    <string name="papers_pin_body">પૂરી વિગતો જોવા અને સર્ટિફિકેટ ડાઉનલોડ કરવા તમારો Secure PIN નાખો. Saarthi વેબસાઇટ પર વાપરો છો તે જ 4 અંકનો PIN.</string>
+    <string name="papers_pin_body">પૂરી વિગતો જોવા અને સર્ટિફિકેટ ડાઉનલોડ કરવા તમારો Secure PIN નાખો. Vahak વેબસાઇટ પર વાપરો છો તે જ 4 અંકનો PIN.</string>
     <string name="papers_pin_label">Secure PIN</string>
     <string name="papers_pin_show">પૂરી RC જુઓ</string>
     <string name="papers_checking">તપાસી રહ્યા છીએ…</string>
@@ -151,7 +151,7 @@
     <string name="papers_spin_video_no_length">એ વીડિયોની લંબાઈ વંચાતી નથી. ફરી રેકોર્ડ કરી જુઓ.</string>
     <string name="papers_spin_video_too_short">એ વીડિયો %1$d સેકન્ડથી ઓછો છે. વાહનની ચારે બાજુ ધીમે ધીમે આખું ચક્કર લગાવો.</string>
     <string name="papers_spin_video_too_little">એ વીડિયોનો પૂરતો ભાગ વંચાયો નહીં. ફોનના સામાન્ય ફોર્મેટમાં ફરી રેકોર્ડ કરો.</string>
-    <string name="papers_spin_photos_too_few">ઓછામાં ઓછા %1$d ફોટા પસંદ કરો — ઓછામાં ઓછું આગળ, બંને બાજુ અને પાછળનો.</string>
+    <string name="papers_spin_photos_too_few">ઓછામાં ઓછા %1$d ફોટા પસંદ કરો: ઓછામાં ઓછું આગળ, બંને બાજુ અને પાછળનો.</string>
     <string name="papers_spin_photo_unreadable">એમાંનો એક ફોટો વાંચી શકાયો નહીં. ફરી પસંદ કરો.</string>
     <string name="papers_spin_photo_bad_format">એમાંનો એક ફોટો વાંચી શકાયો નહીં. JPEG કે PNG ફોટા વાપરો.</string>
 
@@ -179,7 +179,7 @@
     <string name="papers_spin_guide_stand_title">આશરે બે મીટર દૂર ઊભા રહો</string>
     <string name="papers_spin_guide_stand_body">આખું વાહન ફ્રેમમાં, ફોન છાતીની ઊંચાઈએ પકડેલો.</string>
     <string name="papers_spin_guide_walk_title">ધીમે ધીમે એક ચક્કર લગાવો</string>
-    <string name="papers_spin_guide_walk_body">20–40 સેકન્ડનો વીડિયો, અથવા દર થોડાં પગલે એક ફોટો — કુલ %1$d થી %2$d.</string>
+    <string name="papers_spin_guide_walk_body">20–40 સેકન્ડનો વીડિયો, અથવા દર થોડાં પગલે એક ફોટો, કુલ %1$d થી %2$d.</string>
     <string name="papers_spin_guide_centre_title">વાહન વચ્ચે રાખો</string>
     <string name="papers_spin_guide_centre_body">જ્યાંથી શરૂ કર્યું ત્યાં જ પૂરું કરો, જેથી ચક્કર ઝટકા વગર પૂરું થાય.</string>
     <string name="papers_percent">%1$d%%</string>
@@ -205,7 +205,7 @@
     <string name="papers_spin_drag_hint">ફેરવવા ખેંચો · %1$d/%2$d</string>
 
     <!-- Payment outcome and checkout (payments/Checkout.kt) -->
-    <string name="papers_payments_outcome_succeeded">%1$s — પેમેન્ટ મળી ગયું.</string>
+    <string name="papers_payments_outcome_succeeded">%1$s: પેમેન્ટ મળી ગયું.</string>
     <string name="papers_payments_outcome_failed">પેમેન્ટ થયું નહીં. કોઈ પૈસા કપાયા નથી.</string>
     <string name="papers_payments_outcome_pending">પેમેન્ટ હજી પૂરું થયું નથી. તમે ગમે ત્યારે પૂરું કરી શકો છો.</string>
     <string name="papers_payments_close">પેમેન્ટ બંધ કરો</string>
@@ -246,12 +246,12 @@
     <string name="papers_sos_needs_help">તમારા ડ્રાઇવરને મદદ જોઈએ છે</string>
     <string name="papers_sos_resolved">ઉકેલાઈ ગયું</string>
     <plurals name="papers_sos_trucks_alerted">
-        <item quantity="one">નજીકના %d Saarthi ટ્રકને જાણ કરી</item>
-        <item quantity="other">નજીકના %d Saarthi ટ્રકને જાણ કરી</item>
+        <item quantity="one">નજીકના %d Vahak વાહનને જાણ કરી</item>
+        <item quantity="other">નજીકના %d Vahak વાહનને જાણ કરી</item>
     </plurals>
     <plurals name="papers_sos_trucks_were_alerted">
-        <item quantity="one">નજીકના %d Saarthi ટ્રકને જાણ કરાઈ હતી</item>
-        <item quantity="other">નજીકના %d Saarthi ટ્રકને જાણ કરાઈ હતી</item>
+        <item quantity="one">નજીકના %d Vahak વાહનને જાણ કરાઈ હતી</item>
+        <item quantity="other">નજીકના %d Vahak વાહનને જાણ કરાઈ હતી</item>
     </plurals>
     <string name="papers_sos_within_km">%1$d km ની અંદર</string>
     <string name="papers_sos_nearby">નજીકમાં</string>
@@ -269,7 +269,7 @@
     <string name="papers_sos_open_map">મૅપ પર ખોલો</string>
     <string name="papers_sos_mark_resolved_link">ઉકેલાઈ ગયું માર્ક કરો</string>
     <string name="papers_sos_what_happened">શું થયું?</string>
-    <string name="papers_sos_note_label">રેકોર્ડ માટે એક લીટી — જવાબ આપનાર બધાને તે જશે</string>
+    <string name="papers_sos_note_label">રેકોર્ડ માટે એક લીટી, જવાબ આપનાર બધાને તે જશે</string>
     <string name="papers_sos_mark_resolved">ઉકેલાઈ ગયું માર્ક કરો</string>
 
     <!-- SOS card on Home (sos/SosAlertScreen.kt) -->

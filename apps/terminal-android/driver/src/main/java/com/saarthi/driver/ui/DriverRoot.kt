@@ -7,7 +7,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -20,10 +19,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.ui.TerminalViewModel
+import com.saarthi.design.Ease
+import com.saarthi.design.Garland
+import com.saarthi.design.splash.SplashScreen
 import com.saarthi.driver.data.DriverPreferences
 import com.saarthi.driver.ui.auth.SignedOutFlow
 import com.saarthi.driver.ui.auth.UnlockScreen
-import com.saarthi.design.Ease
 import com.saarthi.driver.ui.ride.ChooseRoleScreen
 import com.saarthi.driver.ui.ride.RideReporting
 import com.saarthi.driver.ui.ride.share.SHARE_POLL_MS
@@ -33,7 +34,6 @@ import com.saarthi.driver.ui.ride.share.ShareVehicleScreen
 import com.saarthi.driver.ui.ride.share.SharingScreen
 import com.saarthi.driver.ui.shift.ShiftShell
 import com.saarthi.driver.ui.shift.adapter.AdapterSheet
-import com.saarthi.design.splash.SplashScreen
 import com.saarthi.driver.ui.splash.UnreachableScreen
 import com.saarthi.driver.ui.start.ApprovedScreen
 import com.saarthi.driver.ui.start.ArrivalPhotoScreen
@@ -58,7 +58,7 @@ fun DriverRoot(
     cockpit: TerminalViewModel,
     preferences: DriverPreferences,
     /** What hangs over the welcome screen on a festival day. */
-    garland: @Composable BoxScope.() -> Unit = {},
+    garland: Garland? = null,
 ) {
     val stage by driver.stage.collectAsState()
 

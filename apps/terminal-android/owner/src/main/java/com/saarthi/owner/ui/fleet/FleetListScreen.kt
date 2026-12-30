@@ -21,9 +21,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -37,6 +37,24 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.saarthi.design.ChoiceChip
+import com.saarthi.design.CircleButton
+import com.saarthi.design.IconWell
+import com.saarthi.design.LineIcon
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SegmentedControl
+import com.saarthi.design.StatusPill
+import com.saarthi.design.card
+import com.saarthi.design.pressable
+import com.saarthi.design.rememberPhoto
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
+import com.saarthi.design.tabBarClearance
 import com.saarthi.owner.OwnerApp
 import com.saarthi.owner.R
 import com.saarthi.owner.data.AccountType
@@ -48,6 +66,7 @@ import com.saarthi.owner.network.SharingApi
 import com.saarthi.owner.network.VehiclesApi
 import com.saarthi.owner.ui.common.FailedCard
 import com.saarthi.owner.ui.common.Loadable
+import com.saarthi.owner.ui.common.PersonAvatar
 import com.saarthi.owner.ui.common.PlateChip
 import com.saarthi.owner.ui.common.SkeletonCards
 import com.saarthi.owner.ui.common.VehicleClass
@@ -55,35 +74,16 @@ import com.saarthi.owner.ui.common.Words
 import com.saarthi.owner.ui.common.formatPlate
 import com.saarthi.owner.ui.common.headerClearance
 import com.saarthi.owner.ui.common.readable
-import com.saarthi.owner.ui.common.rememberPhoto
-import com.saarthi.design.tabBarClearance
 import com.saarthi.owner.ui.common.vehicleClassOf
 import com.saarthi.owner.ui.common.vehiclePhotoOf
-import com.saarthi.design.ChoiceChip
-import com.saarthi.design.SaarthiButton
-import com.saarthi.owner.ui.drivers.availabilityLook
-import com.saarthi.owner.ui.drivers.DriverScreen
 import com.saarthi.owner.ui.drivers.AddDriverScreen
-import com.saarthi.design.CircleButton
-import com.saarthi.design.IconWell
-import com.saarthi.design.LineIcon
-import com.saarthi.design.Lucide
-import com.saarthi.design.NoticeCard
-import com.saarthi.design.NoticeTone
-import com.saarthi.design.SType
-import com.saarthi.design.Saarthi
-import com.saarthi.design.SegmentedControl
-import com.saarthi.design.StatusPill
-import com.saarthi.design.card
-import com.saarthi.design.pressable
+import com.saarthi.owner.ui.drivers.DriverScreen
+import com.saarthi.owner.ui.drivers.availabilityLook
+import com.saarthi.owner.ui.rides.LiveRideScreen
 import com.saarthi.owner.ui.sharing.SharedScopeRequest
 import com.saarthi.owner.ui.sharing.SharedVehicleScreen
 import com.saarthi.owner.ui.sharing.sharedWithMeItems
-import com.saarthi.owner.ui.rides.LiveRideScreen
 import com.saarthi.owner.ui.shell.LocalNavigator
-import com.saarthi.design.rise
-import com.saarthi.design.stagger
-import com.saarthi.owner.ui.common.PersonAvatar
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
@@ -226,16 +226,18 @@ fun FleetListScreen(app: OwnerApp, account: SessionStore.Account, onOpenMap: (()
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            if (sharedOffered) {
-                                val waiting = (shared as? Loadable.Ready)?.value?.invitations?.size ?: 0
-                                ChoiceChip(stringResource(R.string.fleet_list_mine), selected = !showingShared, onClick = { sharedScope = false })
-                                ChoiceChip(
-                                    if (waiting > 0) stringResource(R.string.fleet_list_shared_count, waiting) else stringResource(R.string.fleet_list_shared),
-                                    selected = showingShared,
-                                    onClick = { sharedScope = true },
-                                )
+                            // The chips give way on a narrow phone, so the map and layout buttons are never cut off.
+                            Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                if (sharedOffered) {
+                                    val waiting = (shared as? Loadable.Ready)?.value?.invitations?.size ?: 0
+                                    ChoiceChip(stringResource(R.string.fleet_list_mine), selected = !showingShared, onClick = { sharedScope = false })
+                                    ChoiceChip(
+                                        if (waiting > 0) stringResource(R.string.fleet_list_shared_count, waiting) else stringResource(R.string.fleet_list_shared),
+                                        selected = showingShared,
+                                        onClick = { sharedScope = true },
+                                    )
+                                }
                             }
-                            Box(Modifier.weight(1f))
                             // Where the account has no Map tab of its own, the map opens from here.
                             onOpenMap?.let { CircleButton(Lucide.map, stringResource(R.string.fleet_list_open_map), it, size = 40.dp, iconSize = 18.dp, elevated = false) }
                             // Shared vehicles are drawn as the owner's are, in whichever layout is chosen.

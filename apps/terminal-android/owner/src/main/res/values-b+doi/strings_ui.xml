@@ -7,7 +7,7 @@
     <string name="ui_count_millions">%1$sM</string>
 
     <!-- Shared: a failed read, and lists read a page at a time. -->
-    <string name="ui_error_reading">Saarthi थमां जानकारी लैंदे बेलै किश गड़बड़ होई गेई.</string>
+    <string name="ui_error_reading">Vahak थमां जानकारी लैंदे बेलै किश गड़बड़ होई गेई.</string>
     <string name="ui_try_again">फ्ही कोशश करो</string>
     <string name="ui_show_more">होर दस्सो</string>
     <string name="ui_loading">लोड होआ करदा ऐ…</string>
@@ -40,7 +40,7 @@
     <string name="ui_location_error_no_street">तुस जिस सड़का पर ओ, उसदा नां नेईं लब्भी सकेआ. इसदी बजाए जगह लब्भो.</string>
     <string name="ui_location_error_lookup">इत्थै दा पता नेईं लब्भी सकेआ. इंटरनेट दिक्खो ते फ्ही कोशश करो, जां इसदी बजाए जगह लब्भो.</string>
     <string name="ui_location_error_allow">अपनी मौजूदा जगह बरतने आस्तै लोकेशन दी इजाज़त देओ, जां इसदी बजाए जगह लब्भो.</string>
-    <string name="ui_location_error_blocked">Saarthi आस्तै लोकेशन बंद ऐ. सेटिंग च इसदी इजाज़त देओ, जां इसदी बजाए जगह लब्भो.</string>
+    <string name="ui_location_error_blocked">Vahak आस्तै लोकेशन बंद ऐ. सेटिंग च इसदी इजाज़त देओ, जां इसदी बजाए जगह लब्भो.</string>
 
     <!-- Vehicle filter chips. -->
     <string name="ui_vehicle_class_trucks">ट्रक</string>
@@ -76,7 +76,7 @@
 
     <!-- Association home: why the desk gets no new alerts. -->
     <string name="ui_association_hold_unverified">वेरिफ़िकेशन बाकी</string>
-    <string name="ui_association_hold_unverified_explanation">Saarthi एमरजेंसी सिर्फ वेरिफ़ाई होई दियें एसोसिएशनें गी भेजदा ऐ, इस आस्तै अजें इस डेस्क तगर कोई नेईं पुज्जदी. Saarthi वेबसाइट पर वेरिफ़िकेशन पूरी करो.</string>
+    <string name="ui_association_hold_unverified_explanation">Vahak एमरजेंसी सिर्फ वेरिफ़ाई होई दियें एसोसिएशनें गी भेजदा ऐ, इस आस्तै अजें इस डेस्क तगर कोई नेईं पुज्जदी. Vahak वेबसाइट पर वेरिफ़िकेशन पूरी करो.</string>
     <string name="ui_association_hold_paused">अलर्ट रुके दे न</string>
     <string name="ui_association_hold_paused_explanation">इस डेस्क पर किश नेईं भेजेआ जा करदा. तुंदे इलाके दियां एमरजेंसियां इसदी बजाए अगली एसोसिएशन गी जा करदियां न.</string>
 
@@ -141,7 +141,7 @@
     <string name="ui_association_down_as_responding">तुस मदद आस्तै जाने आह्लें च दर्ज ओ. ड्राइवर गी दस्सी दित्ता गेआ ऐ.</string>
     <string name="ui_association_call_driver">ड्राइवर गी फ़ोन करो</string>
     <string name="ui_association_call_112">112 पर फ़ोन करो</string>
-    <string name="ui_association_hint_sealed">कोई केस लैग तां ड्राइवर गी फ़ोन करने दा बटन खुल्ली जाग. उसलै तगर Saarthi ड्राइवर दा नां ते नंबर छपाइयै रखदा ऐ.</string>
+    <string name="ui_association_hint_sealed">कोई केस लैग तां ड्राइवर गी फ़ोन करने दा बटन खुल्ली जाग. उसलै तगर Vahak ड्राइवर दा नां ते नंबर छपाइयै रखदा ऐ.</string>
     <string name="ui_association_hint_no_number">रिकॉर्ड च ड्राइवर दा कोई नंबर नेईं.</string>
     <string name="ui_association_mark_as_resolved">हल होई गेआ मार्क करो</string>
     <string name="ui_association_what_was_done">केह् कीता गेआ?</string>

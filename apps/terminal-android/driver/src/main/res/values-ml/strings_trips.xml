@@ -4,10 +4,10 @@
     <string name="trips_km_unit">km</string>
     <string name="trips_km">%1$s km</string>
     <plurals name="trips_measured_across">
-        <item quantity="one">Saarthi അളന്ന %d പൂർത്തിയായ ട്രിപ്പിൽ നിന്ന്. നടന്നുകൊണ്ടിരിക്കുന്ന ട്രിപ്പുകൾ കണക്കാക്കിയിട്ടില്ല.</item>
-        <item quantity="other">Saarthi അളന്ന %d പൂർത്തിയായ ട്രിപ്പുകളിൽ നിന്ന്. നടന്നുകൊണ്ടിരിക്കുന്ന ട്രിപ്പുകൾ കണക്കാക്കിയിട്ടില്ല.</item>
+        <item quantity="one">Vahak അളന്ന %d പൂർത്തിയായ ട്രിപ്പിൽ നിന്ന്. നടന്നുകൊണ്ടിരിക്കുന്ന ട്രിപ്പുകൾ കണക്കാക്കിയിട്ടില്ല.</item>
+        <item quantity="other">Vahak അളന്ന %d പൂർത്തിയായ ട്രിപ്പുകളിൽ നിന്ന്. നടന്നുകൊണ്ടിരിക്കുന്ന ട്രിപ്പുകൾ കണക്കാക്കിയിട്ടില്ല.</item>
     </plurals>
-    <string name="trips_none_measured">പൂർത്തിയായ ഒരു ട്രിപ്പിന്റെയും ദൂരം Saarthi ഇതുവരെ അളന്നിട്ടില്ല. നടന്നുകൊണ്ടിരിക്കുന്ന ട്രിപ്പുകൾ കണക്കാക്കിയിട്ടില്ല.</string>
+    <string name="trips_none_measured">പൂർത്തിയായ ഒരു ട്രിപ്പിന്റെയും ദൂരം Vahak ഇതുവരെ അളന്നിട്ടില്ല. നടന്നുകൊണ്ടിരിക്കുന്ന ട്രിപ്പുകൾ കണക്കാക്കിയിട്ടില്ല.</string>
 
     <string name="trips_filter_all">എല്ലാം</string>
     <string name="trips_filter_finished">പൂർത്തിയായവ</string>
@@ -29,11 +29,11 @@
 
     <string name="trips_loading">നിങ്ങളുടെ ട്രിപ്പുകൾ ലോഡ് ചെയ്യുന്നു</string>
     <string name="trips_empty_title">ഇതുവരെ ട്രിപ്പുകളില്ല</string>
-    <string name="trips_empty_body">നിങ്ങൾ പൂർത്തിയാക്കുന്ന ട്രിപ്പുകൾ, ഓരോന്നിലും Saarthi അളന്ന ദൂരം സഹിതം, ഇവിടെ കാണാം.</string>
+    <string name="trips_empty_body">നിങ്ങൾ പൂർത്തിയാക്കുന്ന ട്രിപ്പുകൾ, ഓരോന്നിലും Vahak അളന്ന ദൂരം സഹിതം, ഇവിടെ കാണാം.</string>
     <string name="trips_offline_title">സിഗ്നൽ ഇല്ല</string>
     <string name="trips_offline_body">നിങ്ങളുടെ ട്രിപ്പുകൾ ലോഡ് ചെയ്യാൻ സിഗ്നൽ വേണം. ഫോൺ വീണ്ടും കണക്റ്റ് ആകുമ്പോൾ അവ ഇവിടെ കാണാം.</string>
     <string name="trips_error_title">നിങ്ങളുടെ ട്രിപ്പുകൾ ലോഡ് ചെയ്യാനായില്ല</string>
-    <string name="trips_error_body">Saarthi-ക്ക് ഇപ്പോൾ നിങ്ങളുടെ ഫ്ലീറ്റുമായി ബന്ധപ്പെടാനായില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="trips_error_body">Vahak-ക്ക് ഇപ്പോൾ നിങ്ങളുടെ ഫ്ലീറ്റുമായി ബന്ധപ്പെടാനായില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="trips_retry">വീണ്ടും ശ്രമിക്കുക</string>
 
     <!-- Up next and queued trips -->
@@ -49,7 +49,7 @@
 
     <!-- Adding a trip -->
     <string name="add_trip_title">ട്രിപ്പ് ചേർക്കുക</string>
-    <string name="add_trip_lead">നിങ്ങൾ എവിടേക്ക് പോകുന്നു എന്ന് തിരഞ്ഞെടുക്കുക. Saarthi റൂട്ട് കണ്ടെത്തി നിങ്ങളുടെ ഫ്ലീറ്റിനെ അറിയിക്കും.</string>
+    <string name="add_trip_lead">നിങ്ങൾ എവിടേക്ക് പോകുന്നു എന്ന് തിരഞ്ഞെടുക്കുക. Vahak റൂട്ട് കണ്ടെത്തി നിങ്ങളുടെ ഫ്ലീറ്റിനെ അറിയിക്കും.</string>
     <string name="add_trip_from">എവിടെ നിന്ന്</string>
     <string name="add_trip_to">എവിടേക്ക്</string>
     <string name="add_trip_here">നിങ്ങൾ ഇപ്പോൾ ഉള്ള സ്ഥലം</string>

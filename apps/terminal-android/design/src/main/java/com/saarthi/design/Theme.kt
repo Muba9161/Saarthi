@@ -1,6 +1,7 @@
 package com.saarthi.design
 
 import android.app.Activity
+import android.view.Window
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.text.selection.LocalTextSelectionColors
 import androidx.compose.foundation.text.selection.TextSelectionColors
@@ -11,9 +12,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
+import java.util.WeakHashMap
 
 /** Whether the person has asked for less movement: their phone's own switch, or the app's. */
 val LocalReducedMotion = staticCompositionLocalOf { false }
@@ -109,25 +113,40 @@ fun AlwaysDark(content: @Composable () -> Unit) {
  * A screen that is always dark regardless of theme — the live map, the SOS
  * confirmation, the welcome carousel — calls this with `lightContent = true`
  * so the clock stays readable; everything else inherits the theme's choice.
- * Restored when the screen leaves, so the next screen is not left with icons it
- * did not ask for.
+ * The newest screen on show decides, and a screen that leaves takes only its own
+ * wish with it. Putting back what was there before instead would, when two
+ * screens fade into each other, hand on the colour of the one already gone.
  */
 @Composable
 fun SystemBars(lightContent: Boolean) {
     val view = LocalView.current
     if (view.isInEditMode) return
-    DisposableEffect(lightContent) {
-        val window = (view.context as? Activity)?.window
-        val controller = window?.let { WindowCompat.getInsetsController(it, view) }
-        val previousStatus = controller?.isAppearanceLightStatusBars
-        val previousNavigation = controller?.isAppearanceLightNavigationBars
-        controller?.isAppearanceLightStatusBars = !lightContent
-        controller?.isAppearanceLightNavigationBars = !lightContent
+    val window = (view.context as? Activity)?.window ?: return
+    val wish = remember { BarWish(lightContent) }
+    DisposableEffect(window) {
+        val wishes = barWishes.getOrPut(window) { mutableListOf() }
+        wishes += wish
         onDispose {
-            if (controller != null && previousStatus != null && previousNavigation != null) {
-                controller.isAppearanceLightStatusBars = previousStatus
-                controller.isAppearanceLightNavigationBars = previousNavigation
-            }
+            wishes -= wish
+            window.paintBars()
         }
+    }
+    SideEffect {
+        wish.lightContent = lightContent
+        window.paintBars()
+    }
+}
+
+/** What one screen on show has asked of the system bars. */
+private class BarWish(var lightContent: Boolean)
+
+/** The wishes of the screens on show, newest last. Touched on the main thread only. */
+private val barWishes = WeakHashMap<Window, MutableList<BarWish>>()
+
+private fun Window.paintBars() {
+    val wish = barWishes[this]?.lastOrNull() ?: return
+    WindowCompat.getInsetsController(this, decorView).apply {
+        isAppearanceLightStatusBars = !wish.lightContent
+        isAppearanceLightNavigationBars = !wish.lightContent
     }
 }

@@ -14,7 +14,6 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -53,6 +52,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.saarthi.design.AppName
 import com.saarthi.design.Ease
+import com.saarthi.design.Garland
 import com.saarthi.design.R
 import com.saarthi.design.Saarthi
 import com.saarthi.design.SystemBars
@@ -75,7 +75,7 @@ import kotlinx.coroutines.launch
  */
 @Composable
 fun SplashScreen(
-    above: @Composable BoxScope.() -> Unit = {},
+    above: Garland? = null,
     opening: Boolean = true,
     onOpened: () -> Unit = {},
 ) {
@@ -110,7 +110,7 @@ fun SplashScreen(
             .clearAndSetSemantics { contentDescription = AppName.APP },
     ) {
         Disc(maxOf(maxWidth, maxHeight) * 0.6f, clock = { clock.value }, Modifier.align(Alignment.Center))
-        above()
+        above?.draw?.invoke(this)
         Mark(
             clock = { clock.value },
             // Its place is measured from the middle of the screen to its own top edge.

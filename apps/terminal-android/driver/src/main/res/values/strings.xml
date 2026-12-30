@@ -9,7 +9,7 @@
 
   Grouped by the screen that uses them, in the order a driver meets them.
   Vahak, VorldX and Saarthi are names and are never translated; "Saarthi"
-  here is the platform and its voice assistant, not this app.
+  here is the voice assistant and the family the app belongs to; the app is Vahak.
 -->
 <resources>
     <!-- Vahak (वाहक, "the one who carries"), by VorldX Saarthi. -->
@@ -86,7 +86,7 @@
     <string name="register_fleet_title">Joining a fleet?</string>
     <string name="register_fleet_lead">Enter your fleet\'s joining code and its vehicles open up to you straight away.</string>
     <string name="field_joining_code">Joining code</string>
-    <string name="register_fleet_note">Your fleet owner finds the code on the Drivers page in Saarthi. No code yet? Skip this - you can join later from the vehicle screen.</string>
+    <string name="register_fleet_note">Your fleet owner finds the code on the Drivers page in Vahak. No code yet? Skip this - you can join later from the vehicle screen.</string>
     <string name="action_skip">Skip for now</string>
     <string name="review_title">Check your details</string>
     <string name="review_name">Name</string>
@@ -123,11 +123,11 @@
     <string name="choose_header">Start your shift</string>
     <string name="profile_open">Your profile</string>
     <string name="choose_title">Choose your vehicle</string>
-    <string name="choose_lead">Scan the Saarthi code on the vehicle, or enter its number. Your fleet approves you before the trip can start.</string>
+    <string name="choose_lead">Scan the Vahak code on the vehicle, or enter its number. Your fleet approves you before the trip can start.</string>
     <string name="choose_scan">Scan code</string>
     <string name="choose_number">Enter number</string>
     <string name="choose_request">Request this vehicle</string>
-    <string name="choose_scan_label">Scan the Saarthi code</string>
+    <string name="choose_scan_label">Scan the Vahak code</string>
     <string name="choose_scan_hint">Hold the phone steady over the sticker on the door or the windscreen.</string>
     <string name="choose_quick_on">On · Change</string>
     <string name="choose_quick_off">Off · Set up</string>
@@ -143,7 +143,7 @@
     <!-- Joining a fleet =================================================== -->
     <string name="join_title">Join your fleet</string>
     <string name="join_subtitle">Then its vehicles open up to you</string>
-    <string name="join_lead">Ask your fleet owner for their joining code. They can find it on the Drivers page in Saarthi.</string>
+    <string name="join_lead">Ask your fleet owner for their joining code. They can find it on the Drivers page in Vahak.</string>
     <string name="join_note">Your papers and QR badge move with you. After you join, only your fleet can release you.</string>
     <string name="join_action">Join fleet</string>
     <string name="join_working">Joining…</string>
@@ -349,12 +349,11 @@
     <string name="shift_finished_body">This trip is closed. Sign off when you hand the vehicle back.</string>
     <string name="shift_sign_off">Sign off</string>
     <string name="sign_off_title">Sign off this vehicle?</string>
-    <string name="sign_off_body">Your fleet will see that you have left %1$s. Scan its Saarthi code to sign on again.</string>
+    <string name="sign_off_body">Your fleet will see that you have left %1$s. Scan its Vahak code to sign on again.</string>
 
     <!-- Shift shell: headers, toasts, SOS ================================== -->
     <string name="header_trips">Your trips</string>
     <string name="header_papers">Your papers</string>
-    <string name="header_papers_eyebrow">Kept on this phone</string>
     <string name="header_profile">Profile and settings</string>
     <string name="header_profile_eyebrow" translatable="false">VorldX Saarthi</string>
     <string name="toast_check_done">Safety check done. You can start your trip.</string>
@@ -477,7 +476,7 @@
     <string name="nearby_truck_diesel">Truck diesel</string>
     <string name="nearby_failed_offline">No signal right now. Places will load when the phone is back online.</string>
     <string name="nearby_failed_busy">The map\'s places directory is busy right now. Try again in a minute.</string>
-    <string name="nearby_stale">The live places directory could not be reached, so these are the places Saarthi last saw here.</string>
+    <string name="nearby_stale">The live places directory could not be reached, so these are the places Vahak last saw here.</string>
     <string name="nearby_footnote_pumps">Fuel stations come from the oil companies\' outlet directory.</string>
     <string name="nearby_call_place">Call %1$s</string>
     <string name="home_action_expense">Expense slip</string>
@@ -493,14 +492,14 @@
     <string name="nav_google_open">Navigate in Google Maps</string>
     <string name="nav_google_reopen">Open Google Maps</string>
     <string name="nav_google_title">Google Maps is guiding</string>
-    <string name="nav_google_sub">Saarthi keeps recording · %1$s</string>
-    <string name="nav_use_saarthi">Use Saarthi</string>
+    <string name="nav_google_sub">Vahak keeps recording · %1$s</string>
+    <string name="nav_use_saarthi">Use Vahak</string>
     <string name="arrival_reached">You have reached %1$s</string>
     <string name="arrival_since">Your GPS shows you here since %1$s. Confirm so your fleet has the time.</string>
     <string name="arrival_confirm_body">Your GPS shows you at the destination. Confirm so your fleet has the time.</string>
     <string name="arrival_confirm">Mark arrived</string>
     <string name="arrival_confirming">Marking arrived…</string>
-    <string name="arrival_failed">Could not reach Saarthi. Try again in a moment.</string>
+    <string name="arrival_failed">Could not reach Vahak. Try again in a moment.</string>
     <string name="profile_open_business">Open my business</string>
     <string name="stat_at_wheel_today">At the wheel today</string>
     <string name="home_live">Live</string>

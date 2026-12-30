@@ -56,7 +56,7 @@
     <string name="customer_bids_hours_left">আর %1$d ঘণ্টা বাকি</string>
     <string name="customer_bids_material_note">প্রতিটি দামে মেটেরিয়াল আর ডেলিভারি ধরা আছে। কনফার্ম করতে %1$d%% দিন, ডেলিভারির পরে %2$d%%।</string>
     <string name="customer_bids_job_note">প্রতিটি দাম ওই ফ্লিটের পুরো কাজের দাম। কনফার্ম করতে একটি বেছে নিন।</string>
-    <string name="customer_bids_none_yet">এখনও কোনো দর আসেনি। সাইটের কাছের ফ্লিটগুলো দেখছে — দর এলেই অ্যালার্ট পাবেন।</string>
+    <string name="customer_bids_none_yet">এখনও কোনো দর আসেনি। সাইটের কাছের ফ্লিটগুলো দেখছে, দর এলেই অ্যালার্ট পাবেন।</string>
     <string name="customer_bids_withdraw_request">এই অনুরোধ তুলে নিন</string>
     <string name="customer_bids_choose_for">%2$s দামে %1$s-কে বেছে নেবেন?</string>
     <string name="customer_bids_choose_material_note">কনফার্ম করতে %1$d%% (%2$s) দেবেন, বাকিটা ডেলিভারির পরে। এই অনুরোধের অন্য সব দর বাতিল হয়ে যাবে।</string>

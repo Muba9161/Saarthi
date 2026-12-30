@@ -56,7 +56,7 @@
     <string name="customer_bids_hours_left">%1$d h left</string>
     <string name="customer_bids_material_note">Each price includes the material and delivery. Pay %1$d%% to confirm, %2$d%% after delivery.</string>
     <string name="customer_bids_job_note">Each price is the whole job from that fleet. Choose one to confirm it.</string>
-    <string name="customer_bids_none_yet">No bids yet. Fleets near the site are checking — you\'ll get an alert when one arrives.</string>
+    <string name="customer_bids_none_yet">No bids yet. Fleets near the site are checking, and you\'ll get an alert when one arrives.</string>
     <string name="customer_bids_withdraw_request">Withdraw this request</string>
     <string name="customer_bids_choose_for">Choose %1$s for %2$s?</string>
     <string name="customer_bids_choose_material_note">You pay %1$d%% (%2$s) to confirm and the rest after delivery. Every other bid on this request is turned down.</string>

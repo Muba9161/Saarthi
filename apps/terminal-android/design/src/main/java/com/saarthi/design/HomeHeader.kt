@@ -38,6 +38,9 @@ val HeaderContentHeight: Dp = 72.dp
 /** Space between the header and the first thing in a tab, so the two never touch. */
 private val HeaderGap: Dp = 4.dp
 
+/** How far up from its foot the header fades into the page. */
+private val HeaderFade: Dp = 8.dp
+
 /** What a scrolling tab leaves clear at its top: the status bar, the header, a gap, and [above] when something hangs over it. */
 @Composable
 fun headerClearance(above: Dp = 0.dp): Dp =
@@ -64,7 +67,11 @@ fun HomeHeader(
     Column(
         modifier
             .fillMaxWidth()
-            .background(Brush.verticalGradient(0f to ground, 0.78f to ground, 1f to ground.copy(alpha = 0f)))
+            .drawBehind {
+                // Solid to just under the title, however tall a garland makes the header.
+                val solid = (size.height - HeaderFade.toPx()).coerceAtLeast(0f)
+                drawRect(Brush.verticalGradient(listOf(ground, ground.copy(alpha = 0f)), startY = solid, endY = size.height))
+            }
             .windowInsetsPadding(WindowInsets.statusBars),
     ) {
         band?.invoke()

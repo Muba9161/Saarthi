@@ -55,10 +55,12 @@ internal fun SignInScreen(
     onLanguage: () -> Unit,
 ) {
     val c = Saarthi.colors
-    val emailFocus = rememberAutoFocus()
+    // Back from a refusal, the message is what to look at: a keyboard would cover it.
+    val emailFocus = rememberAutoFocus(open = error == null)
     val passwordFocus = remember { FocusRequester() }
     val emailReady = looksLikeEmail(form.email)
     val ready = emailReady && form.password.isNotEmpty()
+    val typing = rememberKeyboardOpen()
 
     StepScreen(padding = PaddingValues(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 20.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
@@ -70,7 +72,7 @@ internal fun SignInScreen(
             Modifier
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
-                .padding(top = 44.dp, bottom = 16.dp),
+                .padding(top = if (typing) 8.dp else 44.dp, bottom = 16.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Text(stringResource(R.string.signin_email_title), style = SType.display, color = c.fg, modifier = Modifier.rise(stagger(1)))
@@ -106,19 +108,22 @@ internal fun SignInScreen(
             AuthError(error)
             notice?.let { NoticeCard(it, NoticeTone.INFO, Modifier.rise(), icon = Lucide.mail) }
         }
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .rise(stagger(6))
-                .clip(RoundedCornerShape(20.dp))
-                .background(c.sunken)
-                .padding(horizontal = 15.dp, vertical = 13.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            LineIcon(Lucide.route, size = 21.dp, color = c.primary, stroke = 1.8f)
-            Text(stringResource(R.string.signin_home_note), style = SType.body, color = c.fg.copy(alpha = 0.84f), modifier = Modifier.weight(1f))
+        // The keyboard needs the room these two take, or it hides the button.
+        if (!typing) {
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .rise(stagger(6))
+                    .clip(RoundedCornerShape(20.dp))
+                    .background(c.sunken)
+                    .padding(horizontal = 15.dp, vertical = 13.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                LineIcon(Lucide.route, size = 21.dp, color = c.primary, stroke = 1.8f)
+                Text(stringResource(R.string.signin_home_note), style = SType.body, color = c.fg.copy(alpha = 0.84f), modifier = Modifier.weight(1f))
+            }
+            OtherDoor(stringResource(R.string.signin_new_prompt), stringResource(R.string.welcome_create), onCreate, Modifier.rise(stagger(7)))
         }
-        OtherDoor(stringResource(R.string.signin_new_prompt), stringResource(R.string.welcome_create), onCreate, Modifier.rise(stagger(7)))
     }
 }

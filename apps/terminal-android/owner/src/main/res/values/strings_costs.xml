@@ -186,8 +186,8 @@
     <string name="costs_loan_not_found">This loan could not be found.</string>
     <string name="costs_loan_record_payment">Record a payment</string>
     <plurals name="costs_loan_overdue_notice">
-        <item quantity="one">%1$d EMI is overdue — %2$s in all.</item>
-        <item quantity="other">%1$d EMIs are overdue — %2$s in all.</item>
+        <item quantity="one">%1$d EMI is overdue, %2$s in all.</item>
+        <item quantity="other">%1$d EMIs are overdue, %2$s in all.</item>
     </plurals>
     <string name="costs_loan_next_due">Next due</string>
     <string name="costs_loan_repaid">Repaid</string>
@@ -282,7 +282,7 @@
 
     <!-- Drive: whether the phone records the road. -->
     <string name="costs_drive_gps_recording">Recording your trip\'s road</string>
-    <string name="costs_drive_gps_off">Location is off for Saarthi</string>
+    <string name="costs_drive_gps_off">Location is off for Vahak</string>
     <string name="costs_drive_gps_paused">You stopped sharing your location</string>
     <string name="costs_drive_gps_not_yet">Not recording yet</string>
     <string name="costs_drive_gps_idle">Your location is shared only while a trip runs</string>
