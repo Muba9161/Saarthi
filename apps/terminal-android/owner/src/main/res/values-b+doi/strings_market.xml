@@ -173,7 +173,7 @@
     <string name="market_stock_price">रेट (₹)</string>
     <string name="market_stock_notes_optional">खरीदने आह्ले गी होर किश दस्सना ऐ? (जरूरी नेईं)</string>
     <string name="market_stock_photos_next">लिस्ट होने दे बाद, फ़ोटो अगले पेज पर जोड़ियां जंदियां न.</string>
-    <string name="market_stock_add_field">लिस्ट करने आस्तै %1$s लिखो.</string>
+    <string name="market_stock_add_field">अजें बाकी ऐ: %1$s</string>
 
     <!-- Seller: one listing (ListingScreen). -->
     <string name="market_listing_unit_tonnes">टन</string>

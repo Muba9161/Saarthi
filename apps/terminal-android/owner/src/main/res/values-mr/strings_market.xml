@@ -173,7 +173,7 @@
     <string name="market_stock_price">किंमत (₹)</string>
     <string name="market_stock_notes_optional">खरेदीदाराला आणखी काही माहीत असावे का? (ऐच्छिक)</string>
     <string name="market_stock_photos_next">लिस्ट झाल्यावर पुढच्या पेजवर फोटो जोडता येतात.</string>
-    <string name="market_stock_add_field">लिस्ट करण्यासाठी %1$s टाका.</string>
+    <string name="market_stock_add_field">अजून बाकी: %1$s</string>
 
     <!-- Seller: one listing (ListingScreen). -->
     <string name="market_listing_unit_tonnes">टन</string>

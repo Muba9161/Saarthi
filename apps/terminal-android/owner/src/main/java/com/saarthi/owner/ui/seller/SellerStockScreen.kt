@@ -239,12 +239,22 @@ private fun NewListingScreen(app: OwnerApp, onCreated: (MaterialsApi.Listing) ->
     var busy by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     // The category is what fleets' searches find it by, so it is needed like the price is.
-    val ready = !busy && name.trim().length >= 2 && entry.ready && (price.toDoubleOrNull() ?: 0.0) > 0 && stock.toDoubleOrNull() != null
+    // The first thing still to fill in, said over the button so a grey button is never a mystery.
+    val missing = when {
+        name.trim().length < 2 -> stringResource(R.string.market_stock_add_field, stringResource(R.string.market_listing_what_you_sell))
+        entry.categoryId == null -> stringResource(R.string.market_commerce_choose_category)
+        entry.missing.isNotEmpty() -> stringResource(R.string.market_stock_add_field, entry.missing.first().label)
+        (price.toDoubleOrNull() ?: 0.0) <= 0 -> stringResource(R.string.market_stock_add_field, stringResource(R.string.market_stock_price))
+        stock.toDoubleOrNull() == null -> stringResource(R.string.market_stock_add_field, stringResource(R.string.market_listing_in_stock))
+        else -> null
+    }
+    val ready = !busy && missing == null && entry.ready
 
     DetailScreen(
         eyebrow = stringResource(R.string.market_seller_what_fleets_see),
         title = stringResource(R.string.market_stock_new_listing),
         footer = {
+            missing?.let { Text(it, style = SType.caption, color = Saarthi.colors.muted) }
             SaarthiButton(
                 stringResource(R.string.market_stock_show_to_fleets),
                 onClick = {
@@ -290,9 +300,6 @@ private fun NewListingScreen(app: OwnerApp, onCreated: (MaterialsApi.Listing) ->
         PlaceField(label = stringResource(R.string.market_listing_pickup), place = pickup, places = app.places, onPick = { pickup = it })
         NotesField(description, { description = it.take(2000) }, label = stringResource(R.string.market_stock_notes_optional), minHeight = 80.dp)
         Text(stringResource(R.string.market_stock_photos_next), style = SType.caption, color = Saarthi.colors.subtle)
-        entry.missing.firstOrNull()?.let { field ->
-            Text(stringResource(R.string.market_stock_add_field, field.label.lowercase()), style = SType.caption, color = Saarthi.colors.subtle)
-        }
         error?.let { RevealedNotice(it, NoticeTone.DANGER) }
     }
 }
