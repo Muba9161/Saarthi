@@ -27,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,9 +67,9 @@ fun HeroCard(
             .border(1.dp, Color.White.copy(alpha = 0.07f), shape)
             .then(if (onClick != null) Modifier.pressable(scale = 0.98f, label = description, onClick = onClick) else Modifier),
     ) {
-        picture?.let {
+        picture?.let { rememberPhoto(it) }?.let {
             Image(
-                painterResource(it),
+                it,
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
                 alignment = Alignment.BottomEnd,
@@ -162,16 +161,18 @@ fun RowScope.PictureCard(label: String, @DrawableRes picture: Int, description: 
             .pressable(scale = 0.97f, label = description ?: label, onClick = onClick),
     ) {
         Text(label, style = SType.cardTitle, color = Saarthi.colors.fg, maxLines = 1, modifier = Modifier.padding(start = 16.dp, top = 14.dp))
-        Image(
-            painterResource(picture),
-            contentDescription = null,
-            contentScale = ContentScale.Fit,
-            alignment = Alignment.BottomEnd,
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
-                .padding(end = 10.dp, bottom = 10.dp)
-                .size(width = 120.dp, height = 86.dp),
-        )
+        rememberPhoto(picture)?.let {
+            Image(
+                it,
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                alignment = Alignment.BottomEnd,
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(end = 10.dp, bottom = 10.dp)
+                    .size(width = 120.dp, height = 86.dp),
+            )
+        }
     }
 }
 

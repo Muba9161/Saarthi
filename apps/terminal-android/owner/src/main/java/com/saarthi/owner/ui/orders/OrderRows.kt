@@ -20,16 +20,16 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.saarthi.owner.R
-import com.saarthi.owner.network.OrdersApi
-import com.saarthi.owner.ui.common.rememberPhoto
-import com.saarthi.owner.ui.common.rupees
 import com.saarthi.design.LineIcon
 import com.saarthi.design.Lucide
 import com.saarthi.design.SType
 import com.saarthi.design.Saarthi
 import com.saarthi.design.card
 import com.saarthi.design.pressable
+import com.saarthi.design.rememberPhoto
+import com.saarthi.owner.R
+import com.saarthi.owner.network.OrdersApi
+import com.saarthi.owner.ui.common.rupees
 
 /** An order's status as a word and its colours. */
 data class StatusLook(val word: String, val ground: Color, val ink: Color)

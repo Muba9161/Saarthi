@@ -55,6 +55,7 @@ import com.saarthi.design.StatusPill
 import com.saarthi.design.brandGradient
 import com.saarthi.design.card
 import com.saarthi.design.pressable
+import com.saarthi.design.rememberPhoto
 import com.saarthi.design.rise
 import com.saarthi.design.stagger
 import com.saarthi.owner.OwnerApp
@@ -78,7 +79,6 @@ import com.saarthi.owner.ui.common.formatPlate
 import com.saarthi.owner.ui.common.isNow
 import com.saarthi.owner.ui.common.km
 import com.saarthi.owner.ui.common.readable
-import com.saarthi.owner.ui.common.rememberPhoto
 import com.saarthi.owner.ui.common.shortCount
 import com.saarthi.owner.ui.common.vehiclePhotoOf
 import com.saarthi.owner.ui.costs.CostAccess

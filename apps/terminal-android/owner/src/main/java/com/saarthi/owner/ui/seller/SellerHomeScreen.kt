@@ -38,6 +38,7 @@ import com.saarthi.design.StatCard
 import com.saarthi.design.StatRow
 import com.saarthi.design.card
 import com.saarthi.design.pressable
+import com.saarthi.design.rememberPhoto
 import com.saarthi.design.rise
 import com.saarthi.design.stagger
 import com.saarthi.design.tabBarClearance
@@ -50,7 +51,6 @@ import com.saarthi.owner.ui.common.SkeletonCards
 import com.saarthi.owner.ui.common.clockOf
 import com.saarthi.owner.ui.common.dayOf
 import com.saarthi.owner.ui.common.headerClearance
-import com.saarthi.owner.ui.common.rememberPhoto
 import com.saarthi.owner.ui.common.rupees
 import com.saarthi.owner.ui.festive.FestiveGreeting
 import com.saarthi.owner.ui.jobs.Pill
