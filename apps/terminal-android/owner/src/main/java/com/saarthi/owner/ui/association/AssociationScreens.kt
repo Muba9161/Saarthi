@@ -315,7 +315,8 @@ internal fun AlertRow(alert: AssociationApi.Alert, onOpen: () -> Unit) {
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
-                listOfNotNull(alert.fleetName, alert.distanceKm?.let { stringResource(R.string.common_distance_km, "%.1f".format(it)) }, ageWords(alert.ageMinutes)).joinToString(" · "),
+                // How far and how long ago lead: they decide who goes, and a long name must not push them off.
+                listOfNotNull(alert.distanceKm?.let { stringResource(R.string.common_distance_km, "%.1f".format(it)) }, ageWords(alert.ageMinutes), alert.fleetName).joinToString(" · "),
                 style = SType.caption,
                 color = c.muted,
                 maxLines = 1,

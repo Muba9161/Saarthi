@@ -113,7 +113,7 @@ class RequirementsApi(private val api: OwnerApi) {
                 }
                 else -> listOfNotNull(
                     passengers?.let { Words.get(R.string.net_people_count, it) },
-                    preferredVehicleType?.lowercase()?.replace('_', ' '),
+                    preferredVehicleType?.let { TravelPackagesApi.vehicleWord(it) },
                 ).joinToString(" · ").ifBlank { title }
             }
 
