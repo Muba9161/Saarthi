@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_text_paired">%1$s दी लोकेशन ते गड्डी दी जानकारी भेजी जा करदी ऐ.</string>
+    <string name="service_text_unpaired">कुसै गड्डी कन्नै नेईं जुड़े दा.</string>
+    <string name="service_text_off_shift">%1$s कन्नै जुड़े दा ऐ. शिफ़्ट मंज़ूर होने तगर किश नेईं भेजेआ जाग.</string>
+    <string name="service_text_camera_road">सड़कै आह्ला कैमरा लाइव ऐ. %1$s दी जानकारी भेजी जा करदी ऐ.</string>
+    <string name="service_text_camera_cabin">केबिन आह्ला कैमरा लाइव ऐ. %1$s दी जानकारी भेजी जा करदी ऐ.</string>
+    <string name="service_action_stop">बंद करो</string>
+</resources>

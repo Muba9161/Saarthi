@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="warning_overspeed_figures">रफ़्तार घट्ट करो. तुंदी रफ़्तार %1$d ऐ. हद्द %2$d ऐ.</string>
+    <string name="warning_overspeed">रफ़्तार घट्ट करो. तुस रफ़्तार दी हद्द कोला उप्पर ओ.</string>
+    <string name="warning_harsh_braking">ज़ोरै दी ब्रेक लग्गी. सुरक्षत दूरी रक्खो ते हौली ब्रेक लाओ.</string>
+    <string name="warning_harsh_acceleration">गड्डी तेज़ी कन्नै दौड़ाई. हौली हौली रफ़्तार बधाओ.</string>
+    <string name="warning_geofence_left_named">तुस %1$s थमां बाह्‌र निकली गेदे ओ.</string>
+    <string name="warning_geofence_left">तुस मंज़ूर इलाके थमां बाह्‌र निकली गेदे ओ.</string>
+    <string name="warning_geofence_entered_named">तुस %1$s च आई गेदे ओ. एह् मनाही आह्ला इलाका ऐ.</string>
+    <string name="warning_geofence_entered">तुस मनाही आह्ले इलाके च आई गेदे ओ.</string>
+    <string name="warning_engine_hot">इंजन बड़ा गर्म ऐ. सुरक्षत जगह् रुको ते इंजन ठंडा होन देओ.</string>
+    <string name="warning_not_charging">बैटरी चार्ज नेईं होआ करदी. गड्डी रुकने कोला पैह्‌लें वर्कशॉप जाओ.</string>
+    <string name="warning_fault_code">गड्डी नै इक खराबी दस्सी ऐ. तौले जांच कराओ.</string>
+</resources>

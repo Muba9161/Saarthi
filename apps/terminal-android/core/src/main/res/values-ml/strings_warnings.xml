@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="warning_overspeed_figures">വേഗം കുറയ്ക്കുക. നിങ്ങളുടെ വേഗം %1$d ആണ്. പരിധി %2$d ആണ്.</string>
+    <string name="warning_overspeed">വേഗം കുറയ്ക്കുക. നിങ്ങൾ വേഗപരിധി കടന്നു.</string>
+    <string name="warning_harsh_braking">പെട്ടെന്ന് ബ്രേക്ക് ചെയ്തു. സുരക്ഷിത അകലം പാലിച്ച് പതുക്കെ ബ്രേക്ക് ചെയ്യുക.</string>
+    <string name="warning_harsh_acceleration">പെട്ടെന്ന് വേഗം കൂട്ടി. പതുക്കെ വേഗം കൂട്ടുക.</string>
+    <string name="warning_geofence_left_named">നിങ്ങൾ %1$s വിട്ടു പുറത്തുപോയി.</string>
+    <string name="warning_geofence_left">നിങ്ങൾ അനുവദിച്ച പ്രദേശം വിട്ടു പുറത്തുപോയി.</string>
+    <string name="warning_geofence_entered_named">നിങ്ങൾ %1$s പ്രദേശത്ത് പ്രവേശിച്ചു. ഇത് നിയന്ത്രിത മേഖലയാണ്.</string>
+    <string name="warning_geofence_entered">നിങ്ങൾ നിയന്ത്രിത മേഖലയിൽ പ്രവേശിച്ചു.</string>
+    <string name="warning_engine_hot">എൻജിന്റെ ചൂട് കൂടുതലാണ്. സുരക്ഷിതമായി നിർത്തി എൻജിൻ തണുക്കാൻ അനുവദിക്കുക.</string>
+    <string name="warning_not_charging">ബാറ്ററി ചാർജാകുന്നില്ല. വാഹനം നിന്നുപോകുന്നതിനു മുമ്പ് വർക്ക്ഷോപ്പിലെത്തുക.</string>
+    <string name="warning_fault_code">വാഹനം ഒരു തകരാർ കാണിക്കുന്നു. വേഗം പരിശോധിപ്പിക്കുക.</string>
+</resources>

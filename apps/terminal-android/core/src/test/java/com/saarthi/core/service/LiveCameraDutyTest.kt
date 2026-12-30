@@ -34,7 +34,7 @@ class LiveCameraDutyTest {
     }
 
     @Test
-    fun `commands Humsafar does not carry out are answered, not run`() {
+    fun `commands Vahak does not carry out are answered, not run`() {
         val ping = command("p", "PING", channel = null)
         val start = command("s", DeviceCommandDto.START_CAMERA, channel = 2)
 
