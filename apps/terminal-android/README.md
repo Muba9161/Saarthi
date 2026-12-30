@@ -46,6 +46,17 @@ adb reverse tcp:4000 tcp:4000         # so that is the API on this computer
 ./gradlew :core:testDebugUnitTest :driver:testDebugUnitTest :owner:testDebugUnitTest
 ```
 
+**Updates.** A release published in the admin console reaches phones without a
+visit to the website. On Wi-Fi the app fetches it unseen and puts it in while it
+is not in use and the screen is off; `AutoUpdateJob` looks every four hours. It
+never closes itself while it is open, just left, or recording a trip or a ride,
+and it tries each release twice at most: after that, and on mobile data, a card
+asks. Android 12 or newer is needed for updating unasked, and everybody allows
+Vahak to install updates once, the first time they tap Update. A copy installed
+from Google Play leaves updating to Play. Play Protect may turn away or ask to
+scan a build it has never seen, so install each release on one phone and choose
+**Scan app** before publishing it.
+
 Push notifications need the four `firebase...` settings named in
 `vahak/build.gradle.kts`; without them push is off and nothing else changes.
 
