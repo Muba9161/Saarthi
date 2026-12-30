@@ -43,7 +43,7 @@
 
     <!-- Sharing · a shared vehicle's papers -->
     <string name="people_shared_papers_open">Open papers</string>
-    <string name="people_shared_papers_card_line">Insurance, permit, PUC and more — to look at</string>
+    <string name="people_shared_papers_card_line">Insurance, permit, PUC and more, to look at</string>
     <string name="people_shared_papers_notice">Shared with you to look at. Only the owner can add or change papers.</string>
     <string name="people_shared_folder_gone">This folder is no longer on file.</string>
     <string name="people_shared_folder_empty">Nothing has been filed here.</string>
@@ -75,12 +75,12 @@
     <string name="people_shared_accept">Accept</string>
     <string name="people_shared_decline">Decline</string>
     <string name="people_shared_empty_title">No vehicles shared with you</string>
-    <string name="people_shared_empty_body">When someone on Saarthi shares a vehicle with you, it appears here to track and log trips, fuel and servicing against.</string>
+    <string name="people_shared_empty_body">When someone on Vahak shares a vehicle with you, it appears here to track and log trips, fuel and servicing against.</string>
 
     <!-- Sharing · who the owner's vehicle is shared with -->
     <string name="people_sharing_title">Sharing</string>
     <string name="people_sharing_invite">Invite someone</string>
-    <string name="people_sharing_own_account">They sign in with their own Saarthi account.</string>
+    <string name="people_sharing_own_account">They sign in with their own Vahak account.</string>
     <string name="people_sharing_shared_with">Shared with</string>
     <plurals name="people_sharing_people">
         <item quantity="one">%d person</item>
@@ -90,14 +90,14 @@
         <item quantity="one">%d place left</item>
         <item quantity="other">%d places left</item>
     </plurals>
-    <string name="people_sharing_confirm_ownership">Confirm that you own this vehicle before sharing it — check it against its RC in Saarthi on the web.</string>
+    <string name="people_sharing_confirm_ownership">Confirm that you own this vehicle before sharing it. Check it against its RC in Vahak on the web.</string>
     <string name="people_sharing_pending">Invited · not accepted yet</string>
     <string name="people_sharing_can_title">What they can do</string>
     <string name="people_sharing_can_see">See where it is, live</string>
     <string name="people_sharing_can_add">Add trips, fuel and service</string>
     <string name="people_sharing_cannot_change">Change papers or remove it</string>
     <string name="people_sharing_only_you">Only you can</string>
-    <string name="people_sharing_invite_body">Use the email their Saarthi account is on. They get an invitation to accept.</string>
+    <string name="people_sharing_invite_body">Use the email their Vahak account is on. They get an invitation to accept.</string>
     <string name="people_sharing_their_email">Their email</string>
     <string name="people_sharing_send">Send invitation</string>
     <string name="people_sharing_sent">Invitation sent.</string>
@@ -197,10 +197,10 @@
         <item quantity="one">%d driver</item>
         <item quantity="other">%d drivers</item>
     </plurals>
-    <string name="people_account_plans_on_web">Plans are changed on the Saarthi website.</string>
+    <string name="people_account_plans_on_web">Plans are changed on the Vahak website.</string>
     <string name="people_account_nothing_to_verify">Nothing to verify for this account.</string>
     <string name="people_account_verified_on">verified %1$s</string>
-    <string name="people_account_finish_verifying">Finish verifying on the Saarthi website. Each step there says what it needs.</string>
+    <string name="people_account_finish_verifying">Finish verifying on the Vahak website. Each step there says what it needs.</string>
     <string name="people_account_profile_complete">%1$d%% complete</string>
     <string name="people_account_edit">Edit</string>
     <string name="people_account_nothing_added">Nothing added yet.</string>
@@ -246,7 +246,7 @@
     <string name="people_business_customer">Customer</string>
     <string name="people_business_seller">Seller</string>
     <string name="people_business_association">Association</string>
-    <string name="people_business_team">Saarthi team</string>
+    <string name="people_business_team">Vahak team</string>
 
     <!-- Account · paused and not-for-this-app screens -->
     <string name="people_gate_paused_title">This account is paused</string>
@@ -259,12 +259,12 @@
     <string name="people_gate_drivers_title">You drive for this business</string>
     <string name="people_gate_business_title">This app is for businesses</string>
     <string name="people_gate_drivers_lead">Trips, papers and the road are on the driver screens. Open them with this same account.</string>
-    <string name="people_gate_other_business_lead">%1$s is run from Saarthi on the web. Switch to one of your other businesses below.</string>
-    <string name="people_gate_this_business_lead">This business is run from Saarthi on the web. Switch to one of your other businesses below.</string>
-    <string name="people_gate_no_business_lead">This account has no fleet, travel, customer, seller or association business to show here. Use Saarthi on the web.</string>
+    <string name="people_gate_other_business_lead">%1$s is run from Vahak on the web. Switch to one of your other businesses below.</string>
+    <string name="people_gate_this_business_lead">This business is run from Vahak on the web. Switch to one of your other businesses below.</string>
+    <string name="people_gate_no_business_lead">This account has no fleet, travel, customer, seller or association business to show here. Use Vahak on the web.</string>
 
     <!-- Account · language -->
-    <string name="people_language_hint">Messages from Saarthi, such as alerts and the assistant\'s answers, come in the language they were sent in.</string>
+    <string name="people_language_hint">Messages from Vahak, such as alerts and the assistant\'s answers, come in the language they were sent in.</string>
 
     <!-- Account · change password -->
     <string name="people_password_rule_length">At least 10 characters</string>
@@ -283,7 +283,7 @@
     <string name="people_profile_save">Save</string>
     <string name="people_profile_owner_only">Only the business\'s owner or an admin can change this.</string>
     <string name="people_profile_optional">%1$s (optional)</string>
-    <string name="people_profile_comma_hint">%1$s — separate with commas</string>
+    <string name="people_profile_comma_hint">%1$s, separate with commas</string>
     <string name="people_profile_photo_updated">%1$s updated.</string>
     <string name="people_profile_take_photo">Take photo</string>
     <string name="people_profile_uploading">Uploading…</string>

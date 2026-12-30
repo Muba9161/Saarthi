@@ -26,7 +26,7 @@
     <string name="fuel_add_another">आणखी एक जोडा</string>
 
     <string name="expense_title">खर्चाची पावती</string>
-    <string name="expense_lead">कोणत्याही पावतीचा फोटो घ्या — इंधन, टोल, पार्किंग, दुरुस्ती, जेवण — आणि किती खर्च आला ते टाका. आता कागद जपून ठेवायची गरज नाही.</string>
+    <string name="expense_lead">कोणत्याही पावतीचा फोटो घ्या (इंधन, टोल, पार्किंग, दुरुस्ती, जेवण) आणि किती खर्च आला ते टाका. आता कागद जपून ठेवायची गरज नाही.</string>
     <string name="expense_step_details">तपशील</string>
     <string name="expense_kind_label">हा खर्च कशासाठी होता?</string>
     <string name="expense_cat_fuel">इंधन</string>

@@ -10,12 +10,12 @@
     <string name="assistant_stop">നിർത്തുക</string>
     <string name="assistant_speak">Saarthi-യോട് സംസാരിക്കുക</string>
     <string name="assistant_quote">“%1$s”</string>
-    <string name="assistant_from">നിങ്ങളുടെ Saarthi രേഖകളിൽ നിന്ന്</string>
+    <string name="assistant_from">നിങ്ങളുടെ Vahak രേഖകളിൽ നിന്ന്</string>
     <string name="assistant_try_asking">ഇങ്ങനെ ചോദിച്ചുനോക്കൂ</string>
     <string name="assistant_suggest_vehicle">എന്റെ വാഹനം ശരിയാണോ?</string>
     <string name="assistant_suggest_fuel">ഇപ്പോൾ എത്ര ഇന്ധനമുണ്ട്?</string>
     <string name="assistant_suggest_service">എന്റെ അടുത്ത സർവീസ് എപ്പോഴാണ്?</string>
-    <string name="assistant_suggest_parking">എന്റെ അടുത്തുള്ള ട്രക്ക് പാർക്കിംഗ് കണ്ടെത്തുക</string>
+    <string name="assistant_suggest_parking">എന്റെ അടുത്തുള്ള പാർക്കിംഗ് കണ്ടെത്തുക</string>
     <string name="assistant_ask_hint">Saarthi-യോട് ചോദിക്കുക</string>
     <string name="assistant_send">അയയ്ക്കുക</string>
     <string name="assistant_idle_wake">മൈക്ക് ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ “Hey Saarthi” എന്ന് പറയുക.</string>

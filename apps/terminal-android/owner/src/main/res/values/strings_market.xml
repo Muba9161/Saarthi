@@ -35,7 +35,7 @@
     <string name="market_fleet_order_earnings_estimate">Your earnings · estimate</string>
     <string name="market_fleet_order_agreed">Agreed with the customer</string>
     <string name="market_fleet_order_paid_to_seller">Paid to the seller</string>
-    <string name="market_fleet_order_commission">Saarthi commission (%1$s%%)</string>
+    <string name="market_fleet_order_commission">Vahak commission (%1$s%%)</string>
     <string name="market_fleet_order_you_keep">You keep</string>
     <string name="market_fleet_order_customer_paid">%1$s paid %2$d%%</string>
     <string name="market_fleet_order_customer_paid_unnamed">The customer paid %1$d%%</string>
@@ -48,8 +48,8 @@
     <!-- Orders: handover codes (Handover). -->
     <string name="market_handover_your_delivery_code">Your delivery code</string>
     <string name="market_handover_your_pickup_code">Your pickup code</string>
-    <string name="market_handover_delivery_give">Give it to the driver only when your goods reach you — it confirms the delivery.</string>
-    <string name="market_handover_pickup_tell">Tell it to the driver when they arrive — the ride starts once they enter it.</string>
+    <string name="market_handover_delivery_give">Give it to the driver only when your goods reach you. It confirms the delivery.</string>
+    <string name="market_handover_pickup_tell">Tell it to the driver when they arrive. The ride starts once they enter it.</string>
     <string name="market_handover_delivery_verified">The driver confirmed the delivery with your code.</string>
     <string name="market_handover_pickup_verified">The driver started the ride with your code.</string>
     <string name="market_handover_delivery_overridden">The operator confirmed the delivery without your code.</string>
@@ -72,8 +72,8 @@
     <string name="market_handover_override_pickup_button">Start without the code</string>
     <string name="market_handover_customer_delivery_code">Customer\'s delivery code</string>
     <string name="market_handover_passenger_pickup_code">Passenger\'s pickup code</string>
-    <string name="market_handover_ask_customer">Ask the customer for the 4-digit code in their Saarthi app or SMS. The delivery is complete once it is entered.</string>
-    <string name="market_handover_ask_passenger">Ask the passenger for the 4-digit code in their Saarthi app or SMS. The ride starts once it is entered.</string>
+    <string name="market_handover_ask_customer">Ask the customer for the 4-digit code in their Vahak app or SMS. The delivery is complete once it is entered.</string>
+    <string name="market_handover_ask_passenger">Ask the passenger for the 4-digit code in their Vahak app or SMS. The ride starts once it is entered.</string>
     <string name="market_handover_code_label">4-digit code</string>
     <string name="market_handover_complete_delivery">Complete the delivery</string>
     <string name="market_handover_start_ride">Start the ride</string>
@@ -135,7 +135,7 @@
     <string name="market_seller_load_sold_to_unnamed">Sold to the fleet</string>
     <string name="market_seller_load_waiting_pay">Waiting for %1$s to pay</string>
     <string name="market_seller_load_waiting_pay_unnamed">Waiting for the fleet to pay</string>
-    <string name="market_seller_load_not_through_saarthi">not paid through Saarthi</string>
+    <string name="market_seller_load_not_through_saarthi">not paid through Vahak</string>
     <string name="market_seller_load_once_paid">load only once it is paid</string>
     <string name="market_seller_load_truck_collecting">Truck %1$s is collecting</string>
     <string name="market_seller_load_fleet_names_truck">The fleet names its truck</string>
@@ -154,7 +154,7 @@
         <item quantity="one">%1$d orders from %2$d fleet</item>
         <item quantity="other">%1$d orders from %2$d fleets</item>
     </plurals>
-    <string name="market_seller_money_connect_bank">Connect the bank account you are paid into from Saarthi on the web.</string>
+    <string name="market_seller_money_connect_bank">Connect the bank account you are paid into from Vahak on the web.</string>
     <string name="market_seller_money_awaiting">Awaiting payment</string>
     <string name="market_seller_money_nothing_owed">Nothing owed right now.</string>
     <string name="market_seller_money_received_empty">Payments from fleets show up here.</string>
@@ -222,8 +222,8 @@
     <string name="market_commerce_no_match">Nothing by that name. Try a shorter word.</string>
     <string name="market_commerce_detected">Detected</string>
     <string name="market_commerce_reading">Reading what this is…</string>
-    <string name="market_commerce_read_failed">Saarthi could not read that just now. Pick the category.</string>
-    <string name="market_commerce_unknown">Saarthi could not tell what this is. Pick the closest category.</string>
+    <string name="market_commerce_read_failed">Vahak could not read that just now. Pick the category.</string>
+    <string name="market_commerce_unknown">Vahak could not tell what this is. Pick the closest category.</string>
     <string name="market_commerce_is_this_right">Is this right? Change it if not.</string>
     <string name="market_commerce_choose">Choose</string>
     <string name="market_commerce_change">Change</string>
@@ -255,7 +255,7 @@
     <string name="market_jobs_section_open">Open jobs</string>
     <string name="market_jobs_section_orders">Orders</string>
     <string name="market_jobs_section_trips">Trips</string>
-    <string name="market_jobs_orders_empty">Orders you win show up here — pay the seller and send the truck from each one.</string>
+    <string name="market_jobs_orders_empty">Orders you win show up here. Pay the seller and send the truck from each one.</string>
     <string name="market_jobs_in_progress">In progress</string>
     <string name="market_jobs_earlier">Earlier</string>
 
@@ -275,7 +275,7 @@
     <string name="market_bid_send_amount">Send bid · %1$s</string>
     <string name="market_bid_send">Send bid</string>
     <string name="market_bid_sending">Sending…</string>
-    <string name="market_bid_connect_bank">Connect and verify your business bank account in Saarthi on the web before bidding on material. The customer\'s %1$d%% is paid into it.</string>
+    <string name="market_bid_connect_bank">Connect and verify your business bank account in Vahak on the web before bidding on material. The customer\'s %1$d%% is paid into it.</string>
     <string name="market_bid_seller_hidden">The customer never sees the seller. You buy it, load it and deliver it.</string>
     <string name="market_bid_no_sellers">No seller near the site lists this in stock yet. You can bid as soon as one does. You\'ll see them here.</string>
     <plurals name="market_bid_sellers_with_stock">

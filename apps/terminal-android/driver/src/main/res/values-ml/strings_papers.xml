@@ -75,7 +75,7 @@
     <string name="papers_photos_none">ഈ വാഹനത്തിന്റെ ഫോട്ടോകൾ ഇതുവരെ ഇല്ല.</string>
     <string name="papers_photo_alt">വാഹനത്തിന്റെ ഫോട്ടോ</string>
     <string name="papers_qr_none">QR സ്റ്റിക്കർ കാണിക്കാനായില്ല. സിഗ്നൽ ഉള്ളിടത്ത് ഇത് വീണ്ടും തുറക്കുക.</string>
-    <string name="papers_qr_body">ഈ കോഡ് സ്കാൻ ചെയ്താൽ Saarthi-യിൽ ഈ വാഹനം തുറക്കും.</string>
+    <string name="papers_qr_body">ഈ കോഡ് സ്കാൻ ചെയ്താൽ Vahak-യിൽ ഈ വാഹനം തുറക്കും.</string>
     <string name="papers_register_title">RTO രജിസ്റ്റർ</string>
     <string name="papers_valid_till">%1$s വരെ സാധുവാണ്</string>
     <string name="papers_till">%1$s വരെ</string>

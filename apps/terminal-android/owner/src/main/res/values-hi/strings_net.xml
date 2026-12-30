@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- OwnerApi: failures shown on screen. -->
-    <string name="net_error_offline">Saarthi से कनेक्शन नहीं है। इंटरनेट देखें और फिर कोशिश करें।</string>
+    <string name="net_error_offline">Vahak से कनेक्शन नहीं है। इंटरनेट देखें और फिर कोशिश करें।</string>
     <string name="net_error_signed_out">कृपया फिर से साइन इन करें।</string>
-    <string name="net_error_empty_reply">Saarthi ने जवाब दिया, लेकिन कुछ नहीं भेजा।</string>
-    <string name="net_error_no_user">Saarthi ने नहीं बताया कि किसने साइन इन किया।</string>
-    <string name="net_error_empty_file">Saarthi ने ख़ाली फ़ाइल भेजी।</string>
+    <string name="net_error_empty_reply">Vahak ने जवाब दिया, लेकिन कुछ नहीं भेजा।</string>
+    <string name="net_error_no_user">Vahak ने नहीं बताया कि किसने साइन इन किया।</string>
+    <string name="net_error_empty_file">Vahak ने ख़ाली फ़ाइल भेजी।</string>
     <string name="net_error_wrong_password">ईमेल या पासवर्ड गलत है।</string>
-    <string name="net_error_refused">Saarthi ने यह रिक्वेस्ट मना कर दी।</string>
+    <string name="net_error_refused">Vahak ने यह रिक्वेस्ट मना कर दी।</string>
 
     <!-- PapersApi: a 360° spin upload. -->
-    <string name="net_error_spin_frame_not_kept">Saarthi ने जवाब दिया, लेकिन कोई फ़्रेम नहीं रखा।</string>
+    <string name="net_error_spin_frame_not_kept">Vahak ने जवाब दिया, लेकिन कोई फ़्रेम नहीं रखा।</string>
 
     <!-- PlacesApi: address search. -->
     <string name="net_error_address_search_down">पता खोज अभी जवाब नहीं दे रही। फिर से कोशिश करें।</string>
@@ -125,10 +125,10 @@
     <!-- DrivingService: the notification while a trip is recorded. -->
     <string name="net_driving_title">ड्राइविंग</string>
     <string name="net_driving_title_plate">%1$s चला रहे हैं</string>
-    <string name="net_driving_text">Saarthi इस ट्रिप का रास्ता दर्ज कर रहा है।</string>
+    <string name="net_driving_text">Vahak इस ट्रिप का रास्ता दर्ज कर रहा है।</string>
     <string name="net_driving_stop">शेयर करना बंद करें</string>
     <string name="net_driving_channel">ड्राइविंग</string>
-    <string name="net_driving_channel_about">जब Saarthi आपकी चलाई जा रही ट्रिप दर्ज करता है, तब दिखता है।</string>
+    <string name="net_driving_channel_about">जब Vahak आपकी चलाई जा रही ट्रिप दर्ज करता है, तब दिखता है।</string>
 
     <!-- Trips: list and filters. -->
     <string name="net_trips_trips">ट्रिप</string>

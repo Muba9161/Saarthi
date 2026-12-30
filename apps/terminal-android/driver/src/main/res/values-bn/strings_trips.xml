@@ -4,10 +4,10 @@
     <string name="trips_km_unit">km</string>
     <string name="trips_km">%1$s km</string>
     <plurals name="trips_measured_across">
-        <item quantity="one">Saarthi-র মাপা %dটি শেষ হওয়া ট্রিপ মিলিয়ে। চলতি ট্রিপ ধরা হয়নি।</item>
-        <item quantity="other">Saarthi-র মাপা %dটি শেষ হওয়া ট্রিপ মিলিয়ে। চলতি ট্রিপ ধরা হয়নি।</item>
+        <item quantity="one">Vahak-র মাপা %dটি শেষ হওয়া ট্রিপ মিলিয়ে। চলতি ট্রিপ ধরা হয়নি।</item>
+        <item quantity="other">Vahak-র মাপা %dটি শেষ হওয়া ট্রিপ মিলিয়ে। চলতি ট্রিপ ধরা হয়নি।</item>
     </plurals>
-    <string name="trips_none_measured">Saarthi এখনও কোনো শেষ হওয়া ট্রিপের দূরত্ব মাপেনি। চলতি ট্রিপ ধরা হয়নি।</string>
+    <string name="trips_none_measured">Vahak এখনও কোনো শেষ হওয়া ট্রিপের দূরত্ব মাপেনি। চলতি ট্রিপ ধরা হয়নি।</string>
 
     <string name="trips_filter_all">সব</string>
     <string name="trips_filter_finished">শেষ</string>
@@ -29,11 +29,11 @@
 
     <string name="trips_loading">আপনার ট্রিপ লোড হচ্ছে</string>
     <string name="trips_empty_title">এখনও কোনো ট্রিপ নেই</string>
-    <string name="trips_empty_body">আপনার শেষ করা ট্রিপ এখানে দেখা যাবে, প্রতিটিতে Saarthi-র মাপা দূরত্বসহ।</string>
+    <string name="trips_empty_body">আপনার শেষ করা ট্রিপ এখানে দেখা যাবে, প্রতিটিতে Vahak-র মাপা দূরত্বসহ।</string>
     <string name="trips_offline_title">সিগন্যাল নেই</string>
     <string name="trips_offline_body">আপনার ট্রিপ লোড হতে সিগন্যাল লাগবে। ফোন আবার যুক্ত হলেই এখানে দেখা যাবে।</string>
     <string name="trips_error_title">আপনার ট্রিপ লোড করা গেল না</string>
-    <string name="trips_error_body">Saarthi এই মুহূর্তে আপনার ফ্লিটের কাছে পৌঁছাতে পারেনি। একটু পরে আবার চেষ্টা করুন।</string>
+    <string name="trips_error_body">Vahak এই মুহূর্তে আপনার ফ্লিটের কাছে পৌঁছাতে পারেনি। একটু পরে আবার চেষ্টা করুন।</string>
     <string name="trips_retry">আবার চেষ্টা করুন</string>
 
     <!-- Up next and queued trips -->
@@ -49,7 +49,7 @@
 
     <!-- Adding a trip -->
     <string name="add_trip_title">ট্রিপ যোগ করুন</string>
-    <string name="add_trip_lead">কোথায় যাচ্ছেন বেছে নিন। Saarthi রাস্তা ঠিক করে আপনার ফ্লিটকে জানিয়ে দেবে।</string>
+    <string name="add_trip_lead">কোথায় যাচ্ছেন বেছে নিন। Vahak রাস্তা ঠিক করে আপনার ফ্লিটকে জানিয়ে দেবে।</string>
     <string name="add_trip_from">কোথা থেকে</string>
     <string name="add_trip_to">কোথায়</string>
     <string name="add_trip_here">আপনি এখন যেখানে আছেন</string>

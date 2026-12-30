@@ -13,10 +13,10 @@
     <string name="camera_waiting">Waiting for the camera to send video…</string>
     <string name="camera_reconnecting">The video stopped. Reconnecting…</string>
     <string name="camera_failed_generic">The camera could not be opened.</string>
-    <string name="camera_failed_no_gateway">Saarthi has no video gateway set up here, so there is nothing to play.</string>
+    <string name="camera_failed_no_gateway">Vahak has no video gateway set up here, so there is nothing to play.</string>
     <string name="camera_failed_insecure">The video gateway uses plain HTTP, which this app will not connect to. It needs HTTPS.</string>
     <string name="camera_failed_unreachable">Could not reach the video gateway. Check the internet and try again.</string>
-    <string name="camera_failed_refused">Saarthi refused this viewing session. It may have expired. Try again.</string>
+    <string name="camera_failed_refused">Vahak refused this viewing session. It may have expired. Try again.</string>
     <string name="camera_failed_not_streaming">This camera is not sending video right now. Try again once the phone in the vehicle has started it.</string>
     <string name="camera_failed_phone_not_started">The driver\'s phone did not start the camera. Vahak must be running on it, on an approved shift, with camera permission allowed.</string>
     <string name="camera_failed_lost">The video did not arrive, or it stopped. The phone in the vehicle may have lost signal.</string>

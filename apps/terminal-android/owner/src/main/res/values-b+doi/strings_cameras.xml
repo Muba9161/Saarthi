@@ -12,10 +12,10 @@
     <string name="camera_waiting">कैमरे थमां वीडियो औने दा इंतजार ऐ…</string>
     <string name="camera_reconnecting">वीडियो रुकी गेआ। फ्ही जुड़ा करदे…</string>
     <string name="camera_failed_generic">कैमरा नेईं खुल्ली सकेआ।</string>
-    <string name="camera_failed_no_gateway">इत्थें Saarthi दा वीडियो गेटवे सेट नेईं, इस करी दस्सने गी किश नेईं।</string>
+    <string name="camera_failed_no_gateway">इत्थें Vahak दा वीडियो गेटवे सेट नेईं, इस करी दस्सने गी किश नेईं।</string>
     <string name="camera_failed_insecure">वीडियो गेटवे सादे HTTP पर ऐ, जिसदे कन्नै एह् ऐप नेईं जुड़दा। उसी HTTPS चाहिदा।</string>
     <string name="camera_failed_unreachable">वीडियो गेटवे तगर नेईं पुज्जी सके। इंटरनेट दिक्खो ते फ्ही कोशश करो।</string>
-    <string name="camera_failed_refused">Saarthi नै एह् दिक्खने दा सत्र मना करी दित्ता। शायद इसदा समां मुक्की गेआ। फ्ही कोशश करो।</string>
+    <string name="camera_failed_refused">Vahak नै एह् दिक्खने दा सत्र मना करी दित्ता। शायद इसदा समां मुक्की गेआ। फ्ही कोशश करो।</string>
     <string name="camera_failed_not_streaming">एह् कैमरा हुन वीडियो नेईं भेजा करदा। गड्डी च रक्खे दा फोन इसी चालू करै, फ्ही कोशश करो।</string>
     <string name="camera_failed_phone_not_started">ड्राइवर दे फोन ने कैमरा चालू नेईं कीता। उस पर वाहक चलदा होऐ, शिफ्ट मंजूर होऐ ते कैमरे दी अनुमति दित्ती दी होऐ।</string>
     <string name="camera_failed_lost">वीडियो नेईं आया, जां रुकी गेआ। गड्डी आह्ले फोन दा सिग्नल शायद चली गेआ ऐ।</string>

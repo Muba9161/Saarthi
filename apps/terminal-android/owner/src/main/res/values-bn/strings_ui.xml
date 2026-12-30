@@ -7,7 +7,7 @@
     <string name="ui_count_millions">%1$sM</string>
 
     <!-- Shared: a failed read, and lists read a page at a time. -->
-    <string name="ui_error_reading">Saarthi থেকে তথ্য আনতে গিয়ে কিছু গোলমাল হয়েছে।</string>
+    <string name="ui_error_reading">Vahak থেকে তথ্য আনতে গিয়ে কিছু গোলমাল হয়েছে।</string>
     <string name="ui_try_again">আবার চেষ্টা করুন</string>
     <string name="ui_show_more">আরও দেখুন</string>
     <string name="ui_loading">লোড হচ্ছে…</string>
@@ -40,7 +40,7 @@
     <string name="ui_location_error_no_street">আপনি যে রাস্তায় আছেন তার নাম পাওয়া গেল না। বরং জায়গাটি খুঁজে নিন।</string>
     <string name="ui_location_error_lookup">এখানকার ঠিকানা খুঁজে পাওয়া গেল না। ইন্টারনেট দেখে আবার চেষ্টা করুন, বা জায়গাটি খুঁজে নিন।</string>
     <string name="ui_location_error_allow">আপনি যেখানে আছেন সেটা ব্যবহার করতে লোকেশনের অনুমতি দিন, বা জায়গাটি খুঁজে নিন।</string>
-    <string name="ui_location_error_blocked">Saarthi-র জন্য লোকেশন বন্ধ করা আছে। সেটিংসে অনুমতি দিন, বা জায়গাটি খুঁজে নিন।</string>
+    <string name="ui_location_error_blocked">Vahak-র জন্য লোকেশন বন্ধ করা আছে। সেটিংসে অনুমতি দিন, বা জায়গাটি খুঁজে নিন।</string>
 
     <!-- Vehicle filter chips. -->
     <string name="ui_vehicle_class_trucks">ট্রাক</string>
@@ -76,7 +76,7 @@
 
     <!-- Association home: why the desk gets no new alerts. -->
     <string name="ui_association_hold_unverified">যাচাই বাকি</string>
-    <string name="ui_association_hold_unverified_explanation">Saarthi শুধু যাচাই করা অ্যাসোসিয়েশনেই ইমার্জেন্সি পাঠায়, তাই এখনও এই ডেস্কে কিছু আসছে না। Saarthi ওয়েবসাইটে যাচাই শেষ করুন।</string>
+    <string name="ui_association_hold_unverified_explanation">Vahak শুধু যাচাই করা অ্যাসোসিয়েশনেই ইমার্জেন্সি পাঠায়, তাই এখনও এই ডেস্কে কিছু আসছে না। Vahak ওয়েবসাইটে যাচাই শেষ করুন।</string>
     <string name="ui_association_hold_paused">অ্যালার্ট বন্ধ আছে</string>
     <string name="ui_association_hold_paused_explanation">এই ডেস্কে এখন কিছু পাঠানো হচ্ছে না। আপনার এলাকার ইমার্জেন্সি তার বদলে পরের অ্যাসোসিয়েশনে যাচ্ছে।</string>
 
@@ -141,7 +141,7 @@
     <string name="ui_association_down_as_responding">আপনার নাম সাড়া দেওয়ার তালিকায় উঠেছে। ড্রাইভারকে জানানো হয়েছে।</string>
     <string name="ui_association_call_driver">ড্রাইভারকে ফোন করুন</string>
     <string name="ui_association_call_112">112-এ ফোন করুন</string>
-    <string name="ui_association_hint_sealed">কেউ কেস নিলে তবেই ড্রাইভারকে ফোন করা যাবে। ততক্ষণ Saarthi ড্রাইভারের নাম আর নম্বর গোপন রাখে।</string>
+    <string name="ui_association_hint_sealed">কেউ কেস নিলে তবেই ড্রাইভারকে ফোন করা যাবে। ততক্ষণ Vahak ড্রাইভারের নাম আর নম্বর গোপন রাখে।</string>
     <string name="ui_association_hint_no_number">রেকর্ডে ড্রাইভারের কোনো নম্বর নেই।</string>
     <string name="ui_association_mark_as_resolved">সমাধান হয়েছে বলে চিহ্ন দিন</string>
     <string name="ui_association_what_was_done">কী করা হয়েছিল?</string>

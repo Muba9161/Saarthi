@@ -7,9 +7,9 @@
     <string name="adapter_connecting">%1$s से जुड़ रहे हैं…</string>
     <string name="adapter_generic_name">एडैप्टर</string>
     <string name="adapter_failed">%1$s से नहीं जुड़ सका। देखें कि यह लगा हुआ है और इग्निशन चालू है, फिर इसे दोबारा चुनें।</string>
-    <string name="adapter_connected">जुड़ गया। Saarthi इस गाड़ी का इंजन सीधे पढ़ रहा है।</string>
+    <string name="adapter_connected">जुड़ गया। Vahak इस गाड़ी का इंजन सीधे पढ़ रहा है।</string>
     <string name="adapter_connected_note">हर बार गाड़ी स्टार्ट करने पर यह अपने आप फिर से जुड़ जाएगा। कुछ भी बंद करने की ज़रूरत नहीं।</string>
-    <string name="adapter_engine_asleep">एडैप्टर जुड़ गया है, लेकिन इंजन अभी जवाब नहीं दे रहा। इग्निशन चालू करें, Saarthi उसे पढ़ना शुरू कर देगा।</string>
+    <string name="adapter_engine_asleep">एडैप्टर जुड़ गया है, लेकिन इंजन अभी जवाब नहीं दे रहा। इग्निशन चालू करें, Vahak उसे पढ़ना शुरू कर देगा।</string>
 
     <string name="adapter_no_radio_title">इस फ़ोन में ब्लूटूथ नहीं है</string>
     <string name="adapter_no_radio_body">यह फ़ोन गाड़ी के एडैप्टर से नहीं जुड़ सकता।</string>

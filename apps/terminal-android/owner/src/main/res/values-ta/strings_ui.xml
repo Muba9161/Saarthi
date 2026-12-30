@@ -7,7 +7,7 @@
     <string name="ui_count_millions">%1$sM</string>
 
     <!-- Shared: a failed read, and lists read a page at a time. -->
-    <string name="ui_error_reading">Saarthi-இலிருந்து தகவலைப் பெறும்போது ஏதோ தவறு நடந்தது.</string>
+    <string name="ui_error_reading">Vahak-இலிருந்து தகவலைப் பெறும்போது ஏதோ தவறு நடந்தது.</string>
     <string name="ui_try_again">மீண்டும் முயலவும்</string>
     <string name="ui_show_more">மேலும் காட்டு</string>
     <string name="ui_loading">ஏற்றுகிறது…</string>
@@ -40,7 +40,7 @@
     <string name="ui_location_error_no_street">நீங்கள் இருக்கும் தெருவின் பெயரைக் கண்டுபிடிக்க முடியவில்லை. பதிலாக இடத்தைத் தேடுங்கள்.</string>
     <string name="ui_location_error_lookup">இங்கே முகவரியைக் கண்டுபிடிக்க முடியவில்லை. இன்டர்நெட்டைச் சரிபார்த்து மீண்டும் முயலுங்கள், அல்லது பதிலாக இடத்தைத் தேடுங்கள்.</string>
     <string name="ui_location_error_allow">நீங்கள் இருக்கும் இடத்தைப் பயன்படுத்த லொகேஷனை அனுமதியுங்கள், அல்லது பதிலாக இடத்தைத் தேடுங்கள்.</string>
-    <string name="ui_location_error_blocked">Saarthi-க்கு லொகேஷன் தடுக்கப்பட்டுள்ளது. செட்டிங்ஸில் அனுமதியுங்கள், அல்லது பதிலாக இடத்தைத் தேடுங்கள்.</string>
+    <string name="ui_location_error_blocked">Vahak-க்கு லொகேஷன் தடுக்கப்பட்டுள்ளது. செட்டிங்ஸில் அனுமதியுங்கள், அல்லது பதிலாக இடத்தைத் தேடுங்கள்.</string>
 
     <!-- Vehicle filter chips. -->
     <string name="ui_vehicle_class_trucks">லாரிகள்</string>
@@ -76,7 +76,7 @@
 
     <!-- Association home: why the desk gets no new alerts. -->
     <string name="ui_association_hold_unverified">சரிபார்ப்பு நிலுவையில்</string>
-    <string name="ui_association_hold_unverified_explanation">சரிபார்க்கப்பட்ட சங்கங்களுக்கு மட்டுமே Saarthi அவசர அலர்ட்களை அனுப்பும், அதனால் இன்னும் இங்கே எதுவும் வராது. Saarthi இணையதளத்தில் சரிபார்ப்பை முடியுங்கள்.</string>
+    <string name="ui_association_hold_unverified_explanation">சரிபார்க்கப்பட்ட சங்கங்களுக்கு மட்டுமே Vahak அவசர அலர்ட்களை அனுப்பும், அதனால் இன்னும் இங்கே எதுவும் வராது. Vahak இணையதளத்தில் சரிபார்ப்பை முடியுங்கள்.</string>
     <string name="ui_association_hold_paused">அலர்ட்கள் நிறுத்தப்பட்டுள்ளன</string>
     <string name="ui_association_hold_paused_explanation">இப்போது எதுவும் இங்கே அனுப்பப்படுவதில்லை. உங்கள் பகுதியின் அவசர அலர்ட்கள் அடுத்த சங்கத்துக்குச் செல்கின்றன.</string>
 
@@ -141,7 +141,7 @@
     <string name="ui_association_down_as_responding">நீங்கள் உதவச் செல்வதாகப் பதிவாகியுள்ளது. டிரைவருக்குத் தெரிவிக்கப்பட்டது.</string>
     <string name="ui_association_call_driver">டிரைவரை அழை</string>
     <string name="ui_association_call_112">112-ஐ அழை</string>
-    <string name="ui_association_hint_sealed">யாராவது கேஸை எடுத்த பிறகே டிரைவரை அழைக்க முடியும். அதுவரை டிரைவரின் பெயரையும் நம்பரையும் Saarthi மறைத்து வைக்கும்.</string>
+    <string name="ui_association_hint_sealed">யாராவது கேஸை எடுத்த பிறகே டிரைவரை அழைக்க முடியும். அதுவரை டிரைவரின் பெயரையும் நம்பரையும் Vahak மறைத்து வைக்கும்.</string>
     <string name="ui_association_hint_no_number">பதிவில் டிரைவர் நம்பர் இல்லை.</string>
     <string name="ui_association_mark_as_resolved">தீர்க்கப்பட்டதாகக் குறி</string>
     <string name="ui_association_what_was_done">என்ன செய்யப்பட்டது?</string>

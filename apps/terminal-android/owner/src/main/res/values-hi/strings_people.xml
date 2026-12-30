@@ -43,7 +43,7 @@
 
     <!-- Sharing · a shared vehicle's papers -->
     <string name="people_shared_papers_open">काग़ज़ात खोलें</string>
-    <string name="people_shared_papers_card_line">बीमा, परमिट, PUC और भी — देखने के लिए</string>
+    <string name="people_shared_papers_card_line">बीमा, परमिट, PUC और भी, देखने के लिए</string>
     <string name="people_shared_papers_notice">आपके साथ देखने के लिए शेयर किए गए हैं। काग़ज़ात सिर्फ़ मालिक जोड़ या बदल सकते हैं।</string>
     <string name="people_shared_folder_gone">यह फ़ोल्डर अब रिकॉर्ड में नहीं है।</string>
     <string name="people_shared_folder_empty">यहाँ कुछ नहीं रखा गया है।</string>
@@ -75,12 +75,12 @@
     <string name="people_shared_accept">मानें</string>
     <string name="people_shared_decline">मना करें</string>
     <string name="people_shared_empty_title">आपके साथ कोई गाड़ी शेयर नहीं की गई</string>
-    <string name="people_shared_empty_body">जब Saarthi पर कोई आपके साथ गाड़ी शेयर करेगा, वह यहाँ दिखेगी — उसे ट्रैक करने और उस पर ट्रिप, फ़्यूल और सर्विस दर्ज करने के लिए।</string>
+    <string name="people_shared_empty_body">जब Vahak पर कोई आपके साथ गाड़ी शेयर करेगा, वह यहाँ दिखेगी, उसे ट्रैक करने और उस पर ट्रिप, फ़्यूल और सर्विस दर्ज करने के लिए।</string>
 
     <!-- Sharing · who the owner's vehicle is shared with -->
     <string name="people_sharing_title">शेयरिंग</string>
     <string name="people_sharing_invite">किसी को बुलाएँ</string>
-    <string name="people_sharing_own_account">वे अपने ख़ुद के Saarthi खाते से साइन इन करते हैं।</string>
+    <string name="people_sharing_own_account">वे अपने ख़ुद के Vahak खाते से साइन इन करते हैं।</string>
     <string name="people_sharing_shared_with">किसके साथ शेयर</string>
     <plurals name="people_sharing_people">
         <item quantity="one">%d व्यक्ति</item>
@@ -90,14 +90,14 @@
         <item quantity="one">%d जगह बाकी</item>
         <item quantity="other">%d जगहें बाकी</item>
     </plurals>
-    <string name="people_sharing_confirm_ownership">शेयर करने से पहले पुष्टि करें कि यह गाड़ी आपकी है — वेब पर Saarthi में इसकी RC से मिलान करें।</string>
+    <string name="people_sharing_confirm_ownership">शेयर करने से पहले पुष्टि करें कि यह गाड़ी आपकी है: वेब पर Vahak में इसकी RC से मिलान करें।</string>
     <string name="people_sharing_pending">न्योता भेजा · अभी माना नहीं</string>
     <string name="people_sharing_can_title">वे क्या कर सकते हैं</string>
     <string name="people_sharing_can_see">गाड़ी कहाँ है, लाइव देखें</string>
     <string name="people_sharing_can_add">ट्रिप, फ़्यूल और सर्विस जोड़ें</string>
     <string name="people_sharing_cannot_change">काग़ज़ात बदलना या गाड़ी हटाना</string>
     <string name="people_sharing_only_you">सिर्फ़ आप कर सकते हैं</string>
-    <string name="people_sharing_invite_body">वही ईमेल डालें जिस पर उनका Saarthi खाता है। उन्हें मानने के लिए न्योता मिलेगा।</string>
+    <string name="people_sharing_invite_body">वही ईमेल डालें जिस पर उनका Vahak खाता है। उन्हें मानने के लिए न्योता मिलेगा।</string>
     <string name="people_sharing_their_email">उनका ईमेल</string>
     <string name="people_sharing_send">न्योता भेजें</string>
     <string name="people_sharing_sent">न्योता भेज दिया गया।</string>
@@ -197,10 +197,10 @@
         <item quantity="one">%d ड्राइवर</item>
         <item quantity="other">%d ड्राइवर</item>
     </plurals>
-    <string name="people_account_plans_on_web">प्लान Saarthi वेबसाइट पर बदले जाते हैं।</string>
+    <string name="people_account_plans_on_web">प्लान Vahak वेबसाइट पर बदले जाते हैं।</string>
     <string name="people_account_nothing_to_verify">इस खाते के लिए कुछ वेरिफ़ाई नहीं करना है।</string>
     <string name="people_account_verified_on">%1$s को वेरिफ़ाई हुआ</string>
-    <string name="people_account_finish_verifying">Saarthi वेबसाइट पर वेरिफ़िकेशन पूरा करें। वहाँ हर स्टेप बताता है कि उसे क्या चाहिए।</string>
+    <string name="people_account_finish_verifying">Vahak वेबसाइट पर वेरिफ़िकेशन पूरा करें। वहाँ हर स्टेप बताता है कि उसे क्या चाहिए।</string>
     <string name="people_account_profile_complete">%1$d%% पूरा</string>
     <string name="people_account_edit">बदलें</string>
     <string name="people_account_nothing_added">अभी कुछ नहीं जोड़ा।</string>
@@ -246,7 +246,7 @@
     <string name="people_business_customer">ग्राहक</string>
     <string name="people_business_seller">सेलर</string>
     <string name="people_business_association">एसोसिएशन</string>
-    <string name="people_business_team">Saarthi टीम</string>
+    <string name="people_business_team">Vahak टीम</string>
 
     <!-- Account · paused and not-for-this-app screens -->
     <string name="people_gate_paused_title">यह खाता रुका हुआ है</string>
@@ -259,12 +259,12 @@
     <string name="people_gate_drivers_title">आप इस कारोबार के लिए गाड़ी चलाते हैं</string>
     <string name="people_gate_business_title">यह ऐप कारोबार के लिए है</string>
     <string name="people_gate_drivers_lead">ट्रिप, काग़ज़ात और सड़क ड्राइवर स्क्रीन पर हैं। इसी खाते से उन्हें खोलें।</string>
-    <string name="people_gate_other_business_lead">%1$s वेब पर Saarthi से चलता है। नीचे अपने किसी दूसरे कारोबार पर जाएँ।</string>
-    <string name="people_gate_this_business_lead">यह कारोबार वेब पर Saarthi से चलता है। नीचे अपने किसी दूसरे कारोबार पर जाएँ।</string>
-    <string name="people_gate_no_business_lead">इस खाते में यहाँ दिखाने के लिए कोई फ़्लीट, ट्रैवल, ग्राहक, सेलर या एसोसिएशन कारोबार नहीं है। वेब पर Saarthi इस्तेमाल करें।</string>
+    <string name="people_gate_other_business_lead">%1$s वेब पर Vahak से चलता है। नीचे अपने किसी दूसरे कारोबार पर जाएँ।</string>
+    <string name="people_gate_this_business_lead">यह कारोबार वेब पर Vahak से चलता है। नीचे अपने किसी दूसरे कारोबार पर जाएँ।</string>
+    <string name="people_gate_no_business_lead">इस खाते में यहाँ दिखाने के लिए कोई फ़्लीट, ट्रैवल, ग्राहक, सेलर या एसोसिएशन कारोबार नहीं है। वेब पर Vahak इस्तेमाल करें।</string>
 
     <!-- Account · language -->
-    <string name="people_language_hint">Saarthi के मैसेज, जैसे अलर्ट और असिस्टेंट के जवाब, उसी भाषा में आते हैं जिसमें वे भेजे गए थे।</string>
+    <string name="people_language_hint">Vahak के मैसेज, जैसे अलर्ट और असिस्टेंट के जवाब, उसी भाषा में आते हैं जिसमें वे भेजे गए थे।</string>
 
     <!-- Account · change password -->
     <string name="people_password_rule_length">कम से कम 10 अक्षर</string>
@@ -283,7 +283,7 @@
     <string name="people_profile_save">सेव करें</string>
     <string name="people_profile_owner_only">इसे सिर्फ़ कारोबार के मालिक या एडमिन बदल सकते हैं।</string>
     <string name="people_profile_optional">%1$s (ज़रूरी नहीं)</string>
-    <string name="people_profile_comma_hint">%1$s — कॉमा लगाकर अलग करें</string>
+    <string name="people_profile_comma_hint">%1$s, कॉमा लगाकर अलग करें</string>
     <string name="people_profile_photo_updated">%1$s अपडेट हो गया।</string>
     <string name="people_profile_take_photo">फ़ोटो लें</string>
     <string name="people_profile_uploading">अपलोड हो रहा है…</string>

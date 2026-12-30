@@ -35,8 +35,8 @@
     <string name="checklist_back_to_check">तपासणीकडे परत</string>
     <string name="checklist_send_failed_title">तपासणी पाठवली गेली नाही</string>
     <string name="checklist_send_offline">तुम्ही ऑफलाइन आहात. तुमची उत्तरे जपून ठेवली आहेत. सिग्नल मिळाल्यावर पुन्हा प्रयत्न करा.</string>
-    <string name="checklist_send_failed">Saarthi तुमच्या फ्लीटपर्यंत पोहोचू शकले नाही. तुमची उत्तरे जपून ठेवली आहेत, फक्त पुन्हा प्रयत्न करा.</string>
+    <string name="checklist_send_failed">Vahak तुमच्या फ्लीटपर्यंत पोहोचू शकले नाही. तुमची उत्तरे जपून ठेवली आहेत, फक्त पुन्हा प्रयत्न करा.</string>
     <string name="checklist_load_failed_title">चेकलिस्ट लोड झाली नाही</string>
     <string name="checklist_load_offline">तुम्ही ऑफलाइन आहात. सिग्नल मिळाल्यावर पुन्हा प्रयत्न करा.</string>
-    <string name="checklist_load_failed">Saarthi ला या गाडीची चेकलिस्ट मिळाली नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
+    <string name="checklist_load_failed">Vahak ला या गाडीची चेकलिस्ट मिळाली नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
 </resources>

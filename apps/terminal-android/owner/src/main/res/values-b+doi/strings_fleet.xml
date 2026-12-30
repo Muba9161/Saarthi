@@ -103,7 +103,7 @@
     <string name="fleet_approval_experience">%1$s दा तजरबा · %2$s</string>
     <string name="fleet_approval_vehicle">गड्डी</string>
     <string name="fleet_approval_awaiting_you">तुंदा इंतज़ार</string>
-    <string name="fleet_approval_never_automatic">कुसै गी अपने आप मंज़ूरी नेईं मिलदी — एह् तुंदा इंतज़ार करदा ऐ.</string>
+    <string name="fleet_approval_never_automatic">कुसै गी अपने आप मंज़ूरी नेईं मिलदी, एह् तुंदा इंतज़ार करदा ऐ.</string>
     <string name="fleet_approval_why_title">कीं? %1$s एह् दिक्खग</string>
     <string name="fleet_approval_own_words">जां अपने लफ़्ज़ें च दस्सो</string>
     <string name="fleet_approval_turn_down">नामंज़ूर करो</string>
@@ -268,7 +268,7 @@
     <string name="fleet_backhaul_running_empty">जल्दी खाली चलङन</string>
     <string name="fleet_backhaul_drops">%1$s ड्रॉप</string>
     <!-- %1$s is the drop town, %2$s the empty kilometres back. -->
-    <string name="fleet_backhaul_hero_line">%1$s — %2$s km खाली वापस परतग</string>
+    <string name="fleet_backhaul_hero_line">%1$s: %2$s km खाली वापस परतग</string>
     <plurals name="fleet_backhaul_loads_match">
         <item quantity="one">%d लोड वापसी दे रस्ते कन्नै मेल खंदा ऐ</item>
         <item quantity="other">%d लोड वापसी दे रस्ते कन्नै मेल खंदे न</item>
@@ -305,7 +305,7 @@
     <string name="fleet_home_intro_seller_line">तुंदा स्टॉक, ते उसगी लोड करने औने आह्ले ट्रक.</string>
     <string name="fleet_home_intro_association_eyebrow">एसोसिएशन</string>
     <string name="fleet_home_intro_association_line">तुंदे मेंबर, ते सड़का पर जिसगी बी मदद चाहिदी.</string>
-    <string name="fleet_home_intro_other_line">Saarthi पर तुंदा कारोबार.</string>
+    <string name="fleet_home_intro_other_line">Vahak पर तुंदा कारोबार.</string>
     <string name="fleet_home_latest">ताज़ा</string>
     <string name="fleet_home_nothing_new">किश नमां नेईं. तुंदे कारोबार दे अलर्ट इत्थै दिसदे न.</string>
     <string name="fleet_home_see_all_alerts">सारे अलर्ट दिक्खो</string>
@@ -318,7 +318,7 @@
     <string name="fleet_personal_header_your_papers">तुंदे कागज़</string>
 
     <!-- Personal: home and papers. -->
-    <string name="fleet_personal_no_vehicle">इस खाते च अजें कोई गड्डी नेईं. वेब पर Saarthi थमां इक जोड़ो.</string>
+    <string name="fleet_personal_no_vehicle">इस खाते च अजें कोई गड्डी नेईं. वेब पर Vahak थमां इक जोड़ो.</string>
     <string name="fleet_personal_vehicle">गड्डी</string>
     <string name="fleet_personal_insurance">बीमा</string>
     <string name="fleet_personal_expired">मियाद मुक्की</string>

@@ -27,7 +27,7 @@
 
     <!-- Expense slips -->
     <string name="expense_title">ख़र्च की पर्ची</string>
-    <string name="expense_lead">कोई भी पर्ची — फ़्यूल, टोल, पार्किंग, मरम्मत, खाना — उसकी फ़ोटो लें और कितना लगा, वह लिखें। अब काग़ज़ संभालकर रखने की ज़रूरत नहीं।</string>
+    <string name="expense_lead">कोई भी पर्ची (फ़्यूल, टोल, पार्किंग, मरम्मत, खाना) उसकी फ़ोटो लें और कितना लगा, वह लिखें। अब काग़ज़ संभालकर रखने की ज़रूरत नहीं।</string>
     <string name="expense_step_details">जानकारी</string>
     <string name="expense_kind_label">यह ख़र्च किस लिए था?</string>
     <string name="expense_cat_fuel">फ़्यूल</string>

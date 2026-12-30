@@ -103,7 +103,7 @@
     <string name="fleet_approval_experience">%1$s ड्रायव्हिंग · %2$s</string>
     <string name="fleet_approval_vehicle">गाडी</string>
     <string name="fleet_approval_awaiting_you">तुमची वाट</string>
-    <string name="fleet_approval_never_automatic">कोणालाही आपोआप मंजुरी मिळत नाही — हे तुमची वाट पाहते.</string>
+    <string name="fleet_approval_never_automatic">कोणालाही आपोआप मंजुरी मिळत नाही, हे तुमची वाट पाहते.</string>
     <string name="fleet_approval_why_title">का? %1$s ला हे दिसेल</string>
     <string name="fleet_approval_own_words">किंवा तुमच्या शब्दांत सांगा</string>
     <string name="fleet_approval_turn_down">नाकारा</string>
@@ -268,7 +268,7 @@
     <string name="fleet_backhaul_running_empty">लवकरच रिकामी धावणार</string>
     <string name="fleet_backhaul_drops">ड्रॉप %1$s</string>
     <!-- %1$s is the drop town, %2$s the empty kilometres back. -->
-    <string name="fleet_backhaul_hero_line">%1$s — %2$s km रिकामी परत येईल</string>
+    <string name="fleet_backhaul_hero_line">%1$s: %2$s km रिकामी परत येईल</string>
     <plurals name="fleet_backhaul_loads_match">
         <item quantity="one">%d लोड परतीच्या रस्त्याशी जुळतो</item>
         <item quantity="other">%d लोड परतीच्या रस्त्याशी जुळतात</item>
@@ -305,7 +305,7 @@
     <string name="fleet_home_intro_seller_line">तुमचा स्टॉक, आणि तो लोड करायला येणारे ट्रक.</string>
     <string name="fleet_home_intro_association_eyebrow">असोसिएशन</string>
     <string name="fleet_home_intro_association_line">तुमचे सदस्य, आणि रस्त्यावर मदत हवी असलेले कोणीही.</string>
-    <string name="fleet_home_intro_other_line">Saarthi वरचा तुमचा व्यवसाय.</string>
+    <string name="fleet_home_intro_other_line">Vahak वरचा तुमचा व्यवसाय.</string>
     <string name="fleet_home_latest">ताजे</string>
     <string name="fleet_home_nothing_new">नवीन काही नाही. तुमच्या व्यवसायाबद्दलचे अलर्ट इथे दिसतात.</string>
     <string name="fleet_home_see_all_alerts">सर्व अलर्ट पाहा</string>
@@ -318,7 +318,7 @@
     <string name="fleet_personal_header_your_papers">तुमची कागदपत्रे</string>
 
     <!-- Personal: home and papers. -->
-    <string name="fleet_personal_no_vehicle">या खात्यावर अजून गाडी नाही. वेबवरील Saarthi मधून गाडी जोडा.</string>
+    <string name="fleet_personal_no_vehicle">या खात्यावर अजून गाडी नाही. वेबवरील Vahak मधून गाडी जोडा.</string>
     <string name="fleet_personal_vehicle">गाडी</string>
     <string name="fleet_personal_insurance">विमा</string>
     <string name="fleet_personal_expired">मुदत संपली</string>

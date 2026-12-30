@@ -27,7 +27,7 @@
 
     <!-- Expense slips -->
     <string name="expense_title">செலவு ரசீது</string>
-    <string name="expense_lead">எந்த ரசீதையும் போட்டோ எடுங்கள் — எரிபொருள், டோல், பார்க்கிங், ரிப்பேர், சாப்பாடு — எவ்வளவு ஆனது என்று டைப் செய்யுங்கள். இனி காகிதத்தை வைத்திருக்கத் தேவையில்லை.</string>
+    <string name="expense_lead">எந்த ரசீதையும் போட்டோ எடுங்கள் (எரிபொருள், டோல், பார்க்கிங், ரிப்பேர், சாப்பாடு) எவ்வளவு ஆனது என்று டைப் செய்யுங்கள். இனி காகிதத்தை வைத்திருக்கத் தேவையில்லை.</string>
     <string name="expense_step_details">விவரங்கள்</string>
     <string name="expense_kind_label">இது எதற்காக?</string>
     <string name="expense_cat_fuel">எரிபொருள்</string>

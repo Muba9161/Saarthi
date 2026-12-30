@@ -65,7 +65,7 @@
     <string name="register_fleet_title">ഫ്ലീറ്റിൽ ചേരുകയാണോ?</string>
     <string name="register_fleet_lead">നിങ്ങളുടെ ഫ്ലീറ്റിന്റെ ജോയിനിംഗ് കോഡ് നൽകുക, അതിന്റെ വാഹനങ്ങൾ ഉടൻ നിങ്ങൾക്ക് ലഭ്യമാകും.</string>
     <string name="field_joining_code">ജോയിനിംഗ് കോഡ്</string>
-    <string name="register_fleet_note">ഫ്ലീറ്റ് ഉടമയ്ക്ക് Saarthi-യിലെ ഡ്രൈവേഴ്സ് പേജിൽ കോഡ് കാണാം. ഇതുവരെ കോഡ് ഇല്ലേ? ഇത് ഒഴിവാക്കുക - പിന്നീട് വാഹന സ്ക്രീനിൽ നിന്ന് ചേരാം.</string>
+    <string name="register_fleet_note">ഫ്ലീറ്റ് ഉടമയ്ക്ക് Vahak-യിലെ ഡ്രൈവേഴ്സ് പേജിൽ കോഡ് കാണാം. ഇതുവരെ കോഡ് ഇല്ലേ? ഇത് ഒഴിവാക്കുക - പിന്നീട് വാഹന സ്ക്രീനിൽ നിന്ന് ചേരാം.</string>
     <string name="action_skip">ഇപ്പോൾ ഒഴിവാക്കുക</string>
     <string name="review_title">നിങ്ങളുടെ വിവരങ്ങൾ പരിശോധിക്കുക</string>
     <string name="review_name">പേര്</string>
@@ -98,11 +98,11 @@
     <string name="choose_header">നിങ്ങളുടെ ഷിഫ്റ്റ് തുടങ്ങുക</string>
     <string name="profile_open">നിങ്ങളുടെ പ്രൊഫൈൽ</string>
     <string name="choose_title">നിങ്ങളുടെ വാഹനം തിരഞ്ഞെടുക്കുക</string>
-    <string name="choose_lead">വാഹനത്തിലെ Saarthi കോഡ് സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ അതിന്റെ നമ്പർ നൽകുക. ട്രിപ്പ് തുടങ്ങുന്നതിന് മുമ്പ് നിങ്ങളുടെ ഫ്ലീറ്റ് നിങ്ങളെ അംഗീകരിക്കും.</string>
+    <string name="choose_lead">വാഹനത്തിലെ Vahak കോഡ് സ്കാൻ ചെയ്യുക, അല്ലെങ്കിൽ അതിന്റെ നമ്പർ നൽകുക. ട്രിപ്പ് തുടങ്ങുന്നതിന് മുമ്പ് നിങ്ങളുടെ ഫ്ലീറ്റ് നിങ്ങളെ അംഗീകരിക്കും.</string>
     <string name="choose_scan">കോഡ് സ്കാൻ ചെയ്യുക</string>
     <string name="choose_number">നമ്പർ നൽകുക</string>
     <string name="choose_request">ഈ വാഹനം ആവശ്യപ്പെടുക</string>
-    <string name="choose_scan_label">Saarthi കോഡ് സ്കാൻ ചെയ്യുക</string>
+    <string name="choose_scan_label">Vahak കോഡ് സ്കാൻ ചെയ്യുക</string>
     <string name="choose_scan_hint">ഡോറിലോ വിൻഡ്‌സ്ക്രീനിലോ ഉള്ള സ്റ്റിക്കറിന് മുകളിൽ ഫോൺ അനങ്ങാതെ പിടിക്കുക.</string>
     <string name="choose_quick_on">ഓൺ · മാറ്റുക</string>
     <string name="choose_quick_off">ഓഫ് · സെറ്റ് ചെയ്യുക</string>
@@ -117,7 +117,7 @@
 
     <string name="join_title">നിങ്ങളുടെ ഫ്ലീറ്റിൽ ചേരുക</string>
     <string name="join_subtitle">അപ്പോൾ അതിന്റെ വാഹനങ്ങൾ നിങ്ങൾക്ക് ലഭ്യമാകും</string>
-    <string name="join_lead">നിങ്ങളുടെ ഫ്ലീറ്റ് ഉടമയോട് ജോയിനിംഗ് കോഡ് ചോദിക്കുക. Saarthi-യിലെ ഡ്രൈവേഴ്സ് പേജിൽ അവർക്ക് അത് കാണാം.</string>
+    <string name="join_lead">നിങ്ങളുടെ ഫ്ലീറ്റ് ഉടമയോട് ജോയിനിംഗ് കോഡ് ചോദിക്കുക. Vahak-യിലെ ഡ്രൈവേഴ്സ് പേജിൽ അവർക്ക് അത് കാണാം.</string>
     <string name="join_note">നിങ്ങളുടെ പേപ്പറുകളും QR ബാഡ്ജും നിങ്ങളോടൊപ്പം വരും. ചേർന്നതിനുശേഷം നിങ്ങളുടെ ഫ്ലീറ്റിന് മാത്രമേ നിങ്ങളെ വിട്ടയക്കാനാകൂ.</string>
     <string name="join_action">ഫ്ലീറ്റിൽ ചേരുക</string>
     <string name="join_working">ചേരുന്നു…</string>
@@ -318,11 +318,10 @@
     <string name="shift_finished_body">ഈ ട്രിപ്പ് ക്ലോസ് ചെയ്തു. വാഹനം തിരികെ ഏൽപ്പിക്കുമ്പോൾ സൈൻ ഓഫ് ചെയ്യുക.</string>
     <string name="shift_sign_off">സൈൻ ഓഫ്</string>
     <string name="sign_off_title">ഈ വാഹനത്തിൽ നിന്ന് സൈൻ ഓഫ് ചെയ്യണോ?</string>
-    <string name="sign_off_body">നിങ്ങൾ %1$s വിട്ടുവെന്ന് ഫ്ലീറ്റ് കാണും. വീണ്ടും സൈൻ ഓൺ ചെയ്യാൻ അതിന്റെ Saarthi കോഡ് സ്കാൻ ചെയ്യുക.</string>
+    <string name="sign_off_body">നിങ്ങൾ %1$s വിട്ടുവെന്ന് ഫ്ലീറ്റ് കാണും. വീണ്ടും സൈൻ ഓൺ ചെയ്യാൻ അതിന്റെ Vahak കോഡ് സ്കാൻ ചെയ്യുക.</string>
 
     <string name="header_trips">നിങ്ങളുടെ ട്രിപ്പുകൾ</string>
     <string name="header_papers">നിങ്ങളുടെ പേപ്പറുകൾ</string>
-    <string name="header_papers_eyebrow">ഈ ഫോണിൽ സൂക്ഷിച്ചത്</string>
     <string name="header_profile">പ്രൊഫൈലും സെറ്റിംഗ്സും</string>
     <string name="toast_check_done">സുരക്ഷാ പരിശോധന കഴിഞ്ഞു. നിങ്ങൾക്ക് ട്രിപ്പ് തുടങ്ങാം.</string>
     <string name="toast_trip_started">ട്രിപ്പ് തുടങ്ങി. സുരക്ഷിതമായി ഓടിക്കുക.</string>
@@ -443,7 +442,7 @@
     <string name="nearby_truck_diesel">ട്രക്ക് ഡീസൽ</string>
     <string name="nearby_failed_offline">ഇപ്പോൾ സിഗ്നൽ ഇല്ല. ഫോൺ വീണ്ടും ഓൺലൈൻ ആകുമ്പോൾ സ്ഥലങ്ങൾ ലോഡ് ആകും.</string>
     <string name="nearby_failed_busy">മാപ്പിലെ സ്ഥലങ്ങളുടെ ലിസ്റ്റ് ഇപ്പോൾ തിരക്കിലാണ്. ഒരു മിനിറ്റ് കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
-    <string name="nearby_stale">സ്ഥലങ്ങളുടെ ലൈവ് ലിസ്റ്റിൽ എത്താനായില്ല, അതിനാൽ Saarthi ഇവിടെ അവസാനം കണ്ട സ്ഥലങ്ങളാണ് ഇവ.</string>
+    <string name="nearby_stale">സ്ഥലങ്ങളുടെ ലൈവ് ലിസ്റ്റിൽ എത്താനായില്ല, അതിനാൽ Vahak ഇവിടെ അവസാനം കണ്ട സ്ഥലങ്ങളാണ് ഇവ.</string>
     <string name="nearby_footnote_pumps">ഇന്ധന പമ്പുകളുടെ വിവരം എണ്ണക്കമ്പനികളുടെ ഔട്ട്‌ലെറ്റ് ലിസ്റ്റിൽ നിന്നാണ്.</string>
     <string name="nearby_call_place">%1$s-ലേക്ക് വിളിക്കുക</string>
 
@@ -465,14 +464,14 @@
     <string name="nav_google_open">Google Maps-ൽ നാവിഗേറ്റ് ചെയ്യുക</string>
     <string name="nav_google_reopen">Google Maps തുറക്കുക</string>
     <string name="nav_google_title">Google Maps വഴികാട്ടുന്നു</string>
-    <string name="nav_google_sub">Saarthi റെക്കോർഡ് ചെയ്തുകൊണ്ടിരിക്കും · %1$s</string>
-    <string name="nav_use_saarthi">Saarthi-ലേക്ക് മടങ്ങുക</string>
+    <string name="nav_google_sub">Vahak റെക്കോർഡ് ചെയ്തുകൊണ്ടിരിക്കും · %1$s</string>
+    <string name="nav_use_saarthi">Vahak-ലേക്ക് മടങ്ങുക</string>
     <string name="arrival_reached">നിങ്ങൾ %1$s എത്തി</string>
     <string name="arrival_since">നിങ്ങളുടെ GPS നിങ്ങളെ %1$s മുതൽ ഇവിടെ കാണിക്കുന്നു. ഫ്ലീറ്റിന് ശരിയായ സമയം കിട്ടാൻ ഉറപ്പാക്കുക.</string>
     <string name="arrival_confirm_body">നിങ്ങളുടെ GPS നിങ്ങളെ ലക്ഷ്യസ്ഥാനത്ത് കാണിക്കുന്നു. ഫ്ലീറ്റിന് ശരിയായ സമയം കിട്ടാൻ ഉറപ്പാക്കുക.</string>
     <string name="arrival_confirm">എത്തി</string>
     <string name="arrival_confirming">രേഖപ്പെടുത്തുന്നു…</string>
-    <string name="arrival_failed">Saarthi-യുമായി ബന്ധപ്പെടാനായില്ല. അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="arrival_failed">Vahak-യുമായി ബന്ധപ്പെടാനായില്ല. അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="profile_open_business">എന്റെ ബിസിനസ്സ് തുറക്കുക</string>
     <string name="stat_at_wheel_today">ഇന്ന് ഓടിച്ച സമയം</string>
     <string name="home_live">ലൈവ്</string>

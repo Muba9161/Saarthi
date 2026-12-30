@@ -167,8 +167,8 @@
     <string name="costs_loan_not_found">ഈ ലോൺ കണ്ടെത്താനായില്ല.</string>
     <string name="costs_loan_record_payment">ഒരു പേയ്‌മെന്റ് രേഖപ്പെടുത്തുക</string>
     <plurals name="costs_loan_overdue_notice">
-        <item quantity="one">%1$d EMI കുടിശ്ശികയാണ് — ആകെ %2$s.</item>
-        <item quantity="other">%1$d EMI-കൾ കുടിശ്ശികയാണ് — ആകെ %2$s.</item>
+        <item quantity="one">%1$d EMI കുടിശ്ശികയാണ്, ആകെ %2$s.</item>
+        <item quantity="other">%1$d EMI-കൾ കുടിശ്ശികയാണ്, ആകെ %2$s.</item>
     </plurals>
     <string name="costs_loan_next_due">അടുത്ത അടവ്</string>
     <string name="costs_loan_repaid">തിരിച്ചടച്ചത്</string>
@@ -263,7 +263,7 @@
 
     <!-- Drive: whether the phone records the road. -->
     <string name="costs_drive_gps_recording">നിങ്ങളുടെ ട്രിപ്പിന്റെ റോഡ് രേഖപ്പെടുത്തുന്നു</string>
-    <string name="costs_drive_gps_off">Saarthi-ക്ക് ലൊക്കേഷൻ ഓഫാണ്</string>
+    <string name="costs_drive_gps_off">Vahak-ക്ക് ലൊക്കേഷൻ ഓഫാണ്</string>
     <string name="costs_drive_gps_paused">നിങ്ങൾ ലൊക്കേഷൻ ഷെയർ ചെയ്യുന്നത് നിർത്തി</string>
     <string name="costs_drive_gps_not_yet">ഇതുവരെ രേഖപ്പെടുത്തുന്നില്ല</string>
     <string name="costs_drive_gps_idle">ട്രിപ്പ് നടക്കുമ്പോൾ മാത്രമേ നിങ്ങളുടെ ലൊക്കേഷൻ ഷെയർ ചെയ്യൂ</string>

@@ -361,7 +361,7 @@ internal class CarPlacesScreen(
         val fallback = recentDeviceFix()
         if (fallback == null) {
             failure = result.exceptionOrNull()?.message
-                ?: "Saarthi could not search nearby just now."
+                ?: "Vahak could not search nearby just now."
             return
         }
 
@@ -371,7 +371,7 @@ internal class CarPlacesScreen(
                 failure = null
             }
             .onFailure {
-                failure = it.message ?: "Saarthi could not search nearby just now."
+                failure = it.message ?: "Vahak could not search nearby just now."
             }
     }
 
@@ -484,7 +484,7 @@ internal class CarRouteScreen(
                         }
                         .onFailure {
                             failure = it.message
-                                ?: "Saarthi could not work out a route just now."
+                                ?: "Vahak could not work out a route just now."
                         }
                     invalidate()
                 }
@@ -589,7 +589,7 @@ class CarSosScreen(carContext: CarContext) : Screen(carContext) {
     override fun onGetTemplate(): Template =
         MessageTemplate.Builder(
             "Raise an emergency for ${app.repository.state.value?.vehicle?.registrationNumber ?: "this vehicle"}? " +
-                "Your fleet and nearby Saarthi vehicles will be alerted with your position.",
+                "Your fleet and nearby Vahak vehicles will be alerted with your position.",
         )
             .setTitle("Emergency")
             .setHeaderAction(Action.BACK)
@@ -641,7 +641,7 @@ class CarPhoneHandoffScreen(
 
     override fun onGetTemplate(): Template =
         MessageTemplate.Builder(text)
-            .setTitle("Saarthi")
+            .setTitle("Vahak")
             .setHeaderAction(Action.BACK)
             .build()
 }

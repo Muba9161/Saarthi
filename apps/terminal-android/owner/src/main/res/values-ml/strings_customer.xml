@@ -56,7 +56,7 @@
     <string name="customer_bids_hours_left">%1$d മണിക്കൂർ ബാക്കി</string>
     <string name="customer_bids_material_note">ഓരോ വിലയിലും മെറ്റീരിയലും ഡെലിവറിയും ഉൾപ്പെടുന്നു. ഉറപ്പിക്കാൻ %1$d%% അടയ്ക്കുക, ഡെലിവറിക്ക് ശേഷം %2$d%%.</string>
     <string name="customer_bids_job_note">ഓരോ വിലയും ആ ഫ്ലീറ്റിൽ നിന്നുള്ള മുഴുവൻ ജോലിയുടേതാണ്. ഉറപ്പിക്കാൻ ഒന്ന് തിരഞ്ഞെടുക്കുക.</string>
-    <string name="customer_bids_none_yet">ഇതുവരെ ബിഡുകളില്ല. സൈറ്റിന് അടുത്തുള്ള ഫ്ലീറ്റുകൾ നോക്കുന്നുണ്ട് — ഒരെണ്ണം വന്നാലുടൻ നിങ്ങൾക്ക് അലേർട്ട് കിട്ടും.</string>
+    <string name="customer_bids_none_yet">ഇതുവരെ ബിഡുകളില്ല. സൈറ്റിന് അടുത്തുള്ള ഫ്ലീറ്റുകൾ നോക്കുന്നുണ്ട്, ഒരെണ്ണം വന്നാലുടൻ നിങ്ങൾക്ക് അലേർട്ട് കിട്ടും.</string>
     <string name="customer_bids_withdraw_request">ഈ അഭ്യർത്ഥന പിൻവലിക്കുക</string>
     <string name="customer_bids_choose_for">%2$s-ന് %1$s-നെ തിരഞ്ഞെടുക്കണോ?</string>
     <string name="customer_bids_choose_material_note">ഉറപ്പിക്കാൻ നിങ്ങൾ %1$d%% (%2$s) അടയ്ക്കണം, ബാക്കി ഡെലിവറിക്ക് ശേഷം. ഈ അഭ്യർത്ഥനയിലെ മറ്റെല്ലാ ബിഡുകളും നിരസിക്കും.</string>

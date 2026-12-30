@@ -35,8 +35,8 @@
     <string name="checklist_back_to_check">તપાસ પર પાછા</string>
     <string name="checklist_send_failed_title">તપાસ મોકલાઈ નહીં</string>
     <string name="checklist_send_offline">તમે ઑફલાઇન છો. તમારા જવાબ સચવાયેલા છે - સિગ્નલ મળે ત્યારે ફરી પ્રયાસ કરો.</string>
-    <string name="checklist_send_failed">Saarthi તમારા ફ્લીટ સુધી પહોંચી શક્યું નહીં. તમારા જવાબ સચવાયેલા છે, બસ ફરી પ્રયાસ કરો.</string>
+    <string name="checklist_send_failed">Vahak તમારા ફ્લીટ સુધી પહોંચી શક્યું નહીં. તમારા જવાબ સચવાયેલા છે, બસ ફરી પ્રયાસ કરો.</string>
     <string name="checklist_load_failed_title">ચેકલિસ્ટ લોડ થઈ નહીં</string>
     <string name="checklist_load_offline">તમે ઑફલાઇન છો. સિગ્નલ મળે ત્યારે ફરી પ્રયાસ કરો.</string>
-    <string name="checklist_load_failed">Saarthi આ વાહનની ચેકલિસ્ટ લાવી શક્યું નહીં. થોડી વાર પછી ફરી પ્રયાસ કરો.</string>
+    <string name="checklist_load_failed">Vahak આ વાહનની ચેકલિસ્ટ લાવી શક્યું નહીં. થોડી વાર પછી ફરી પ્રયાસ કરો.</string>
 </resources>

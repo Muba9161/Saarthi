@@ -56,7 +56,7 @@
     <string name="customer_bids_hours_left">%1$d घंटे बाकी</string>
     <string name="customer_bids_material_note">हर दाम में मटीरियल और डिलीवरी शामिल है। पक्का करने के लिए %1$d%% दें, डिलीवरी के बाद %2$d%%।</string>
     <string name="customer_bids_job_note">हर दाम उस फ़्लीट का पूरे काम का दाम है। पक्का करने के लिए एक चुनें।</string>
-    <string name="customer_bids_none_yet">अभी कोई बोली नहीं। साइट के पास के फ़्लीट देख रहे हैं — बोली आते ही आपको अलर्ट मिलेगा।</string>
+    <string name="customer_bids_none_yet">अभी कोई बोली नहीं। साइट के पास के फ़्लीट देख रहे हैं, बोली आते ही आपको अलर्ट मिलेगा।</string>
     <string name="customer_bids_withdraw_request">यह रिक्वेस्ट वापस लें</string>
     <string name="customer_bids_choose_for">%2$s में %1$s को चुनें?</string>
     <string name="customer_bids_choose_material_note">पक्का करने के लिए आप %1$d%% (%2$s) देंगे और बाकी डिलीवरी के बाद। इस रिक्वेस्ट की बाकी सारी बोलियाँ मना हो जाएँगी।</string>

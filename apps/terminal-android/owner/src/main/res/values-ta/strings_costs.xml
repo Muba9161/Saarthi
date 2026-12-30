@@ -167,8 +167,8 @@
     <string name="costs_loan_not_found">இந்த லோனைக் கண்டுபிடிக்க முடியவில்லை.</string>
     <string name="costs_loan_record_payment">பேமெண்ட்டைப் பதிவு செய்</string>
     <plurals name="costs_loan_overdue_notice">
-        <item quantity="one">%1$d EMI கெடு தாண்டியுள்ளது — மொத்தம் %2$s.</item>
-        <item quantity="other">%1$d EMI-கள் கெடு தாண்டியுள்ளன — மொத்தம் %2$s.</item>
+        <item quantity="one">%1$d EMI கெடு தாண்டியுள்ளது, மொத்தம் %2$s.</item>
+        <item quantity="other">%1$d EMI-கள் கெடு தாண்டியுள்ளன, மொத்தம் %2$s.</item>
     </plurals>
     <string name="costs_loan_next_due">அடுத்த கெடு</string>
     <string name="costs_loan_repaid">திருப்பிச் செலுத்தியது</string>
@@ -263,7 +263,7 @@
 
     <!-- Drive: whether the phone records the road. -->
     <string name="costs_drive_gps_recording">உங்கள் ட்ரிப்பின் சாலை பதிவாகிறது</string>
-    <string name="costs_drive_gps_off">Saarthi-க்கு லொகேஷன் ஆஃப் ஆக உள்ளது</string>
+    <string name="costs_drive_gps_off">Vahak-க்கு லொகேஷன் ஆஃப் ஆக உள்ளது</string>
     <string name="costs_drive_gps_paused">உங்கள் லொகேஷனைப் பகிர்வதை நிறுத்திவிட்டீர்கள்</string>
     <string name="costs_drive_gps_not_yet">இன்னும் பதிவு செய்யவில்லை</string>
     <string name="costs_drive_gps_idle">ட்ரிப் நடக்கும்போது மட்டுமே உங்கள் லொகேஷன் பகிரப்படும்</string>

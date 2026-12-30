@@ -12,12 +12,12 @@
     <string name="assistant_stop">Stop</string>
     <string name="assistant_speak">Speak to Saarthi</string>
     <string name="assistant_quote">“%1$s”</string>
-    <string name="assistant_from">From your Saarthi records</string>
+    <string name="assistant_from">From your Vahak records</string>
     <string name="assistant_try_asking">Try asking</string>
     <string name="assistant_suggest_vehicle">Is my vehicle okay?</string>
     <string name="assistant_suggest_fuel">What is my current fuel level?</string>
     <string name="assistant_suggest_service">When is my next service?</string>
-    <string name="assistant_suggest_parking">Find truck parking near me</string>
+    <string name="assistant_suggest_parking">Find parking near me</string>
     <string name="assistant_ask_hint">Ask Saarthi</string>
     <string name="assistant_send">Send</string>
     <string name="assistant_idle_wake">Tap the mic, or say “Hey Saarthi”.</string>

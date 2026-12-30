@@ -27,7 +27,7 @@
 
     <!-- Expense slips -->
     <string name="expense_title">खर्चे दी पर्ची</string>
-    <string name="expense_lead">कोई बी पर्ची — तेल, टोल, पार्किंग, मरम्मत, खाना — उसदी फ़ोटो खिच्चो ते लिखो जे कितना लग्गा. हून कागज़ संभालने दी लोड़ नेईं.</string>
+    <string name="expense_lead">कोई बी पर्ची (तेल, टोल, पार्किंग, मरम्मत, खाना) उसदी फ़ोटो खिच्चो ते लिखो जे कितना लग्गा. हून कागज़ संभालने दी लोड़ नेईं.</string>
     <string name="expense_step_details">जानकारी</string>
     <string name="expense_kind_label">एह् कुस चीज़ आस्तै हा?</string>
     <string name="expense_cat_fuel">तेल</string>

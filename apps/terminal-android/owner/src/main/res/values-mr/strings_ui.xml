@@ -7,7 +7,7 @@
     <string name="ui_count_millions">%1$sM</string>
 
     <!-- Shared: a failed read, and lists read a page at a time. -->
-    <string name="ui_error_reading">Saarthi कडून माहिती आणताना काहीतरी चुकले.</string>
+    <string name="ui_error_reading">Vahak कडून माहिती आणताना काहीतरी चुकले.</string>
     <string name="ui_try_again">पुन्हा प्रयत्न करा</string>
     <string name="ui_show_more">अजून दाखवा</string>
     <string name="ui_loading">लोड होत आहे…</string>
@@ -40,7 +40,7 @@
     <string name="ui_location_error_no_street">तुम्ही असलेल्या रस्त्याचे नाव कळले नाही. त्याऐवजी ठिकाण शोधा.</string>
     <string name="ui_location_error_lookup">इथला पत्ता शोधता आला नाही. इंटरनेट तपासा आणि पुन्हा प्रयत्न करा, किंवा त्याऐवजी ठिकाण शोधा.</string>
     <string name="ui_location_error_allow">तुमचे ठिकाण वापरण्यासाठी लोकेशनला परवानगी द्या, किंवा त्याऐवजी ठिकाण शोधा.</string>
-    <string name="ui_location_error_blocked">Saarthi साठी लोकेशन बंद आहे. सेटिंग्जमध्ये परवानगी द्या, किंवा त्याऐवजी ठिकाण शोधा.</string>
+    <string name="ui_location_error_blocked">Vahak साठी लोकेशन बंद आहे. सेटिंग्जमध्ये परवानगी द्या, किंवा त्याऐवजी ठिकाण शोधा.</string>
 
     <!-- Vehicle filter chips. -->
     <string name="ui_vehicle_class_trucks">ट्रक</string>
@@ -76,7 +76,7 @@
 
     <!-- Association home: why the desk gets no new alerts. -->
     <string name="ui_association_hold_unverified">पडताळणी बाकी</string>
-    <string name="ui_association_hold_unverified_explanation">Saarthi फक्त पडताळलेल्या असोसिएशनना इमर्जन्सी पाठवते, त्यामुळे अजून या डेस्कपर्यंत काहीही येत नाही. Saarthi वेबसाइटवर पडताळणी पूर्ण करा.</string>
+    <string name="ui_association_hold_unverified_explanation">Vahak फक्त पडताळलेल्या असोसिएशनना इमर्जन्सी पाठवते, त्यामुळे अजून या डेस्कपर्यंत काहीही येत नाही. Vahak वेबसाइटवर पडताळणी पूर्ण करा.</string>
     <string name="ui_association_hold_paused">अलर्ट थांबवले आहेत</string>
     <string name="ui_association_hold_paused_explanation">या डेस्ककडे काहीही पाठवले जात नाही. तुमच्या भागातील इमर्जन्सी त्याऐवजी पुढच्या असोसिएशनकडे जात आहेत.</string>
 
@@ -141,7 +141,7 @@
     <string name="ui_association_down_as_responding">मदतीला जाणाऱ्यांमध्ये तुमचे नाव आहे. ड्रायव्हरला कळवले आहे.</string>
     <string name="ui_association_call_driver">ड्रायव्हरला फोन करा</string>
     <string name="ui_association_call_112">112 ला फोन करा</string>
-    <string name="ui_association_hint_sealed">कोणीतरी प्रकरण घेतल्यावर ड्रायव्हरला फोन करता येतो. तोपर्यंत Saarthi ड्रायव्हरचे नाव आणि नंबर लपवून ठेवते.</string>
+    <string name="ui_association_hint_sealed">कोणीतरी प्रकरण घेतल्यावर ड्रायव्हरला फोन करता येतो. तोपर्यंत Vahak ड्रायव्हरचे नाव आणि नंबर लपवून ठेवते.</string>
     <string name="ui_association_hint_no_number">ड्रायव्हरचा नंबर नोंदीत नाही.</string>
     <string name="ui_association_mark_as_resolved">सुटले म्हणून खूण करा</string>
     <string name="ui_association_what_was_done">काय केले?</string>

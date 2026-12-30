@@ -35,8 +35,8 @@
     <string name="checklist_back_to_check">जांच पर वापस</string>
     <string name="checklist_send_failed_title">जांच नेईं भेजी गेई</string>
     <string name="checklist_send_offline">तुस ऑफ़लाइन ओ. तुंदे जवाब संभाले दे न - सिग्नल औने पर फ्ही कोशश करो.</string>
-    <string name="checklist_send_failed">Saarthi तुंदी फ़्लीट तगर नेईं पुज्जी सकेआ. तुंदे जवाब संभाले दे न, बस फ्ही कोशश करो.</string>
+    <string name="checklist_send_failed">Vahak तुंदी फ़्लीट तगर नेईं पुज्जी सकेआ. तुंदे जवाब संभाले दे न, बस फ्ही कोशश करो.</string>
     <string name="checklist_load_failed_title">चेकलिस्ट लोड नेईं होई</string>
     <string name="checklist_load_offline">तुस ऑफ़लाइन ओ. सिग्नल औने पर फ्ही कोशश करो.</string>
-    <string name="checklist_load_failed">Saarthi इस गड्डी दी चेकलिस्ट नेईं लेई सकेआ. थोड़ी देर च फ्ही कोशश करो.</string>
+    <string name="checklist_load_failed">Vahak इस गड्डी दी चेकलिस्ट नेईं लेई सकेआ. थोड़ी देर च फ्ही कोशश करो.</string>
 </resources>

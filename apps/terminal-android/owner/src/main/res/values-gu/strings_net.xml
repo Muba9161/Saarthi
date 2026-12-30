@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- OwnerApi: failures shown on screen. -->
-    <string name="net_error_offline">Saarthi સાથે જોડાણ નથી. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.</string>
+    <string name="net_error_offline">Vahak સાથે જોડાણ નથી. ઇન્ટરનેટ તપાસો અને ફરી પ્રયાસ કરો.</string>
     <string name="net_error_signed_out">કૃપા કરીને ફરી સાઇન ઇન કરો.</string>
-    <string name="net_error_empty_reply">Saarthi એ જવાબ આપ્યો પણ કંઈ મોકલ્યું નહીં.</string>
-    <string name="net_error_no_user">Saarthi એ જણાવ્યું નહીં કે કોણે સાઇન ઇન કર્યું.</string>
-    <string name="net_error_empty_file">Saarthi એ ખાલી ફાઇલ મોકલી.</string>
+    <string name="net_error_empty_reply">Vahak એ જવાબ આપ્યો પણ કંઈ મોકલ્યું નહીં.</string>
+    <string name="net_error_no_user">Vahak એ જણાવ્યું નહીં કે કોણે સાઇન ઇન કર્યું.</string>
+    <string name="net_error_empty_file">Vahak એ ખાલી ફાઇલ મોકલી.</string>
     <string name="net_error_wrong_password">ઈમેલ સરનામું અથવા પાસવર્ડ ખોટો છે.</string>
-    <string name="net_error_refused">Saarthi એ એ વિનંતી નકારી.</string>
+    <string name="net_error_refused">Vahak એ એ વિનંતી નકારી.</string>
 
     <!-- PapersApi: a 360° spin upload. -->
-    <string name="net_error_spin_frame_not_kept">Saarthi એ જવાબ આપ્યો પણ કોઈ ફ્રેમ રાખી નહીં.</string>
+    <string name="net_error_spin_frame_not_kept">Vahak એ જવાબ આપ્યો પણ કોઈ ફ્રેમ રાખી નહીં.</string>
 
     <!-- PlacesApi: address search. -->
     <string name="net_error_address_search_down">સરનામાની શોધ જવાબ નથી આપતી. ફરી પ્રયાસ કરો.</string>
@@ -125,10 +125,10 @@
     <!-- DrivingService: the notification while a trip is recorded. -->
     <string name="net_driving_title">ડ્રાઇવિંગ</string>
     <string name="net_driving_title_plate">%1$s ચલાવી રહ્યા છો</string>
-    <string name="net_driving_text">Saarthi આ ટ્રિપનો રસ્તો નોંધી રહ્યું છે.</string>
+    <string name="net_driving_text">Vahak આ ટ્રિપનો રસ્તો નોંધી રહ્યું છે.</string>
     <string name="net_driving_stop">શેર કરવાનું બંધ કરો</string>
     <string name="net_driving_channel">ડ્રાઇવિંગ</string>
-    <string name="net_driving_channel_about">તમે ચલાવતા હો તે ટ્રિપ Saarthi નોંધે ત્યારે દેખાય છે.</string>
+    <string name="net_driving_channel_about">તમે ચલાવતા હો તે ટ્રિપ Vahak નોંધે ત્યારે દેખાય છે.</string>
 
     <!-- Trips: list and filters. -->
     <string name="net_trips_trips">ટ્રિપ</string>

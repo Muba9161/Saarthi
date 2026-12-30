@@ -7,7 +7,7 @@
     <string name="ui_count_millions">%1$sM</string>
 
     <!-- Shared: a failed read, and lists read a page at a time. -->
-    <string name="ui_error_reading">Something went wrong reading from Saarthi.</string>
+    <string name="ui_error_reading">Something went wrong reading from Vahak.</string>
     <string name="ui_try_again">Try again</string>
     <string name="ui_show_more">Show more</string>
     <string name="ui_loading">Loading…</string>
@@ -40,7 +40,7 @@
     <string name="ui_location_error_no_street">Couldn\'t name the street you are on. Search for the place instead.</string>
     <string name="ui_location_error_lookup">Couldn\'t look up the address here. Check the internet and try again, or search for the place instead.</string>
     <string name="ui_location_error_allow">Allow location to use where you are, or search for the place instead.</string>
-    <string name="ui_location_error_blocked">Location is blocked for Saarthi. Allow it in Settings, or search for the place instead.</string>
+    <string name="ui_location_error_blocked">Location is blocked for Vahak. Allow it in Settings, or search for the place instead.</string>
 
     <!-- Vehicle filter chips. -->
     <string name="ui_vehicle_class_trucks">Trucks</string>
@@ -76,7 +76,7 @@
 
     <!-- Association home: why the desk gets no new alerts. -->
     <string name="ui_association_hold_unverified">Verification pending</string>
-    <string name="ui_association_hold_unverified_explanation">Saarthi sends emergencies only to verified associations, so none reach this desk yet. Finish verifying on the Saarthi website.</string>
+    <string name="ui_association_hold_unverified_explanation">Vahak sends emergencies only to verified associations, so none reach this desk yet. Finish verifying on the Vahak website.</string>
     <string name="ui_association_hold_paused">Alerts paused</string>
     <string name="ui_association_hold_paused_explanation">Nothing is being routed to this desk. Emergencies in your area are going to the next association instead.</string>
 
@@ -141,7 +141,7 @@
     <string name="ui_association_down_as_responding">You\'re down as responding. The driver has been told.</string>
     <string name="ui_association_call_driver">Call driver</string>
     <string name="ui_association_call_112">Call 112</string>
-    <string name="ui_association_hint_sealed">Call driver unlocks once someone takes the case. Until then Saarthi keeps the driver\'s name and number sealed.</string>
+    <string name="ui_association_hint_sealed">Call driver unlocks once someone takes the case. Until then Vahak keeps the driver\'s name and number sealed.</string>
     <string name="ui_association_hint_no_number">No driver number on record.</string>
     <string name="ui_association_mark_as_resolved">Mark as resolved</string>
     <string name="ui_association_what_was_done">What was done?</string>

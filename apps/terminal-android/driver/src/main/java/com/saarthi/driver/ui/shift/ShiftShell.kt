@@ -371,7 +371,7 @@ fun ShiftShell(
                 val fleetName = fleet?.name?.takeIf { fleet?.joined == true } ?: AppName.APP
                 val (eyebrow, title) = when (tab) {
                     ShiftTab.TRIPS -> fleetName to stringResource(R.string.header_trips)
-                    ShiftTab.PAPERS -> stringResource(R.string.header_papers_eyebrow) to stringResource(R.string.header_papers)
+                    ShiftTab.PAPERS -> fleetName to stringResource(R.string.header_papers)
                     ShiftTab.PROFILE -> stringResource(R.string.header_profile_eyebrow) to stringResource(R.string.header_profile)
                     else -> fleetName to (festive?.greeting ?: stringResource(R.string.home_greeting, firstName))
                 }
