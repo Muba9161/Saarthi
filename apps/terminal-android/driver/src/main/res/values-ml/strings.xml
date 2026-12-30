@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_channel_name">ട്രിപ്പ് റിപ്പോർട്ടിംഗ്</string>
-    <string name="service_channel_description">നിങ്ങൾ സൈൻ ഓൺ ചെയ്ത വാഹനത്തിനായി ഹംസഫർ റിപ്പോർട്ട് ചെയ്യുമ്പോൾ കാണിക്കും.</string>
+    <string name="service_channel_description">നിങ്ങൾ സൈൻ ഓൺ ചെയ്ത വാഹനത്തിനായി വാഹക് റിപ്പോർട്ട് ചെയ്യുമ്പോൾ കാണിക്കും.</string>
 
     <string name="action_back">പിന്നോട്ട്</string>
     <string name="action_close">അടയ്ക്കുക</string>
@@ -13,41 +13,17 @@
     <string name="action_try_again">വീണ്ടും ശ്രമിക്കുക</string>
     <string name="sos">SOS</string>
     <string name="sos_raise">എമർജൻസി അറിയിക്കുക</string>
-    <string name="field_password">പാസ്‌വേഡ്</string>
-    <string name="password_show">പാസ്‌വേഡ് കാണിക്കുക</string>
-    <string name="password_hide">പാസ്‌വേഡ് മറയ്ക്കുക</string>
-    <string name="field_vehicle_number">വാഹന നമ്പർ</string>
-    <string name="pin_progress">%2$d അക്കങ്ങളിൽ %1$d എണ്ണം നൽകി</string>
-    <string name="pin_delete">അവസാന അക്കം മായ്ക്കുക</string>
 
-    <string name="language_sheet_title">ഭാഷ തിരഞ്ഞെടുക്കുക</string>
-    <string name="language_sheet_blurb">ഈ ഫോണിൽ ഹംസഫർ ഈ ഭാഷ സംസാരിക്കും.</string>
-    <string name="language_phone_default">ഫോണിലെ ഡിഫോൾട്ട്</string>
-    <string name="language_phone_default_sub">നിങ്ങളുടെ ഫോണിലെ ഭാഷ പിന്തുടരും</string>
-
-    <string name="welcome_1_alt">രാത്രിയിലെ ഹൈവേ, ക്യാബിനിൽ നിന്ന് കാണുന്നത്</string>
-    <string name="welcome_1_eyebrow">ഹംസഫറിലേക്ക് സ്വാഗതം</string>
-    <string name="welcome_1_title">നിങ്ങളുടെ ഷിഫ്റ്റ് ഇവിടെ തുടങ്ങുന്നു</string>
-    <string name="welcome_1_body">ഒരിക്കൽ സൈൻ ഇൻ ചെയ്താൽ ഹംസഫർ നിങ്ങളെ ഓർക്കും. പുലർച്ചെ അഞ്ചിന് യാർഡിൽ നിന്ന് പാസ്‌വേഡ് ടൈപ്പ് ചെയ്യേണ്ട.</string>
-    <string name="welcome_2_alt">അലങ്കരിച്ച ട്രക്കിനരികിൽ ഫോണുമായി ഒരു ഡ്രൈവർ</string>
-    <string name="welcome_2_eyebrow">ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു</string>
-    <string name="welcome_2_title">സ്കാൻ ചെയ്യുക. അംഗീകാരം നേടുക. ഓടിക്കുക.</string>
-    <string name="welcome_2_body">വാഹനത്തിലെ Saarthi കോഡ് സ്കാൻ ചെയ്യുക. ട്രിപ്പ് തുടങ്ങുന്നതിന് മുമ്പ് നിങ്ങളുടെ ഫ്ലീറ്റ് നിങ്ങളെ അംഗീകരിക്കും.</string>
-    <string name="welcome_3_alt">രാത്രിയിൽ ലൈറ്റ് ഇട്ട ഒരു ട്രക്ക്</string>
-    <string name="welcome_3_eyebrow">റോഡിൽ</string>
-    <string name="welcome_3_title">റോഡിൽ വേണ്ടതെല്ലാം</string>
-    <string name="welcome_3_body">ലൈവ് മാപ്പ്, അടുത്തുള്ള ഇന്ധനം, ഓഫ്‌ലൈനായി നിങ്ങളുടെ പേപ്പറുകൾ, SOS - എല്ലാം ഒറ്റ ടാപ്പിൽ.</string>
-    <string name="welcome_previous">മുമ്പത്തേത്</string>
-    <string name="welcome_next">അടുത്തത്</string>
+    <string name="welcome_title">നിങ്ങളുടെ എല്ലാ വാഹനങ്ങളും. ഒരൊറ്റ ലളിതമായ ആപ്പ്.</string>
+    <string name="welcome_body">സ്കൂട്ടർ, ഓട്ടോ, കാർ, ടാക്സി, വാൻ, ബസ് അല്ലെങ്കിൽ ട്രക്ക്, ഉടമയ്ക്കും ഡ്രൈവർക്കും.</string>
+    <string name="welcome_start">തുടങ്ങാം</string>
     <string name="welcome_sign_in">സൈൻ ഇൻ</string>
     <string name="welcome_create">അക്കൗണ്ട് ഉണ്ടാക്കുക</string>
 
-    <string name="signin_bar">സൈൻ ഇൻ, ഘട്ടം %1$d / %2$d</string>
-    <string name="signin_eyebrow">സൈൻ ഇൻ · ഘട്ടം %1$d / %2$d</string>
     <string name="signin_email_title">വീണ്ടും സ്വാഗതം</string>
-    <string name="signin_email_lead">സൈൻ അപ്പ് ചെയ്ത ഇമെയിൽ ഉപയോഗിക്കുക. ഇതിനുശേഷം ഹംസഫർ നിങ്ങളെ ഓർക്കും.</string>
-    <string name="signin_new_prompt">ഹംസഫറിൽ പുതിയതാണോ?</string>
-    <string name="signin_password_title">നിങ്ങളുടെ പാസ്‌വേഡ് നൽകുക</string>
+    <string name="signin_email_lead">ഉടമകളും കുടുംബങ്ങളും വിൽപ്പനക്കാരും ഡ്രൈവർമാരും എല്ലാം ഇവിടെ സൈൻ ഇൻ ചെയ്യുന്നു.</string>
+    <string name="signin_home_note">ഇതിനുശേഷം വാഹക് തനിയെ നിങ്ങളുടെ ഹോം തുറക്കും.</string>
+    <string name="signin_new_prompt">പുതിയ ഡ്രൈവറാണോ?</string>
     <string name="signin_forgot">പാസ്‌വേഡ് മറന്നോ?</string>
     <string name="signin_forgot_sending">റീസെറ്റ് ലിങ്ക് അയയ്ക്കുന്നു…</string>
     <string name="signin_forgot_sent">ആ ഇമെയിൽ വിലാസത്തിൽ അക്കൗണ്ട് ഉണ്ടെങ്കിൽ, പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യാനുള്ള ലിങ്ക് ഞങ്ങൾ ഇമെയിൽ ചെയ്തിട്ടുണ്ട്.</string>
@@ -60,15 +36,13 @@
     <string name="auth_working_create">നിങ്ങളുടെ അക്കൗണ്ട് ഉണ്ടാക്കുന്നു…</string>
     <string name="auth_working_body">കണക്ഷൻ സ്ലോ ആണെങ്കിൽ കുറച്ച് സമയമെടുക്കാം. ആപ്പ് തുറന്നുവെക്കുക.</string>
 
-    <string name="register_bar">അക്കൗണ്ട് ഉണ്ടാക്കുക, ഘട്ടം %1$d / %2$d</string>
-    <string name="register_eyebrow">അക്കൗണ്ട് ഉണ്ടാക്കുക · ഘട്ടം %1$d / %2$d</string>
-    <string name="register_eyebrow_optional">അക്കൗണ്ട് ഉണ്ടാക്കുക · ഘട്ടം %1$d / %2$d · ഓപ്ഷണൽ</string>
+    <string name="register_step">ഘട്ടം %1$d / %2$d</string>
+    <string name="register_step_optional">ഘട്ടം %1$d / %2$d · ഓപ്ഷണൽ</string>
     <string name="register_have_prompt">ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ?</string>
     <string name="register_name_title">ഞങ്ങൾ നിങ്ങളെ എന്ത് വിളിക്കണം?</string>
     <string name="register_name_lead">ഇത് ഒരിക്കൽ മാത്രം ചെയ്താൽ മതി. നിങ്ങൾ വാഹനം സ്കാൻ ചെയ്ത ശേഷം ഫ്ലീറ്റ് നിങ്ങളെ അതുമായി ബന്ധിപ്പിക്കും.</string>
     <string name="field_first_name">പേര്</string>
     <string name="field_last_name">കുടുംബപ്പേര്</string>
-    <string name="register_mobile_title">നിങ്ങളുടെ മൊബൈൽ നമ്പർ</string>
     <string name="register_mobile_lead">റോഡിലായിരിക്കുമ്പോൾ ഫ്ലീറ്റിന് നിങ്ങളെ ബന്ധപ്പെടാൻ.</string>
     <string name="field_mobile">മൊബൈൽ നമ്പർ</string>
     <string name="mobile_rule">6 മുതൽ 9 വരെയുള്ള അക്കത്തിൽ തുടങ്ങുന്ന ഇന്ത്യൻ മൊബൈൽ നമ്പർ.</string>
@@ -107,9 +81,7 @@
     <string name="email_code_resend_in">%1$d സെക്കൻഡിൽ പുതിയ കോഡ് അയയ്ക്കാം</string>
     <string name="email_code_dev">ടെസ്റ്റ് ബിൽഡ്: കോഡ് %1$s ആണ്</string>
 
-
-    <string name="unlock_title">വീണ്ടും സ്വാഗതം, %1$s</string>
-    <string name="unlock_lead">തുടരാൻ ഹംസഫർ അൺലോക്ക് ചെയ്യുക.</string>
+    <string name="unlock_lead">തുടരാൻ വാഹക് അൺലോക്ക് ചെയ്യുക.</string>
     <string name="unlock_biometric">വിരലടയാളം അല്ലെങ്കിൽ മുഖം ഉപയോഗിക്കുക</string>
     <string name="unlock_password">പകരം പാസ്‌വേഡ് ഉപയോഗിക്കുക</string>
     <string name="unlock_restoring">നിങ്ങളുടെ സെഷൻ തിരികെ കൊണ്ടുവരുന്നു…</string>
@@ -134,7 +106,7 @@
     <string name="choose_scan_hint">ഡോറിലോ വിൻഡ്‌സ്ക്രീനിലോ ഉള്ള സ്റ്റിക്കറിന് മുകളിൽ ഫോൺ അനങ്ങാതെ പിടിക്കുക.</string>
     <string name="choose_quick_on">ഓൺ · മാറ്റുക</string>
     <string name="choose_quick_off">ഓഫ് · സെറ്റ് ചെയ്യുക</string>
-    <string name="camera_needed_scan">വാഹനത്തിലെ കോഡ് സ്കാൻ ചെയ്യാൻ ഹംസഫറിന് ക്യാമറ വേണം.</string>
+    <string name="camera_needed_scan">വാഹനത്തിലെ കോഡ് സ്കാൻ ചെയ്യാൻ വാഹക്കിന് ക്യാമറ വേണം.</string>
     <string name="camera_allow">ക്യാമറ അനുവദിക്കുക</string>
     <string name="join_card_title">ആദ്യം നിങ്ങളുടെ ഫ്ലീറ്റിൽ ചേരുക</string>
     <string name="join_card_body">ഇതുവരെ ഫ്ലീറ്റ് ഇല്ല, അതിനാൽ ഒരു വാഹനവും കണ്ടെത്താനാവില്ല.</string>
@@ -162,7 +134,7 @@
     <string name="photo_take">ഫോട്ടോ എടുക്കുക</string>
     <string name="photo_taking">ഫോട്ടോ എടുക്കുന്നു…</string>
     <string name="photo_failed">ക്യാമറയ്ക്ക് ഫോട്ടോ എടുക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.</string>
-    <string name="camera_needed_photo">എത്തിയതിന്റെ ഫോട്ടോ എടുക്കാൻ ഹംസഫറിന് ക്യാമറ വേണം. ക്യാമറ അനുവദിച്ച ശേഷം തിരികെ വരിക.</string>
+    <string name="camera_needed_photo">എത്തിയതിന്റെ ഫോട്ടോ എടുക്കാൻ വാഹക്കിന് ക്യാമറ വേണം. ക്യാമറ അനുവദിച്ച ശേഷം തിരികെ വരിക.</string>
     <string name="photo_preview_title">എത്തിയതിന്റെ നിങ്ങളുടെ ഫോട്ടോ</string>
     <string name="photo_preview_alt">നിങ്ങൾ ഇപ്പോൾ എടുത്ത ഫോട്ടോ</string>
     <string name="photo_retake">വീണ്ടും എടുക്കുക</string>
@@ -182,7 +154,7 @@
     <string name="awaiting_step_fleet">നിങ്ങളുടെ ഫ്ലീറ്റിനായി കാത്തിരിക്കുന്നു</string>
     <string name="awaiting_step_fleet_sub">ഓഫീസിലെ ആരെങ്കിലും നിങ്ങളുടെ ഫോട്ടോ പരിശോധിക്കും</string>
     <string name="awaiting_step_trip">ട്രിപ്പ് തുടങ്ങുന്നു</string>
-    <string name="awaiting_step_trip_sub">ഹംസഫർ നിങ്ങളുടെ ഡാഷ്‌ബോർഡ് തുറക്കും</string>
+    <string name="awaiting_step_trip_sub">വാഹക് നിങ്ങളുടെ ഡാഷ്‌ബോർഡ് തുറക്കും</string>
     <string name="awaiting_cancel">ഈ അഭ്യർത്ഥന റദ്ദാക്കുക</string>
     <string name="rejected_eyebrow">നിങ്ങളുടെ ഫ്ലീറ്റ് തീരുമാനിച്ചു</string>
     <string name="rejected_title">അഭ്യർത്ഥന നിരസിച്ചു</string>
@@ -225,19 +197,15 @@
     <string name="reporting_live">നിങ്ങളുടെ ഫ്ലീറ്റിലേക്ക് ലൈവായി റിപ്പോർട്ട് ചെയ്യുന്നു</string>
     <string name="reporting_saved">സിഗ്നൽ തിരികെ വരുന്നത് വരെ ഈ ഫോണിൽ സേവ് ചെയ്യുന്നു</string>
     <string name="reporting_connecting">നിങ്ങളുടെ ഫ്ലീറ്റുമായി ബന്ധപ്പെടുന്നു…</string>
-    <string name="reporting_live_short">ഫ്ലീറ്റിലേക്ക് ലൈവ്</string>
     <string name="reporting_not_yet">ഇതുവരെ റിപ്പോർട്ട് ചെയ്യുന്നില്ല</string>
 
     <string name="home_greeting">നമസ്കാരം, %1$s</string>
-    <string name="home_current_tracking">നിലവിലെ ട്രാക്കിംഗ്</string>
     <string name="home_open_map">മാപ്പ് തുറക്കുക</string>
     <string name="hours_break_soon">നിങ്ങൾ %1$s ആയി ഓടിക്കുന്നു. ഉടൻ ഒരു ബ്രേക്ക് വേണം - നിർത്താൻ ഒരു സ്ഥലം നോക്കിത്തുടങ്ങുക.</string>
     <string name="hours_break_due">ബ്രേക്ക് ഇല്ലാതെ നിങ്ങൾ %1$s ആയി ഓടിക്കുന്നു. സുരക്ഷിതമായ സ്ഥലത്ത് നിർത്തി വിശ്രമിക്കുക.</string>
     <string name="hours_shift_soon">ഇന്ന് %1$s സ്റ്റിയറിംഗിൽ. നിങ്ങളുടെ ദിവസ പരിധി അടുത്തു.</string>
     <string name="hours_shift_due">ഇന്ന് %1$s സ്റ്റിയറിംഗിൽ. അതാണ് പരിധി - സുരക്ഷിതമായി കഴിയുമ്പോൾ ഷിഫ്റ്റ് അവസാനിപ്പിക്കുക.</string>
     <string name="stat_fuel">ഇന്ധനം</string>
-    <string name="stat_today">ഇന്ന്</string>
-    <string name="stat_at_wheel">സ്റ്റിയറിംഗിൽ</string>
     <string name="fuel_diesel">ഡീസൽ</string>
     <string name="fuel_petrol">പെട്രോൾ</string>
     <string name="fuel_cng">CNG</string>
@@ -257,7 +225,7 @@
     <string name="dispatch_stops">സ്റ്റോപ്പുകൾ</string>
     <string name="dispatch_from_fleet">നിങ്ങളുടെ ഫ്ലീറ്റിൽ നിന്ന്</string>
     <string name="dispatch_other_driver">നിങ്ങളുടെ ഫ്ലീറ്റ് ഈ ട്രിപ്പ് മറ്റൊരു ഡ്രൈവർക്ക് ഏൽപ്പിച്ചു. പുറപ്പെടുന്നതിന് മുമ്പ് അവരോട് ചോദിക്കുക.</string>
-    <string name="dispatch_no_route">ഹംസഫറിന് ഇതുവരെ റൂട്ട് കണ്ടെത്താനായില്ല. ഈ വാഹനം എവിടെയാണെന്ന് അറിയണം, അതിനാൽ ആകാശം തെളിഞ്ഞു കാണുന്ന സ്ഥലത്തേക്ക് മാറി വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="dispatch_no_route">വാഹക്കിന് ഇതുവരെ റൂട്ട് കണ്ടെത്താനായില്ല. ഈ വാഹനം എവിടെയാണെന്ന് അറിയണം, അതിനാൽ ആകാശം തെളിഞ്ഞു കാണുന്ന സ്ഥലത്തേക്ക് മാറി വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="dispatch_show_way">വഴി കാണിക്കൂ</string>
     <string name="dispatch_routing">റൂട്ട് കണ്ടെത്തുന്നു…</string>
     <string name="home_quick_actions">ക്വിക്ക് ആക്ഷനുകൾ</string>
@@ -269,7 +237,7 @@
     <string name="home_ready_body">നിങ്ങളുടെ സുരക്ഷാ പരിശോധന കഴിഞ്ഞു. പുറപ്പെടുമ്പോൾ സ്ലൈഡ് ചെയ്യുക.</string>
     <string name="slide_start_trip">ട്രിപ്പ് തുടങ്ങാൻ സ്ലൈഡ് ചെയ്യുക</string>
     <string name="home_active_title">ട്രിപ്പ് നടക്കുന്നു</string>
-    <string name="home_active_body">ഹംസഫർ ഈ വാഹനത്തിനായി റിപ്പോർട്ട് ചെയ്യുന്നു. മാപ്പിനും എഞ്ചിൻ റീഡിംഗുകൾക്കും ലൈവ് വ്യൂ തുറക്കുക.</string>
+    <string name="home_active_body">വാഹക് ഈ വാഹനത്തിനായി റിപ്പോർട്ട് ചെയ്യുന്നു. മാപ്പിനും എഞ്ചിൻ റീഡിംഗുകൾക്കും ലൈവ് വ്യൂ തുറക്കുക.</string>
     <string name="slide_open_live">ലൈവ് വ്യൂ തുറക്കാൻ സ്ലൈഡ് ചെയ്യുക</string>
     <string name="home_next_step">അടുത്ത ഘട്ടം</string>
     <string name="next_step_awaiting">നിങ്ങളുടെ ഫ്ലീറ്റ് തീരുമാനിക്കുകയാണ്. അവർ തീരുമാനിച്ചാലുടൻ ഈ സ്ക്രീൻ തനിയെ മുന്നോട്ട് പോകും.</string>
@@ -343,7 +311,7 @@
     <string name="offline_new_area">പുതിയ സ്ഥലം സേവ് ചെയ്യുക</string>
     <string name="offline_delete">ഡിലീറ്റ് ചെയ്യുക</string>
     <string name="offline_failed">മാപ്പ് സേവ് ചെയ്യാനായില്ല. %1$s</string>
-    <string name="offline_no_position">നിങ്ങൾ എവിടെയാണെന്ന് ഹംസഫറിന് ആദ്യം അറിയണം. ആകാശം തെളിഞ്ഞു കാണുന്ന സ്ഥലത്തേക്ക് മാറുക.</string>
+    <string name="offline_no_position">നിങ്ങൾ എവിടെയാണെന്ന് വാഹക്കിന് ആദ്യം അറിയണം. ആകാശം തെളിഞ്ഞു കാണുന്ന സ്ഥലത്തേക്ക് മാറുക.</string>
     <string name="shift_end_body">ട്രിപ്പ് അവസാനിപ്പിക്കുമ്പോൾ ഫ്ലീറ്റിനായി ഈ യാത്ര ക്ലോസ് ചെയ്യും.</string>
     <string name="slide_end_trip">ട്രിപ്പ് അവസാനിപ്പിക്കാൻ സ്ലൈഡ് ചെയ്യുക</string>
     <string name="shift_checks_body">ട്രിപ്പ് തുടങ്ങുന്നതിന് മുമ്പ് ഹോമിൽ നിന്ന് സുരക്ഷാ പരിശോധന പൂർത്തിയാക്കുക.</string>
@@ -360,7 +328,7 @@
     <string name="toast_trip_started">ട്രിപ്പ് തുടങ്ങി. സുരക്ഷിതമായി ഓടിക്കുക.</string>
     <string name="toast_trip_ended">ട്രിപ്പ് അവസാനിച്ചു. രേഖ നിങ്ങളുടെ ഫ്ലീറ്റിന്റെ പക്കലുണ്ട്.</string>
     <string name="toast_route_drawn">%1$s-ലേക്കുള്ള റൂട്ട് മാപ്പിൽ വരച്ചു.</string>
-    <string name="toast_route_failed">അവിടേക്കുള്ള റൂട്ട് ഹംസഫറിന് കണ്ടെത്താനായില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="toast_route_failed">അവിടേക്കുള്ള റൂട്ട് വാഹക്കിന് കണ്ടെത്താനായില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
     <string name="toast_instruments_on">മീറ്ററുകൾ വീണ്ടും മാപ്പിലുണ്ട്.</string>
     <string name="toast_instruments_off">മീറ്ററുകൾ മാപ്പിൽ നിന്ന് മറച്ചു.</string>
     <string name="sos_title">എമർജൻസി അറിയിക്കണോ?</string>
@@ -405,15 +373,13 @@
     <string name="app_lock_prompt_title">ആപ്പ് ലോക്ക് ഓണാക്കുക</string>
     <string name="app_lock_prompt_subtitle">ഇത് നിങ്ങളാണെന്ന് സ്ഥിരീകരിക്കുക</string>
     <string name="lock_prompt_subtitle">നിങ്ങളുടെ വിരലടയാളം, മുഖം അല്ലെങ്കിൽ സ്ക്രീൻ ലോക്ക് ഉപയോഗിക്കുക</string>
-    <string name="lock_locked">ലോക്ക് ചെയ്തിരിക്കുന്നു</string>
-    <string name="lock_unlock">അൺലോക്ക് ചെയ്യുക</string>
     <string name="unreachable_title">കണക്ഷൻ ഇല്ല</string>
-    <string name="unreachable_body">നിങ്ങൾ ഇപ്പോഴും സൈൻ ഇൻ ചെയ്തിരിക്കുന്നു. സിഗ്നൽ കിട്ടിയാലുടൻ ഹംസഫർ സ്വയം തുടരും.</string>
+    <string name="unreachable_body">നിങ്ങൾ ഇപ്പോഴും സൈൻ ഇൻ ചെയ്തിരിക്കുന്നു. സിഗ്നൽ കിട്ടിയാലുടൻ വാഹക് സ്വയം തുടരും.</string>
     <string name="profile_sign_out">ഈ ഫോണിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യുക</string>
     <string name="profile_sign_out_note">തിരികെ കയറാൻ പാസ്‌വേഡ് വേണ്ടിവരും.</string>
     <string name="sign_out_title">ഈ ഫോണിൽ നിന്ന് സൈൻ ഔട്ട് ചെയ്യണോ?</string>
     <string name="sign_out_body">തിരികെ കയറാൻ പാസ്‌വേഡ് വേണ്ടിവരും.</string>
-    <string name="biometric_unlock_title">ഹംസഫർ അൺലോക്ക് ചെയ്യുക</string>
+    <string name="biometric_unlock_title">വാഹക് അൺലോക്ക് ചെയ്യുക</string>
     <string name="biometric_unlock_sub">തുടരാൻ വിരലടയാളമോ മുഖമോ ഉപയോഗിക്കുക</string>
     <string name="biometric_use_pin">PIN ഉപയോഗിക്കുക</string>
 
@@ -507,4 +473,8 @@
     <string name="arrival_confirm">എത്തി</string>
     <string name="arrival_confirming">രേഖപ്പെടുത്തുന്നു…</string>
     <string name="arrival_failed">Saarthi-യുമായി ബന്ധപ്പെടാനായില്ല. അൽപ്പം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="profile_open_business">എന്റെ ബിസിനസ്സ് തുറക്കുക</string>
+    <string name="stat_at_wheel_today">ഇന്ന് ഓടിച്ച സമയം</string>
+    <string name="home_live">ലൈവ്</string>
+    <string name="home_score_line">സുരക്ഷിത ഡ്രൈവിംഗും ബാഡ്ജുകളും</string>
 </resources>

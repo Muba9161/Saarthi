@@ -39,7 +39,7 @@
 
     <!-- Opening a paper -->
     <string name="papers_open_action">Open</string>
-    <string name="papers_opening">Opening %1$s.</string>
+    <string name="driver_papers_opening">Opening %1$s.</string>
     <string name="papers_not_saved">That one is not on this phone yet. Open it once where there is a signal and it will stay.</string>
     <string name="papers_no_viewer">Nothing on this phone can open this kind of file. Install a PDF or image viewer, then try again.</string>
 
@@ -97,18 +97,18 @@
     <string name="papers_rc_permit">Permit</string>
     <string name="papers_rc_national_permit">National permit</string>
     <string name="papers_rc_owner">Owner</string>
-    <string name="papers_rc_registered">Registered on</string>
+    <string name="driver_papers_rc_registered">Registered on</string>
     <string name="papers_rc_status">Status</string>
     <string name="papers_rc_class">Class</string>
     <string name="papers_rc_fuel">Fuel</string>
     <string name="papers_rc_colour">Colour</string>
-    <string name="papers_rc_made">Manufactured</string>
-    <string name="papers_rc_chassis">Chassis no.</string>
-    <string name="papers_rc_engine">Engine no.</string>
-    <string name="papers_rc_rto">Registering authority</string>
+    <string name="driver_papers_rc_made">Manufactured</string>
+    <string name="driver_papers_rc_chassis">Chassis no.</string>
+    <string name="driver_papers_rc_engine">Engine no.</string>
+    <string name="driver_papers_rc_rto">Registering authority</string>
     <string name="papers_rc_seats">Seats</string>
     <string name="papers_rc_weight">Gross weight</string>
-    <string name="papers_rc_financer">Financed by</string>
+    <string name="driver_papers_rc_financer">Financed by</string>
     <string name="papers_rc_blacklist">Blacklist</string>
     <string name="papers_rc_note">A copy of the RTO record for reference. Carry the original RC or its DigiLocker copy when you drive.</string>
     <string name="papers_licence_title">Driving licence</string>

@@ -32,16 +32,15 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.BrandLockup
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LiveDot
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.MapInk
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SosButton
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.design.CircleButton
+import com.saarthi.design.IconWell
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LiveDot
+import com.saarthi.design.Lucide
+import com.saarthi.design.MapInk
+import com.saarthi.design.SType
+import com.saarthi.design.SosButton
+import com.saarthi.design.pressable
 import com.saarthi.driver.ui.shift.Link
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -135,7 +134,6 @@ fun MapTopBar(
             ink = MapInk.fg,
             elevated = false,
         )
-        BrandLockup(height = 48.dp, plated = true)
         Box(Modifier.weight(1f)) { PlateLine(plate, link, vehicleType) }
         SosButton(onSos)
     }

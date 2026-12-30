@@ -14,9 +14,9 @@
     <string name="adapter_no_radio_title">આ ફોનમાં બ્લૂટૂથ નથી</string>
     <string name="adapter_no_radio_body">આ ફોન વાહન એડેપ્ટર સાથે જોડાઈ શકતો નથી.</string>
     <string name="adapter_permission_title">બ્લૂટૂથની મંજૂરી આપો</string>
-    <string name="adapter_permission_body">એડેપ્ટર સાથે વાત કરતાં પહેલાં હમસફરને નજીકનાં ડિવાઇસ સાથે જોડાવાની મંજૂરી જોઈએ.</string>
+    <string name="adapter_permission_body">એડેપ્ટર સાથે વાત કરતાં પહેલાં વાહકને નજીકનાં ડિવાઇસ સાથે જોડાવાની મંજૂરી જોઈએ.</string>
     <string name="adapter_permission_allow">મંજૂરી આપો</string>
-    <string name="adapter_permission_refused">મંજૂરી નકારાઈ. તમારા ફોનના સેટિંગ્સમાં હમસફર માટે નજીકનાં ડિવાઇસની મંજૂરી આપો.</string>
+    <string name="adapter_permission_refused">મંજૂરી નકારાઈ. તમારા ફોનના સેટિંગ્સમાં વાહક માટે નજીકનાં ડિવાઇસની મંજૂરી આપો.</string>
     <string name="adapter_open_app_settings">સેટિંગ્સ ખોલો</string>
     <string name="adapter_off_title">બ્લૂટૂથ બંધ છે</string>
     <string name="adapter_off_body">એડેપ્ટર સાથે જોડાવા બ્લૂટૂથ ચાલુ કરો.</string>

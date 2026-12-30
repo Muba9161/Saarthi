@@ -29,21 +29,20 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.saarthi.driver.R
 import com.saarthi.driver.ride.RideSharePolicy
-import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.design.AppName
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.SaarthiCard
-import com.saarthi.driver.ui.design.StepHeader
-import com.saarthi.driver.ui.design.StepScreen
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
+import com.saarthi.design.AppName
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SaarthiCard
+import com.saarthi.design.StepHeader
+import com.saarthi.design.StepScreen
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import com.saarthi.driver.ui.start.ErrorAlert
 import com.saarthi.driver.ui.start.StartBackLink
 
@@ -61,11 +60,11 @@ import com.saarthi.driver.ui.start.StartBackLink
  * the person most likely to want the ride on their own map.
  */
 @Composable
-fun ShareSetupScreen(viewModel: DriverViewModel, plate: String) {
+fun ShareSetupScreen(host: RideHost, plate: String) {
     val c = Saarthi.colors
-    val busy by viewModel.busy.collectAsState()
-    val error by viewModel.error.collectAsState()
-    val ownerAccount by viewModel.sharing.hasOwnerAccount.collectAsState()
+    val busy by host.busy.collectAsState()
+    val error by host.error.collectAsState()
+    val ownerAccount by host.sharing.hasOwnerAccount.collectAsState()
 
     var withSelf by rememberSaveable { mutableStateOf(true) }
     val entries = rememberSaveable(saver = EntriesSaver) { mutableStateListOf("") }
@@ -79,13 +78,13 @@ fun ShareSetupScreen(viewModel: DriverViewModel, plate: String) {
     var added by remember { mutableIntStateOf(0) }
     LaunchedEffect(added) { if (added > 0) runCatching { newest.requestFocus() } }
 
-    val back = { viewModel.sharing.backToVehicle(plate) }
+    val back = { host.sharing.backToVehicle(plate) }
     BackHandler(enabled = !busy, onBack = back)
 
     val start: () -> Unit = {
         checked = true
         val contacts = RideSharePolicy.contactsOf(entries)
-        if (contacts != null && !busy) viewModel.sharing.start(plate, contacts, withSelf)
+        if (contacts != null && !busy) host.sharing.start(plate, contacts, withSelf)
     }
 
     StepScreen(scroll = true) {
@@ -121,7 +120,7 @@ fun ShareSetupScreen(viewModel: DriverViewModel, plate: String) {
                     value = entry,
                     onValueChange = {
                         entries[index] = it
-                        if (error != null) viewModel.clearError()
+                        if (error != null) host.clearError()
                     },
                     checked = checked,
                     onRemove = if (entries.size > 1) ({ entries.removeAt(index) }) else null,

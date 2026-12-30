@@ -10,41 +10,42 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import com.saarthi.core.CoreConfig
+import com.saarthi.core.domain.TrailPoint
 import com.saarthi.core.network.RouteStepDto
 import com.saarthi.core.telemetry.Metric
 import com.saarthi.core.ui.MapLook
 import com.saarthi.core.ui.TerminalMap
 import com.saarthi.core.ui.TerminalViewModel
-import com.saarthi.core.domain.TrailPoint
-import com.saarthi.driver.BuildConfig
+import com.saarthi.design.Lucide
+import com.saarthi.design.Saarthi
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.Lucide
-import kotlinx.coroutines.delay
 import java.util.Locale
+import kotlinx.coroutines.delay
 
 /**
- * The live map as the design draws it: the top-down vehicle pins with an indigo
- * glow, an indigo route with a soft wide casing, and a saffron end point. The
+ * The live map as the design draws it: the top-down vehicle pins in an orange
+ * glow, an orange route with a soft wide casing, and a white end point in an
+ * orange ring. The
  * credits are printed by the screens themselves, clear of their own panels.
  */
-val HumsafarMapLook = MapLook(
+val VahakMapLook = MapLook(
     truckMarker = R.drawable.pin_truck,
     busMarker = R.drawable.pin_bus,
     carMarker = R.drawable.pin_car,
     autoMarker = R.drawable.pin_car,
     markerScale = 1f,
-    haloColor = "#727FF3",
+    haloColor = "#FF6B35",
     haloOpacity = 0.28f,
     haloRadius = 24f,
-    routeColor = "#727FF3",
+    routeColor = "#FF6B35",
     routeWidth = 5f,
-    casingColor = "#727FF3",
+    casingColor = "#FF6B35",
     casingOpacity = 0.28f,
     casingWidth = 16f,
-    destinationColor = "#FE5D09",
+    destinationColor = "#FFFFFF",
     destinationRadius = 8f,
-    destinationRing = "rgba(254,93,9,0.22)",
+    destinationRing = "rgba(255,90,31,0.45)",
     destinationRingWidth = 10f,
     nativeAttribution = false,
 )
@@ -96,7 +97,7 @@ fun rememberMapCamera(navigation: TerminalViewModel.NavigationUi): MapCamera {
 }
 
 /**
- * The shared map engine, dressed in [HumsafarMapLook] and driven by the cockpit.
+ * The shared map engine, dressed in [VahakMapLook] and driven by the cockpit.
  *
  * The basemap follows the app's theme, and the covered path is drawn under the
  * route: blue with no trip, green on the trip's planned route, red off it.
@@ -124,7 +125,7 @@ fun LiveMap(
         previewingRoute = navigation.previewing,
         frameRouteRequest = camera.frameRequest,
         vehicleType = state.server?.vehicle?.vehicleType,
-        look = HumsafarMapLook,
+        look = VahakMapLook,
         modifier = modifier,
         trail = trail,
         styleUrl = mapStyleUrl(),
@@ -134,12 +135,12 @@ fun LiveMap(
 /** The basemap for the current theme. */
 @Composable
 fun mapStyleUrl(): String =
-    if (Saarthi.colors.dark) BuildConfig.MAP_STYLE_URL else BuildConfig.MAP_STYLE_URL_LIGHT
+    if (Saarthi.colors.dark) CoreConfig.mapStyleUrl else CoreConfig.mapStyleUrlLight
 
 /** "Truck", "Bus" or "Car" — from the same grouping that picks the map pin. */
 @Composable
 fun vehicleWord(vehicleType: String?): String = stringResource(
-    when (HumsafarMapLook.markerFor(vehicleType)) {
+    when (VahakMapLook.markerFor(vehicleType)) {
         R.drawable.pin_car -> R.string.vehicle_car
         R.drawable.pin_bus -> R.string.vehicle_bus
         else -> R.string.vehicle_truck

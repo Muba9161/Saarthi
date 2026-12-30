@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="score_title">என் மதிப்பெண்</string>
+    <string name="score_lead">உங்கள் ஓட்டுதல் எப்படி மதிப்பிடப்படுகிறது, நீங்கள் பெற்றவை, அடுத்து என்ன என்பவை.</string>
+    <string name="score_card_title">ஓட்டுநர் மதிப்பெண்</string>
+    <string name="score_card_open">பேட்ஜ்கள், தொடர் மற்றும் சமீபத்திய மாற்றங்கள்</string>
+    <string name="score_out_of">100-க்கு</string>
+    <string name="score_band_excellent">மிகச் சிறப்பு</string>
+    <string name="score_band_good">நன்று</string>
+    <string name="score_band_fair">பரவாயில்லை</string>
+    <string name="score_band_at_risk">ஆபத்தில்</string>
+
+    <string name="score_category_safety">பாதுகாப்பு</string>
+    <string name="score_category_reliability">நம்பகத்தன்மை</string>
+    <string name="score_category_timeliness">நேரம் தவறாமை</string>
+    <string name="score_category_compliance">விதிமுறை கடைப்பிடித்தல்</string>
+    <string name="score_category_vehicle_care">வண்டிப் பராமரிப்பு</string>
+    <string name="score_loading">உங்கள் மதிப்பெண் ஏற்றப்படுகிறது</string>
+
+    <string name="score_streak_title">பாதுகாப்பான ஓட்டுதல் தொடர்</string>
+    <plurals name="score_streak_trips">
+        <item quantity="one">தொடர்ந்து %1$d பாதுகாப்பான பயணம்</item>
+        <item quantity="other">தொடர்ந்து %1$d பாதுகாப்பான பயணங்கள்</item>
+    </plurals>
+    <plurals name="score_streak_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">தொடர்ந்து பாதுகாப்பான பயணம்</item>
+        <item quantity="other">தொடர்ந்து பாதுகாப்பான பயணங்கள்</item>
+    </plurals>
+    <plurals name="score_streak_to_next">
+        <item quantity="one">%2$d-ஐ அடைய இன்னும் %1$d பாதுகாப்பான பயணம்.</item>
+        <item quantity="other">%2$d-ஐ அடைய இன்னும் %1$d பாதுகாப்பான பயணங்கள்.</item>
+    </plurals>
+    <string name="score_streak_start">அதிவேகம் அல்லது கடுமையான ஓட்டுதல் இல்லாமல் ஒரு பயணத்தை முடித்து உங்கள் தொடரைத் தொடங்குங்கள்.</string>
+    <string name="score_streak_top">எல்லா மைல்கற்களையும் எட்டிவிட்டீர்கள். இப்படியே தொடருங்கள்.</string>
+    <string name="score_streak_stop">%1$d பயணங்கள்</string>
+    <string name="score_streak_stop_reached">%1$d பயணங்கள், எட்டியது</string>
+    <string name="score_streak_stop_next">%1$d பயணங்கள், அடுத்த மைல்கல்</string>
+
+    <string name="score_badges_title">பேட்ஜ்கள்</string>
+    <string name="score_badges_count">%2$d-இல் %1$d பெற்றவை</string>
+    <string name="score_badge_earned_on">%1$s அன்று பெற்றது</string>
+    <string name="score_badge_locked">இன்னும் பெறவில்லை</string>
+    <string name="score_badge_progress">%1$d%% முடிந்தது</string>
+    <string name="score_badge_how">எப்படிப் பெறுவது</string>
+    <string name="score_tier_gold">தங்கம்</string>
+    <string name="score_tier_silver">வெள்ளி</string>
+    <string name="score_tier_bronze">வெண்கலம்</string>
+
+    <string name="score_events_title">சமீபத்திய மாற்றங்கள்</string>
+    <string name="score_events_empty">உங்கள் மதிப்பெண்ணில் இன்னும் மாற்றம் எதுவும் இல்லை.</string>
+    <string name="score_dispute">மறுப்பு தெரிவி</string>
+    <string name="score_dispute_pending">பரிசீலனையில்</string>
+    <string name="score_dispute_accepted">ஏற்கப்பட்டது, புள்ளிகள் திரும்பின</string>
+    <string name="score_dispute_rejected">ஏற்கப்படவில்லை</string>
+    <string name="score_dispute_note">ஃப்ளீட் மேலாளர்: %1$s</string>
+    <string name="score_dispute_title">இந்தக் கழிவுக்கு மறுப்பு தெரிவி</string>
+    <string name="score_dispute_body">என்ன நடந்தது என்பதை உங்கள் ஃப்ளீட் மேலாளரிடம் சொல்லுங்கள். அவர் ஒப்புக்கொண்டால் புள்ளிகள் திரும்பக் கிடைக்கும்.</string>
+    <string name="score_dispute_label">என்ன நடந்தது</string>
+    <string name="score_dispute_hint">குறைந்தது 10 எழுத்துகள்</string>
+    <string name="score_dispute_send">என் ஃப்ளீட்டுக்கு அனுப்பு</string>
+    <string name="score_dispute_sending">அனுப்பப்படுகிறது…</string>
+    <string name="score_dispute_sent">உங்கள் ஃப்ளீட் மேலாளருக்கு அனுப்பப்பட்டது.</string>
+    <string name="score_dispute_failed">மறுப்பை அனுப்ப முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.</string>
+
+    <string name="score_failed">உங்கள் மதிப்பெண்ணைப் பெற முடியவில்லை. சிறிது நேரம் கழித்து மீண்டும் முயலுங்கள்.</string>
+    <string name="score_offline">நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். சிக்னல் கிடைத்ததும் உங்கள் மதிப்பெண் தெரியும்.</string>
+</resources>

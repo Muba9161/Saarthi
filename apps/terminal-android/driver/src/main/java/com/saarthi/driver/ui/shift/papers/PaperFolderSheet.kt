@@ -42,15 +42,15 @@ import com.saarthi.core.network.PapersWalletDto
 import com.saarthi.core.network.VehiclePhotoDto
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.SaarthiDriverApp
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.Hint
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.driver.DriverApp
+import com.saarthi.design.CircleButton
+import com.saarthi.design.Hint
+import com.saarthi.design.LineIcon
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.card
+import com.saarthi.design.pressable
 import com.saarthi.driver.ui.shift.flow.FlowPanel
 import com.saarthi.driver.ui.shift.flow.FlowTopBar
 
@@ -118,7 +118,7 @@ private fun ColumnScope.FolderContent(
 @Composable
 private fun FolderFiles(folder: PaperFolderDto, wallet: PapersWalletDto) {
     val context = LocalContext.current
-    val cache = remember(context) { (context.applicationContext as SaarthiDriverApp).papers }
+    val cache = remember(context) { DriverApp.from(context).papers }
     val onPhone by cache.cached.collectAsState()
     var opened by remember { mutableStateOf<Pair<String, PaperOpening>?>(null) }
 
@@ -141,7 +141,7 @@ private fun FolderFiles(folder: PaperFolderDto, wallet: PapersWalletDto) {
     opened?.let { (title, result) ->
         PaperNotice(
             when (result) {
-                PaperOpening.OPENED -> stringResource(R.string.papers_opening, title)
+                PaperOpening.OPENED -> stringResource(R.string.driver_papers_opening, title)
                 PaperOpening.NOT_ON_PHONE -> stringResource(R.string.papers_not_saved)
                 PaperOpening.NO_VIEWER -> stringResource(R.string.papers_no_viewer)
             },
@@ -239,7 +239,7 @@ private fun QrSticker(dataUri: String?, label: String?, papers: PapersViewModel)
     Column(
         Modifier
             .fillMaxWidth()
-            .card(radius = 24.dp)
+            .card(radius = 26.dp)
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),

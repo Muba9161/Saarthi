@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="score_title">എന്റെ സ്കോർ</string>
+    <string name="score_lead">നിങ്ങളുടെ ഡ്രൈവിംഗിന് സ്കോർ കണക്കാക്കുന്നത് എങ്ങനെ, നിങ്ങൾ നേടിയത് എന്ത്, അടുത്തത് എന്ത് എന്നിവ.</string>
+    <string name="score_card_title">ഡ്രൈവർ സ്കോർ</string>
+    <string name="score_card_open">ബാഡ്ജുകൾ, സ്ട്രീക്ക്, പുതിയ മാറ്റങ്ങൾ</string>
+    <string name="score_out_of">100-ൽ</string>
+    <string name="score_band_excellent">മികച്ചത്</string>
+    <string name="score_band_good">നല്ലത്</string>
+    <string name="score_band_fair">തരക്കേടില്ല</string>
+    <string name="score_band_at_risk">അപകടസാധ്യതയിൽ</string>
+
+    <string name="score_category_safety">സുരക്ഷ</string>
+    <string name="score_category_reliability">വിശ്വാസ്യത</string>
+    <string name="score_category_timeliness">സമയനിഷ്ഠ</string>
+    <string name="score_category_compliance">നിയമപാലനം</string>
+    <string name="score_category_vehicle_care">വാഹന പരിചരണം</string>
+    <string name="score_loading">നിങ്ങളുടെ സ്കോർ ലോഡ് ചെയ്യുന്നു</string>
+
+    <string name="score_streak_title">സുരക്ഷിത ഡ്രൈവിംഗ് സ്ട്രീക്ക്</string>
+    <plurals name="score_streak_trips">
+        <item quantity="one">തുടർച്ചയായി %1$d സുരക്ഷിത ട്രിപ്പ്</item>
+        <item quantity="other">തുടർച്ചയായി %1$d സുരക്ഷിത ട്രിപ്പുകൾ</item>
+    </plurals>
+    <plurals name="score_streak_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">തുടർച്ചയായ സുരക്ഷിത ട്രിപ്പ്</item>
+        <item quantity="other">തുടർച്ചയായ സുരക്ഷിത ട്രിപ്പുകൾ</item>
+    </plurals>
+    <plurals name="score_streak_to_next">
+        <item quantity="one">%2$d-ൽ എത്താൻ ഇനി %1$d സുരക്ഷിത ട്രിപ്പ് കൂടി.</item>
+        <item quantity="other">%2$d-ൽ എത്താൻ ഇനി %1$d സുരക്ഷിത ട്രിപ്പുകൾ കൂടി.</item>
+    </plurals>
+    <string name="score_streak_start">അമിതവേഗമോ പരുക്കൻ ഡ്രൈവിംഗോ ഇല്ലാതെ ഒരു ട്രിപ്പ് പൂർത്തിയാക്കി നിങ്ങളുടെ സ്ട്രീക്ക് തുടങ്ങൂ.</string>
+    <string name="score_streak_top">എല്ലാ നാഴികക്കല്ലുകളും പിന്നിട്ടു. ഇങ്ങനെ തന്നെ തുടരൂ.</string>
+    <string name="score_streak_stop">%1$d ട്രിപ്പുകൾ</string>
+    <string name="score_streak_stop_reached">%1$d ട്രിപ്പുകൾ, എത്തി</string>
+    <string name="score_streak_stop_next">%1$d ട്രിപ്പുകൾ, അടുത്ത നാഴികക്കല്ല്</string>
+
+    <string name="score_badges_title">ബാഡ്ജുകൾ</string>
+    <string name="score_badges_count">%2$d-ൽ %1$d നേടി</string>
+    <string name="score_badge_earned_on">%1$s-ന് നേടി</string>
+    <string name="score_badge_locked">ഇതുവരെ നേടിയിട്ടില്ല</string>
+    <string name="score_badge_progress">%1$d%% പൂർത്തിയായി</string>
+    <string name="score_badge_how">എങ്ങനെ നേടാം</string>
+    <string name="score_tier_gold">ഗോൾഡ്</string>
+    <string name="score_tier_silver">സിൽവർ</string>
+    <string name="score_tier_bronze">ബ്രോൺസ്</string>
+
+    <string name="score_events_title">പുതിയ മാറ്റങ്ങൾ</string>
+    <string name="score_events_empty">നിങ്ങളുടെ സ്കോറിൽ ഇതുവരെ മാറ്റമൊന്നുമില്ല.</string>
+    <string name="score_dispute">എതിർപ്പ് അറിയിക്കുക</string>
+    <string name="score_dispute_pending">പരിശോധനയിലാണ്</string>
+    <string name="score_dispute_accepted">അംഗീകരിച്ചു, പോയിന്റുകൾ തിരികെ കിട്ടി</string>
+    <string name="score_dispute_rejected">അംഗീകരിച്ചില്ല</string>
+    <string name="score_dispute_note">ഫ്ലീറ്റ് മാനേജർ: %1$s</string>
+    <string name="score_dispute_title">ഈ കുറവിനോട് എതിർപ്പ് അറിയിക്കുക</string>
+    <string name="score_dispute_body">എന്താണ് സംഭവിച്ചതെന്ന് നിങ്ങളുടെ ഫ്ലീറ്റ് മാനേജറോട് പറയൂ. അവർ സമ്മതിച്ചാൽ പോയിന്റുകൾ തിരികെ കിട്ടും.</string>
+    <string name="score_dispute_label">എന്താണ് സംഭവിച്ചത്</string>
+    <string name="score_dispute_hint">കുറഞ്ഞത് 10 അക്ഷരങ്ങൾ</string>
+    <string name="score_dispute_send">എന്റെ ഫ്ലീറ്റിന് അയയ്ക്കുക</string>
+    <string name="score_dispute_sending">അയയ്ക്കുന്നു…</string>
+    <string name="score_dispute_sent">നിങ്ങളുടെ ഫ്ലീറ്റ് മാനേജർക്ക് അയച്ചു.</string>
+    <string name="score_dispute_failed">എതിർപ്പ് അയയ്ക്കാനായില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ.</string>
+
+    <string name="score_failed">നിങ്ങളുടെ സ്കോർ ലഭ്യമാക്കാനായില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കൂ.</string>
+    <string name="score_offline">നിങ്ങൾ ഓഫ്‌ലൈനിലാണ്. സിഗ്നൽ കിട്ടിയാലുടൻ നിങ്ങളുടെ സ്കോർ കാണാം.</string>
+</resources>

@@ -52,26 +52,25 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.saarthi.core.telemetry.Position
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Brand
-import com.saarthi.driver.ui.design.BrandLockup
-import com.saarthi.driver.ui.design.BottomSheet
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.InlineSpinner
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.PlateMono
-import com.saarthi.driver.ui.design.RippleRings
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SystemBars
-import com.saarthi.driver.ui.design.Toast
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rememberLoop
-import com.saarthi.driver.ui.design.rise
+import com.saarthi.design.Brand
+import com.saarthi.design.BottomSheet
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.CircleButton
+import com.saarthi.design.Ease
+import com.saarthi.design.InlineSpinner
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.PlateMono
+import com.saarthi.design.RippleRings
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SystemBars
+import com.saarthi.design.Toast
+import com.saarthi.design.pressable
+import com.saarthi.design.rememberLoop
+import com.saarthi.design.rise
 import java.util.Locale
 
 /**
@@ -110,7 +109,6 @@ fun SosOverlay(
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .windowInsetsPadding(WindowInsets.navigationBars),
         ) {
-            BrandLockup(height = 52.dp, plated = true, modifier = Modifier.padding(start = 20.dp, top = 4.dp))
             SosBeacon(
                 Modifier
                     .align(Alignment.TopCenter)
@@ -315,7 +313,7 @@ fun BoxScope.ShellToast(text: String?) {
         modifier = Modifier
             .align(Alignment.BottomCenter)
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(start = 20.dp, end = 20.dp, bottom = 112.dp),
+            .padding(start = 22.dp, end = 22.dp, bottom = 112.dp),
     ) {
         Toast(text.orEmpty(), Modifier.shadow(16.dp, RoundedCornerShape(16.dp), spotColor = Color.Black.copy(alpha = 0.5f)))
     }

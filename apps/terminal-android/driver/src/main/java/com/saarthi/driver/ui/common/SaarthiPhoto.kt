@@ -11,7 +11,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Dp
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.driver.DriverApp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -35,7 +35,7 @@ fun rememberSaarthiPhoto(url: String?, edge: Dp): ImageBitmap? {
         // Reset on every new key, so a removed or replaced photo does not linger.
         value = PhotoCache.get(key)
         if (source == null || key == null || value != null) return@produceState
-        val api = (context.applicationContext as SaarthiDriverApp).driverApi
+        val api = DriverApp.from(context).driverApi
         value = withContext(Dispatchers.IO) {
             api.image(source)?.let { decodeSampled(it, edgePx) }?.asImageBitmap()
         }?.also { PhotoCache.put(key, it) }

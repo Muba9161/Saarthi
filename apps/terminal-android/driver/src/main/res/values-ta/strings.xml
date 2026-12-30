@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="service_channel_name">ட்ரிப் தகவல் அனுப்புதல்</string>
-    <string name="service_channel_description">நீங்கள் பதிவு செய்துள்ள வண்டிக்காக ஹம்சஃபர் தகவல் அனுப்பும்போது காட்டப்படும்.</string>
+    <string name="service_channel_description">நீங்கள் பதிவு செய்துள்ள வண்டிக்காக வாஹக் தகவல் அனுப்பும்போது காட்டப்படும்.</string>
 
     <string name="action_back">பின்செல்</string>
     <string name="action_close">மூடு</string>
@@ -13,41 +13,17 @@
     <string name="action_try_again">மீண்டும் முயலவும்</string>
     <string name="sos">SOS</string>
     <string name="sos_raise">அவசர எச்சரிக்கை அனுப்பு</string>
-    <string name="field_password">பாஸ்வேர்டு</string>
-    <string name="password_show">பாஸ்வேர்டைக் காட்டு</string>
-    <string name="password_hide">பாஸ்வேர்டை மறை</string>
-    <string name="field_vehicle_number">வண்டி நம்பர்</string>
-    <string name="pin_progress">%2$d இலக்கங்களில் %1$d உள்ளிடப்பட்டது</string>
-    <string name="pin_delete">கடைசி இலக்கத்தை அழி</string>
 
-    <string name="language_sheet_title">மொழியைத் தேர்ந்தெடுங்கள்</string>
-    <string name="language_sheet_blurb">இந்த போனில் ஹம்சஃபர் இந்த மொழியில் பேசும்.</string>
-    <string name="language_phone_default">போனின் இயல்பு மொழி</string>
-    <string name="language_phone_default_sub">உங்கள் போனைப் பின்பற்றும்</string>
-
-    <string name="welcome_1_alt">கேபினிலிருந்து தெரியும் இரவு நெடுஞ்சாலை</string>
-    <string name="welcome_1_eyebrow">ஹம்சஃபருக்கு வரவேற்கிறோம்</string>
-    <string name="welcome_1_title">உங்கள் ஷிஃப்ட் இங்கே தொடங்குகிறது</string>
-    <string name="welcome_1_body">ஒருமுறை உள்நுழைந்தால் ஹம்சஃபர் உங்களை நினைவில் வைக்கும். அதிகாலை ஐந்து மணிக்கு யார்டில் பாஸ்வேர்டு தேவையில்லை.</string>
-    <string name="welcome_2_alt">அலங்கரிக்கப்பட்ட லாரியின் அருகே போனுடன் ஒரு டிரைவர்</string>
-    <string name="welcome_2_eyebrow">இது எப்படி வேலை செய்கிறது</string>
-    <string name="welcome_2_title">ஸ்கேன் செய்யுங்கள். அனுமதி பெறுங்கள். ஓட்டுங்கள்.</string>
-    <string name="welcome_2_body">வண்டியில் உள்ள Saarthi குறியீட்டை ஸ்கேன் செய்யுங்கள். ட்ரிப் தொடங்கும் முன் உங்கள் ஃப்ளீட் உங்களுக்கு அனுமதி தரும்.</string>
-    <string name="welcome_3_alt">இரவில் விளக்குகள் எரியும் ஒரு லாரி</string>
-    <string name="welcome_3_eyebrow">சாலையில்</string>
-    <string name="welcome_3_title">சாலைக்குத் தேவையான அனைத்தும்</string>
-    <string name="welcome_3_body">லைவ் மேப், அருகிலுள்ள எரிபொருள், ஆஃப்லைனில் உங்கள் ஆவணங்கள், SOS - எல்லாம் ஒரே தட்டலில்.</string>
-    <string name="welcome_previous">முந்தையது</string>
-    <string name="welcome_next">அடுத்தது</string>
+    <string name="welcome_title">உங்கள் எல்லா வண்டிகளும். ஒரே எளிய ஆப்.</string>
+    <string name="welcome_body">ஸ்கூட்டர், ஆட்டோ, கார், டாக்சி, வேன், பஸ் அல்லது டிரக், உரிமையாளருக்கும் ஓட்டுநருக்கும்.</string>
+    <string name="welcome_start">தொடங்குங்கள்</string>
     <string name="welcome_sign_in">உள்நுழைக</string>
     <string name="welcome_create">கணக்கை உருவாக்கு</string>
 
-    <string name="signin_bar">உள்நுழைவு, படி %1$d / %2$d</string>
-    <string name="signin_eyebrow">உள்நுழைவு · படி %1$d / %2$d</string>
     <string name="signin_email_title">மீண்டும் வருக</string>
-    <string name="signin_email_lead">பதிவு செய்த இமெயிலைப் பயன்படுத்துங்கள். இதற்குப் பிறகு ஹம்சஃபர் உங்களை நினைவில் வைக்கும்.</string>
-    <string name="signin_new_prompt">ஹம்சஃபருக்குப் புதியவரா?</string>
-    <string name="signin_password_title">உங்கள் பாஸ்வேர்டை உள்ளிடுங்கள்</string>
+    <string name="signin_email_lead">உரிமையாளர்கள், குடும்பங்கள், விற்பனையாளர்கள், ஓட்டுநர்கள் எல்லோரும் இங்கேதான் உள்நுழைகிறார்கள்.</string>
+    <string name="signin_home_note">இதன் பிறகு வாஹக் தானாகவே உங்கள் முகப்பைத் திறக்கும்.</string>
+    <string name="signin_new_prompt">புதிய ஓட்டுநரா?</string>
     <string name="signin_forgot">கடவுச்சொல்லை மறந்துவிட்டீர்களா?</string>
     <string name="signin_forgot_sending">இணைப்பு அனுப்பப்படுகிறது…</string>
     <string name="signin_forgot_sent">அந்த மின்னஞ்சல் முகவரிக்கு கணக்கு இருந்தால், கடவுச்சொல் மீட்டமைப்பு இணைப்பை அனுப்பியுள்ளோம்.</string>
@@ -60,15 +36,13 @@
     <string name="auth_working_create">உங்கள் கணக்கு உருவாக்கப்படுகிறது…</string>
     <string name="auth_working_body">மெதுவான இணைப்பில் இதற்குச் சிறிது நேரம் ஆகலாம். ஆப்பைத் திறந்தே வையுங்கள்.</string>
 
-    <string name="register_bar">கணக்கு உருவாக்கம், படி %1$d / %2$d</string>
-    <string name="register_eyebrow">கணக்கு உருவாக்கம் · படி %1$d / %2$d</string>
-    <string name="register_eyebrow_optional">கணக்கு உருவாக்கம் · படி %1$d / %2$d · விருப்பத்தேர்வு</string>
+    <string name="register_step">படி %1$d / %2$d</string>
+    <string name="register_step_optional">படி %1$d / %2$d · விருப்பத்தேர்வு</string>
     <string name="register_have_prompt">ஏற்கெனவே கணக்கு உள்ளதா?</string>
     <string name="register_name_title">உங்களை எப்படி அழைக்கலாம்?</string>
     <string name="register_name_lead">இதை ஒருமுறை மட்டுமே செய்வீர்கள். நீங்கள் வண்டியை ஸ்கேன் செய்த பிறகு உங்கள் ஃப்ளீட் உங்களை அதனுடன் இணைக்கும்.</string>
     <string name="field_first_name">முதல் பெயர்</string>
     <string name="field_last_name">கடைசி பெயர்</string>
-    <string name="register_mobile_title">உங்கள் மொபைல் நம்பர்</string>
     <string name="register_mobile_lead">சாலையில் இருக்கும்போது உங்கள் ஃப்ளீட் உங்களைத் தொடர்புகொள்ள.</string>
     <string name="field_mobile">மொபைல் நம்பர்</string>
     <string name="mobile_rule">6 முதல் 9 வரையிலான எண்ணில் தொடங்கும் இந்திய மொபைல் நம்பர்.</string>
@@ -107,9 +81,7 @@
     <string name="email_code_resend_in">%1$d வினாடியில் புதிய குறியீட்டை அனுப்பலாம்</string>
     <string name="email_code_dev">சோதனை பில்ட்: குறியீடு %1$s</string>
 
-
-    <string name="unlock_title">மீண்டும் வருக, %1$s</string>
-    <string name="unlock_lead">தொடர ஹம்சஃபரைத் திறங்கள்.</string>
+    <string name="unlock_lead">தொடர வாஹக்கைத் திறங்கள்.</string>
     <string name="unlock_biometric">கைரேகை அல்லது முகத்தைப் பயன்படுத்து</string>
     <string name="unlock_password">பதிலாக பாஸ்வேர்டைப் பயன்படுத்து</string>
     <string name="unlock_restoring">உங்கள் செஷன் மீட்கப்படுகிறது…</string>
@@ -134,7 +106,7 @@
     <string name="choose_scan_hint">கதவு அல்லது முன் கண்ணாடியில் உள்ள ஸ்டிக்கர் மேல் போனை அசையாமல் பிடியுங்கள்.</string>
     <string name="choose_quick_on">ஆன் · மாற்று</string>
     <string name="choose_quick_off">ஆஃப் · அமை</string>
-    <string name="camera_needed_scan">வண்டியில் உள்ள குறியீட்டை ஸ்கேன் செய்ய ஹம்சஃபருக்குக் கேமரா தேவை.</string>
+    <string name="camera_needed_scan">வண்டியில் உள்ள குறியீட்டை ஸ்கேன் செய்ய வாஹக்குக்குக் கேமரா தேவை.</string>
     <string name="camera_allow">கேமராவை அனுமதி</string>
     <string name="join_card_title">முதலில் உங்கள் ஃப்ளீட்டில் சேருங்கள்</string>
     <string name="join_card_body">இன்னும் ஃப்ளீட் இல்லை, அதனால் எந்த வண்டியும் கிடைக்காது.</string>
@@ -162,7 +134,7 @@
     <string name="photo_take">போட்டோ எடு</string>
     <string name="photo_taking">போட்டோ எடுக்கப்படுகிறது…</string>
     <string name="photo_failed">கேமராவால் போட்டோ எடுக்க முடியவில்லை. மீண்டும் முயலுங்கள்.</string>
-    <string name="camera_needed_photo">உங்கள் வருகைப் போட்டோவை எடுக்க ஹம்சஃபருக்குக் கேமரா தேவை. கேமராவை அனுமதித்துவிட்டு, திரும்ப வாருங்கள்.</string>
+    <string name="camera_needed_photo">உங்கள் வருகைப் போட்டோவை எடுக்க வாஹக்குக்குக் கேமரா தேவை. கேமராவை அனுமதித்துவிட்டு, திரும்ப வாருங்கள்.</string>
     <string name="photo_preview_title">உங்கள் வருகைப் போட்டோ</string>
     <string name="photo_preview_alt">நீங்கள் இப்போது எடுத்த போட்டோ</string>
     <string name="photo_retake">மீண்டும் எடு</string>
@@ -182,7 +154,7 @@
     <string name="awaiting_step_fleet">உங்கள் ஃப்ளீட்டுக்காகக் காத்திருக்கிறது</string>
     <string name="awaiting_step_fleet_sub">அலுவலகத்தில் ஒருவர் உங்கள் போட்டோவைச் சரிபார்ப்பார்</string>
     <string name="awaiting_step_trip">ட்ரிப் தொடங்கும்</string>
-    <string name="awaiting_step_trip_sub">ஹம்சஃபர் உங்கள் டாஷ்போர்டைத் திறக்கும்</string>
+    <string name="awaiting_step_trip_sub">வாஹக் உங்கள் டாஷ்போர்டைத் திறக்கும்</string>
     <string name="awaiting_cancel">இந்தக் கோரிக்கையை ரத்துசெய்</string>
     <string name="rejected_eyebrow">உங்கள் ஃப்ளீட் முடிவு செய்துவிட்டது</string>
     <string name="rejected_title">கோரிக்கை நிராகரிக்கப்பட்டது</string>
@@ -225,19 +197,15 @@
     <string name="reporting_live">உங்கள் ஃப்ளீட்டுக்கு லைவ்வாகத் தகவல் அனுப்புகிறது</string>
     <string name="reporting_saved">சிக்னல் திரும்பும் வரை இந்த போனில் சேமிக்கப்படுகிறது</string>
     <string name="reporting_connecting">உங்கள் ஃப்ளீட்டை அணுகுகிறது…</string>
-    <string name="reporting_live_short">ஃப்ளீட்டுக்கு லைவ்</string>
     <string name="reporting_not_yet">இன்னும் தகவல் அனுப்பவில்லை</string>
 
     <string name="home_greeting">வணக்கம், %1$s</string>
-    <string name="home_current_tracking">தற்போதைய டிராக்கிங்</string>
     <string name="home_open_map">மேப்பைத் திற</string>
     <string name="hours_break_soon">நீங்கள் %1$s ஓட்டியுள்ளீர்கள். விரைவில் ஓய்வு தேவை - நிறுத்த ஒரு இடத்தைத் தேடத் தொடங்குங்கள்.</string>
     <string name="hours_break_due">நீங்கள் ஓய்வின்றி %1$s ஓட்டியுள்ளீர்கள். பாதுகாப்பான இடத்தில் நிறுத்தி ஓய்வெடுங்கள்.</string>
     <string name="hours_shift_soon">இன்று %1$s ஓட்டியுள்ளீர்கள். உங்கள் தினசரி வரம்பு நெருங்குகிறது.</string>
     <string name="hours_shift_due">இன்று %1$s ஓட்டியுள்ளீர்கள். அதுதான் வரம்பு - பாதுகாப்பாக முடிந்தவுடன் ஷிஃப்டை முடியுங்கள்.</string>
     <string name="stat_fuel">எரிபொருள்</string>
-    <string name="stat_today">இன்று</string>
-    <string name="stat_at_wheel">ஓட்டியது</string>
     <string name="fuel_diesel">டீசல்</string>
     <string name="fuel_petrol">பெட்ரோல்</string>
     <string name="fuel_cng">CNG</string>
@@ -257,7 +225,7 @@
     <string name="dispatch_stops">நிறுத்தங்கள்</string>
     <string name="dispatch_from_fleet">உங்கள் ஃப்ளீட்டிடமிருந்து</string>
     <string name="dispatch_other_driver">உங்கள் ஃப்ளீட் இந்த ட்ரிப்பை வேறொரு டிரைவருக்கு ஒதுக்கியுள்ளது. புறப்படும் முன் அவரிடம் கேட்டுக்கொள்ளுங்கள்.</string>
-    <string name="dispatch_no_route">ஹம்சஃபரால் இன்னும் வழியைக் கண்டுபிடிக்க முடியவில்லை. இந்த வண்டி எங்கே இருக்கிறது என்று தெரிய வேண்டும், எனவே வானம் தெளிவாகத் தெரியும் இடத்துக்குச் சென்று மீண்டும் முயலுங்கள்.</string>
+    <string name="dispatch_no_route">வாஹக்கால் இன்னும் வழியைக் கண்டுபிடிக்க முடியவில்லை. இந்த வண்டி எங்கே இருக்கிறது என்று தெரிய வேண்டும், எனவே வானம் தெளிவாகத் தெரியும் இடத்துக்குச் சென்று மீண்டும் முயலுங்கள்.</string>
     <string name="dispatch_show_way">எனக்கு வழி காட்டு</string>
     <string name="dispatch_routing">வழியைக் கண்டுபிடிக்கிறது…</string>
     <string name="home_quick_actions">விரைவுச் செயல்கள்</string>
@@ -269,7 +237,7 @@
     <string name="home_ready_body">உங்கள் பாதுகாப்பு சோதனை முடிந்தது. புறப்படும்போது ஸ்லைடு செய்யுங்கள்.</string>
     <string name="slide_start_trip">ட்ரிப்பைத் தொடங்க ஸ்லைடு செய்யுங்கள்</string>
     <string name="home_active_title">ட்ரிப் நடந்து வருகிறது</string>
-    <string name="home_active_body">ஹம்சஃபர் இந்த வண்டிக்காகத் தகவல் அனுப்புகிறது. மேப் மற்றும் இன்ஜின் அளவீடுகளுக்கு லைவ் வியூவைத் திறங்கள்.</string>
+    <string name="home_active_body">வாஹக் இந்த வண்டிக்காகத் தகவல் அனுப்புகிறது. மேப் மற்றும் இன்ஜின் அளவீடுகளுக்கு லைவ் வியூவைத் திறங்கள்.</string>
     <string name="slide_open_live">லைவ் வியூவைத் திறக்க ஸ்லைடு செய்யுங்கள்</string>
     <string name="home_next_step">அடுத்த படி</string>
     <string name="next_step_awaiting">உங்கள் ஃப்ளீட் முடிவு செய்கிறது. அவர்கள் முடிவு செய்தவுடன் இந்தத் திரை தானாகவே அடுத்ததற்குச் செல்லும்.</string>
@@ -343,7 +311,7 @@
     <string name="offline_new_area">புதிய பகுதியைச் சேமி</string>
     <string name="offline_delete">நீக்கு</string>
     <string name="offline_failed">மேப்பைச் சேமிக்க முடியவில்லை. %1$s</string>
-    <string name="offline_no_position">முதலில் நீங்கள் எங்கே இருக்கிறீர்கள் என்று ஹம்சஃபருக்குத் தெரிய வேண்டும். வானம் தெளிவாகத் தெரியும் இடத்துக்குச் செல்லுங்கள்.</string>
+    <string name="offline_no_position">முதலில் நீங்கள் எங்கே இருக்கிறீர்கள் என்று வாஹக்குக்குத் தெரிய வேண்டும். வானம் தெளிவாகத் தெரியும் இடத்துக்குச் செல்லுங்கள்.</string>
     <string name="shift_end_body">ட்ரிப்பை முடித்தால், உங்கள் ஃப்ளீட்டுக்கு இந்தப் பயணம் மூடப்படும்.</string>
     <string name="slide_end_trip">ட்ரிப்பை முடிக்க ஸ்லைடு செய்யுங்கள்</string>
     <string name="shift_checks_body">ட்ரிப் தொடங்கும் முன் முகப்பிலிருந்து பாதுகாப்பு சோதனையை முடியுங்கள்.</string>
@@ -360,7 +328,7 @@
     <string name="toast_trip_started">ட்ரிப் தொடங்கியது. பாதுகாப்பாக ஓட்டுங்கள்.</string>
     <string name="toast_trip_ended">ட்ரிப் முடிந்தது. உங்கள் ஃப்ளீட்டிடம் பதிவு உள்ளது.</string>
     <string name="toast_route_drawn">%1$s-க்கான வழி மேப்பில் வரையப்பட்டது.</string>
-    <string name="toast_route_failed">அங்கே செல்லும் வழியை ஹம்சஃபரால் கண்டுபிடிக்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலுங்கள்.</string>
+    <string name="toast_route_failed">அங்கே செல்லும் வழியை வாஹக்கால் கண்டுபிடிக்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலுங்கள்.</string>
     <string name="toast_instruments_on">அளவீடுகள் மீண்டும் மேப்பில் உள்ளன.</string>
     <string name="toast_instruments_off">அளவீடுகள் மேப்பிலிருந்து மறைக்கப்பட்டன.</string>
     <string name="sos_title">அவசர எச்சரிக்கை அனுப்பவா?</string>
@@ -405,15 +373,13 @@
     <string name="app_lock_prompt_title">ஆப் லாக்கை இயக்கு</string>
     <string name="app_lock_prompt_subtitle">இது நீங்கள்தான் என்பதை உறுதிப்படுத்துங்கள்</string>
     <string name="lock_prompt_subtitle">உங்கள் கைரேகை, முகம் அல்லது ஸ்கிரீன் லாக்கைப் பயன்படுத்துங்கள்</string>
-    <string name="lock_locked">லாக் செய்யப்பட்டுள்ளது</string>
-    <string name="lock_unlock">அன்லாக் செய்</string>
     <string name="unreachable_title">இணைப்பு இல்லை</string>
-    <string name="unreachable_body">நீங்கள் இன்னும் உள்நுழைந்துள்ளீர்கள். சிக்னல் கிடைத்ததும் ஹம்சஃபர் தானாகத் தொடரும்.</string>
+    <string name="unreachable_body">நீங்கள் இன்னும் உள்நுழைந்துள்ளீர்கள். சிக்னல் கிடைத்ததும் வாஹக் தானாகத் தொடரும்.</string>
     <string name="profile_sign_out">இந்த போனிலிருந்து வெளியேறு</string>
     <string name="profile_sign_out_note">மீண்டும் உள்ளே வர உங்கள் பாஸ்வேர்டு தேவைப்படும்.</string>
     <string name="sign_out_title">இந்த போனிலிருந்து வெளியேறவா?</string>
     <string name="sign_out_body">மீண்டும் உள்ளே வர உங்கள் பாஸ்வேர்டு தேவைப்படும்.</string>
-    <string name="biometric_unlock_title">ஹம்சஃபரைத் திற</string>
+    <string name="biometric_unlock_title">வாஹக்கைத் திற</string>
     <string name="biometric_unlock_sub">தொடர உங்கள் கைரேகை அல்லது முகத்தைப் பயன்படுத்துங்கள்</string>
     <string name="biometric_use_pin">உங்கள் PIN-ஐப் பயன்படுத்து</string>
 
@@ -507,4 +473,8 @@
     <string name="arrival_confirm">வந்துவிட்டேன்</string>
     <string name="arrival_confirming">பதிவாகிறது…</string>
     <string name="arrival_failed">Saarthi-ஐ அடைய முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலுங்கள்.</string>
+    <string name="profile_open_business">என் வணிகத்தைத் திற</string>
+    <string name="stat_at_wheel_today">இன்று ஓட்டிய நேரம்</string>
+    <string name="home_live">நேரலை</string>
+    <string name="home_score_line">பாதுகாப்பான ஓட்டுதலும் பேட்ஜ்களும்</string>
 </resources>

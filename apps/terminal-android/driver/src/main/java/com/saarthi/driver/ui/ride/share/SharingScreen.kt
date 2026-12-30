@@ -35,20 +35,20 @@ import com.saarthi.driver.R
 import com.saarthi.driver.network.RideSharesApi
 import com.saarthi.driver.ride.RideSharePolicy
 import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.LiveDot
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.MapInk
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.SlideToAct
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.shift.map.HumsafarMapLook
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.LiveDot
+import com.saarthi.design.Lucide
+import com.saarthi.design.MapInk
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SlideToAct
+import com.saarthi.design.rise
+import com.saarthi.driver.ui.shift.map.VahakMapLook
 import com.saarthi.driver.ui.shift.map.MapCredits
 import com.saarthi.driver.ui.shift.map.MapScrim
 import com.saarthi.driver.ui.shift.map.mapPanel
@@ -71,13 +71,13 @@ import java.time.Instant
  * pocket collects taps.
  */
 @Composable
-fun SharingScreen(viewModel: DriverViewModel, sharing: DriverViewModel.Stage.Sharing) {
+fun SharingScreen(host: RideHost, sharing: DriverViewModel.Stage.Sharing) {
     val share = sharing.share
     val context = LocalContext.current
-    val busy by viewModel.busy.collectAsState()
-    val error by viewModel.error.collectAsState()
+    val busy by host.busy.collectAsState()
+    val error by host.error.collectAsState()
     val location = rememberLocationAccess()
-    val ownerAccount by viewModel.sharing.hasOwnerAccount.collectAsState()
+    val ownerAccount by host.sharing.hasOwnerAccount.collectAsState()
     var adding by rememberSaveable { mutableStateOf(false) }
 
     // Asked once: sharing a ride is sharing a position, and there is none without it.
@@ -114,7 +114,7 @@ fun SharingScreen(viewModel: DriverViewModel, sharing: DriverViewModel.Stage.Sha
             headingDegrees = share.lastLocation?.heading,
             modifier = Modifier.matchParentSize(),
             vehicleType = SHARE_MARKER,
-            look = HumsafarMapLook,
+            look = VahakMapLook,
             styleUrl = mapStyleUrl(),
         )
         MapScrim(MapInk.ground, top = 0.3f, bottom = 0.6f, footAlpha = 0.92f)
@@ -131,7 +131,7 @@ fun SharingScreen(viewModel: DriverViewModel, sharing: DriverViewModel.Stage.Sha
                 named = sharing.named,
                 selfShare = RideSharePolicy.selfShareOf(ownerAccount, share),
                 busy = busy,
-                onShowSelf = viewModel.sharing::showOnOwnerApp,
+                onShowSelf = host.sharing::showOnOwnerApp,
                 modifier = Modifier.rise(100, distance = (-16).dp),
             )
             if (!location.granted) {
@@ -166,7 +166,7 @@ fun SharingScreen(viewModel: DriverViewModel, sharing: DriverViewModel.Stage.Sha
             SaarthiButton(
                 stringResource(R.string.sharing_add_family),
                 {
-                    viewModel.clearError()
+                    host.clearError()
                     adding = true
                 },
                 Modifier.rise(135),
@@ -175,7 +175,7 @@ fun SharingScreen(viewModel: DriverViewModel, sharing: DriverViewModel.Stage.Sha
             )
             SlideToAct(
                 stringResource(R.string.sharing_stop),
-                viewModel.sharing::stop,
+                host.sharing::stop,
                 Modifier.rise(150),
                 enabled = !busy,
             )
@@ -185,10 +185,10 @@ fun SharingScreen(viewModel: DriverViewModel, sharing: DriverViewModel.Stage.Sha
             visible = adding,
             busy = busy,
             error = error,
-            onAdd = { phone -> viewModel.sharing.addFamily(phone) { adding = false } },
+            onAdd = { phone -> host.sharing.addFamily(phone) { adding = false } },
             onDismiss = {
                 adding = false
-                viewModel.clearError()
+                host.clearError()
             },
         )
     }

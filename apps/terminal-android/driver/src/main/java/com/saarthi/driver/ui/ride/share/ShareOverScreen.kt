@@ -13,17 +13,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.saarthi.driver.R
 import com.saarthi.driver.network.RideSharesApi
-import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.StepHeader
-import com.saarthi.driver.ui.design.StepScreen
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
+import com.saarthi.design.IconWell
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.StepHeader
+import com.saarthi.design.StepScreen
+import com.saarthi.design.popIn
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 
 /**
  * The share is over — it ran out of time, or was stopped from elsewhere —
@@ -31,7 +30,7 @@ import com.saarthi.driver.ui.design.stagger
  * see them. The only way on is back to the first question.
  */
 @Composable
-fun ShareOverScreen(viewModel: DriverViewModel, share: RideSharesApi.ShareView) {
+fun ShareOverScreen(host: RideHost, share: RideSharesApi.ShareView) {
     val c = Saarthi.colors
     StepScreen(scroll = true) {
         StepHeader(eyebrow = stringResource(R.string.sharing_eyebrow), title = stringResource(R.string.share_over_title))
@@ -58,6 +57,6 @@ fun ShareOverScreen(viewModel: DriverViewModel, share: RideSharesApi.ShareView) 
             Text(stringResource(R.string.share_over_body), style = SType.lead.copy(fontSize = 16.sp), color = c.muted)
         }
         Spacer(Modifier.weight(1f).heightIn(min = 24.dp))
-        SaarthiButton(stringResource(R.string.action_done), viewModel::chooseAgain, Modifier.rise(stagger(4)))
+        SaarthiButton(stringResource(R.string.action_done), host::leaveRide, Modifier.rise(stagger(4)))
     }
 }

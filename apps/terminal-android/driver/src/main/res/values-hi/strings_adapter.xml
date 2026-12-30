@@ -14,9 +14,9 @@
     <string name="adapter_no_radio_title">इस फ़ोन में ब्लूटूथ नहीं है</string>
     <string name="adapter_no_radio_body">यह फ़ोन गाड़ी के एडैप्टर से नहीं जुड़ सकता।</string>
     <string name="adapter_permission_title">ब्लूटूथ की अनुमति दें</string>
-    <string name="adapter_permission_body">एडैप्टर से बात करने से पहले हमसफ़र को आसपास के डिवाइस से जुड़ने की अनुमति चाहिए।</string>
+    <string name="adapter_permission_body">एडैप्टर से बात करने से पहले वाहक को आसपास के डिवाइस से जुड़ने की अनुमति चाहिए।</string>
     <string name="adapter_permission_allow">अनुमति दें</string>
-    <string name="adapter_permission_refused">अनुमति नहीं दी गई। फ़ोन की सेटिंग में हमसफ़र के लिए आसपास के डिवाइस की अनुमति दें।</string>
+    <string name="adapter_permission_refused">अनुमति नहीं दी गई। फ़ोन की सेटिंग में वाहक के लिए आसपास के डिवाइस की अनुमति दें।</string>
     <string name="adapter_open_app_settings">सेटिंग खोलें</string>
     <string name="adapter_off_title">ब्लूटूथ बंद है</string>
     <string name="adapter_off_body">एडैप्टर से जुड़ने के लिए ब्लूटूथ चालू करें।</string>

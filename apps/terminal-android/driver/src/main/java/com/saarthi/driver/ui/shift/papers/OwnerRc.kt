@@ -19,17 +19,17 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.saarthi.driver.R
 import com.saarthi.driver.network.OwnerRcApi
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.Hint
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.PinDots
-import com.saarthi.driver.ui.design.PinKeypad
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.card
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.Hint
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.PinDots
+import com.saarthi.design.PinKeypad
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.card
 
 /**
  * Under the masked RC, for an owner: "Show full RC", the Secure PIN, and the
@@ -77,7 +77,7 @@ private fun PinEntry(ui: OwnerRcViewModel.Ui, onPin: (String) -> Unit, onCancel:
     Column(
         Modifier
             .fillMaxWidth()
-            .card(radius = 20.dp)
+            .card(radius = 26.dp)
             .padding(16.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp),
@@ -111,8 +111,8 @@ private fun FullRc(record: OwnerRcApi.RcRecord, onHide: () -> Unit) {
         Field(R.string.owner_rc_father, record.owner?.fatherName)
         Field(R.string.owner_rc_mobile, record.owner?.mobileNumber)
         Field(R.string.owner_rc_address, record.owner?.permanentAddress ?: record.owner?.presentAddress)
-        Field(R.string.papers_rc_chassis, record.chassisNumber)
-        Field(R.string.papers_rc_engine, record.engineNumber)
+        Field(R.string.driver_papers_rc_chassis, record.chassisNumber)
+        Field(R.string.driver_papers_rc_engine, record.engineNumber)
         Field(R.string.owner_rc_policy, record.insurancePolicyNumber)
     }
     Hint(stringResource(R.string.owner_rc_hides))

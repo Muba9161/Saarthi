@@ -13,17 +13,17 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.saarthi.driver.R
 import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.design.AppName
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.StepHeader
-import com.saarthi.driver.ui.design.StepScreen
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
+import com.saarthi.design.AppName
+import com.saarthi.design.IconWell
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.StepHeader
+import com.saarthi.design.StepScreen
+import com.saarthi.design.popIn
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 
 /**
  * Signed in, but Saarthi cannot be reached to pick the session back up.

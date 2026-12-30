@@ -1,4 +1,4 @@
-# Saarthi Driver — release shrinking.
+# The driver's side of Vahak: release shrinking.
 #
 # The rules that were here named `com.saarthi.device.network.**`, which is the
 # old device-android app's package and does not exist in this build. They were
@@ -45,8 +45,6 @@
 #
 # AGP keeps these already; stated so that a future manifest edit that adds one
 # does not depend on remembering this file exists.
--keep class com.saarthi.driver.SaarthiDriverApp { *; }
--keep class com.saarthi.driver.DriverActivity { *; }
 -keep class com.saarthi.core.service.TerminalService { *; }
 -keep class com.saarthi.core.service.BootReceiver { *; }
 

@@ -11,11 +11,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
@@ -33,28 +31,23 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.network.DriverNotificationDto
 import com.saarthi.core.ui.TerminalViewModel
+import com.saarthi.design.Ease
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.GroupLabel
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.ScreenBar
+import com.saarthi.design.SystemBars
+import com.saarthi.design.card
+import com.saarthi.design.page
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Brand
-import com.saarthi.driver.ui.design.BrandLockup
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.GroupLabel
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SystemBars
-import com.saarthi.driver.ui.design.card
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
@@ -122,11 +115,11 @@ private fun NoticesContent(cockpit: TerminalViewModel, onClose: () -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
-            .background(c.canvas)
+            .page()
             .verticalScroll(rememberScrollState())
             .windowInsetsPadding(WindowInsets.statusBars)
             .windowInsetsPadding(WindowInsets.navigationBars)
-            .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
+            .padding(start = 22.dp, end = 22.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         NoticesHeader(unread = notices.unread, onClose = onClose)
@@ -141,31 +134,21 @@ private fun NoticesContent(cockpit: TerminalViewModel, onClose: () -> Unit) {
     }
 }
 
-/** Back, the mark, the title, and how many are new. */
+/** Back, the title, and how many are new. */
 @Composable
 private fun NoticesHeader(unread: Int, onClose: () -> Unit) {
-    val c = Saarthi.colors
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .height(56.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        CircleButton(Lucide.chevronLeft, stringResource(R.string.action_back), onClose)
-        BrandLockup(height = 52.dp)
-        Text(stringResource(R.string.notices_title), style = SType.section, color = c.fg, modifier = Modifier.weight(1f))
+    ScreenBar(stringResource(R.string.notices_title), onClose) {
         if (unread > 0) {
             Box(
                 Modifier
                     .clip(CircleShape)
-                    .background(Brand.saffron)
+                    .background(Saarthi.colors.action)
                     .padding(horizontal = 12.dp, vertical = 6.dp),
             ) {
                 Text(
                     pluralStringResource(R.plurals.notices_new_count, unread, unread),
-                    style = SType.captionStrong.copy(fontWeight = FontWeight.Bold),
-                    color = Color.White,
+                    style = SType.captionStrong,
+                    color = Saarthi.colors.onAction,
                 )
             }
         }

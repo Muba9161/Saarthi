@@ -34,7 +34,7 @@
     <string name="papers_not_on_phone">ഇതുവരെ ഈ ഫോണിൽ ഇല്ല</string>
 
     <string name="papers_open_action">തുറക്കുക</string>
-    <string name="papers_opening">%1$s തുറക്കുന്നു.</string>
+    <string name="driver_papers_opening">%1$s തുറക്കുന്നു.</string>
     <string name="papers_not_saved">അത് ഇതുവരെ ഈ ഫോണിൽ ഇല്ല. സിഗ്നൽ ഉള്ളിടത്ത് ഒരിക്കൽ തുറന്നാൽ അത് ഫോണിൽ നിൽക്കും.</string>
     <string name="papers_no_viewer">ഈ തരം ഫയൽ തുറക്കാൻ ഈ ഫോണിൽ ഒന്നുമില്ല. ഒരു PDF അല്ലെങ്കിൽ ഇമേജ് വ്യൂവർ ഇൻസ്റ്റാൾ ചെയ്ത് വീണ്ടും ശ്രമിക്കുക.</string>
 
@@ -92,18 +92,18 @@
     <string name="papers_rc_permit">പെർമിറ്റ്</string>
     <string name="papers_rc_national_permit">നാഷണൽ പെർമിറ്റ്</string>
     <string name="papers_rc_owner">ഉടമ</string>
-    <string name="papers_rc_registered">രജിസ്റ്റർ ചെയ്ത തീയതി</string>
+    <string name="driver_papers_rc_registered">രജിസ്റ്റർ ചെയ്ത തീയതി</string>
     <string name="papers_rc_status">സ്ഥിതി</string>
     <string name="papers_rc_class">ക്ലാസ്</string>
     <string name="papers_rc_fuel">ഇന്ധനം</string>
     <string name="papers_rc_colour">നിറം</string>
-    <string name="papers_rc_made">നിർമ്മിച്ച തീയതി</string>
-    <string name="papers_rc_chassis">ഷാസി നമ്പർ</string>
-    <string name="papers_rc_engine">എഞ്ചിൻ നമ്പർ</string>
-    <string name="papers_rc_rto">രജിസ്റ്റർ ചെയ്ത ഓഫീസ്</string>
+    <string name="driver_papers_rc_made">നിർമ്മിച്ച തീയതി</string>
+    <string name="driver_papers_rc_chassis">ഷാസി നമ്പർ</string>
+    <string name="driver_papers_rc_engine">എഞ്ചിൻ നമ്പർ</string>
+    <string name="driver_papers_rc_rto">രജിസ്റ്റർ ചെയ്ത ഓഫീസ്</string>
     <string name="papers_rc_seats">സീറ്റുകൾ</string>
     <string name="papers_rc_weight">ആകെ ഭാരം</string>
-    <string name="papers_rc_financer">ഫിനാൻസ് ചെയ്തത്</string>
+    <string name="driver_papers_rc_financer">ഫിനാൻസ് ചെയ്തത്</string>
     <string name="papers_rc_blacklist">ബ്ലാക്ക്‌ലിസ്റ്റ്</string>
     <string name="papers_rc_note">റഫറൻസിനായി RTO രേഖയുടെ ഒരു കോപ്പി. വാഹനം ഓടിക്കുമ്പോൾ ഒറിജിനൽ RC അല്ലെങ്കിൽ അതിന്റെ DigiLocker കോപ്പി കൂടെ കരുതുക.</string>
     <string name="papers_licence_title">ഡ്രൈവിംഗ് ലൈസൻസ്</string>

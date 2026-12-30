@@ -44,14 +44,14 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.saarthi.core.telemetry.Metric
 import com.saarthi.core.telemetry.TelemetrySnapshot
-import com.saarthi.core.ui.LocalReducedMotion
+import com.saarthi.design.LocalReducedMotion
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
+import com.saarthi.design.Ease
+import com.saarthi.design.LineIcon
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
 import com.saarthi.driver.ui.shift.flow.FlowPanel
 import com.saarthi.driver.ui.shift.flow.FlowTopBar
 import kotlin.math.roundToLong
@@ -226,7 +226,7 @@ private fun SlipStepper(at: Int) {
                 .width(filled)
                 .height(3.dp)
                 .clip(CircleShape)
-                .background(c.primary),
+                .background(c.action),
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
             names.forEachIndexed { index, name ->

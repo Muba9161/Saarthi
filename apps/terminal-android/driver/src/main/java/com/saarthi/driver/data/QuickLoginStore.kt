@@ -28,7 +28,7 @@ import javax.crypto.SecretKeyFactory
 /**
  * Saarthi Quick Login: the credential, and what protects it.
  *
- * **Retired.** Humsafar now opens instantly and guards the screen with App lock,
+ * **Retired.** Vahak now opens instantly and guards the screen with App lock,
  * as the owner app does (`ui.lock`). Nothing seals a credential here any more.
  * What remains opens a credential sealed before that change, once, so those
  * drivers move across without typing a password; `DriverViewModel` then calls

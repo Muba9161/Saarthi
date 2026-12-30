@@ -19,10 +19,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -36,29 +36,28 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.saarthi.design.Brand
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.Ease
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.MobilePrefix
+import com.saarthi.design.PasswordField
+import com.saarthi.design.PlateMono
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SaarthiField
+import com.saarthi.design.bottomRule
+import com.saarthi.design.brandGradient
+import com.saarthi.design.card
+import com.saarthi.design.rememberLoop
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import com.saarthi.driver.R
 import com.saarthi.driver.data.IndianMobile
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.MobilePrefix
-import com.saarthi.driver.ui.design.PasswordField
-import com.saarthi.driver.ui.design.PlateMono
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.SaarthiField
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.bottomRule
-import com.saarthi.driver.ui.design.brandGradient
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.rememberLoop
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
 
 private fun nameReady(form: AuthForm) = form.firstName.trim().length >= 2 && form.lastName.isNotBlank()
 private fun mobileReady(form: AuthForm) = IndianMobile.isValid(form.phone)
@@ -82,30 +81,29 @@ internal fun RegisterStep(
 ) {
     val number = when (step) {
         AuthStep.NAME -> 1
-        AuthStep.MOBILE -> 2
-        AuthStep.LICENCE -> 3
-        AuthStep.ACCOUNT -> 4
-        AuthStep.FLEET -> 5
-        else -> 6
+        AuthStep.LICENCE -> 2
+        AuthStep.ACCOUNT -> 3
+        AuthStep.FLEET -> 4
+        else -> REGISTER_STEPS
     }
     val back = { onGo(step.previous, false) }
-    val eyebrow = if (step == AuthStep.FLEET) {
-        stringResource(R.string.register_eyebrow_optional, number, 6)
-    } else {
-        stringResource(R.string.register_eyebrow, number, 6)
-    }
-    val bar = stringResource(R.string.register_bar, number, 6)
+    val label = stringResource(
+        if (step == AuthStep.FLEET) R.string.register_step_optional else R.string.register_step,
+        number,
+        REGISTER_STEPS,
+    )
 
     when (step) {
         AuthStep.NAME -> {
             val focus = rememberAutoFocus()
+            val ready = nameReady(form) && mobileReady(form)
             AuthStepFrame(
-                total = 6, current = 1, barLabel = bar, eyebrow = eyebrow,
+                current = number, stepLabel = label,
                 title = stringResource(R.string.register_name_title),
                 lead = stringResource(R.string.register_name_lead),
                 onBack = back,
                 footer = {
-                    ContinueButton(nameReady(form)) { onGo(AuthStep.MOBILE, true) }
+                    ContinueButton(ready) { onGo(AuthStep.LICENCE, true) }
                     OtherDoor(
                         stringResource(R.string.register_have_prompt),
                         stringResource(R.string.welcome_sign_in),
@@ -116,86 +114,35 @@ internal fun RegisterStep(
             ) {
                 Column(
                     Modifier
-                        .padding(top = 26.dp)
+                        .padding(top = 20.dp)
                         .rise(stagger(4)),
                     verticalArrangement = Arrangement.spacedBy(14.dp),
                 ) {
+                    val words = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Next)
                     SaarthiField(
                         value = form.firstName,
                         onValueChange = { form.firstName = it },
                         label = stringResource(R.string.field_first_name),
+                        valid = form.firstName.trim().length >= 2,
                         focus = focus,
-                        keyboardOptions = KeyboardOptions(
-                            capitalization = KeyboardCapitalization.Words,
-                            imeAction = ImeAction.Next,
-                        ),
+                        keyboardOptions = words,
                     )
                     SaarthiField(
                         value = form.lastName,
                         onValueChange = { form.lastName = it },
                         label = stringResource(R.string.field_last_name),
-                        keyboardOptions = KeyboardOptions(
-                            capitalization = KeyboardCapitalization.Words,
-                            imeAction = ImeAction.Done,
-                        ),
-                        keyboardActions = KeyboardActions(onDone = {
-                            if (nameReady(form)) onGo(AuthStep.MOBILE, true)
-                        }),
+                        valid = form.lastName.isNotBlank(),
+                        keyboardOptions = words,
                     )
+                    MobileField(form) { if (ready) onGo(AuthStep.LICENCE, true) }
                 }
-            }
-        }
-
-        AuthStep.MOBILE -> {
-            val focus = rememberAutoFocus()
-            val c = Saarthi.colors
-            val typed = form.phone.isNotEmpty()
-            val valid = mobileReady(form)
-            AuthStepFrame(
-                total = 6, current = 2, barLabel = bar, eyebrow = eyebrow,
-                title = stringResource(R.string.register_mobile_title),
-                lead = stringResource(R.string.register_mobile_lead),
-                onBack = back,
-                footer = { ContinueButton(valid) { onGo(AuthStep.LICENCE, true) } },
-            ) {
-                SaarthiField(
-                    value = form.phone,
-                    onValueChange = { form.phone = IndianMobile.digits(it) },
-                    label = stringResource(R.string.field_mobile),
-                    supporting = stringResource(R.string.mobile_rule),
-                    error = typed && form.phone.length == 10 && !valid,
-                    focus = focus,
-                    textStyle = SType.field.copy(letterSpacing = 0.04.em),
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone, imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { if (valid) onGo(AuthStep.LICENCE, true) }),
-                    prefix = { MobilePrefix() },
-                    trailing = if (valid) {
-                        {
-                            IconWell(
-                                Lucide.check,
-                                well = c.success,
-                                ink = Color.White,
-                                size = 28.dp,
-                                shape = CircleShape,
-                                iconSize = 14.dp,
-                                stroke = 3f,
-                                modifier = Modifier.padding(end = 10.dp).popIn(),
-                            )
-                        }
-                    } else {
-                        null
-                    },
-                    modifier = Modifier
-                        .padding(top = 26.dp)
-                        .rise(stagger(4)),
-                )
             }
         }
 
         AuthStep.LICENCE -> {
             val focus = rememberAutoFocus()
             AuthStepFrame(
-                total = 6, current = 3, barLabel = bar, eyebrow = eyebrow,
+                current = number, stepLabel = label,
                 title = stringResource(R.string.register_licence_title),
                 lead = stringResource(R.string.register_licence_lead),
                 onBack = back,
@@ -235,7 +182,7 @@ internal fun RegisterStep(
         AuthStep.ACCOUNT -> {
             val focus = rememberAutoFocus()
             AuthStepFrame(
-                total = 6, current = 4, barLabel = bar, eyebrow = eyebrow,
+                current = number, stepLabel = label,
                 title = stringResource(R.string.register_account_title),
                 lead = stringResource(R.string.register_account_lead),
                 onBack = back,
@@ -278,7 +225,7 @@ internal fun RegisterStep(
         AuthStep.FLEET -> {
             val c = Saarthi.colors
             AuthStepFrame(
-                total = 6, current = 5, barLabel = bar, eyebrow = eyebrow,
+                current = number, stepLabel = label,
                 title = stringResource(R.string.register_fleet_title),
                 lead = stringResource(R.string.register_fleet_lead),
                 onBack = back,
@@ -315,8 +262,27 @@ internal fun RegisterStep(
             }
         }
 
-        else -> ReviewStep(form, error, sendingCode, bar, eyebrow, back, onGo, onCreate)
+        else -> ReviewStep(form, error, sendingCode, label, back, onGo, onCreate)
     }
+}
+
+/** The mobile number: why it is asked for, until ten digits that cannot be one say what is wrong instead. */
+@Composable
+private fun MobileField(form: AuthForm, onDone: () -> Unit) {
+    val valid = mobileReady(form)
+    val wrong = form.phone.length == 10 && !valid
+    SaarthiField(
+        value = form.phone,
+        onValueChange = { form.phone = IndianMobile.digits(it) },
+        label = stringResource(R.string.field_mobile),
+        supporting = stringResource(if (wrong) R.string.mobile_rule else R.string.register_mobile_lead),
+        error = wrong,
+        valid = valid,
+        textStyle = SType.field.copy(letterSpacing = 0.04.em),
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone, imeAction = ImeAction.Done),
+        keyboardActions = KeyboardActions(onDone = { onDone() }),
+        prefix = { MobilePrefix() },
+    )
 }
 
 /** The design's step button: "Continue →". */
@@ -421,7 +387,7 @@ internal fun LicenceCard(typed: String, modifier: Modifier = Modifier) {
     Column(
         modifier
             .fillMaxWidth()
-            .shadow(16.dp, shape, spotColor = Color(0xFF021D40), ambientColor = Color.Transparent)
+            .shadow(16.dp, shape, spotColor = Color.Black, ambientColor = Color.Transparent)
             .brandGradient(shape)
             .padding(18.dp),
     ) {
@@ -469,13 +435,13 @@ internal fun LicenceCard(typed: String, modifier: Modifier = Modifier) {
                         .drawBehind {
                             val grow = (2f + 3f * pulse).dp.toPx()
                             drawRoundRect(
-                                Color(0xFFFE5D09).copy(alpha = 1f - 0.65f * pulse),
+                                Brand.saffron.copy(alpha = 1f - 0.65f * pulse),
                                 topLeft = Offset(-grow, -grow),
                                 size = Size(size.width + grow * 2, size.height + grow * 2),
                                 cornerRadius = CornerRadius(8.dp.toPx() + grow),
                             )
                             drawRoundRect(
-                                Color(0xFF022A59),
+                                Brand.nightDeep,
                                 cornerRadius = CornerRadius(8.dp.toPx()),
                             )
                         }
@@ -537,8 +503,7 @@ private fun ReviewStep(
     form: AuthForm,
     error: String?,
     sendingCode: Boolean,
-    bar: String,
-    eyebrow: String,
+    stepLabel: String,
     onBack: () -> Unit,
     onGo: (AuthStep, Boolean) -> Unit,
     onCreate: () -> Unit,
@@ -547,7 +512,7 @@ private fun ReviewStep(
     val mono = SType.rowTitle.copy(fontFamily = PlateMono, fontWeight = FontWeight.Medium)
     val rows = listOf(
         Triple(stringResource(R.string.review_name), "${form.firstName.trim()} ${form.lastName.trim()}", AuthStep.NAME),
-        Triple(stringResource(R.string.field_mobile), "+91 ${form.phone.take(5)} ${form.phone.drop(5)}", AuthStep.MOBILE),
+        Triple(stringResource(R.string.field_mobile), "+91 ${form.phone.take(5)} ${form.phone.drop(5)}", AuthStep.NAME),
         Triple(
             stringResource(R.string.field_licence),
             form.licence.trim().ifBlank { stringResource(R.string.review_licence_later) },
@@ -562,7 +527,7 @@ private fun ReviewStep(
     )
     val ready = nameReady(form) && mobileReady(form) && licenceSettled(form) && accountReady(form) && codeReady(form)
     AuthStepFrame(
-        total = 6, current = 6, barLabel = bar, eyebrow = eyebrow,
+        current = REGISTER_STEPS, stepLabel = stepLabel,
         title = stringResource(R.string.review_title),
         onBack = onBack,
         footer = {

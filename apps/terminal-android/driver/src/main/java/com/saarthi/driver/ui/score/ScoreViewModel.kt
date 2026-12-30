@@ -6,7 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.saarthi.core.data.ScoreRepository
 import com.saarthi.core.network.DriverScoreViewDto
 import com.saarthi.core.util.DebugLog
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.driver.DriverApp
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
  */
 class ScoreViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val scores = ScoreRepository((application as SaarthiDriverApp).repository)
+    private val scores = ScoreRepository(DriverApp.from(application).repository)
 
     data class Ui(
         val view: DriverScoreViewDto? = null,

@@ -27,14 +27,13 @@ import com.saarthi.core.telemetry.BluetoothObdTelemetryProvider.ObdCandidate
 import com.saarthi.core.telemetry.ProviderStatus
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.BottomSheet
-import com.saarthi.driver.ui.design.BrandLockup
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.DarkPalette
-import com.saarthi.driver.ui.design.LocalPalette
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
+import com.saarthi.design.BottomSheet
+import com.saarthi.design.CircleButton
+import com.saarthi.design.DarkPalette
+import com.saarthi.design.LocalPalette
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withTimeoutOrNull
 
@@ -56,7 +55,7 @@ fun AdapterSheet(visible: Boolean, cockpit: TerminalViewModel, onClose: () -> Un
             visible = visible,
             onDismiss = onClose,
             top = top,
-            padding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp),
+            padding = PaddingValues(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 24.dp),
         ) {
             AdapterContent(cockpit, onClose, Modifier.weight(1f))
         }
@@ -140,12 +139,11 @@ private fun AdapterContent(cockpit: TerminalViewModel, onClose: () -> Unit, modi
     }
 }
 
-/** The mark, the title and close — the same head every map sheet wears. */
+/** The title and close — the same head every map sheet wears. */
 @Composable
 private fun AdapterHeader(onClose: () -> Unit) {
     val c = Saarthi.colors
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        BrandLockup(height = 44.dp, plated = true)
         Text(stringResource(R.string.adapter_title), style = SType.sheetTitle, color = c.fg, modifier = Modifier.weight(1f))
         CircleButton(
             Lucide.close,

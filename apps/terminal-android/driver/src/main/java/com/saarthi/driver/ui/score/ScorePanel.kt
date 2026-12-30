@@ -53,23 +53,24 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.saarthi.core.network.AchievementDto
 import com.saarthi.core.network.DriverScoreViewDto
 import com.saarthi.core.network.ScoreEventDto
-import com.saarthi.core.ui.LocalReducedMotion
 import com.saarthi.core.ui.TerminalViewModel
+import com.saarthi.design.CircleButton
+import com.saarthi.design.Ease
+import com.saarthi.design.GroupLabel
+import com.saarthi.design.LinkButton
+import com.saarthi.design.LocalReducedMotion
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.Skeleton
+import com.saarthi.design.SystemBars
+import com.saarthi.design.card
+import com.saarthi.design.page
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.GroupLabel
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.Skeleton
-import com.saarthi.driver.ui.design.SystemBars
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
 
 /**
  * My score: the number and its band, the streak road, the badges, and the
@@ -106,12 +107,12 @@ private fun ScoreContent(cockpit: TerminalViewModel, onClose: () -> Unit, onToas
         Column(
             Modifier
                 .fillMaxSize()
-                .background(c.canvas)
+                .page()
                 // Outside the scroll, so the list passes under a clear band rather than the clock.
                 .windowInsetsPadding(WindowInsets.statusBars)
                 .verticalScroll(rememberScrollState())
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(start = 20.dp, end = 20.dp, bottom = 28.dp),
+                .padding(start = 22.dp, end = 22.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(
@@ -261,7 +262,7 @@ private fun CategoryBar(label: String, value: Int, index: Int) {
                         .fillMaxWidth(fill.value)
                         .fillMaxHeight()
                         .clip(CircleShape)
-                        .background(c.primary),
+                        .background(c.action),
                 )
             }
         }

@@ -40,18 +40,17 @@ import com.saarthi.core.telemetry.Metric
 import com.saarthi.core.telemetry.TelemetrySnapshot
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.BottomSheet
-import com.saarthi.driver.ui.design.BrandLockup
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.DarkPalette
-import com.saarthi.driver.ui.design.EqualRow
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.LocalPalette
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.bottomRule
-import com.saarthi.driver.ui.design.rise
+import com.saarthi.design.BottomSheet
+import com.saarthi.design.CircleButton
+import com.saarthi.design.DarkPalette
+import com.saarthi.design.EqualRow
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.LocalPalette
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.bottomRule
+import com.saarthi.design.rise
 import java.util.Locale
 
 /**
@@ -71,7 +70,7 @@ fun VehicleSheet(visible: Boolean, cockpit: TerminalViewModel, onClose: () -> Un
             visible = visible,
             onDismiss = onClose,
             top = top,
-            padding = PaddingValues(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 24.dp),
+            padding = PaddingValues(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 24.dp),
         ) {
             VehicleContent(cockpit, onClose, Modifier.weight(1f))
         }
@@ -104,12 +103,11 @@ private fun VehicleContent(cockpit: TerminalViewModel, onClose: () -> Unit, modi
     }
 }
 
-/** The mark, the plate as large as the design sets it, and close. */
+/** The plate as large as the design sets it, and close. */
 @Composable
 private fun SheetHeader(title: String, onClose: () -> Unit) {
     val c = Saarthi.colors
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        BrandLockup(height = 44.dp, plated = true)
         Text(title, style = SType.plate(22.sp, 0.02.em), color = c.fg, maxLines = 1, modifier = Modifier.weight(1f))
         CircleButton(
             Lucide.close,

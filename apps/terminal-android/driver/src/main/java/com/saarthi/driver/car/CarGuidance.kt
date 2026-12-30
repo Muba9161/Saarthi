@@ -1,5 +1,6 @@
 package com.saarthi.driver.car
 
+import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -32,8 +33,8 @@ import com.saarthi.core.network.NearbyPlaceDto
 import com.saarthi.core.network.RouteDto
 import com.saarthi.core.network.RouteStepDto
 import com.saarthi.core.telemetry.Metric
-import com.saarthi.driver.BuildConfig
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.core.CoreConfig
+import com.saarthi.driver.DriverApp
 import kotlinx.coroutines.launch
 import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
@@ -80,7 +81,8 @@ import kotlin.math.min
  * 19 holds on the car screen exactly as it does on the phone.
  */
 internal class GuidanceSurface(
-    private val app: SaarthiDriverApp,
+    private val context: Context,
+    private val app: DriverApp,
     private val route: RouteDto,
 ) : SurfaceCallback {
 
@@ -184,9 +186,9 @@ internal class GuidanceSurface(
 
         snapshotter?.cancel()
         snapshotter = PlainSnapshotter(
-            app,
+            context,
             MapSnapshotter.Options(width, height)
-                .withStyle(BuildConfig.MAP_STYLE_URL)
+                .withStyle(CoreConfig.mapStyleUrl)
                 .withRegion(bounds)
                 .withLogo(false),
         ).also { shot ->
@@ -423,8 +425,8 @@ internal class CarRoutePreviewScreen(
     private val route: RouteDto,
 ) : Screen(carContext) {
 
-    private val app = carContext.applicationContext as SaarthiDriverApp
-    private val surface = GuidanceSurface(app, route)
+    private val app = DriverApp.from(carContext)
+    private val surface = GuidanceSurface(carContext, app, route)
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {
@@ -490,8 +492,8 @@ internal class CarNavigationScreen(
     private val route: RouteDto,
 ) : Screen(carContext) {
 
-    private val app = carContext.applicationContext as SaarthiDriverApp
-    private val surface = GuidanceSurface(app, route)
+    private val app = DriverApp.from(carContext)
+    private val surface = GuidanceSurface(carContext, app, route)
 
     init {
         lifecycle.addObserver(object : DefaultLifecycleObserver {

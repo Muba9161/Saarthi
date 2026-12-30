@@ -16,18 +16,17 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.saarthi.driver.R
 import com.saarthi.driver.ride.RideSharePolicy
-import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.design.AppName
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.StepHeader
-import com.saarthi.driver.ui.design.StepScreen
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
+import com.saarthi.design.AppName
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.StepHeader
+import com.saarthi.design.StepScreen
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import com.saarthi.driver.ui.plate.PlateInput
 import com.saarthi.driver.ui.start.StartBackLink
 
@@ -42,20 +41,20 @@ import com.saarthi.driver.ui.start.StartBackLink
  * which the note under the plate says before the rider moves on.
  */
 @Composable
-fun ShareVehicleScreen(viewModel: DriverViewModel, typed: String) {
+fun ShareVehicleScreen(host: RideHost, typed: String) {
     val c = Saarthi.colors
     var plate by rememberSaveable { mutableStateOf(typed) }
 
-    BackHandler(onBack = viewModel::chooseAgain)
+    BackHandler(onBack = host::leaveRide)
 
     val ready = RideSharePolicy.plateOf(plate) != null
-    val next: () -> Unit = { if (ready) viewModel.sharing.chooseFamily(plate) }
+    val next: () -> Unit = { if (ready) host.sharing.chooseFamily(plate) }
 
     StepScreen(scroll = true) {
         StepHeader(eyebrow = AppName.APP, title = stringResource(R.string.ride_header), modifier = Modifier.rise())
         StartBackLink(
             stringResource(R.string.role_title),
-            viewModel::chooseAgain,
+            host::leaveRide,
             Modifier
                 .padding(top = 8.dp)
                 .rise(stagger(1)),

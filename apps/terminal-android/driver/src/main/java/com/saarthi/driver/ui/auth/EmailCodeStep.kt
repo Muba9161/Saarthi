@@ -19,17 +19,17 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
-import com.saarthi.driver.BuildConfig
+import com.saarthi.core.CoreConfig
 import com.saarthi.driver.R
 import com.saarthi.driver.network.DriverApi
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.SaarthiField
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.LinkButton
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SaarthiField
+import com.saarthi.design.Saarthi
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import kotlinx.coroutines.delay
 
 /** Digits in the emailed code, as the server issues it. */
@@ -61,9 +61,8 @@ internal fun EmailCodeStep(
     }
 
     AuthStepFrame(
-        total = 6, current = 6,
-        barLabel = stringResource(R.string.register_bar, 6, 6),
-        eyebrow = stringResource(R.string.email_code_eyebrow),
+        current = REGISTER_STEPS,
+        stepLabel = stringResource(R.string.email_code_eyebrow),
         title = stringResource(R.string.email_code_title),
         lead = stringResource(R.string.email_code_lead, sent.sentTo),
         onBack = onBack,
@@ -100,7 +99,7 @@ internal fun EmailCodeStep(
                 .rise(stagger(4)),
         )
         // A server with no mailbox hands the code back; only a debug build shows it.
-        if (BuildConfig.DEBUG) {
+        if (CoreConfig.debug) {
             sent.devCode?.let {
                 Text(
                     stringResource(R.string.email_code_dev, it),

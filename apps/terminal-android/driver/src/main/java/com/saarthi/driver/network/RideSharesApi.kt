@@ -12,12 +12,11 @@ import kotlinx.serialization.json.Json
  * family named by number are told if they use Saarthi, and a link to a live
  * page reaches everybody else.
  *
- * A person asking, so this speaks through [DriverApi] with the signed-in
- * account, like [OwnerRcApi] — and never through the terminal pairing. The
- * fixes are the exception: they carry the share's own reporting key, so they
- * keep flowing after the sign-in lapses in a pocket.
+ * A person asking, so this speaks with their signed-in account, a driver's or a
+ * Personal account holder's, and never through the terminal pairing. The fixes
+ * are the exception: see [RideReportsApi].
  */
-class RideSharesApi(private val api: DriverApi) {
+class RideSharesApi(private val api: AccountCalls) {
 
     /**
      * Whether this account may ride along — the server decides who may — and
@@ -75,10 +74,6 @@ class RideSharesApi(private val api: DriverApi) {
         val recordedAt: String,
     )
 
-    /** How many fixes an upload landed. */
-    @Serializable
-    data class Reported(val accepted: Int = 0)
-
     @Serializable
     private data class StartRequest(
         val registrationNumber: String,
@@ -88,9 +83,6 @@ class RideSharesApi(private val api: DriverApi) {
 
     @Serializable
     private data class ContactRequest(val contact: String)
-
-    @Serializable
-    private data class Points(val points: List<Point>)
 
     /** Whether riding along is offered to this account. Asked once a session. */
     suspend fun access(): Access? = api.get("/api/v1/ride-shares/access", Access.serializer())
@@ -135,11 +127,36 @@ class RideSharesApi(private val api: DriverApi) {
     suspend fun end(shareId: String): ShareView =
         api.post("/api/v1/ride-shares/$shareId/end", "{}", ShareView.serializer())
 
+    private companion object {
+        /**
+         * An absent reading is left out rather than sent as null: the server's
+         * schema takes a missing position or speed, and refuses a null one.
+         */
+        val Bodies = Json { explicitNulls = false }
+    }
+}
+
+/**
+ * The rider's phone reporting where it is.
+ *
+ * Proved by the share's own reporting key rather than the sign-in, so the fixes
+ * keep flowing after the sign-in lapses in a pocket, whichever side of Vahak the
+ * rider is signed in on.
+ */
+class RideReportsApi(private val api: DriverApi) {
+
+    /** How many fixes an upload landed. */
+    @Serializable
+    data class Reported(val accepted: Int = 0)
+
+    @Serializable
+    private data class Points(val points: List<RideSharesApi.Point>)
+
     /**
-     * Send the phone's latest fixes, with the share's reporting key and no
-     * sign-in. Refused with 401 for a wrong key and 409 once the share is over.
+     * Send the phone's latest fixes. Refused with 401 for a wrong key and 409
+     * once the share is over.
      */
-    suspend fun report(shareId: String, reportingKey: String, points: List<Point>): Reported =
+    suspend fun report(shareId: String, reportingKey: String, points: List<RideSharesApi.Point>): Reported =
         api.postWith(
             RIDE_KEY_HEADER to reportingKey,
             "/api/v1/ride-shares/$shareId/report",
@@ -150,10 +167,7 @@ class RideSharesApi(private val api: DriverApi) {
     private companion object {
         const val RIDE_KEY_HEADER = "X-Ride-Token"
 
-        /**
-         * An absent reading is left out rather than sent as null: the server's
-         * schema takes a missing position or speed, and refuses a null one.
-         */
+        /** An absent reading is left out rather than sent as null, which the server refuses. */
         val Bodies = Json { explicitNulls = false }
     }
 }

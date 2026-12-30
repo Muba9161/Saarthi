@@ -6,7 +6,7 @@ import androidx.compose.ui.res.stringResource
 import com.saarthi.core.domain.TerminalState
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Saarthi
+import com.saarthi.design.Saarthi
 
 /**
  * The shift stage, in a driver's words rather than the server's.

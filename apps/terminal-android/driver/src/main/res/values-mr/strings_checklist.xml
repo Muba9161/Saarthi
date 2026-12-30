@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="checklist_title">ट्रिपपूर्वीची सुरक्षा तपासणी</string>
+    <string name="checklist_loading">तुमची चेकलिस्ट आणत आहे…</string>
+    <string name="checklist_progress_count">%1$d/%2$d</string>
+    <string name="checklist_progress_title">%2$d पैकी %1$d तपासले</string>
+    <plurals name="checklist_by_vehicle">
+        <item quantity="one">%d उत्तर गाडीने दिले</item>
+        <item quantity="other">%d उत्तरे गाडीने दिली</item>
+    </plurals>
+    <string name="checklist_by_vehicle_none">यापैकी एकाचेही उत्तर गाडीने दिले नाही</string>
+    <string name="checklist_chip">%1$s · %2$s</string>
+    <string name="checklist_chip_simulated">%1$s · %2$s · नमुना</string>
+    <string name="checklist_step">तपासणी %2$d पैकी %1$d</string>
+    <string name="checklist_can_stop">ट्रिप थांबवू शकते</string>
+    <string name="checklist_answer_good">चांगले</string>
+    <string name="checklist_answer_attention">लक्ष द्यायला हवे</string>
+    <string name="checklist_answer_faulty">बिघाड आहे</string>
+    <string name="checklist_last_step">शेवटची पायरी</string>
+    <string name="checklist_notes_title">आणखी काही?</string>
+    <string name="checklist_notes_label">नोंदवण्यासारखे आणखी काही (ऐच्छिक)</string>
+    <string name="checklist_complete">सुरक्षा तपासणी पूर्ण करा</string>
+    <plurals name="checklist_remaining" tools:ignore="ImpliedQuantity">
+        <item quantity="one">उरलेली गोष्ट तपासा</item>
+        <item quantity="other">उरलेल्या %d गोष्टी तपासा</item>
+    </plurals>
+    <string name="checklist_previous">आधीची तपासणी</string>
+    <string name="checklist_submitting">पाठवत आहे…</string>
+    <string name="checklist_done_title">सुरक्षा तपासणी झाली</string>
+    <string name="checklist_done_body">तुमच्या फ्लीटकडे तिची नोंद आहे. आता तुम्ही ट्रिप सुरू करू शकता.</string>
+    <string name="checklist_done_warnings_body">तुमच्या फ्लीटकडे तिची नोंद आहे, कशाकडे लक्ष द्यायचे तेही त्यात आहे. आता तुम्ही ट्रिप सुरू करू शकता.</string>
+    <string name="checklist_blocked_title">ही गाडी चालवू नका</string>
+    <string name="checklist_blocked_body">तपासणीत ट्रिप थांबवणारा बिघाड सापडला. तुमच्या फ्लीटला कळवले आहे.</string>
+    <string name="checklist_blocked_reasons">कशामुळे थांबले</string>
+    <string name="checklist_back_to_check">तपासणीकडे परत</string>
+    <string name="checklist_send_failed_title">तपासणी पाठवली गेली नाही</string>
+    <string name="checklist_send_offline">तुम्ही ऑफलाइन आहात. तुमची उत्तरे जपून ठेवली आहेत. सिग्नल मिळाल्यावर पुन्हा प्रयत्न करा.</string>
+    <string name="checklist_send_failed">Saarthi तुमच्या फ्लीटपर्यंत पोहोचू शकले नाही. तुमची उत्तरे जपून ठेवली आहेत, फक्त पुन्हा प्रयत्न करा.</string>
+    <string name="checklist_load_failed_title">चेकलिस्ट लोड झाली नाही</string>
+    <string name="checklist_load_offline">तुम्ही ऑफलाइन आहात. सिग्नल मिळाल्यावर पुन्हा प्रयत्न करा.</string>
+    <string name="checklist_load_failed">Saarthi ला या गाडीची चेकलिस्ट मिळाली नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
+</resources>

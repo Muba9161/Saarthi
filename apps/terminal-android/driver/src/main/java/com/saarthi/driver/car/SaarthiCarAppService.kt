@@ -7,8 +7,8 @@ import androidx.car.app.Session
 import androidx.car.app.SessionInfo
 import androidx.car.app.validation.HostValidator
 import androidx.lifecycle.lifecycleScope
-import com.saarthi.driver.BuildConfig
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.core.CoreConfig
+import com.saarthi.driver.DriverApp
 import kotlinx.coroutines.launch
 
 /**
@@ -43,7 +43,7 @@ class SaarthiCarAppService : CarAppService() {
      * attack this validator exists to stop.
      */
     override fun createHostValidator(): HostValidator =
-        if (BuildConfig.DEBUG) {
+        if (CoreConfig.debug) {
             HostValidator.ALLOW_ALL_HOSTS_VALIDATOR
         } else {
             HostValidator.Builder(applicationContext)
@@ -83,7 +83,7 @@ class SaarthiCarSession : Session() {
      * screens follow it as they always did.
      */
     override fun onCreateScreen(intent: Intent): Screen {
-        val app = carContext.applicationContext as SaarthiDriverApp
+        val app = DriverApp.from(carContext)
         lifecycleScope.launch { app.repository.refresh() }
         return CarHomeScreen(carContext)
     }

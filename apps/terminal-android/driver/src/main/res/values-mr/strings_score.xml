@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="score_title">माझा स्कोअर</string>
+    <string name="score_lead">तुमच्या ड्रायव्हिंगचा स्कोअर कसा ठरतो, तुम्ही काय मिळवले आणि पुढे काय आहे.</string>
+    <string name="score_card_title">ड्रायव्हर स्कोअर</string>
+    <string name="score_card_open">बॅज, स्ट्रीक आणि अलीकडचे बदल</string>
+    <string name="score_out_of">100 पैकी</string>
+    <string name="score_band_excellent">उत्कृष्ट</string>
+    <string name="score_band_good">चांगला</string>
+    <string name="score_band_fair">ठीक</string>
+    <string name="score_band_at_risk">धोक्यात</string>
+
+    <string name="score_category_safety">सुरक्षितता</string>
+    <string name="score_category_reliability">विश्वासार्हता</string>
+    <string name="score_category_timeliness">वेळेचे पालन</string>
+    <string name="score_category_compliance">नियमांचे पालन</string>
+    <string name="score_category_vehicle_care">वाहनाची काळजी</string>
+    <string name="score_loading">तुमचा स्कोअर लोड होत आहे</string>
+
+    <string name="score_streak_title">सुरक्षित ड्रायव्हिंग स्ट्रीक</string>
+    <plurals name="score_streak_trips">
+        <item quantity="one">सलग %1$d सुरक्षित ट्रिप</item>
+        <item quantity="other">सलग %1$d सुरक्षित ट्रिप</item>
+    </plurals>
+    <plurals name="score_streak_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">सलग सुरक्षित ट्रिप</item>
+        <item quantity="other">सलग सुरक्षित ट्रिप</item>
+    </plurals>
+    <plurals name="score_streak_to_next">
+        <item quantity="one">%2$d पर्यंत पोहोचण्यासाठी अजून %1$d सुरक्षित ट्रिप.</item>
+        <item quantity="other">%2$d पर्यंत पोहोचण्यासाठी अजून %1$d सुरक्षित ट्रिप.</item>
+    </plurals>
+    <string name="score_streak_start">जास्त वेग किंवा धक्केदार ड्रायव्हिंग न करता एक ट्रिप पूर्ण करा आणि तुमची स्ट्रीक सुरू करा.</string>
+    <string name="score_streak_top">सगळे टप्पे पूर्ण झाले. असेच सुरू ठेवा.</string>
+    <string name="score_streak_stop">%1$d ट्रिप</string>
+    <string name="score_streak_stop_reached">%1$d ट्रिप, पूर्ण</string>
+    <string name="score_streak_stop_next">%1$d ट्रिप, पुढचा टप्पा</string>
+
+    <string name="score_badges_title">बॅज</string>
+    <string name="score_badges_count">%2$d पैकी %1$d मिळाले</string>
+    <string name="score_badge_earned_on">%1$s रोजी मिळाला</string>
+    <string name="score_badge_locked">अजून मिळाला नाही</string>
+    <string name="score_badge_progress">%1$d%% पूर्ण</string>
+    <string name="score_badge_how">कसा मिळेल</string>
+    <string name="score_tier_gold">गोल्ड</string>
+    <string name="score_tier_silver">सिल्व्हर</string>
+    <string name="score_tier_bronze">ब्राँझ</string>
+
+    <string name="score_events_title">अलीकडचे बदल</string>
+    <string name="score_events_empty">तुमच्या स्कोअरमध्ये अजून कोणताही बदल झालेला नाही.</string>
+    <string name="score_dispute">हरकत नोंदवा</string>
+    <string name="score_dispute_pending">तपासणी सुरू आहे</string>
+    <string name="score_dispute_accepted">मान्य, गुण परत मिळाले</string>
+    <string name="score_dispute_rejected">मान्य झाली नाही</string>
+    <string name="score_dispute_note">फ्लीट मॅनेजर: %1$s</string>
+    <string name="score_dispute_title">या कपातीवर हरकत नोंदवा</string>
+    <string name="score_dispute_body">काय घडले ते तुमच्या फ्लीट मॅनेजरला सांगा. त्यांना पटले तर गुण परत मिळतील.</string>
+    <string name="score_dispute_label">काय घडले</string>
+    <string name="score_dispute_hint">किमान 10 अक्षरे</string>
+    <string name="score_dispute_send">माझ्या फ्लीटला पाठवा</string>
+    <string name="score_dispute_sending">पाठवत आहे…</string>
+    <string name="score_dispute_sent">तुमच्या फ्लीट मॅनेजरला पाठवले.</string>
+    <string name="score_dispute_failed">हरकत पाठवता आली नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
+
+    <string name="score_failed">तुमचा स्कोअर मिळाला नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
+    <string name="score_offline">तुम्ही ऑफलाइन आहात. सिग्नल मिळताच तुमचा स्कोअर दिसेल.</string>
+</resources>
