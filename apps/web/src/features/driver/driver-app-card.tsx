@@ -118,12 +118,12 @@ export function DriverAppCard() {
           <div className="min-w-0 space-y-1">
             <p className="font-medium">Vahak on your phone</p>
             <p className="text-sm text-muted-foreground">
-              Sign on to a vehicle, complete your safety check and run trips from the cab -
-              without opening this dashboard.
+              Sign on to a vehicle, complete your safety check and run trips from the cab - without
+              opening this dashboard.
             </p>
             <p className="text-xs text-muted-foreground">
-              Version {app.versionName} · {Math.round(app.sizeBytes / 1_000_000)} MB · Android 8
-              and later
+              Version {app.versionName} · {Math.round(app.sizeBytes / 1_000_000)} MB · Android 8 and
+              later
             </p>
             {app.notes ? <p className="text-xs text-muted-foreground">{app.notes}</p> : null}
             {/*

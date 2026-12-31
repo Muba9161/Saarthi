@@ -27,7 +27,7 @@ const APP_LINKS: PageLink[] = [
   { href: '/login', label: 'Log in' },
   { href: '/register', label: 'Sign up' },
   { href: '/dashboard', label: 'Dashboard' },
-  { href: '/apps', label: 'Get the apps' },
+  { href: '/apps', label: 'Get the app' },
 ];
 
 const SPLASH = `

@@ -15,9 +15,9 @@ export function AppsPage() {
       <div className="mx-auto max-w-6xl">
         <h1 className="display-title">Get the Vahak app</h1>
         <p className="mt-4 max-w-2xl text-pretty text-[17px] leading-relaxed text-muted-foreground">
-          Owners and drivers use the same app — sign in and it opens to your screens. Open this
-          page on your Android phone and tap Download. The app comes straight from us and not from
-          the Play Store, so your phone will ask you to allow it once.
+          Owners and drivers use the same app — sign in and it opens to your screens. Open this page
+          on your Android phone and tap Download. The app comes straight from us and not from the
+          Play Store, so your phone will ask you to allow it once.
         </p>
         <div className="mt-9 max-w-xl">
           <AppDownloadCard app={VAHAK_APP} points={VAHAK_POINTS} />
