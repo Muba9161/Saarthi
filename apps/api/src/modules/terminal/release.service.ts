@@ -52,13 +52,15 @@ const SHIPPABLE_APPLICATION_IDS = [
 /**
  * Which app an application id belongs to, for messages a person reads.
  *
- * The phone apps go by the names their icons carry: the driver app installs as
- * Humsafar and the owner app as VorldX Saarthi.
+ * The one phone app, VorldX Vahak, ships under the identity the driver app was
+ * released with, so `com.saarthi.driver` now names it. `com.saarthi.owner` is
+ * the old, separate owner app, kept only so a build uploaded before the merge
+ * can still be told apart.
  */
 const APP_NAMES: Record<string, string> = {
   'com.saarthi.terminal': 'Saarthi Terminal',
-  'com.saarthi.driver': 'Humsafar (driver app)',
-  'com.saarthi.owner': 'Vahak (owner app)',
+  'com.saarthi.driver': 'VorldX Vahak',
+  'com.saarthi.owner': 'VorldX Saarthi (old owner app)',
 };
 
 /** Where release binaries live within the storage provider. */

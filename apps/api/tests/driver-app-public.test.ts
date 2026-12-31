@@ -93,7 +93,7 @@ describe('public driver app download', () => {
     expect(download.status).toBe(200);
     expect(download.headers['content-type']).toBe('application/vnd.android.package-archive');
     expect(download.headers['content-disposition']).toBe(
-      'attachment; filename="humsafar-1.7.0.apk"',
+      'attachment; filename="vahak-1.7.0.apk"',
     );
     expect(download.body.equals(bytes)).toBe(true);
   });

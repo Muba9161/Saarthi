@@ -45,8 +45,8 @@ interface TerminalRelease {
 /** Which app a build is, from the package the API read out of the APK. */
 const APP_NAMES: Record<string, string> = {
   'com.saarthi.terminal': 'Terminal',
-  'com.saarthi.driver': 'Humsafar (driver)',
-  'com.saarthi.owner': 'Vahak (owner)',
+  'com.saarthi.driver': 'Vahak (phone app)',
+  'com.saarthi.owner': 'VorldX Saarthi (old owner)',
 };
 
 export function AdminTerminalReleasesPage() {
@@ -183,7 +183,7 @@ export function AdminTerminalReleasesPage() {
     <div className="space-y-5">
       <PageHeader
         title="Terminal releases"
-        description="Ship a new Saarthi Terminal, Humsafar or Vahak build over the air."
+        description="Ship a new Saarthi Terminal or Vahak build over the air."
       />
 
       <Card>

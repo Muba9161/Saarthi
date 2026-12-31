@@ -75,9 +75,9 @@ export const ROUTE_SEO: Readonly<Record<string, RouteSeo>> = {
     indexable: true,
   },
   '/apps': {
-    title: 'Download the Vahak apps for Android | VorldX Vahak',
+    title: 'Download the Vahak app for Android | VorldX Vahak',
     description:
-      'Get the Vahak owner app and Humsafar, the driver app, for your Android phone. Free to download, straight from VorldX.',
+      'Get VorldX Vahak, the one app for owners and drivers, for your Android phone. Free to download, straight from VorldX.',
     indexable: true,
   },
   // Account screens: public, but a form is not a search result.

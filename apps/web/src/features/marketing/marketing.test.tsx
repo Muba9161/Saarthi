@@ -240,31 +240,22 @@ describe('driver app band', () => {
     expect(screen.queryByRole('link', { name: 'Download for Android' })).not.toBeInTheDocument();
   });
 
-  it('offers both apps in the mobile menu, and only the ones published', async () => {
-    // The owner app is published, the driver app is not.
-    vi.stubGlobal(
-      'fetch',
-      vi.fn(async (input: RequestInfo | URL) => {
-        const owner = String(input).includes('/owner-app/public');
-        const data = owner
-          ? { versionName: '0.1.0', versionCode: 1, sizeBytes: 47_400_000, publishedAt: null }
-          : null;
-        return new Response(JSON.stringify({ success: true, data }), {
-          status: 200,
-          headers: { 'content-type': 'application/json' },
-        });
-      }),
-    );
+  it('offers the one app in the mobile menu once it is published', async () => {
+    publishDriverApp({
+      versionName: '2.0.0',
+      versionCode: 30,
+      sizeBytes: 47_400_000,
+      publishedAt: null,
+    });
     renderWithProviders(<AppDownloadLinks />);
 
-    // Each app goes by its own name.
-    const link = await screen.findByRole('link', { name: /Download Vahak owner app/ });
-    expect(link.getAttribute('href')).toMatch(/\/api\/v1\/owner-app\/public\/download$/);
-    expect(within(link).getByText('For owners, customers and sellers · 47 MB')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Humsafar/ })).not.toBeInTheDocument();
+    // One app, served from the endpoint it keeps the driver app's identity on.
+    const link = await screen.findByRole('link', { name: /Download VorldX Vahak/ });
+    expect(link.getAttribute('href')).toMatch(/\/api\/v1\/driver-app\/public\/download$/);
+    expect(within(link).getByText('For owners and drivers alike · 47 MB')).toBeInTheDocument();
   });
 
-  it('offers the Vahak owner app beside the account types it serves', async () => {
+  it('offers the app beside the account types it serves', async () => {
     publishDriverApp({
       versionName: '0.1.0',
       versionCode: 1,
@@ -273,15 +264,15 @@ describe('driver app band', () => {
     });
     renderWithProviders(<RoleShowcaseSection />);
 
-    const link = await screen.findByRole('link', { name: 'Download VorldX Saarthi' });
-    expect(link.getAttribute('href')).toMatch(/\/api\/v1\/owner-app\/public\/download$/);
+    const link = await screen.findByRole('link', { name: 'Download VorldX Vahak' });
+    expect(link.getAttribute('href')).toMatch(/\/api\/v1\/driver-app\/public\/download$/);
     expect(screen.getByText('Version 0.1.0 · 16 MB · Android 8 and later')).toBeInTheDocument();
   });
 
   it('draws no app block in the menu when nothing is published', async () => {
     const { container } = renderWithProviders(<AppDownloadLinks />);
 
-    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(2));
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
     await vi.waitFor(() => expect(container).toBeEmptyDOMElement());
   });
 
