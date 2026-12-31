@@ -172,7 +172,7 @@ export const ml: Catalogue = {
     'VorldX Saarthi-യുടെ സേവന നിബന്ധനകളും സ്വകാര്യതാ നയവും ഞാൻ അംഗീകരിക്കുന്നു.',
   'Terms of Service': 'സേവന നിബന്ധനകൾ',
   'Privacy Policy': 'സ്വകാര്യതാ നയം',
-  'Get the apps': 'ആപ്പുകൾ നേടുക',
+  'Get the app': 'ആപ്പുകൾ നേടുക',
   'Association name': 'അസോസിയേഷന്റെ പേര്',
   'Travel business name': 'ട്രാവൽ ബിസിനസ് പേര്',
 

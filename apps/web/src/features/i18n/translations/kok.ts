@@ -171,7 +171,7 @@ export const kok: Catalogue = {
     'हांव VorldX Saarthi च्या सेवा अटी आनी गुपीतपण धोरणाक संमत आसां.',
   'Terms of Service': 'सेवेच्यो अटी',
   'Privacy Policy': 'गुप्तताय धोरण',
-  'Get the apps': 'ॲप्स मेळयात',
+  'Get the app': 'ॲप्स मेळयात',
   'Association name': 'संघटनेचें नांव',
   'Travel business name': 'ट्रॅव्हल वेवसायाचें नांव',
 

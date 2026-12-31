@@ -21,7 +21,7 @@ export function PublicFooter() {
         </a>
         <ul className="flex flex-wrap gap-x-6 gap-y-1 text-[15px] font-medium [&_a]:inline-flex [&_a]:min-h-11 [&_a]:items-center [&_a]:underline-offset-4 hover:[&_a]:underline">
           <li>
-            <Link to="/apps">{t('Get the apps')}</Link>
+            <Link to="/apps">{t('Get the app')}</Link>
           </li>
           {LEGAL_LINKS.map((link) => (
             <li key={link.to}>

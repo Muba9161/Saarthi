@@ -175,7 +175,7 @@ export const sa: Catalogue = {
     'अहं VorldX Saarthi इत्यस्य सेवानियमान् गोपनीयतानीतिं च स्वीकरोमि।',
   'Terms of Service': 'सेवायाः नियमाः',
   'Privacy Policy': 'गोपनीयता-नीतिः',
-  'Get the apps': 'अनुप्रयोगान् प्राप्नुत',
+  'Get the app': 'अनुप्रयोगान् प्राप्नुत',
   'Association name': 'सङ्घनाम',
   'Travel business name': 'यात्राव्यवसायनाम',
 

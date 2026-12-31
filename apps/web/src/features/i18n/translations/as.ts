@@ -171,7 +171,7 @@ export const as: Catalogue = {
     'মই VorldX Saarthi-ৰ সেৱাৰ চৰ্ত আৰু গোপনীয়তা নীতিত সন্মত।',
   'Terms of Service': 'সেৱাৰ চৰ্তাৱলী',
   'Privacy Policy': 'গোপনীয়তা নীতি',
-  'Get the apps': 'এপসমূহ লওক',
+  'Get the app': 'এপসমূহ লওক',
   'Association name': 'সন্থাৰ নাম',
   'Travel business name': 'ট্ৰেভেল ব্যৱসায়ৰ নাম',
 

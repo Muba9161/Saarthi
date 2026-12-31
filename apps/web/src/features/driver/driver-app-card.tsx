@@ -95,7 +95,7 @@ export function DriverAppCard() {
         const url = URL.createObjectURL(new Blob(chunks));
         const anchor = window.document.createElement('a');
         anchor.href = url;
-        anchor.download = `humsafar-${app.versionName}.apk`;
+        anchor.download = `vahak-${app.versionName}.apk`;
         anchor.click();
         window.setTimeout(() => URL.revokeObjectURL(url), 30_000);
       } catch (error) {
@@ -116,14 +116,14 @@ export function DriverAppCard() {
             <Smartphone className="size-5" />
           </div>
           <div className="min-w-0 space-y-1">
-            <p className="font-medium">Humsafar on your phone</p>
+            <p className="font-medium">Vahak on your phone</p>
             <p className="text-sm text-muted-foreground">
-              Sign on to a vehicle, complete your safety check and run trips from the cab -
-              without opening this dashboard.
+              Sign on to a vehicle, complete your safety check and run trips from the cab - without
+              opening this dashboard.
             </p>
             <p className="text-xs text-muted-foreground">
-              Version {app.versionName} · {Math.round(app.sizeBytes / 1_000_000)} MB · Android 8
-              and later
+              Version {app.versionName} · {Math.round(app.sizeBytes / 1_000_000)} MB · Android 8 and
+              later
             </p>
             {app.notes ? <p className="text-xs text-muted-foreground">{app.notes}</p> : null}
             {/*

@@ -170,7 +170,7 @@ export const bn: Catalogue = {
     'আমি VorldX Saarthi-র পরিষেবার শর্ত ও গোপনীয়তা নীতিতে সম্মত।',
   'Terms of Service': 'পরিষেবার শর্তাবলী',
   'Privacy Policy': 'গোপনীয়তা নীতি',
-  'Get the apps': 'অ্যাপগুলি নিন',
+  'Get the app': 'অ্যাপগুলি নিন',
   'Association name': 'সমিতির নাম',
   'Travel business name': 'ট্রাভেল ব্যবসার নাম',
 

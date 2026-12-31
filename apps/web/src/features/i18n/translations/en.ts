@@ -195,7 +195,7 @@ export const en = {
     'I agree to the VorldX Saarthi terms of service and privacy policy.',
   'Terms of Service': 'Terms of Service',
   'Privacy Policy': 'Privacy Policy',
-  'Get the apps': 'Get the apps',
+  'Get the app': 'Get the app',
   'Association name': 'Association name',
   'Travel business name': 'Travel business name',
 
