@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_text_paired">%1$s-এর অবস্থান ও গাড়ির তথ্য পাঠানো হচ্ছে।</string>
+    <string name="service_text_unpaired">কোনো গাড়ির সঙ্গে যুক্ত নয়।</string>
+    <string name="service_text_off_shift">%1$s-এর সঙ্গে যুক্ত। শিফট অনুমোদন না হওয়া পর্যন্ত কিছু পাঠানো হবে না।</string>
+    <string name="service_text_camera_road">রাস্তার ক্যামেরা লাইভ আছে। %1$s-এর তথ্য পাঠানো হচ্ছে।</string>
+    <string name="service_text_camera_cabin">কেবিনের ক্যামেরা লাইভ আছে। %1$s-এর তথ্য পাঠানো হচ্ছে।</string>
+    <string name="service_action_stop">বন্ধ করুন</string>
+</resources>

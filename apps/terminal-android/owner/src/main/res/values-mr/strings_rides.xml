@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rides_live_yours">तुमचा प्रवास</string>
+    <string name="rides_along_title">सोबत प्रवास</string>
+    <string name="rides_along_detail">कॅब, ऑटो किंवा दुसऱ्या कोणाच्या गाडीतून प्रवास करत आहात? कुटुंब तुम्हाला लाइव्ह पाहू शकते.</string>
+    <string name="rides_along_on">तुमचा प्रवास शेअर होत आहे</string>
+    <string name="rides_along_on_detail">पाहण्यासाठी किंवा शेअर करणे थांबवण्यासाठी टॅप करा</string>
+</resources>

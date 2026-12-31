@@ -82,7 +82,7 @@ class DriverAccountStore(context: Context) {
      * The thirty-day credential, in encrypted storage.
      *
      * Readable by the app without asking the driver anything, which is what
-     * lets Humsafar open straight away and restore the session silently, as the
+     * lets Vahak open straight away and restore the session silently, as the
      * owner app does. App lock guards the screen when the driver wants it; it
      * does not hide this.
      *

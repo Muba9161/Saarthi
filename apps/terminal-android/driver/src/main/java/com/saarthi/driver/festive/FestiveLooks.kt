@@ -2,8 +2,8 @@ package com.saarthi.driver.festive
 
 import com.saarthi.core.util.DebugLog
 import com.saarthi.driver.data.DriverAccountStore
-import com.saarthi.driver.data.DriverPreferences
 import com.saarthi.driver.network.DriverApi
+import com.saarthi.phone.PhonePreferences
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
@@ -21,11 +21,11 @@ import kotlinx.serialization.json.Json
  *
  * Signed in, it is the account's, the same switch the web and the other apps
  * read: the session carries it and a change is written to the profile. Signed
- * out, it is this phone's. Off means nothing festive anywhere in Humsafar.
+ * out, it is this phone's. Off means nothing festive anywhere in Vahak.
  */
 class FestiveLooks(
     private val account: DriverAccountStore,
-    private val preferences: DriverPreferences,
+    private val preferences: PhonePreferences,
     private val api: DriverApi,
     private val scope: CoroutineScope,
 ) {

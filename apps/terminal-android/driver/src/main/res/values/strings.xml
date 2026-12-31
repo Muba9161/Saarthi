@@ -1,25 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The English original of every word Humsafar shows a driver.
+  The English original of every word Vahak shows a driver.
 
-  Nothing a driver reads lives in Kotlin. Humsafar speaks all nineteen languages
-  the Saarthi platform supports, and each has a file beside this one
+  Nothing a driver reads lives in Kotlin. Vahak speaks English
+  and seven more languages, and each has a file beside this one
   (values-bn, values-b+doi, …) with exactly these keys and the same
   placeholders — LanguageCoverageTest holds every file to that.
 
   Grouped by the screen that uses them, in the order a driver meets them.
-  Humsafar, VorldX and Saarthi are names and are never translated; "Saarthi"
-  here is the platform and its voice assistant, not this app.
+  Vahak, VorldX and Saarthi are names and are never translated; "Saarthi"
+  here is the voice assistant and the family the app belongs to; the app is Vahak.
 -->
 <resources>
-    <!-- Humsafar (हमसफ़र, "companion on the journey"), by VorldX Saarthi. -->
-    <string name="app_name" translatable="false">Humsafar</string>
-    <string name="app_name_short" translatable="false">Humsafar</string>
+    <!-- Vahak (वाहक, "the one who carries"), by VorldX Saarthi. -->
 
     <string name="service_channel_name">Trip reporting</string>
-    <string name="service_channel_description">Shown while Humsafar is reporting for the vehicle you are signed on to.</string>
+    <string name="service_channel_description">Shown while Vahak is reporting for the vehicle you are signed on to.</string>
     <!-- Overrides the shared default: a driver's own phone, not a fitted unit. -->
-    <string name="service_title" translatable="false">Humsafar</string>
 
     <!-- Everywhere ======================================================== -->
     <string name="action_back">Back</string>
@@ -32,44 +29,21 @@
     <string name="action_try_again">Try again</string>
     <string name="sos">SOS</string>
     <string name="sos_raise">Raise an emergency</string>
-    <string name="field_password">Password</string>
-    <string name="password_show">Show password</string>
-    <string name="password_hide">Hide password</string>
-    <string name="field_vehicle_number">Vehicle number</string>
-    <string name="pin_progress">%1$d of %2$d digits entered</string>
-    <string name="pin_delete">Delete the last digit</string>
 
     <!-- Language ========================================================== -->
-    <string name="language_sheet_title">Choose a language</string>
-    <string name="language_sheet_blurb">Humsafar will speak this language on this phone.</string>
-    <string name="language_phone_default">Phone default</string>
-    <string name="language_phone_default_sub">Follows your phone</string>
 
     <!-- Welcome =========================================================== -->
-    <string name="welcome_1_alt">The highway at night, seen from the cab</string>
-    <string name="welcome_1_eyebrow">Welcome to Humsafar</string>
-    <string name="welcome_1_title">Your shift starts here</string>
-    <string name="welcome_1_body">Sign in once and Humsafar will remember you. No password in a yard at five in the morning.</string>
-    <string name="welcome_2_alt">A driver with a phone beside a decorated truck</string>
-    <string name="welcome_2_eyebrow">How it works</string>
-    <string name="welcome_2_title">Scan. Get approved. Drive.</string>
-    <string name="welcome_2_body">Scan the Saarthi code on the vehicle. Your fleet approves you before the trip can start.</string>
-    <string name="welcome_3_alt">A truck with its lights on at night</string>
-    <string name="welcome_3_eyebrow">On the road</string>
-    <string name="welcome_3_title">Everything the road needs</string>
-    <string name="welcome_3_body">The live map, fuel nearby, your papers offline and SOS - all one tap away.</string>
-    <string name="welcome_previous">Previous</string>
-    <string name="welcome_next">Next</string>
+    <string name="welcome_title">All your vehicles. One calm app.</string>
+    <string name="welcome_body">Scooter, auto, car, taxi, van, bus or truck, for the owner and the driver.</string>
+    <string name="welcome_start">Get started</string>
     <string name="welcome_sign_in">Sign in</string>
     <string name="welcome_create">Create an account</string>
 
     <!-- Signing in ======================================================== -->
-    <string name="signin_bar">Sign in, step %1$d of %2$d</string>
-    <string name="signin_eyebrow">Sign in · Step %1$d of %2$d</string>
     <string name="signin_email_title">Welcome back</string>
-    <string name="signin_email_lead">Use the email you signed up with. Humsafar will remember you after this.</string>
-    <string name="signin_new_prompt">New to Humsafar?</string>
-    <string name="signin_password_title">Enter your password</string>
+    <string name="signin_email_lead">Owners, families, sellers and drivers all sign in here.</string>
+    <string name="signin_home_note">After this, Vahak opens your own home by itself.</string>
+    <string name="signin_new_prompt">New driver?</string>
     <string name="signin_forgot">Forgot password?</string>
     <string name="signin_forgot_sending">Sending reset link…</string>
     <string name="signin_forgot_sent">If an account exists for that email address, we have emailed it a password reset link.</string>
@@ -83,15 +57,13 @@
     <string name="auth_working_body">This can take a moment on a slow connection. Keep the app open.</string>
 
     <!-- Creating an account =============================================== -->
-    <string name="register_bar">Create account, step %1$d of %2$d</string>
-    <string name="register_eyebrow">Create account · Step %1$d of %2$d</string>
-    <string name="register_eyebrow_optional">Create account · Step %1$d of %2$d · Optional</string>
+    <string name="register_step">Step %1$d of %2$d</string>
+    <string name="register_step_optional">Step %1$d of %2$d · Optional</string>
     <string name="register_have_prompt">Already have an account?</string>
     <string name="register_name_title">What should we call you?</string>
     <string name="register_name_lead">You will only do this once. Your fleet connects you to a vehicle after you scan it.</string>
     <string name="field_first_name">First name</string>
     <string name="field_last_name">Last name</string>
-    <string name="register_mobile_title">Your mobile number</string>
     <string name="register_mobile_lead">So your fleet can reach you on the road.</string>
     <string name="field_mobile">Mobile number</string>
     <string name="mobile_rule">An Indian mobile number, starting 6 to 9.</string>
@@ -114,7 +86,7 @@
     <string name="register_fleet_title">Joining a fleet?</string>
     <string name="register_fleet_lead">Enter your fleet\'s joining code and its vehicles open up to you straight away.</string>
     <string name="field_joining_code">Joining code</string>
-    <string name="register_fleet_note">Your fleet owner finds the code on the Drivers page in Saarthi. No code yet? Skip this - you can join later from the vehicle screen.</string>
+    <string name="register_fleet_note">Your fleet owner finds the code on the Drivers page in Vahak. No code yet? Skip this - you can join later from the vehicle screen.</string>
     <string name="action_skip">Skip for now</string>
     <string name="review_title">Check your details</string>
     <string name="review_name">Name</string>
@@ -133,8 +105,7 @@
     <!-- Signed in, and Quick Login ======================================= -->
 
     <!-- Unlock ============================================================ -->
-    <string name="unlock_title">Welcome back, %1$s</string>
-    <string name="unlock_lead">Unlock Humsafar to carry on.</string>
+    <string name="unlock_lead">Unlock Vahak to carry on.</string>
     <string name="unlock_biometric">Use fingerprint or face</string>
     <string name="unlock_password">Use password instead</string>
     <string name="unlock_restoring">Restoring your session…</string>
@@ -152,15 +123,15 @@
     <string name="choose_header">Start your shift</string>
     <string name="profile_open">Your profile</string>
     <string name="choose_title">Choose your vehicle</string>
-    <string name="choose_lead">Scan the Saarthi code on the vehicle, or enter its number. Your fleet approves you before the trip can start.</string>
+    <string name="choose_lead">Scan the Vahak code on the vehicle, or enter its number. Your fleet approves you before the trip can start.</string>
     <string name="choose_scan">Scan code</string>
     <string name="choose_number">Enter number</string>
     <string name="choose_request">Request this vehicle</string>
-    <string name="choose_scan_label">Scan the Saarthi code</string>
+    <string name="choose_scan_label">Scan the Vahak code</string>
     <string name="choose_scan_hint">Hold the phone steady over the sticker on the door or the windscreen.</string>
     <string name="choose_quick_on">On · Change</string>
     <string name="choose_quick_off">Off · Set up</string>
-    <string name="camera_needed_scan">Humsafar needs the camera to scan the code on the vehicle.</string>
+    <string name="camera_needed_scan">Vahak needs the camera to scan the code on the vehicle.</string>
     <string name="camera_allow">Allow camera</string>
     <string name="join_card_title">Join your fleet first</string>
     <string name="join_card_body">No fleet yet, so no vehicle can be found.</string>
@@ -172,7 +143,7 @@
     <!-- Joining a fleet =================================================== -->
     <string name="join_title">Join your fleet</string>
     <string name="join_subtitle">Then its vehicles open up to you</string>
-    <string name="join_lead">Ask your fleet owner for their joining code. They can find it on the Drivers page in Saarthi.</string>
+    <string name="join_lead">Ask your fleet owner for their joining code. They can find it on the Drivers page in Vahak.</string>
     <string name="join_note">Your papers and QR badge move with you. After you join, only your fleet can release you.</string>
     <string name="join_action">Join fleet</string>
     <string name="join_working">Joining…</string>
@@ -190,7 +161,7 @@
     <string name="photo_take">Take photo</string>
     <string name="photo_taking">Taking the photo…</string>
     <string name="photo_failed">The camera could not take the photo. Try again.</string>
-    <string name="camera_needed_photo">Humsafar needs the camera to take your arrival photo. Allow camera access, then come back.</string>
+    <string name="camera_needed_photo">Vahak needs the camera to take your arrival photo. Allow camera access, then come back.</string>
     <string name="photo_preview_title">Your arrival photo</string>
     <string name="photo_preview_alt">The photo you just took</string>
     <string name="photo_retake">Retake</string>
@@ -211,7 +182,7 @@
     <string name="awaiting_step_fleet">Waiting for your fleet</string>
     <string name="awaiting_step_fleet_sub">Somebody in the office checks your photo</string>
     <string name="awaiting_step_trip">Trip starts</string>
-    <string name="awaiting_step_trip_sub">Humsafar opens your dashboard</string>
+    <string name="awaiting_step_trip_sub">Vahak opens your dashboard</string>
     <string name="awaiting_cancel">Cancel this request</string>
     <string name="rejected_eyebrow">Your fleet decided</string>
     <string name="rejected_title">Request declined</string>
@@ -255,20 +226,16 @@
     <string name="reporting_live">Reporting live to your fleet</string>
     <string name="reporting_saved">Saved on this phone until the signal returns</string>
     <string name="reporting_connecting">Reaching your fleet…</string>
-    <string name="reporting_live_short">Live to your fleet</string>
     <string name="reporting_not_yet">Not reporting yet</string>
 
     <!-- Home ============================================================== -->
     <string name="home_greeting">Hi, %1$s</string>
-    <string name="home_current_tracking">Current tracking</string>
     <string name="home_open_map">Open map</string>
     <string name="hours_break_soon">You have been driving %1$s. A break is due soon - start looking for somewhere to stop.</string>
     <string name="hours_break_due">You have been driving %1$s without a break. Stop somewhere safe and rest.</string>
     <string name="hours_shift_soon">%1$s at the wheel today. Your daily limit is close.</string>
     <string name="hours_shift_due">%1$s at the wheel today. That is the limit - finish the shift when you safely can.</string>
     <string name="stat_fuel">Fuel</string>
-    <string name="stat_today">Today</string>
-    <string name="stat_at_wheel">at the wheel</string>
     <string name="fuel_diesel">Diesel</string>
     <string name="fuel_petrol">Petrol</string>
     <string name="fuel_cng">CNG</string>
@@ -288,7 +255,7 @@
     <string name="dispatch_stops">Stops</string>
     <string name="dispatch_from_fleet">From your fleet</string>
     <string name="dispatch_other_driver">Your fleet assigned this trip to another driver. Check with them before you set off.</string>
-    <string name="dispatch_no_route">Humsafar could not work out a route yet. It needs to know where this vehicle is, so move somewhere with a clear view of the sky and try again.</string>
+    <string name="dispatch_no_route">Vahak could not work out a route yet. It needs to know where this vehicle is, so move somewhere with a clear view of the sky and try again.</string>
     <string name="dispatch_show_way">Show me the way</string>
     <string name="dispatch_routing">Working out the route…</string>
     <string name="home_quick_actions">Quick actions</string>
@@ -300,7 +267,7 @@
     <string name="home_ready_body">Your safety check is done. Slide when you are moving off.</string>
     <string name="slide_start_trip">Slide to start your trip</string>
     <string name="home_active_title">Trip under way</string>
-    <string name="home_active_body">Humsafar is reporting for this vehicle. Open the live view for the map and engine readings.</string>
+    <string name="home_active_body">Vahak is reporting for this vehicle. Open the live view for the map and engine readings.</string>
     <string name="slide_open_live">Slide to open the live view</string>
     <string name="home_next_step">Next step</string>
     <string name="next_step_awaiting">Your fleet is deciding. This screen moves on by itself as soon as they do.</string>
@@ -375,26 +342,25 @@
     <string name="offline_new_area">Save a new area</string>
     <string name="offline_delete">Delete</string>
     <string name="offline_failed">The map could not be saved. %1$s</string>
-    <string name="offline_no_position">Humsafar needs to know where you are first. Move somewhere with a clear view of the sky.</string>
+    <string name="offline_no_position">Vahak needs to know where you are first. Move somewhere with a clear view of the sky.</string>
     <string name="shift_end_body">Ending the trip closes this journey for your fleet.</string>
     <string name="slide_end_trip">Slide to end the trip</string>
     <string name="shift_checks_body">Finish the safety check from Home before the trip can start.</string>
     <string name="shift_finished_body">This trip is closed. Sign off when you hand the vehicle back.</string>
     <string name="shift_sign_off">Sign off</string>
     <string name="sign_off_title">Sign off this vehicle?</string>
-    <string name="sign_off_body">Your fleet will see that you have left %1$s. Scan its Saarthi code to sign on again.</string>
+    <string name="sign_off_body">Your fleet will see that you have left %1$s. Scan its Vahak code to sign on again.</string>
 
     <!-- Shift shell: headers, toasts, SOS ================================== -->
     <string name="header_trips">Your trips</string>
     <string name="header_papers">Your papers</string>
-    <string name="header_papers_eyebrow">Kept on this phone</string>
     <string name="header_profile">Profile and settings</string>
     <string name="header_profile_eyebrow" translatable="false">VorldX Saarthi</string>
     <string name="toast_check_done">Safety check done. You can start your trip.</string>
     <string name="toast_trip_started">Trip started. Drive safely.</string>
     <string name="toast_trip_ended">Trip ended. Your fleet has the record.</string>
     <string name="toast_route_drawn">Route to %1$s drawn on the map.</string>
-    <string name="toast_route_failed">Humsafar could not work out a route there. Try again in a moment.</string>
+    <string name="toast_route_failed">Vahak could not work out a route there. Try again in a moment.</string>
     <string name="toast_instruments_on">Instruments are back on the map.</string>
     <string name="toast_instruments_off">Instruments hidden from the map.</string>
     <string name="sos_title">Raise an emergency?</string>
@@ -440,15 +406,13 @@
     <string name="app_lock_prompt_title">Turn on App lock</string>
     <string name="app_lock_prompt_subtitle">Confirm it\'s you</string>
     <string name="lock_prompt_subtitle">Use your fingerprint, face or screen lock</string>
-    <string name="lock_locked">Locked</string>
-    <string name="lock_unlock">Unlock</string>
     <string name="unreachable_title">No connection</string>
-    <string name="unreachable_body">You are still signed in. Humsafar will carry on by itself as soon as there is signal.</string>
+    <string name="unreachable_body">You are still signed in. Vahak will carry on by itself as soon as there is signal.</string>
     <string name="profile_sign_out">Sign out of this phone</string>
     <string name="profile_sign_out_note">You will need your password to get back in.</string>
     <string name="sign_out_title">Sign out of this phone?</string>
     <string name="sign_out_body">You will need your password to get back in.</string>
-    <string name="biometric_unlock_title">Unlock Humsafar</string>
+    <string name="biometric_unlock_title">Unlock Vahak</string>
     <string name="biometric_unlock_sub">Use your fingerprint or face to carry on</string>
     <string name="biometric_use_pin">Use your PIN</string>
 
@@ -512,7 +476,7 @@
     <string name="nearby_truck_diesel">Truck diesel</string>
     <string name="nearby_failed_offline">No signal right now. Places will load when the phone is back online.</string>
     <string name="nearby_failed_busy">The map\'s places directory is busy right now. Try again in a minute.</string>
-    <string name="nearby_stale">The live places directory could not be reached, so these are the places Saarthi last saw here.</string>
+    <string name="nearby_stale">The live places directory could not be reached, so these are the places Vahak last saw here.</string>
     <string name="nearby_footnote_pumps">Fuel stations come from the oil companies\' outlet directory.</string>
     <string name="nearby_call_place">Call %1$s</string>
     <string name="home_action_expense">Expense slip</string>
@@ -528,12 +492,16 @@
     <string name="nav_google_open">Navigate in Google Maps</string>
     <string name="nav_google_reopen">Open Google Maps</string>
     <string name="nav_google_title">Google Maps is guiding</string>
-    <string name="nav_google_sub">Saarthi keeps recording · %1$s</string>
-    <string name="nav_use_saarthi">Use Saarthi</string>
+    <string name="nav_google_sub">Vahak keeps recording · %1$s</string>
+    <string name="nav_use_saarthi">Use Vahak</string>
     <string name="arrival_reached">You have reached %1$s</string>
     <string name="arrival_since">Your GPS shows you here since %1$s. Confirm so your fleet has the time.</string>
     <string name="arrival_confirm_body">Your GPS shows you at the destination. Confirm so your fleet has the time.</string>
     <string name="arrival_confirm">Mark arrived</string>
     <string name="arrival_confirming">Marking arrived…</string>
-    <string name="arrival_failed">Could not reach Saarthi. Try again in a moment.</string>
+    <string name="arrival_failed">Could not reach Vahak. Try again in a moment.</string>
+    <string name="profile_open_business">Open my business</string>
+    <string name="stat_at_wheel_today">At the wheel today</string>
+    <string name="home_live">Live</string>
+    <string name="home_score_line">Safe driving and badges</string>
 </resources>

@@ -10,12 +10,12 @@
     <string name="assistant_stop">थांबवा</string>
     <string name="assistant_speak">Saarthi शी बोला</string>
     <string name="assistant_quote">“%1$s”</string>
-    <string name="assistant_from">तुमच्या Saarthi नोंदींमधून</string>
+    <string name="assistant_from">तुमच्या Vahak नोंदींमधून</string>
     <string name="assistant_try_asking">असे विचारून पाहा</string>
     <string name="assistant_suggest_vehicle">माझी गाडी ठीक आहे का?</string>
     <string name="assistant_suggest_fuel">सध्या माझे इंधन किती आहे?</string>
     <string name="assistant_suggest_service">माझी पुढची सर्व्हिस कधी आहे?</string>
-    <string name="assistant_suggest_parking">माझ्या जवळ ट्रक पार्किंग शोधा</string>
+    <string name="assistant_suggest_parking">माझ्या जवळ पार्किंग शोधा</string>
     <string name="assistant_ask_hint">Saarthi ला विचारा</string>
     <string name="assistant_send">पाठवा</string>
     <string name="assistant_idle_wake">माइक दाबा, किंवा “Hey Saarthi” म्हणा.</string>

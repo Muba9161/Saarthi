@@ -11,7 +11,7 @@ import com.saarthi.core.network.PapersWalletDto
 import com.saarthi.core.network.VehiclePhotoDto
 import com.saarthi.core.network.vehiclePhotoPath
 import com.saarthi.core.util.DebugLog
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.driver.DriverApp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -34,7 +34,7 @@ import kotlinx.serialization.json.Json
  */
 class PapersViewModel(application: Application) : AndroidViewModel(application) {
 
-    private val app = application as SaarthiDriverApp
+    private val app = DriverApp.from(application)
     private val shift = ShiftRepository(application, app.repository)
     private val cache = app.papers
 

@@ -7,7 +7,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -34,15 +33,17 @@ import com.saarthi.core.domain.TerminalState
 import com.saarthi.core.network.SaarthiApi
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.core.ui.rememberCockpitVoice
+import com.saarthi.design.AppName
+import com.saarthi.design.Ease
+import com.saarthi.design.Saarthi
+import com.saarthi.design.headerClearance
+import com.saarthi.design.page
+import com.saarthi.design.tabBarClearance
+import com.saarthi.driver.DriverApp
 import com.saarthi.driver.R
-import com.saarthi.driver.SaarthiDriverApp
 import com.saarthi.driver.data.DriverPreferences
 import com.saarthi.driver.festive.rememberHomeFestive
 import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.design.AppName
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.MapInk
-import com.saarthi.driver.ui.design.Saarthi
 import com.saarthi.driver.ui.profile.ProfileActions
 import com.saarthi.driver.ui.profile.ProfileContent
 import com.saarthi.driver.ui.profile.ShiftDetails
@@ -84,7 +85,7 @@ private fun Throwable.isHandoverRefusal(): Boolean =
 private enum class Overlay { NONE, NOTICES, SCORE, CHECK, EXPENSE, ADD_TRIP, END_TRIP, REMOVE_TRIP, NEARBY, FULL_MAP, ASSISTANT, VEHICLE, ADAPTER, SOS, LICENCE, SIGN_OFF, SIGN_OUT }
 
 /**
- * The shift: five tabs under a floating header and tab bar, and every sheet and
+ * The shift: its tabs under one header and bar, and every sheet and
  * flow a driver opens from them.
  *
  * The voice (spoken turns, the wake word) is created here, once, so guidance
@@ -98,7 +99,7 @@ fun ShiftShell(
     fallbackPlate: String?,
 ) {
     val context = LocalContext.current
-    val app = context.applicationContext as SaarthiDriverApp
+    val app = DriverApp.from(context)
     val state by cockpit.uiState.collectAsState()
     val hours by cockpit.hours.collectAsState()
     val notifications by cockpit.notifications.collectAsState()
@@ -276,7 +277,7 @@ fun ShiftShell(
     Box(
         Modifier
             .fillMaxSize()
-            .background(if (tab == ShiftTab.MAP) MapInk.canvas else Saarthi.colors.canvas),
+            .page(),
     ) {
         if (overlay == Overlay.FULL_MAP) {
             // One map at a time: the tab's map is let go while this one is up.
@@ -296,6 +297,7 @@ fun ShiftShell(
                                 openExpense = { overlay = Overlay.EXPENSE },
                                 openPapers = { tab = ShiftTab.PAPERS },
                                 openNotices = { overlay = Overlay.NOTICES },
+                                openScore = { overlay = Overlay.SCORE },
                                 checkNotNeeded = { say(R.string.check_not_needed) },
                             ),
                             garland = festive?.band != null,
@@ -358,7 +360,7 @@ fun ShiftShell(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .verticalScroll(rememberScrollState())
-                                .padding(start = 20.dp, end = 20.dp, top = headerClearance(), bottom = tabBarClearance()),
+                                .padding(start = 22.dp, end = 22.dp, top = headerClearance(), bottom = tabBarClearance()),
                         )
                     }
                 }
@@ -369,16 +371,18 @@ fun ShiftShell(
                 val fleetName = fleet?.name?.takeIf { fleet?.joined == true } ?: AppName.APP
                 val (eyebrow, title) = when (tab) {
                     ShiftTab.TRIPS -> fleetName to stringResource(R.string.header_trips)
-                    ShiftTab.PAPERS -> stringResource(R.string.header_papers_eyebrow) to stringResource(R.string.header_papers)
+                    ShiftTab.PAPERS -> fleetName to stringResource(R.string.header_papers)
                     ShiftTab.PROFILE -> stringResource(R.string.header_profile_eyebrow) to stringResource(R.string.header_profile)
                     else -> fleetName to (festive?.greeting ?: stringResource(R.string.home_greeting, firstName))
                 }
                 ShiftHeader(
                     eyebrow = eyebrow,
                     title = title,
+                    driver = HeaderDriver(account?.name.orEmpty(), account?.avatarUrl),
                     unread = notifications.unread,
                     onBell = { overlay = Overlay.NOTICES },
                     onSos = openSos,
+                    onProfile = { tab = ShiftTab.PROFILE },
                     modifier = Modifier.align(Alignment.TopCenter),
                     titleColor = festive?.color ?: Saarthi.colors.fg,
                     band = festive?.band,
@@ -387,8 +391,8 @@ fun ShiftShell(
             if (chromeCover.held == 0) {
                 ShiftTabBar(
                     active = tab,
-                    dark = Saarthi.colors.dark,
                     onSelect = { tab = it },
+                    onAssistant = { overlay = Overlay.ASSISTANT },
                     modifier = Modifier.align(Alignment.BottomCenter),
                 )
             }
@@ -577,7 +581,7 @@ private fun LeaveWhenSessionEnds(state: TerminalViewModel.UiState, driver: Drive
 /** A place shared into the app from another one becomes a route on the map. */
 @Composable
 private fun FollowSharedDestinations(
-    app: SaarthiDriverApp,
+    app: DriverApp,
     cockpit: TerminalViewModel,
     onRouting: () -> Unit,
     onFailed: () -> Unit,

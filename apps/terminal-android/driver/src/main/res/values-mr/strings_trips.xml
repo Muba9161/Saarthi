@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="trips_distance_recorded">चालवलेले अंतर, नोंदवलेले</string>
+    <string name="trips_km_unit">किमी</string>
+    <string name="trips_km">%1$s किमी</string>
+    <plurals name="trips_measured_across">
+        <item quantity="one">Vahak ने मोजलेल्या %d पूर्ण ट्रिपचे. सुरू असलेल्या ट्रिप यात धरलेल्या नाहीत.</item>
+        <item quantity="other">Vahak ने मोजलेल्या %d पूर्ण ट्रिपचे. सुरू असलेल्या ट्रिप यात धरलेल्या नाहीत.</item>
+    </plurals>
+    <string name="trips_none_measured">Vahak ने अजून एकाही पूर्ण ट्रिपचे अंतर मोजलेले नाही. सुरू असलेल्या ट्रिप यात धरलेल्या नाहीत.</string>
+
+    <string name="trips_filter_all">सर्व</string>
+    <string name="trips_filter_finished">पूर्ण</string>
+    <string name="trips_filter_open">सुरू</string>
+
+    <string name="trips_section_open">सुरू असलेल्या</string>
+    <string name="trips_section_finished">पूर्ण झालेल्या</string>
+    <string name="trips_none_open">आत्ता एकही ट्रिप सुरू नाही.</string>
+    <string name="trips_none_finished">अजून एकही ट्रिप पूर्ण झालेली नाही.</string>
+
+    <string name="trips_in_progress">सुरू आहे</string>
+    <string name="trips_no_destination">तुमच्या फ्लीटने ठिकाण ठरवलेले नाही</string>
+    <string name="trips_planned">%1$s ठरलेले</string>
+    <string name="trips_started">%1$s ला सुरू झाली</string>
+
+    <string name="trips_route">%1$s → %2$s</string>
+    <string name="trips_untitled">ट्रिप</string>
+    <string name="trips_planned_word">ठरलेले</string>
+
+    <string name="trips_loading">तुमच्या ट्रिप लोड होत आहेत</string>
+    <string name="trips_empty_title">अजून ट्रिप नाहीत</string>
+    <string name="trips_empty_body">तुम्ही पूर्ण केलेल्या ट्रिप इथे दिसतील, Vahak ने मोजलेल्या अंतरासह.</string>
+    <string name="trips_offline_title">सिग्नल नाही</string>
+    <string name="trips_offline_body">तुमच्या ट्रिप लोड होण्यासाठी सिग्नल हवा. फोन पुन्हा जोडला गेला की त्या इथे दिसतील.</string>
+    <string name="trips_error_title">तुमच्या ट्रिप लोड झाल्या नाहीत</string>
+    <string name="trips_error_body">Vahak आत्ता तुमच्या फ्लीटपर्यंत पोहोचू शकले नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.</string>
+    <string name="trips_retry">पुन्हा प्रयत्न करा</string>
+
+    <string name="trips_add">ट्रिप जोडा</string>
+    <string name="trips_up_next">पुढची</string>
+    <string name="trips_queued">रांगेत</string>
+    <string name="trips_from_fleet">तुमच्या फ्लीटकडून</string>
+    <string name="trips_added_by_you">तुम्ही जोडलेली</string>
+    <string name="trips_section_next">पुढची ट्रिप</string>
+    <string name="trips_section_queued">त्यानंतर रांगेत</string>
+    <string name="toast_trip_added">ट्रिप जोडली.</string>
+    <string name="toast_trip_queued">ट्रिप जोडली. ती तुमच्या फ्लीटच्या ट्रिपनंतर सुरू होईल.</string>
+    <string name="add_trip_title">ट्रिप जोडा</string>
+    <string name="add_trip_lead">तुम्ही कुठे जात आहात ते निवडा. Vahak रस्ता काढून तुमच्या फ्लीटला कळवेल.</string>
+    <string name="add_trip_from">कुठून</string>
+    <string name="add_trip_to">कुठे</string>
+    <string name="add_trip_here">तुम्ही आत्ता जिथे आहात</string>
+    <string name="add_trip_locating">तुमचे ठिकाण शोधत आहोत…</string>
+    <string name="add_trip_pick_destination">कुठे जात आहात ते निवडा</string>
+    <string name="add_trip_change">बदला</string>
+    <string name="add_trip_search_to">जिथे जात आहात ते ठिकाण शोधा</string>
+    <string name="add_trip_routing">रस्ता काढत आहे…</string>
+    <string name="add_trip_route_failed">आत्ता रस्ता काढता आला नाही. तरीही तुम्ही ट्रिप जोडू शकता.</string>
+    <string name="add_trip_notes">तुमच्या फ्लीटसाठी नोंद</string>
+    <string name="add_trip_queue_note">तुमच्या फ्लीटची ट्रिप आधी होईल. ती संपल्यावर ही ट्रिप सुरू होईल.</string>
+    <string name="add_trip_create">ट्रिप जोडा</string>
+    <string name="add_trip_queue">फ्लीटच्या ट्रिपनंतर जोडा</string>
+    <string name="add_trip_creating">जोडत आहे…</string>
+</resources>

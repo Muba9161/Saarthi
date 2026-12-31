@@ -23,8 +23,9 @@ import com.saarthi.core.ui.Language
 import com.saarthi.core.util.DebugLog
 import com.saarthi.core.util.DeviceEnvironment
 import com.saarthi.driver.R
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.driver.DriverApp
 import com.saarthi.driver.network.DriverApi
+import com.saarthi.driver.network.RideReportsApi
 import com.saarthi.driver.network.RideSharesApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -56,7 +57,7 @@ class RideLocationService : Service() {
     /** Main-thread scope: fixes arrive on the main looper, so the batch needs no lock. */
     private val scope = MainScope()
 
-    private val shares by lazy { RideSharesApi((application as SaarthiDriverApp).driverApi) }
+    private val reports by lazy { RideReportsApi(DriverApp.from(this).driverApi) }
     private val locations by lazy { LocationServices.getFusedLocationProviderClient(this) }
 
     /** The share being reported for. A start for a different share switches to it. */
@@ -171,7 +172,7 @@ class RideLocationService : Service() {
         while (pending.isNotEmpty()) {
             val batch = pending.take(RideSharePolicy.MAX_POINTS)
             val refusal = try {
-                shares.report(share, key, batch)
+                reports.report(share, key, batch)
                 null
             } catch (cancelled: CancellationException) {
                 throw cancelled

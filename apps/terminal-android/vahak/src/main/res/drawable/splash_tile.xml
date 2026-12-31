@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The mark on its white tile, as SplashScreen.kt in the design module draws it
+  on its first frame: Android's own splash shows this in the same place, so one
+  becomes the other without a jump. Keep the two sizes equal.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="114dp"
+        android:height="75dp"
+        android:gravity="center">
+        <shape android:shape="rectangle">
+            <solid android:color="#FFFFFF" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item
+        android:width="78dp"
+        android:height="47dp"
+        android:drawable="@drawable/brand_mark"
+        android:gravity="center" />
+</layer-list>

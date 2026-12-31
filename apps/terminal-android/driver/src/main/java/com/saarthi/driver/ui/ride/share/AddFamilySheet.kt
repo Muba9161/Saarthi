@@ -18,14 +18,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.saarthi.driver.R
 import com.saarthi.driver.data.FamilyContact
-import com.saarthi.driver.ui.design.BottomSheet
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SaarthiButton
+import com.saarthi.design.BottomSheet
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
 
 /**
  * "Add family" while sharing: one more person, by mobile number or email

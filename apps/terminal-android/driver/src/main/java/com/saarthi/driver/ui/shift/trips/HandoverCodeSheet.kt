@@ -24,14 +24,14 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.BottomSheet
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.SaarthiField
+import com.saarthi.design.BottomSheet
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SaarthiField
 
 /** What the code is for: finishing a delivery, or starting a booked ride. */
 enum class HandoverKind { DELIVERY, PICKUP }

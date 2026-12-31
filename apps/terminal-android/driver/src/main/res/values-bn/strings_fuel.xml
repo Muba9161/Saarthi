@@ -8,7 +8,7 @@
     <string name="fuel_photograph">স্লিপের ছবি তুলুন</string>
     <string name="fuel_taking">ছবি তোলা হচ্ছে…</string>
     <string name="fuel_photo_first">আগে স্লিপের ছবি তুলুন - এটাই সংখ্যাগুলোর প্রমাণ।</string>
-    <string name="fuel_camera_needed">স্লিপের ছবি তুলতে হমসফরের ক্যামেরা দরকার। ক্যামেরার অনুমতি দিয়ে আবার ফিরে আসুন।</string>
+    <string name="fuel_camera_needed">স্লিপের ছবি তুলতে বাহকের ক্যামেরা দরকার। ক্যামেরার অনুমতি দিয়ে আবার ফিরে আসুন।</string>
     <string name="fuel_open_settings">সেটিংস খুলুন</string>
     <string name="fuel_photo_alt">আপনি যে স্লিপের ছবি তুলেছেন</string>
     <string name="fuel_retake">আবার তুলুন</string>
@@ -27,7 +27,7 @@
 
     <!-- Expense slips -->
     <string name="expense_title">খরচের স্লিপ</string>
-    <string name="expense_lead">যেকোনো স্লিপের ছবি তুলুন — জ্বালানি, টোল, পার্কিং, মেরামত, খাবার — আর কত টাকা লাগল লিখুন। কাগজ আর রেখে দিতে হবে না।</string>
+    <string name="expense_lead">যেকোনো স্লিপের ছবি তুলুন (জ্বালানি, টোল, পার্কিং, মেরামত, খাবার) আর কত টাকা লাগল লিখুন। কাগজ আর রেখে দিতে হবে না।</string>
     <string name="expense_step_details">বিবরণ</string>
     <string name="expense_kind_label">কীসের জন্য ছিল?</string>
     <string name="expense_cat_fuel">জ্বালানি</string>

@@ -44,19 +44,19 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.network.ChecklistItemDto
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NotesField
-import com.saarthi.driver.ui.design.ProgressRing
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.design.Ease
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.IconWell
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.NotesField
+import com.saarthi.design.ProgressRing
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.Saarthi
+import com.saarthi.design.card
+import com.saarthi.design.pressable
 import com.saarthi.driver.ui.shift.humanised
 import kotlin.math.roundToInt
 
@@ -94,7 +94,7 @@ internal fun ColumnScope.ChecklistSteps(
         done = done,
         total = items.size,
         byVehicle = automatic.size,
-        modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 14.dp),
+        modifier = Modifier.padding(start = 22.dp, end = 22.dp, top = 14.dp),
     )
     if (automatic.isNotEmpty()) AutomaticChips(automatic)
 
@@ -145,7 +145,7 @@ private fun ProgressCard(done: Int, total: Int, byVehicle: Int, modifier: Modifi
     Row(
         modifier
             .fillMaxWidth()
-            .card(radius = 20.dp)
+            .card(radius = 26.dp)
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),

@@ -9,7 +9,7 @@
     <string name="fuel_photograph">Photograph the slip</string>
     <string name="fuel_taking">Taking the photo…</string>
     <string name="fuel_photo_first">Photograph the slip first - it is the evidence for the figures.</string>
-    <string name="fuel_camera_needed">Humsafar needs the camera to photograph the slip. Allow camera access, then come back.</string>
+    <string name="fuel_camera_needed">Vahak needs the camera to photograph the slip. Allow camera access, then come back.</string>
     <string name="fuel_open_settings">Open settings</string>
     <string name="fuel_photo_alt">The slip you photographed</string>
     <string name="fuel_retake">Take it again</string>
@@ -27,7 +27,7 @@
     <string name="fuel_add_another">Add another</string>
 
     <string name="expense_title">Expense slip</string>
-    <string name="expense_lead">Photograph any slip — fuel, toll, parking, repairs, food — and type what it came to. No more paper to keep.</string>
+    <string name="expense_lead">Photograph any slip (fuel, toll, parking, repairs, food) and type what it came to. No more paper to keep.</string>
     <string name="expense_step_details">Details</string>
     <string name="expense_kind_label">What was it for?</string>
     <string name="expense_cat_fuel">Fuel</string>

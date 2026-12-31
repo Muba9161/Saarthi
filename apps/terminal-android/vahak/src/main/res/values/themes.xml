@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The window behind Vahak, before Compose has drawn anything: the splash's own
+  first frame, because one in another colour reads as a fault rather than as a
+  load. VahakActivity turns it to the night once the app is drawing.
+-->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <style name="Theme.Vahak" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@drawable/splash_window</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <!--
+          Dark icons in the system bars, for the pale splash. From the first
+          Compose frame on, SystemBars in the design module decides, screen by
+          screen.
+        -->
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="o_mr1">true</item>
+        <!--
+          The app draws its own light and dark themes; the phone must not.
+
+          A phone in dark mode with "dark mode for other apps" on (ColorOS,
+          MIUI, Android's own override) repaints every light surface it finds:
+          on a Realme the white Sign in button and the logo's white plate came
+          out near-black, with the navy text on them all but unreadable. Here,
+          not in a v29 file, so a vendor's own Android 9 version of the feature
+          can read it too — the platform below 29 simply ignores the attribute.
+        -->
+        <item name="android:forceDarkAllowed" tools:targetApi="q">false</item>
+    </style>
+</resources>

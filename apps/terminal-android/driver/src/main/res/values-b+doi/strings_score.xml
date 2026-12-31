@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="score_title">मेरा स्कोर</string>
+    <string name="score_lead">तुंदी ड्राइविंग दा स्कोर कियां बनदा ऐ, तुसें केह् कमाया ऐ ते अग्गें केह् ऐ.</string>
+    <string name="score_card_title">ड्राइवर स्कोर</string>
+    <string name="score_card_open">बैज, स्ट्रीक ते हालिया बदलाव</string>
+    <string name="score_out_of">100 चा</string>
+    <string name="score_band_excellent">बड़ा बधिया</string>
+    <string name="score_band_good">अच्छा</string>
+    <string name="score_band_fair">ठीक-ठाक</string>
+    <string name="score_band_at_risk">जोखम च</string>
+
+    <string name="score_category_safety">सुरक्षा</string>
+    <string name="score_category_reliability">भरोसेमंदी</string>
+    <string name="score_category_timeliness">समें दी पाबंदी</string>
+    <string name="score_category_compliance">नियमें दा पालन</string>
+    <string name="score_category_vehicle_care">गड्डी दी देखभाल</string>
+    <string name="score_loading">तुंदा स्कोर लोड होआ दा ऐ</string>
+
+    <string name="score_streak_title">सुरक्षित ड्राइविंग स्ट्रीक</string>
+    <plurals name="score_streak_trips">
+        <item quantity="one">लगातार %1$d सुरक्षित ट्रिप</item>
+        <item quantity="other">लगातार %1$d सुरक्षित ट्रिप</item>
+    </plurals>
+    <plurals name="score_streak_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">लगातार सुरक्षित ट्रिप</item>
+        <item quantity="other">लगातार सुरक्षित ट्रिप</item>
+    </plurals>
+    <plurals name="score_streak_to_next">
+        <item quantity="one">%2$d तगर पुज्जने आस्तै %1$d होर सुरक्षित ट्रिप.</item>
+        <item quantity="other">%2$d तगर पुज्जने आस्तै %1$d होर सुरक्षित ट्रिप.</item>
+    </plurals>
+    <string name="score_streak_start">बिना ओवरस्पीड जां झटके आह्ली ड्राइविंग दे इक ट्रिप पूरी करो ते अपनी स्ट्रीक शुरू करो.</string>
+    <string name="score_streak_top">हर पड़ाऽ पूरा होई गेआ. इʼयां गै चलदे रौह्वो.</string>
+    <string name="score_streak_stop">%1$d ट्रिप</string>
+    <string name="score_streak_stop_reached">%1$d ट्रिप, पूरा होआ</string>
+    <string name="score_streak_stop_next">%1$d ट्रिप, अगला पड़ाऽ</string>
+
+    <string name="score_badges_title">बैज</string>
+    <string name="score_badges_count">%2$d चा %1$d मिले</string>
+    <string name="score_badge_earned_on">%1$s गी मिलेआ</string>
+    <string name="score_badge_locked">अजें नेईं मिलेआ</string>
+    <string name="score_badge_progress">%1$d%% पूरा</string>
+    <string name="score_badge_how">कियां मिलग</string>
+    <string name="score_tier_gold">गोल्ड</string>
+    <string name="score_tier_silver">सिल्वर</string>
+    <string name="score_tier_bronze">ब्रॉन्ज़</string>
+
+    <string name="score_events_title">हालिया बदलाव</string>
+    <string name="score_events_empty">तुंदे स्कोर च अजें कोई बदलाव नेईं होआ ऐ.</string>
+    <string name="score_dispute">इतराज करो</string>
+    <string name="score_dispute_pending">जांच चलै करदी ऐ</string>
+    <string name="score_dispute_accepted">मंजूर, अंक वापस मिले</string>
+    <string name="score_dispute_rejected">मंजूर नेईं होआ</string>
+    <string name="score_dispute_note">फ़्लीट मैनेजर: %1$s</string>
+    <string name="score_dispute_title">इस कटौती पर इतराज करो</string>
+    <string name="score_dispute_body">अपने फ़्लीट मैनेजर गी दस्सो जे केह् होआ हा. जेकर ओह् सैह्मत होए, तां अंक वापस मिली जाङन.</string>
+    <string name="score_dispute_label">केह् होआ हा</string>
+    <string name="score_dispute_hint">घट्टो-घट्ट 10 अक्खर</string>
+    <string name="score_dispute_send">मेरे फ़्लीट गी भेजो</string>
+    <string name="score_dispute_sending">भेजेआ जा करदा ऐ…</string>
+    <string name="score_dispute_sent">तुंदे फ़्लीट मैनेजर गी भेजी दित्ता.</string>
+    <string name="score_dispute_failed">इतराज नेईं भेजेआ जाई सकेआ. थोह्ड़ी देर च फ्ही कोशश करो.</string>
+
+    <string name="score_failed">तुंदा स्कोर नेईं मिली सकेआ. थोह्ड़ी देर च फ्ही कोशश करो.</string>
+    <string name="score_offline">तुस ऑफ़लाइन ओ. सिग्नल औंदे गै तुंदा स्कोर दिक्खी जाह्ग.</string>
+</resources>

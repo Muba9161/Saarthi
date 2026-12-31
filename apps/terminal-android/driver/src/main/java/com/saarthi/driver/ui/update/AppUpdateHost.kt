@@ -42,44 +42,48 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.saarthi.core.network.UpdateOfferDto
-import com.saarthi.core.update.UpdateInstaller
 import com.saarthi.core.update.UpdateManager.State
 import com.saarthi.driver.R
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.driver.DriverApp
 import com.saarthi.driver.update.AppUpdates
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.ProgressRing
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rise
+import com.saarthi.design.CircleButton
+import com.saarthi.design.IconWell
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.ProgressRing
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.Saarthi
+import com.saarthi.design.card
+import com.saarthi.design.pressable
+import com.saarthi.design.rise
 import kotlinx.coroutines.delay
 
 /**
- * Humsafar's updates, over whichever screen is showing.
+ * Vahak's updates, over whichever screen is showing.
  *
  * Asks on every return to the app (throttled) and every half hour while it
  * stays open, so a build published from the admin console reaches the phone
- * without anybody reinstalling anything. When one is offered, a card with an
- * Update button; one tap and the app downloads, verifies and installs itself
- * while a progress screen says so. The person can carry on using the app while
- * it downloads.
+ * without anybody reinstalling anything. On Wi-Fi it is fetched unseen and the
+ * card offers it once it is ready; on mobile data the card asks first. One tap
+ * and the app updates itself while a progress screen says so, and the person
+ * can carry on using it while it downloads. If they never tap, it goes in by
+ * itself while the app is not in use; see `AutoUpdateJob`.
  */
 @Composable
 fun BoxScope.AppUpdateHost() {
     val context = LocalContext.current
-    val updates = (context.applicationContext as SaarthiDriverApp).updates
+    val updates = DriverApp.from(context).updates
     val state by updates.state.collectAsState()
     val lifecycleOwner = LocalLifecycleOwner.current
 
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) updates.check()
+            when (event) {
+                Lifecycle.Event.ON_RESUME -> updates.check()
+                Lifecycle.Event.ON_STOP -> updates.left()
+                else -> Unit
+            }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
@@ -90,18 +94,13 @@ fun BoxScope.AppUpdateHost() {
             updates.check()
         }
     }
-    // Android's answer to the install, including its confirmation when it asks.
-    DisposableEffect(context) {
-        val receiver = UpdateInstaller.observe(context, updates::installFailed)
-        onDispose { runCatching { context.unregisterReceiver(receiver) } }
-    }
     // One tap: the verified build installs the moment it is ready.
     LaunchedEffect(state) {
         if (state is State.Ready && updates.installWhenReady) updates.install()
     }
 
     var hidden by rememberSaveable { mutableStateOf(false) }
-    val working = state is State.Downloading || state is State.Installing ||
+    val working = (state is State.Downloading && updates.asked) || state is State.Installing ||
         (state is State.Ready && updates.installWhenReady)
 
     when (val current = state) {
@@ -109,7 +108,9 @@ fun BoxScope.AppUpdateHost() {
         is State.Ready -> if (!working) {
             OfferCard(current.offer, ready = true, onUpdate = updates::start, onDismiss = updates::dismiss)
         }
-        is State.Failed -> FailedCard(current, onRetry = updates::start, onDismiss = updates::dismiss)
+        is State.Failed -> if (updates.asked || current.offer.mandatory) {
+            FailedCard(current, onRetry = updates::start, onDismiss = updates::dismiss)
+        }
         else -> Unit
     }
 
@@ -158,7 +159,7 @@ private fun BoxScope.TopCard(
             .widthIn(max = 520.dp)
             .rise()
             .fillMaxWidth()
-            .card(radius = 20.dp)
+            .card(radius = 26.dp)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -212,7 +213,7 @@ private fun BoxScope.FailedCard(failed: State.Failed, onRetry: () -> Unit, onDis
 }
 
 /**
- * "Updating Humsafar" — the whole screen, with the ring filling as it downloads.
+ * "Updating Vahak" — the whole screen, with the ring filling as it downloads.
  *
  * While it downloads the person may step back into the app; once installing,
  * there is nothing to go back to, because Android is about to close it.

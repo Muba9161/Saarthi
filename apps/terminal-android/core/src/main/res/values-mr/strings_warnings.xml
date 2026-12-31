@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="warning_overspeed_figures">वेग कमी करा. तुमचा वेग %1$d आहे. मर्यादा %2$d आहे.</string>
+    <string name="warning_overspeed">वेग कमी करा. तुम्ही वेगमर्यादा ओलांडली आहे.</string>
+    <string name="warning_harsh_braking">जोरात ब्रेक लागला. सुरक्षित अंतर ठेवा आणि हळू ब्रेक लावा.</string>
+    <string name="warning_harsh_acceleration">गाडी जोरात पळवली. हळूहळू वेग वाढवा.</string>
+    <string name="warning_geofence_left_named">तुम्ही %1$s च्या बाहेर गेला आहात.</string>
+    <string name="warning_geofence_left">तुम्ही परवानगी असलेल्या भागाच्या बाहेर गेला आहात.</string>
+    <string name="warning_geofence_entered_named">तुम्ही %1$s मध्ये आला आहात. हा प्रतिबंधित भाग आहे.</string>
+    <string name="warning_geofence_entered">तुम्ही प्रतिबंधित भागात आला आहात.</string>
+    <string name="warning_engine_hot">इंजिनचे तापमान जास्त आहे. सुरक्षित ठिकाणी थांबा आणि इंजिन थंड होऊ द्या.</string>
+    <string name="warning_not_charging">बॅटरी चार्ज होत नाही. गाडी बंद पडण्याआधी वर्कशॉपमध्ये जा.</string>
+    <string name="warning_fault_code">गाडीने एक बिघाड दाखवला आहे. लवकर तपासून घ्या.</string>
+</resources>

@@ -34,21 +34,22 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.saarthi.design.Brand
+import com.saarthi.design.CircleButton
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.MapInk
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.pressable
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.MapInk
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.pressable
 
 /** What the driver asked, in their own words, on the right. */
 @Composable
@@ -62,7 +63,7 @@ internal fun TranscriptBubble(text: String, modifier: Modifier = Modifier) {
             modifier = Modifier
                 .widthIn(max = maxWidth * 0.8f)
                 .clip(TranscriptShape)
-                .background(c.primary)
+                .background(c.action)
                 .padding(horizontal = 16.dp, vertical = 12.dp),
         )
     }
@@ -268,5 +269,5 @@ private val AnswerShape = RoundedCornerShape(topStart = 18.dp, topEnd = 18.dp, b
 /** The chips' hairline: white at 10%, which no palette token carries. */
 private val ChipRing = Color.White.copy(alpha = 0.1f)
 
-/** The stop square, in the night sky's own navy so it reads as a hole in the white. */
-private val SkyInk = Color(0xFF17193A)
+/** The stop square, in the night's own graphite so it reads as a hole in the white. */
+private val SkyInk = Brand.nightDeep

@@ -9,6 +9,32 @@ Conventional Commit titles merged into `develop`; see
 
 ## [Unreleased]
 
+### Added
+
+- **One Vahak phone app**: the owner app and Humsafar are now one app. Everybody signs in on the
+  same screen and the account decides whether the owner's or the driver's screens open. It keeps
+  Humsafar's identity, so a phone with Humsafar gets it as an update.
+- **Night design** for the whole phone app, in dark and light, with the website's opening splash.
+- **Languages**: the driving score is translated into every language, and Marathi is complete.
+- **Vahak updates itself**: on Wi-Fi a new version is fetched and put in while the app is not in
+  use. On mobile data it asks first.
+- The first screen shows one kind of vehicle after another, from a scooter to a truck.
+
+### Changed
+
+- Creating a driver account in the app takes five steps: name and mobile number are asked together.
+- App lock, language and appearance are one set of choices for owners and drivers.
+- The app opens faster and scrolls smoothly on small phones.
+
+### Fixed
+
+- The account page no longer freezes the app.
+- Opening the app no longer signs a person out at random.
+
+### Removed
+
+- `apps/owner-android`: its screens moved into the `:owner` module of `apps/terminal-android`.
+
 ## [1.1.0] - 2026-12-29
 
 VorldX Saarthi becomes a family of products. The app that was called Saarthi is now **VorldX

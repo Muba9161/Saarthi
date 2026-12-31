@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lock_prompt_title">वाहक अनलॉक करें</string>
+    <string name="lock_prompt_subtitle">अपना फ़िंगरप्रिंट, चेहरा या स्क्रीन लॉक इस्तेमाल करें</string>
+    <string name="lock_locked">लॉक है</string>
+    <string name="lock_welcome">फिर से स्वागत है, %1$s</string>
+    <string name="lock_body">वाहक आपके फ़िंगरप्रिंट, चेहरे या स्क्रीन लॉक से खुलता है।</string>
+    <string name="lock_unlock">अनलॉक करें</string>
+    <string name="language_phone_default">फ़ोन की भाषा</string>
+    <string name="language_phone_default_sub">आपके फ़ोन के हिसाब से</string>
+    <string name="language_sheet_title">भाषा चुनें</string>
+    <string name="language_sheet_blurb">इस फ़ोन पर वाहक यही भाषा बोलेगा।</string>
+</resources>

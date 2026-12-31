@@ -7,7 +7,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.ImageBitmap
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Lucide
+import com.saarthi.design.Lucide
 
 /**
  * What a slip was for.

@@ -16,53 +16,57 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.saarthi.design.Aurora
+import com.saarthi.design.Brand
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.Confetti
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.IconWell
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LiveDot
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SaarthiCard
+import com.saarthi.design.StatusPill
+import com.saarthi.design.StepHeader
+import com.saarthi.design.StepScreen
+import com.saarthi.design.SuccessDisc
+import com.saarthi.design.SystemBars
+import com.saarthi.design.brandGradient
+import com.saarthi.design.card
+import com.saarthi.design.page
+import com.saarthi.design.popIn
+import com.saarthi.design.rememberLoop
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import com.saarthi.driver.R
 import com.saarthi.driver.network.DriverApi
 import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.design.Aurora
-import com.saarthi.driver.ui.design.BrandLockup
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.Confetti
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LiveDot
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.RippleRings
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.SaarthiCard
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.StatusPill
-import com.saarthi.driver.ui.design.StepHeader
-import com.saarthi.driver.ui.design.StepScreen
-import com.saarthi.driver.ui.design.SuccessDisc
-import com.saarthi.driver.ui.design.SystemBars
-import com.saarthi.driver.ui.design.brandGradient
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
 
 /**
  * Waiting for the fleet.
@@ -77,12 +81,12 @@ import com.saarthi.driver.ui.design.stagger
 fun AwaitingApprovalScreen(viewModel: DriverViewModel, assignment: DriverApi.AssignmentDto) {
     val c = Saarthi.colors
     val plate = assignment.registrationNumber
-    StepScreen(scroll = true, padding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp)) {
+    StepScreen(scroll = true, padding = androidx.compose.foundation.layout.PaddingValues(start = 22.dp, end = 22.dp, top = 16.dp, bottom = 20.dp)) {
         StepHeader(
             eyebrow = stringResource(R.string.awaiting_eyebrow),
             title = stringResource(R.string.awaiting_title),
         )
-        RadarStage(Modifier.padding(top = 12.dp).rise(stagger(1)))
+        CheckingRing(Modifier.align(Alignment.CenterHorizontally).padding(top = 26.dp, bottom = 12.dp).rise(stagger(1)))
 
         AwaitingVehicleCard(
             plate = plate,
@@ -149,7 +153,7 @@ private fun AwaitingTimeline(
     val c = Saarthi.colors
     SaarthiCard(modifier, spacing = 0.dp) {
         TimelineStep(
-            marker = { IconWell(Lucide.check, well = c.successSoft, ink = c.success, size = 26.dp, shape = CircleShape, iconSize = 13.dp, stroke = 3f) },
+            marker = { IconWell(Lucide.check, well = c.action, ink = c.onAction, size = 26.dp, shape = CircleShape, iconSize = 13.dp, stroke = 3f) },
             line = TimelineLine.SOLID,
             title = done.title,
             subtitle = done.subtitle,
@@ -160,9 +164,9 @@ private fun AwaitingTimeline(
                     Modifier
                         .size(26.dp)
                         .clip(CircleShape)
-                        .background(c.warningBg),
+                        .border(2.5.dp, c.primary, CircleShape),
                     contentAlignment = Alignment.Center,
-                ) { LiveDot(c.warning, size = 10.dp) }
+                ) { LiveDot(c.primary, size = 8.dp) }
             },
             line = TimelineLine.DASHED,
             title = deciding.title,
@@ -207,7 +211,7 @@ private fun TimelineStep(
                         .height(34.dp),
                 ) {
                     drawLine(
-                        color = if (line == TimelineLine.SOLID) c.success.copy(alpha = 0.4f) else c.borderStrong,
+                        color = if (line == TimelineLine.SOLID) c.primary else c.borderStrong,
                         start = Offset(size.width / 2f, 0f),
                         end = Offset(size.width / 2f, size.height),
                         strokeWidth = size.width,
@@ -227,66 +231,31 @@ private fun TimelineStep(
     }
 }
 
-/**
- * The drawn street map with the vehicle at its centre and amber rings pulsing
- * out — Humsafar checking with the fleet every few seconds.
- *
- * Scenery, and marked so: every fact on it is also written in words below.
- */
+/** The wait itself: an orange arc going round while Vahak keeps asking the fleet. */
 @Composable
-private fun RadarStage(modifier: Modifier = Modifier) {
+private fun CheckingRing(modifier: Modifier = Modifier) {
     val c = Saarthi.colors
-    val shape = RoundedCornerShape(28.dp)
-    Box(
+    val turn by rememberLoop(2_400, label = "checking", rest = 0f)
+    Column(
         modifier
-            .fillMaxWidth()
-            .height(210.dp)
-            .clip(shape)
-            .background(c.stage)
-            .border(1.dp, c.ring, shape),
-    ) {
-        Canvas(Modifier.matchParentSize()) {
-            val sx = size.width / 350f
-            val sy = size.height / 210f
-            fun line(x1: Float, y1: Float, x2: Float, y2: Float, color: Color, width: Float) =
-                drawLine(color, Offset(x1 * sx, y1 * sy), Offset(x2 * sx, y2 * sy), width, StrokeCap.Round)
-            val street = 1.5.dp.toPx()
-            line(0f, 40f, 350f, 30f, c.street, street)
-            line(0f, 90f, 350f, 84f, c.street, street)
-            line(0f, 150f, 350f, 158f, c.street, street)
-            line(0f, 196f, 350f, 204f, c.street, street)
-            line(50f, 0f, 60f, 210f, c.street, street)
-            line(130f, 0f, 124f, 210f, c.street, street)
-            line(220f, 0f, 230f, 210f, c.street, street)
-            line(300f, 0f, 292f, 210f, c.street, street)
-            val artery = 6.dp.toPx()
-            line(0f, 116f, 350f, 100f, c.artery, artery)
-            line(190f, 0f, 178f, 210f, c.artery, artery)
-        }
-        Box(Modifier.align(Alignment.Center).size(90.dp), contentAlignment = Alignment.Center) {
-            RippleRings(color = c.warningGlow, periodMs = 2_600, from = 0.5f, to = 2.6f, startAlpha = 1f, count = 3)
-            Box(
-                Modifier
-                    .size(58.dp)
-                    .shadow(10.dp, CircleShape, spotColor = Color(0x99021D40))
-                    .brandGradient(CircleShape),
-                contentAlignment = Alignment.Center,
-            ) {
-                LineIcon(Lucide.truck, size = 26.dp, color = Color.White)
+            .size(154.dp)
+            .drawBehind {
+                val width = 14.dp.toPx()
+                val inset = Offset(width / 2f, width / 2f)
+                val arc = Size(size.width - width, size.height - width)
+                drawCircle(
+                    Brush.radialGradient(0.55f to c.primary.copy(alpha = 0.22f), 1f to c.primary.copy(alpha = 0f), radius = size.width * 0.72f),
+                    radius = size.width * 0.72f,
+                )
+                drawArc(c.track, 0f, 360f, false, inset, arc, style = Stroke(width))
+                drawArc(c.primary, -90f + turn * 360f, 230f, false, inset, arc, style = Stroke(width, cap = StrokeCap.Round))
             }
-        }
-        Row(
-            Modifier
-                .align(Alignment.BottomStart)
-                .padding(14.dp)
-                .card(radius = 999.dp)
-                .padding(horizontal = 12.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            LiveDot(c.warning, size = 8.dp)
-            Text(stringResource(R.string.awaiting_checking), style = SType.captionStrong, color = c.fg)
-        }
+            .padding(24.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+    ) {
+        LineIcon(Lucide.hourglass, size = 40.dp, color = c.fg, stroke = 1.8f)
+        Text(stringResource(R.string.awaiting_checking), style = SType.captionStrong, color = c.fg.copy(alpha = 0.84f), textAlign = TextAlign.Center)
     }
 }
 
@@ -359,7 +328,7 @@ fun ApprovedScreen(plate: String?, fleetName: String?, onContinue: () -> Unit) {
     Column(
         Modifier
             .fillMaxSize()
-            .background(c.canvas)
+            .page()
             .windowInsetsPadding(WindowInsets.navigationBars),
     ) {
         Box(
@@ -370,15 +339,8 @@ fun ApprovedScreen(plate: String?, fleetName: String?, onContinue: () -> Unit) {
         ) {
             Aurora()
             Confetti(
-                colors = listOf(Color(0xFFFE5D09), Color(0xFF4ADE80), Color.White, Color(0xFF86ABF2), Color(0xFFF49434), Color(0xFF3DAE79)),
+                colors = listOf(Brand.saffron, Color(0xFF4ADE80), Color.White, Brand.saffronSoft, Color(0xFFF49434), Color(0xFF3DAE79)),
                 lefts = listOf(0.05f, 0.13f, 0.21f, 0.30f, 0.38f, 0.46f, 0.54f, 0.62f, 0.70f, 0.78f, 0.86f, 0.94f, 0.17f, 0.66f, 0.42f),
-            )
-            BrandLockup(
-                height = 52.dp,
-                plated = true,
-                modifier = Modifier
-                    .windowInsetsPadding(WindowInsets.statusBars)
-                    .padding(start = 20.dp, top = 12.dp),
             )
             Column(
                 Modifier
@@ -430,7 +392,7 @@ fun ApprovedScreen(plate: String?, fleetName: String?, onContinue: () -> Unit) {
         Column(
             Modifier
                 .weight(1f)
-                .padding(start = 20.dp, end = 20.dp, top = 22.dp, bottom = 24.dp),
+                .padding(start = 22.dp, end = 22.dp, top = 22.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
             Row(

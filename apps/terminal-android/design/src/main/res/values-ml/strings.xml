@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_back">പിന്നോട്ട്</string>
+    <string name="sos">SOS</string>
+    <string name="sos_raise">എമർജൻസി അറിയിക്കുക</string>
+    <string name="field_password">പാസ്‌വേഡ്</string>
+    <string name="password_show">പാസ്‌വേഡ് കാണിക്കുക</string>
+    <string name="password_hide">പാസ്‌വേഡ് മറയ്ക്കുക</string>
+    <string name="field_vehicle_number">വാഹന നമ്പർ</string>
+    <string name="pin_delete">അവസാന അക്കം മായ്ക്കുക</string>
+    <string name="pin_progress">%2$d അക്കങ്ങളിൽ %1$d എണ്ണം നൽകി</string>
+    <string name="plate_scan_action">സ്കാൻ</string>
+</resources>

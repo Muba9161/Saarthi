@@ -141,7 +141,7 @@ class TerminalService : Service() {
      * Android grants the camera type only while the app is in front (or to a
      * service that already holds it), so a service started at boot or restarted
      * after being killed comes up without it. [upgradeForCamera] adds it the
-     * next time the driver opens Humsafar. Asking for it when it would be
+     * next time the driver opens Vahak. Asking for it when it would be
      * refused throws, which in a service kills the process; the fallback keeps
      * the reporting running either way.
      */
@@ -160,7 +160,7 @@ class TerminalService : Service() {
         }
     }
 
-    /** Add the camera type once the driver has Humsafar in front, if it is missing. */
+    /** Add the camera type once the driver has Vahak in front, if it is missing. */
     private fun upgradeForCamera() {
         if (!cameraTypeHeld && mayDeclareCamera()) enterForeground()
     }
@@ -183,9 +183,9 @@ class TerminalService : Service() {
     /** Why the owner's START_CAMERA cannot be carried out right now, or null. */
     private fun cameraBlocker(): String? = when {
         !reporting.value -> "The driver is not on an approved shift."
-        !hasCameraPermission() -> "Humsafar has no camera permission on this phone."
+        !hasCameraPermission() -> "Vahak has no camera permission on this phone."
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.R && !cameraTypeHeld ->
-            "Android allows the camera only after Humsafar is opened on the phone. Ask the driver to open it once."
+            "Android allows the camera only after Vahak is opened on the phone. Ask the driver to open it once."
         else -> null
     }
 

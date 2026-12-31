@@ -35,8 +35,8 @@
     <string name="checklist_back_to_check">சோதனைக்குத் திரும்பு</string>
     <string name="checklist_send_failed_title">சோதனை அனுப்பப்படவில்லை</string>
     <string name="checklist_send_offline">நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். உங்கள் பதில்கள் சேமிக்கப்பட்டுள்ளன - சிக்னல் கிடைத்ததும் மீண்டும் முயலுங்கள்.</string>
-    <string name="checklist_send_failed">Saarthi-ஆல் உங்கள் ஃப்ளீட்டை அணுக முடியவில்லை. உங்கள் பதில்கள் சேமிக்கப்பட்டுள்ளன, மீண்டும் முயலுங்கள்.</string>
+    <string name="checklist_send_failed">Vahak-ஆல் உங்கள் ஃப்ளீட்டை அணுக முடியவில்லை. உங்கள் பதில்கள் சேமிக்கப்பட்டுள்ளன, மீண்டும் முயலுங்கள்.</string>
     <string name="checklist_load_failed_title">செக்லிஸ்ட் லோடு ஆகவில்லை</string>
     <string name="checklist_load_offline">நீங்கள் ஆஃப்லைனில் உள்ளீர்கள். சிக்னல் கிடைத்ததும் மீண்டும் முயலுங்கள்.</string>
-    <string name="checklist_load_failed">Saarthi-ஆல் இந்த வண்டியின் செக்லிஸ்ட்டைப் பெற முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலுங்கள்.</string>
+    <string name="checklist_load_failed">Vahak-ஆல் இந்த வண்டியின் செக்லிஸ்ட்டைப் பெற முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயலுங்கள்.</string>
 </resources>

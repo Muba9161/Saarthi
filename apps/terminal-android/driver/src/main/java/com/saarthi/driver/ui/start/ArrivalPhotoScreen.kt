@@ -37,7 +37,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
@@ -48,29 +47,31 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.saarthi.core.ui.CameraBinding
 import com.saarthi.core.video.HoldLens
+import com.saarthi.design.Brand
+import com.saarthi.design.ButtonRow
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LiveDot
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.ProgressRing
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.ShutterFlash
+import com.saarthi.design.StepHeader
+import com.saarthi.design.StepScreen
+import com.saarthi.design.page
+import com.saarthi.design.popIn
+import com.saarthi.design.pressable
+import com.saarthi.design.rememberLoop
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import com.saarthi.driver.R
 import com.saarthi.driver.network.DriverApi
 import com.saarthi.driver.ui.DriverViewModel
 import com.saarthi.driver.ui.capturePhoto
-import com.saarthi.driver.ui.design.ButtonRow
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LiveDot
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.ProgressRing
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.ShutterFlash
-import com.saarthi.driver.ui.design.StepHeader
-import com.saarthi.driver.ui.design.StepScreen
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rememberLoop
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
 
 /**
  * The arrival photograph, taken on the driver's own phone.
@@ -157,7 +158,7 @@ private fun PhotoHeader(title: String) {
                     .weight(1f)
                     .height(5.dp)
                     .clip(CircleShape)
-                    .background(c.primary),
+                    .background(c.action),
             )
         }
     }
@@ -194,7 +195,7 @@ private fun CaptureScreen(
         }
     }
 
-    StepScreen(padding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 22.dp)) {
+    StepScreen(padding = androidx.compose.foundation.layout.PaddingValues(start = 22.dp, end = 22.dp, top = 16.dp, bottom = 22.dp)) {
         PhotoHeader(stringResource(R.string.photo_title))
         Text(
             stringResource(R.string.photo_lead),
@@ -264,7 +265,7 @@ private fun CaptureScreen(
                     Modifier
                         .size(60.dp)
                         .clip(CircleShape)
-                        .background(c.primary),
+                        .background(c.action),
                     contentAlignment = Alignment.Center,
                 ) {
                     LineIcon(Lucide.camera, size = 26.dp, color = c.onPrimary)
@@ -283,7 +284,10 @@ private fun CaptureScreen(
     }
 }
 
-/** The dashed saffron oval that turns slowly — where a face goes. A guide, never a check. */
+/** How many dashes pass a point in one loop; whole, so the loop has no jump. */
+private const val FACE_GUIDE_DASHES = 36
+
+/** The dashed saffron oval, its dashes running slowly round — where a face goes. A guide, never a check. */
 @Composable
 private fun BoxScope.FaceGuide() {
     val turn by rememberLoop(14_000, label = "face-guide", rest = 0f)
@@ -293,17 +297,18 @@ private fun BoxScope.FaceGuide() {
             .padding(bottom = 30.dp)
             .size(width = 200.dp, height = 260.dp),
     ) {
-        rotate(turn * 360f) {
-            drawOval(
-                color = Color(0xFFFE5D09),
-                topLeft = Offset(5.dp.toPx(), 5.dp.toPx()),
-                size = Size(size.width - 10.dp.toPx(), size.height - 10.dp.toPx()),
-                style = Stroke(
-                    width = 3.dp.toPx(),
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(10.dp.toPx(), 8.dp.toPx())),
-                ),
-            )
-        }
+        val dash = 10.dp.toPx()
+        val gap = 8.dp.toPx()
+        drawOval(
+            color = Brand.saffron,
+            topLeft = Offset(5.dp.toPx(), 5.dp.toPx()),
+            size = Size(size.width - 10.dp.toPx(), size.height - 10.dp.toPx()),
+            style = Stroke(
+                width = 3.dp.toPx(),
+                // The dashes run round; the oval itself stays upright, the way a face is.
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(dash, gap), -turn * FACE_GUIDE_DASHES * (dash + gap)),
+            ),
+        )
     }
 }
 
@@ -371,7 +376,7 @@ private fun PreviewScreen(
     onRetake: () -> Unit,
     onUse: () -> Unit,
 ) {
-    StepScreen(padding = androidx.compose.foundation.layout.PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 22.dp)) {
+    StepScreen(padding = androidx.compose.foundation.layout.PaddingValues(start = 22.dp, end = 22.dp, top = 16.dp, bottom = 22.dp)) {
         PhotoHeader(stringResource(R.string.photo_preview_title))
         Box(
             Modifier
@@ -421,7 +426,7 @@ private fun UploadingScreen(photo: ImageBitmap) {
     Column(
         Modifier
             .fillMaxSize()
-            .background(c.canvas)
+            .page()
             .padding(horizontal = 32.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(26.dp, Alignment.CenterVertically),

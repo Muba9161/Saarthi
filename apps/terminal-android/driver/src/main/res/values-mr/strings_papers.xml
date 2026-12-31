@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="papers_lead">याच फोनवर ठेवलेली, त्यामुळे सिग्नल नसलेल्या चेकपोस्टवरही अडचण नाही.</string>
+
+    <plurals name="papers_attention_soon" tools:ignore="ImpliedQuantity">
+        <item quantity="one">एका कागदाकडे लक्ष द्यायला हवे. मुदत संपण्याआधी ऑफिसला सांगा.</item>
+        <item quantity="other">%d कागदांकडे लक्ष द्यायला हवे. मुदत संपण्याआधी ऑफिसला सांगा.</item>
+    </plurals>
+    <plurals name="papers_attention_expired" tools:ignore="ImpliedQuantity">
+        <item quantity="one">एका कागदाची मुदत संपली आहे. आजच ऑफिसला सांगा.</item>
+        <item quantity="other">%d कागदांकडे लक्ष द्यायला हवे आणि किमान एकाची मुदत संपली आहे. आजच ऑफिसला सांगा.</item>
+    </plurals>
+
+    <string name="papers_owner_vehicle">गाडीचे</string>
+    <string name="papers_owner_yours">तुमचे</string>
+    <string name="papers_sub">%1$s · %2$s</string>
+
+    <string name="papers_no_expiry">मुदतीची नोंद नाही</string>
+    <string name="papers_expires_today">मुदत आज संपते</string>
+    <plurals name="papers_days_left">
+        <item quantity="one">%d दिवस बाकी</item>
+        <item quantity="other">%d दिवस बाकी</item>
+    </plurals>
+    <plurals name="papers_years_left">
+        <item quantity="one">%d वर्ष बाकी</item>
+        <item quantity="other">%d वर्षे बाकी</item>
+    </plurals>
+    <plurals name="papers_expired_ago">
+        <item quantity="one">%d दिवसापूर्वी मुदत संपली</item>
+        <item quantity="other">%d दिवसांपूर्वी मुदत संपली</item>
+    </plurals>
+
+    <string name="papers_on_phone">या फोनवर आहे</string>
+    <string name="papers_not_on_phone">अजून या फोनवर नाही</string>
+
+    <string name="papers_open_action">उघडा</string>
+    <string name="driver_papers_opening">%1$s उघडत आहे.</string>
+    <string name="papers_not_saved">हा कागद अजून या फोनवर नाही. सिग्नल असताना एकदा उघडा, मग तो इथेच राहील.</string>
+    <string name="papers_no_viewer">या फोनवर अशी फाइल उघडणारे काही नाही. PDF किंवा फोटो पाहण्याचे ॲप इन्स्टॉल करा आणि पुन्हा प्रयत्न करा.</string>
+
+    <string name="papers_loading">तुमची कागदपत्रे लोड होत आहेत</string>
+    <string name="papers_error_title">तुमची कागदपत्रे लोड झाली नाहीत</string>
+    <string name="papers_retry">पुन्हा प्रयत्न करा</string>
+
+    <string name="papers_folder_rc">रजिस्ट्रेशन (RC)</string>
+    <string name="papers_folder_insurance">विमा</string>
+    <string name="papers_folder_fitness">फिटनेस</string>
+    <string name="papers_folder_permit">परमिट</string>
+    <string name="papers_folder_puc">प्रदूषण (PUC)</string>
+    <string name="papers_folder_road_tax">रोड टॅक्स</string>
+    <string name="papers_folder_photos">फोटो</string>
+    <string name="papers_folder_qr">QR स्टिकर</string>
+    <string name="papers_folder_other">इतर फाइल्स</string>
+    <string name="papers_folder_licence">ड्रायव्हिंग लायसन्स</string>
+    <string name="papers_folder_identity">ओळखीचा पुरावा</string>
+    <string name="papers_folder_address">पत्त्याचा पुरावा</string>
+    <string name="papers_folder_aadhaar">आधार कार्ड</string>
+    <string name="papers_folder_pan">PAN कार्ड</string>
+    <string name="papers_folder_voter">मतदार ओळखपत्र</string>
+    <string name="papers_folder_photo">तुमचा फोटो</string>
+    <string name="papers_folder_medical">मेडिकल सर्टिफिकेट</string>
+    <string name="papers_folder_police">पोलीस व्हेरिफिकेशन</string>
+    <string name="papers_status_valid">वैध</string>
+    <string name="papers_status_expiring">लवकरच संपणार</string>
+    <string name="papers_status_expired">मुदत संपली</string>
+    <string name="papers_status_rejected">नामंजूर</string>
+    <string name="papers_status_missing">नाही</string>
+    <string name="papers_status_optional">ऐच्छिक</string>
+    <string name="papers_status_on_file">नोंदीत आहे</string>
+    <string name="papers_qr_meta">समोरच्या काचेवर लावलेला</string>
+    <string name="papers_from_rto">RTO कडून</string>
+    <string name="papers_folder_empty">या फोल्डरमध्ये अजून काही नाही. तुमचा फ्लीट वेबवरून कागदपत्रे जोडतो.</string>
+    <string name="papers_folder_no_scan">अजून स्कॅन केलेली प्रत नाही. वरची माहिती RTO रजिस्टरमधून आहे.</string>
+    <string name="papers_photos_none">या गाडीचे अजून फोटो नाहीत.</string>
+    <string name="papers_photo_alt">गाडीचा फोटो</string>
+    <string name="papers_qr_none">QR स्टिकर दाखवता आला नाही. सिग्नल असेल तिथे हे पुन्हा उघडा.</string>
+    <string name="papers_qr_body">हा कोड स्कॅन केल्यावर Vahak वर ही गाडी उघडते.</string>
+    <string name="papers_register_title">RTO रजिस्टर</string>
+    <string name="papers_valid_till">%1$s पर्यंत वैध</string>
+    <string name="papers_till">%1$s पर्यंत</string>
+    <string name="papers_not_published">नोंद नाही</string>
+    <string name="papers_rc_title">व्हर्च्युअल RC</string>
+    <string name="papers_rc_verified">पडताळलेले</string>
+    <string name="papers_rc_fetched">RTO रजिस्टरमधून · %1$s</string>
+    <string name="papers_rc_validity">वैधता</string>
+    <string name="papers_rc_details">तपशील</string>
+    <string name="papers_rc_insurance">विमा</string>
+    <string name="papers_rc_puc">प्रदूषण (PUC)</string>
+    <string name="papers_rc_fitness">फिटनेस</string>
+    <string name="papers_rc_tax">रोड टॅक्स</string>
+    <string name="papers_rc_permit">परमिट</string>
+    <string name="papers_rc_national_permit">नॅशनल परमिट</string>
+    <string name="papers_rc_owner">मालक</string>
+    <string name="driver_papers_rc_registered">नोंदणीची तारीख</string>
+    <string name="papers_rc_status">स्थिती</string>
+    <string name="papers_rc_class">वर्ग</string>
+    <string name="papers_rc_fuel">इंधन</string>
+    <string name="papers_rc_colour">रंग</string>
+    <string name="driver_papers_rc_made">बनवल्याची तारीख</string>
+    <string name="driver_papers_rc_chassis">चेसिस नंबर</string>
+    <string name="driver_papers_rc_engine">इंजिन नंबर</string>
+    <string name="driver_papers_rc_rto">नोंदणी करणारे कार्यालय</string>
+    <string name="papers_rc_seats">सीट</string>
+    <string name="papers_rc_weight">एकूण वजन</string>
+    <string name="driver_papers_rc_financer">फायनान्स करणारे</string>
+    <string name="papers_rc_blacklist">ब्लॅकलिस्ट</string>
+    <string name="papers_rc_note">माहितीसाठी RTO नोंदीची प्रत. गाडी चालवताना मूळ RC किंवा तिची DigiLocker प्रत सोबत ठेवा.</string>
+    <string name="papers_licence_title">ड्रायव्हिंग लायसन्स</string>
+    <string name="papers_licence_verified">पडताळलेले</string>
+    <string name="papers_licence_from_rto">RTO रजिस्टरमधून</string>
+    <string name="papers_licence_from_profile">तुमच्या प्रोफाइलमध्ये टाकल्याप्रमाणे</string>
+    <string name="papers_licence_transport">ट्रान्सपोर्ट (कमर्शियल)</string>
+    <string name="papers_licence_non_transport">नॉन-ट्रान्सपोर्ट</string>
+    <string name="papers_licence_classes">गाडीचे वर्ग</string>
+    <string name="papers_licence_issued">जारी केल्याची तारीख</string>
+    <string name="papers_licence_authority">जारी करणारे</string>
+    <string name="papers_licence_dob">जन्मतारीख</string>
+    <string name="papers_licence_blood">रक्तगट</string>
+
+    <plurals name="papers_files">
+        <item quantity="one">%d फाइल</item>
+        <item quantity="other">%d फाइल्स</item>
+    </plurals>
+    <plurals name="papers_photos">
+        <item quantity="one">%d फोटो</item>
+        <item quantity="other">%d फोटो</item>
+    </plurals>
+    <string name="papers_tile_checking">कागदपत्रे तपासत आहे…</string>
+    <string name="papers_tile_failed">लोड होऊ शकले नाही</string>
+    <string name="papers_tile_none">अजून कोणतेही कागद नाहीत</string>
+    <string name="papers_tile_all_valid">सर्व वैध</string>
+    <string name="papers_tile_next_due">पुढील: %1$s · %2$s</string>
+    <plurals name="papers_tile_on_file">
+        <item quantity="one">%d कागद नोंदवलेला</item>
+        <item quantity="other">%d कागद नोंदवलेले</item>
+    </plurals>
+</resources>

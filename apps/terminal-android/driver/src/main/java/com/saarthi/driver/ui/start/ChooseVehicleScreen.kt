@@ -53,33 +53,34 @@ import com.saarthi.core.ui.screens.vehicleIdentityCode
 import com.saarthi.driver.R
 import com.saarthi.driver.data.DriverAccountStore
 import com.saarthi.driver.data.DriverPreferences
+import com.saarthi.phone.PhonePreferences
 import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.design.Brand
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.RingSpinner
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SegmentedControl
-import com.saarthi.driver.ui.design.StepHeader
-import com.saarthi.driver.ui.design.StepScreen
-import com.saarthi.driver.ui.design.SuccessDisc
-import com.saarthi.driver.ui.design.brandGradient
-import com.saarthi.driver.ui.design.breathing
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.popIn
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rememberLoop
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
+import com.saarthi.design.Brand
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.Ease
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.IconWell
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.RingSpinner
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SegmentedControl
+import com.saarthi.design.StepHeader
+import com.saarthi.design.StepScreen
+import com.saarthi.design.SuccessDisc
+import com.saarthi.design.brandGradient
+import com.saarthi.design.breathing
+import com.saarthi.design.card
+import com.saarthi.design.popIn
+import com.saarthi.design.pressable
+import com.saarthi.design.rememberLoop
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import com.saarthi.driver.ui.plate.PlateInput
 
 /**
@@ -104,7 +105,7 @@ fun ChooseVehicleScreen(
     val busy by viewModel.busy.collectAsState()
     val error by viewModel.error.collectAsState()
     val fleet by viewModel.fleet.collectAsState()
-    val appLock by preferences.appLock.collectAsState()
+    val appLock by PhonePreferences.from(LocalContext.current).appLock.collectAsState()
     val licenceMissing by viewModel.licenceMissing.collectAsState()
     // Without riding along on this account there is no question to go back to.
     val rideAlong by viewModel.rideAlong.collectAsState()
@@ -282,7 +283,7 @@ private fun JoinFleetCard(modifier: Modifier = Modifier, onEnterCode: () -> Unit
             Modifier
                 .height(44.dp)
                 .clip(CircleShape)
-                .background(c.primary)
+                .background(c.action)
                 .pressable(onClick = onEnterCode)
                 .padding(horizontal = 14.dp),
             contentAlignment = Alignment.Center,
@@ -445,7 +446,7 @@ private fun AppLockRow(on: Boolean, onClick: () -> Unit, modifier: Modifier = Mo
         modifier
             .fillMaxWidth()
             .defaultMinSize(minHeight = 64.dp)
-            .card(radius = 20.dp)
+            .card(radius = 26.dp)
             .pressable(onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,

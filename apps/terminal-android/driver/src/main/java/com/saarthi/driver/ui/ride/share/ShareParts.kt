@@ -20,12 +20,12 @@ import com.saarthi.core.util.DebugLog
 import com.saarthi.driver.R
 import com.saarthi.driver.data.FamilyContact
 import com.saarthi.driver.data.IndianMobile
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.MobilePrefix
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SaarthiField
+import com.saarthi.design.CircleButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.MobilePrefix
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiField
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -105,7 +105,7 @@ internal fun clockTime(iso: String?, locale: Locale): String? {
 
 /**
  * Open the phone's share sheet with the live link, so the rider picks
- * WhatsApp, SMS or anything else. Humsafar itself is left off the list — it
+ * WhatsApp, SMS or anything else. Vahak itself is left off the list — it
  * takes shared text as a destination, and would only hand the link back.
  */
 internal fun sendShareLink(context: Context, message: String, chooserTitle: String) {

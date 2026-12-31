@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="warning_overspeed_figures">গতি কমান। আপনার গতি %1$d। সীমা %2$d।</string>
+    <string name="warning_overspeed">গতি কমান। আপনি গতিসীমা ছাড়িয়ে গেছেন।</string>
+    <string name="warning_harsh_braking">জোরে ব্রেক হয়েছে। নিরাপদ দূরত্ব রাখুন, আস্তে ব্রেক করুন।</string>
+    <string name="warning_harsh_acceleration">হঠাৎ গতি বেড়েছে। আস্তে আস্তে গতি বাড়ান।</string>
+    <string name="warning_geofence_left_named">আপনি %1$s ছেড়ে বেরিয়ে গেছেন।</string>
+    <string name="warning_geofence_left">আপনি অনুমোদিত এলাকা ছেড়ে বেরিয়ে গেছেন।</string>
+    <string name="warning_geofence_entered_named">আপনি %1$s এলাকায় ঢুকেছেন। এটি নিষিদ্ধ এলাকা।</string>
+    <string name="warning_geofence_entered">আপনি নিষিদ্ধ এলাকায় ঢুকেছেন।</string>
+    <string name="warning_engine_hot">ইঞ্জিনের তাপমাত্রা বেশি। নিরাপদ জায়গায় থামুন, ইঞ্জিন ঠান্ডা হতে দিন।</string>
+    <string name="warning_not_charging">ব্যাটারি চার্জ হচ্ছে না। গাড়ি বন্ধ হওয়ার আগে ওয়ার্কশপে যান।</string>
+    <string name="warning_fault_code">গাড়ি একটি ত্রুটি জানিয়েছে। তাড়াতাড়ি পরীক্ষা করান।</string>
+</resources>

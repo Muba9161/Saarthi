@@ -5,7 +5,7 @@ import org.junit.Test
 import java.io.File
 
 /**
- * Every language Humsafar offers must actually be complete.
+ * Every language Vahak offers must actually be complete.
  *
  * The failure this prevents is specific and bad: a driver picks हिन्दी, half the
  * app stays in English, and they conclude the app is broken rather than
@@ -13,17 +13,14 @@ import java.io.File
  * falls back to English — which is exactly the kind of gap nobody notices in
  * review and every driver reading their own language notices immediately.
  *
- * Checked for all eighteen translations and every `strings*.xml` file, because
+ * Checked for all seven translations and every `strings*.xml` file, because
  * each feature keeps its words in a file of its own. Read off the resource files
  * rather than the generated `R` class so this runs as a plain unit test.
  */
 class LanguageCoverageTest {
 
     /** The resource folder for each language the picker offers, English aside. */
-    private val languages = listOf(
-        "as", "bn", "b+doi", "gu", "hi", "kn", "b+kok", "b+mai", "ml",
-        "mr", "ne", "or", "pa", "sa", "ta", "te", "ur", "b+raj",
-    )
+    private val languages = listOf("bn", "b+doi", "gu", "hi", "ml", "mr", "ta")
 
     private val res = File("src/main/res")
 

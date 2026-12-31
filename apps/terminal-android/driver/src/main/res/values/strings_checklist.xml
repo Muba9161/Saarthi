@@ -36,8 +36,8 @@
     <string name="checklist_back_to_check">Back to the check</string>
     <string name="checklist_send_failed_title">The check was not sent</string>
     <string name="checklist_send_offline">You are offline. Your answers are kept - try again when you have signal.</string>
-    <string name="checklist_send_failed">Saarthi could not reach your fleet. Your answers are kept, so just try again.</string>
+    <string name="checklist_send_failed">Vahak could not reach your fleet. Your answers are kept, so just try again.</string>
     <string name="checklist_load_failed_title">The checklist did not load</string>
     <string name="checklist_load_offline">You are offline. Try again when you have signal.</string>
-    <string name="checklist_load_failed">Saarthi could not fetch this vehicle\'s checklist. Try again in a moment.</string>
+    <string name="checklist_load_failed">Vahak could not fetch this vehicle\'s checklist. Try again in a moment.</string>
 </resources>

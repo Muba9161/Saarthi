@@ -1,6 +1,5 @@
 package com.saarthi.driver.ui.ride.share
 
-import com.saarthi.driver.data.DriverAccountStore
 import com.saarthi.driver.network.DriverApi
 import com.saarthi.driver.network.RideSharesApi
 import com.saarthi.driver.ride.NamedContactsStore
@@ -8,7 +7,6 @@ import com.saarthi.driver.ride.RideSharePolicy
 import com.saarthi.driver.ui.DriverViewModel.Stage
 import com.saarthi.driver.ui.ride.RideAccess
 import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 
@@ -16,9 +14,9 @@ import kotlinx.coroutines.launch
  * Riding along — sharing a ride with family — the view model's half of it.
  *
  * Kept in a class of its own so `DriverViewModel` stays about getting to work,
- * but it moves the same stage the rest of the app does, through the same busy
- * flag and the same error line: a refusal here reads exactly like one anywhere
- * else. Nothing in it is a driver's — a person sharing their ride is never a
+ * and so a Personal account holder can ride along from the owner's side of Vahak
+ * too: both hand it the screen on show, the busy flag and the error line, and a
+ * refusal here reads exactly like one anywhere else. Nothing in it is a driver's — a person sharing their ride is never a
  * vehicle's driver or its paired phone, and nobody approves anything.
  */
 class RideShareActions internal constructor(
@@ -28,13 +26,15 @@ class RideShareActions internal constructor(
     /** The contacts named for the share that is on, so "You named" outlives the app being closed. */
     private val named: NamedContactsStore,
     private val scope: CoroutineScope,
-    private val stage: MutableStateFlow<Stage>,
+    /** The screen on show. */
+    private val shown: () -> Stage?,
+    /** Moves to another one. */
+    private val show: (Stage) -> Unit,
     private val busy: StateFlow<Boolean>,
     /** Runs a request behind the busy flag, its refusal landing in the error line. */
     private val attempt: (suspend () -> Unit) -> Unit,
-    private val account: () -> DriverAccountStore.Account?,
-    /** Where a person with nothing open belongs — the first question, or the vehicle screen. */
-    private val home: suspend () -> Stage,
+    /** Nothing open any more: back to where riding along was chosen. */
+    private val leave: suspend () -> Unit,
     /** This account may not ride along: the vehicle screen, with the server's reason. */
     private val notAllowed: (DriverApi.Failure.Refused) -> Unit,
 ) {
@@ -43,16 +43,10 @@ class RideShareActions internal constructor(
     val hasOwnerAccount: StateFlow<Boolean> = access.ownerAccount
 
     /** The vehicle is named: on to who should see where the rider is. */
-    fun chooseFamily(plate: String) {
-        val driver = account() ?: return
-        stage.value = Stage.ShareSetup(driver, plate.trim())
-    }
+    fun chooseFamily(plate: String) = show(Stage.ShareSetup(plate.trim()))
 
     /** Back to the vehicle's number, as it was typed. */
-    fun backToVehicle(plate: String) {
-        val driver = account() ?: return
-        stage.value = Stage.ShareVehicle(driver, plate)
-    }
+    fun backToVehicle(plate: String) = show(Stage.ShareVehicle(plate))
 
     /**
      * Start sharing the ride in [plate]. [contacts] are the numbers and
@@ -65,13 +59,13 @@ class RideShareActions internal constructor(
         try {
             val self = RideSharePolicy.shareWithSelf(access.ownerAccount.value, withSelf)
             val share = shares.start(plate, contacts, self)
-            stage.value = if (RideSharePolicy.phaseOf(share) == RideSharePolicy.Phase.SHARING) {
+            if (RideSharePolicy.phaseOf(share) == RideSharePolicy.Phase.SHARING) {
                 // Asking again while a share is on returns that share: keep what was named on it already.
                 val typed = (named.of(share.id) + contacts).distinct()
                 named.save(share.id, typed)
-                Stage.Sharing(share, named = typed)
+                show(Stage.Sharing(share, named = typed))
             } else {
-                Stage.ShareOver(share)
+                show(Stage.ShareOver(share))
             }
         } catch (refused: DriverApi.Failure.Refused) {
             if (!RideSharePolicy.notAllowed(refused.status)) throw refused
@@ -85,19 +79,19 @@ class RideShareActions internal constructor(
      * share has ended, the rider is told so.
      */
     fun showOnOwnerApp() {
-        val shown = (stage.value as? Stage.Sharing)?.share ?: return
+        val ride = (shown() as? Stage.Sharing)?.share ?: return
         attempt {
             try {
-                val updated = shares.showToSelf(shown.id)
-                val now = stage.value as? Stage.Sharing
-                if (now?.share?.id == shown.id) stage.value = now.copy(share = updated)
+                val updated = shares.showToSelf(ride.id)
+                val now = shown() as? Stage.Sharing
+                if (now?.share?.id == ride.id) show(now.copy(share = updated))
             } catch (refused: DriverApi.Failure.Refused) {
                 when (RideSharePolicy.afterSelfRefusal(refused.status)) {
                     RideSharePolicy.SelfRefusal.NO_OWNER_ACCOUNT -> {
                         access.noOwnerAccount()
                         throw refused
                     }
-                    RideSharePolicy.SelfRefusal.SHARE_ENDED -> stage.value = Stage.ShareOver(shown)
+                    RideSharePolicy.SelfRefusal.SHARE_ENDED -> show(Stage.ShareOver(ride))
                     RideSharePolicy.SelfRefusal.OTHER -> throw refused
                 }
             }
@@ -106,14 +100,14 @@ class RideShareActions internal constructor(
 
     /** Tell one more person, by mobile number or email address. [onAdded] closes whatever asked. */
     fun addFamily(contact: String, onAdded: () -> Unit) {
-        val shown = stage.value as? Stage.Sharing ?: return
+        val open = shown() as? Stage.Sharing ?: return
         attempt {
-            val updated = shares.addContact(shown.share.id, contact)
-            val now = stage.value as? Stage.Sharing
-            if (now?.share?.id == shown.share.id) {
+            val updated = shares.addContact(open.share.id, contact)
+            val now = shown() as? Stage.Sharing
+            if (now?.share?.id == open.share.id) {
                 val typed = (now.named + contact).distinct()
                 named.save(updated.id, typed)
-                stage.value = Stage.Sharing(updated, named = typed)
+                show(Stage.Sharing(updated, named = typed))
             }
             onAdded()
         }
@@ -121,11 +115,11 @@ class RideShareActions internal constructor(
 
     /** Stop sharing, then back to "How are you travelling?". */
     fun stop() {
-        val shown = (stage.value as? Stage.Sharing)?.share ?: return
+        val ride = (shown() as? Stage.Sharing)?.share ?: return
         attempt {
-            shares.end(shown.id)
+            shares.end(ride.id)
             named.clear()
-            stage.value = home()
+            leave()
         }
     }
 
@@ -138,17 +132,17 @@ class RideShareActions internal constructor(
      * that raced "Slide to stop sharing" never replaces the screen.
      */
     fun refresh() {
-        val shown = stage.value as? Stage.Sharing ?: return
+        val open = shown() as? Stage.Sharing ?: return
         scope.launch {
             val latest = runCatching { shares.mine() }.getOrElse { return@launch }
-            val now = stage.value as? Stage.Sharing
-            if (busy.value || now?.share?.id != shown.share.id) return@launch
-            stage.value = when (RideSharePolicy.phaseOf(latest)) {
+            val now = shown() as? Stage.Sharing
+            if (busy.value || now?.share?.id != open.share.id) return@launch
+            when (RideSharePolicy.phaseOf(latest)) {
                 RideSharePolicy.Phase.SHARING ->
-                    latest?.let { Stage.Sharing(it, named = if (it.id == now.share.id) now.named else emptyList()) } ?: now
+                    latest?.let { show(Stage.Sharing(it, named = if (it.id == now.share.id) now.named else emptyList())) }
                 RideSharePolicy.Phase.OVER -> {
                     named.clear()
-                    Stage.ShareOver(now.share)
+                    show(Stage.ShareOver(now.share))
                 }
             }
         }

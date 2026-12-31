@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notices_lead">तुमच्या फ्लीटकडून आणि Vahak कडून.</string>
+    <plurals name="notices_new_count">
+        <item quantity="one">%1$d नवीन</item>
+        <item quantity="other">%1$d नवीन</item>
+    </plurals>
+    <string name="notices_section_new">नवीन</string>
+    <string name="notices_section_earlier">आधीचे</string>
+    <string name="notices_just_now">आत्ताच</string>
+    <string name="notices_loading">सूचना लोड होत आहेत…</string>
+    <string name="notices_empty_title">अजून सूचना नाहीत</string>
+    <string name="notices_empty_body">तुमच्या फ्लीटचे आणि Vahak चे संदेश इथे दिसतील.</string>
+    <string name="notices_offline">तुम्ही ऑफलाइन आहात, त्यामुळे सूचना आणता आल्या नाहीत. सिग्नल मिळताच त्या दिसतील.</string>
+    <string name="notices_failed">सूचना आत्ता लोड करता आल्या नाहीत.</string>
+</resources>

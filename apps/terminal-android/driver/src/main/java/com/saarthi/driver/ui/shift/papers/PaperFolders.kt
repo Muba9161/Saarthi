@@ -1,23 +1,20 @@
 package com.saarthi.driver.ui.shift.papers
 
 import androidx.annotation.StringRes
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
@@ -25,11 +22,12 @@ import androidx.compose.ui.unit.dp
 import com.saarthi.core.network.PaperFolderDto
 import com.saarthi.core.network.PapersWalletDto
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.StatusPill
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.design.FolderArt
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.StatusPill
+import com.saarthi.design.card
+import com.saarthi.design.pressable
 import java.time.LocalDate
 
 /**
@@ -145,9 +143,10 @@ internal fun FolderGrid(
 ) {
     Column(modifier, verticalArrangement = Arrangement.spacedBy(10.dp)) {
         folders.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            // A long name makes one tile taller; its neighbour stretches with it.
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 pair.forEach { folder ->
-                    FolderTile(folder, hasRegisterRecord(folder), onOpen = { onOpen(folder) }, Modifier.weight(1f))
+                    FolderTile(folder, hasRegisterRecord(folder), onOpen = { onOpen(folder) }, Modifier.weight(1f).fillMaxHeight())
                 }
                 if (pair.size == 1) Spacer(Modifier.weight(1f))
             }
@@ -169,7 +168,7 @@ private fun FolderTile(folder: PaperFolderDto, fromRegister: Boolean, onOpen: ()
     Column(
         modifier
             .heightIn(min = 132.dp)
-            .card(radius = 20.dp)
+            .card(radius = 26.dp)
             .pressable(scale = 0.97f, label = "$name, $meta", onClick = onOpen)
             .padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp),
@@ -202,30 +201,6 @@ private fun folderColour(kind: String): Color = when (kind) {
     KIND_QR -> Color(0xFF5B6170)
     KIND_OTHER -> Color(0xFF8A8F9C)
     else -> Saarthi.colors.primary
-}
-
-/** A folder with a sheet of paper in it, drawn rather than stamped, so it takes the folder's colour. */
-@Composable
-private fun FolderArt(colour: Color) {
-    val paper = Saarthi.colors.card
-    Canvas(Modifier.size(width = 46.dp, height = 36.dp)) {
-        val w = size.width
-        val h = size.height
-        val radius = CornerRadius(5.dp.toPx())
-        // The back, with its tab.
-        val back = Path().apply {
-            moveTo(0f, h * 0.16f)
-            lineTo(w * 0.36f, h * 0.16f)
-            lineTo(w * 0.44f, 0f)
-            lineTo(w, 0f)
-            lineTo(w, h)
-            lineTo(0f, h)
-            close()
-        }
-        drawPath(back, colour.copy(alpha = 0.55f))
-        drawRoundRect(paper, topLeft = Offset(w * 0.12f, h * 0.12f), size = Size(w * 0.76f, h * 0.6f), cornerRadius = radius)
-        drawRoundRect(colour, topLeft = Offset(0f, h * 0.34f), size = Size(w, h * 0.66f), cornerRadius = radius)
-    }
 }
 
 internal const val KIND_PAPER = "PAPER"

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="action_back">પાછળ</string>
+    <string name="sos">SOS</string>
+    <string name="sos_raise">ઇમરજન્સી જાહેર કરો</string>
+    <string name="field_password">પાસવર્ડ</string>
+    <string name="password_show">પાસવર્ડ બતાવો</string>
+    <string name="password_hide">પાસવર્ડ છુપાવો</string>
+    <string name="field_vehicle_number">વાહન નંબર</string>
+    <string name="pin_delete">છેલ્લો અંક ભૂંસો</string>
+    <string name="pin_progress">%2$d માંથી %1$d અંક નાખ્યા</string>
+    <string name="plate_scan_action">સ્કૅન</string>
+</resources>

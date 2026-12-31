@@ -29,16 +29,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.ui.TerminalViewModel
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.ButtonRow
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.rise
+import com.saarthi.design.ButtonRow
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.IconWell
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.Saarthi
+import com.saarthi.design.card
+import com.saarthi.design.rise
 import com.saarthi.driver.ui.shift.flow.FlowOutcome
 import com.saarthi.driver.ui.shift.flow.FlowPanel
 import com.saarthi.driver.ui.shift.flow.FlowSpinner
@@ -245,7 +245,7 @@ private fun BlockedReasons(reasons: List<String>, modifier: Modifier = Modifier)
     Column(
         modifier
             .fillMaxWidth()
-            .card(radius = 20.dp)
+            .card(radius = 26.dp)
             .heightIn(max = 200.dp)
             .verticalScroll(rememberScrollState())
             .padding(16.dp),

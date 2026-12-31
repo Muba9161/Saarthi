@@ -1,25 +1,17 @@
 package com.saarthi.driver.ui.shift.home
 
-import androidx.annotation.StringRes
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.defaultMinSize
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,7 +19,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -37,24 +28,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
-import androidx.compose.ui.graphics.PathMeasure
-import androidx.compose.ui.graphics.Shadow
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -62,207 +43,78 @@ import com.saarthi.core.domain.DrivingHours
 import com.saarthi.core.domain.PumpPrice
 import com.saarthi.core.domain.TerminalState
 import com.saarthi.core.ui.TerminalViewModel
+import com.saarthi.design.Brand
+import com.saarthi.design.Ease
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.HeroCard
+import com.saarthi.design.HeroWord
+import com.saarthi.design.IconWell
+import com.saarthi.design.InfoRow
+import com.saarthi.design.Lucide
+import com.saarthi.design.QuickCircle
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SaarthiCard
+import com.saarthi.design.SlideToAct
+import com.saarthi.design.StatusPill
+import com.saarthi.design.card
+import com.saarthi.design.rememberLoop
+import com.saarthi.design.vehiclePicture
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Brand
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.IconWell
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.SaarthiCard
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SlideToAct
-import com.saarthi.driver.ui.design.StatusPill
-import com.saarthi.driver.ui.design.brandGradient
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rememberLoop
 import com.saarthi.driver.ui.shift.driverWord
 import com.saarthi.driver.ui.shift.papers.FolderStatus
 import com.saarthi.driver.ui.shift.papers.PapersViewModel
 import com.saarthi.driver.ui.shift.papers.displayName
 import com.saarthi.driver.ui.shift.papers.prettyDate
 import com.saarthi.driver.ui.shift.papers.vehicleStanding
-import kotlin.math.roundToInt
-
-/** The route the tracking card draws, on the design's 350 × 230 grid. */
-private fun trackingRoute(w: Float, h: Float): Path {
-    val sx = w / 350f
-    val sy = h / 230f
-    return Path().apply {
-        moveTo(-10f * sx, 206f * sy)
-        cubicTo(80f * sx, 206f * sy, 92f * sx, 130f * sy, 172f * sx, 134f * sy)
-        cubicTo(252f * sx, 138f * sy, 244f * sx, 68f * sy, 360f * sx, 64f * sy)
-    }
-}
 
 /**
- * "Current tracking" — the vehicle as the headline, on the brand panel.
- *
- * A drawn route with a marker travelling along it and the plate large enough to
- * check against the truck from a step away. The whole card opens the map.
+ * The driver's own day on the vehicle they are in: hours at the wheel, the
+ * vehicle and its plate, and whether the fleet can see it. The whole card
+ * opens the map.
  */
 @Composable
 internal fun TrackingCard(
     plate: String,
-    state: TerminalState,
+    vehicleType: String?,
+    hours: DrivingHours.State,
     live: Boolean,
     onOpenMap: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val reduced = Saarthi.reducedMotion
-    val shape = RoundedCornerShape(28.dp)
-    val drawn = remember { Animatable(if (reduced) 1f else 0f) }
-    LaunchedEffect(Unit) { if (!reduced) drawn.animateTo(1f, tween(1_600, 200, Ease.out)) }
-    val travel = remember { Animatable(0.5f) }
-    LaunchedEffect(reduced) {
-        if (reduced) return@LaunchedEffect
-        kotlinx.coroutines.delay(1_200)
-        while (true) {
-            travel.snapTo(0.04f)
-            travel.animateTo(0.96f, tween(9_000, easing = LinearEasing))
-        }
-    }
-    val halo by rememberLoop(2_000, Ease.out, rest = 0f, label = "tracking-halo")
-    val nudge by rememberLoop(900, Ease.standard, reverse = true, rest = 0f, label = "open-map-nudge")
-
-    BoxWithConstraints(
-        modifier
-            .fillMaxWidth()
-            .height(230.dp)
-            .shadow(20.dp, shape, spotColor = Color(0xBF021D40), ambientColor = Color.Transparent)
-            .brandGradient(shape)
-            .pressable(scale = 0.97f, onClick = onOpenMap),
-    ) {
-        val density = LocalDensity.current
-        val w = with(density) { maxWidth.toPx() }
-        val h = with(density) { maxHeight.toPx() }
-        val route = remember(w, h) { trackingRoute(w, h) }
-        val measure = remember(route) { PathMeasure().apply { setPath(route, false) } }
-
-        Canvas(Modifier.fillMaxSize()) {
-            val sx = size.width / 350f
-            val sy = size.height / 230f
-            val grid = Color.White.copy(alpha = 0.07f)
-            drawLine(grid, Offset(0f, 64f * sy), Offset(size.width, 52f * sy), 1.dp.toPx())
-            drawLine(grid, Offset(0f, 176f * sy), Offset(size.width, 156f * sy), 1.dp.toPx())
-            drawLine(grid, Offset(120f * sx, 0f), Offset(150f * sx, size.height), 1.dp.toPx())
-            drawLine(grid, Offset(286f * sx, 0f), Offset(258f * sx, size.height), 1.dp.toPx())
-            val partial = Path()
-            measure.getSegment(0f, measure.length * drawn.value, partial, true)
-            drawPath(partial, Color.White.copy(alpha = 0.16f), style = Stroke(14.dp.toPx(), cap = StrokeCap.Round))
-            drawPath(partial, Color.White.copy(alpha = 0.9f), style = Stroke(2.5.dp.toPx(), cap = StrokeCap.Round))
-            val end = Offset(336f * sx, 65f * sy)
-            drawCircle(Brand.saffron, 6.dp.toPx(), end)
-            drawCircle(Color.White, 2.5.dp.toPx(), end)
-        }
-
-        // The marker, riding the route.
-        val at = measure.getPosition(measure.length * travel.value)
-        val markerPx = with(density) { 34.dp.toPx() }
-        Box(
-            Modifier
-                .offset { IntOffset((at.x - markerPx / 2).roundToInt(), (at.y - markerPx / 2).roundToInt()) }
-                .size(34.dp),
-            contentAlignment = Alignment.Center,
-        ) {
-            Box(
-                Modifier
-                    .size(34.dp)
-                    .graphicsLayer {
-                        val scale = 0.6f + 1.4f * halo
-                        scaleX = scale
-                        scaleY = scale
-                        alpha = 0.8f * (1f - halo)
-                    }
-                    .clip(CircleShape)
-                    .background(Color.White.copy(alpha = 0.35f)),
+    HeroCard(
+        figure = DrivingHours.format(hours.todayMs),
+        line = stringResource(R.string.stat_at_wheel_today),
+        foot = plate.ifBlank { null },
+        picture = vehiclePicture(vehicleType),
+        description = stringResource(R.string.home_open_map),
+        onClick = onOpenMap,
+        modifier = modifier,
+        corner = {
+            HeroWord(
+                stringResource(if (live) R.string.home_live else R.string.reporting_not_yet),
+                dot = if (live) Brand.live else Brand.saffronSoft,
+                live = live,
             )
-            Box(
-                Modifier
-                    .size(28.dp)
-                    .clip(CircleShape)
-                    .background(Color.White),
-                contentAlignment = Alignment.Center,
-            ) {
-                LineIcon(Lucide.truck, size = 16.dp, color = Brand.navy, stroke = 2.2f)
-            }
-        }
-
-        Column(
-            Modifier
-                .fillMaxSize()
-                .padding(22.dp),
-            verticalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Eyebrow(stringResource(R.string.home_current_tracking), Modifier.weight(1f), color = Color.White.copy(alpha = 0.72f))
-                StatusPill(
-                    state.driverWord(),
-                    background = Color.White.copy(alpha = 0.14f),
-                    ink = Color.White,
-                    dotColor = if (state.checklistOutstanding) Color(0xFFF2952C) else Brand.live,
-                    ring = Color.White.copy(alpha = 0.18f),
-                )
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    plate,
-                    style = SType.plate(34.sp, 0.03.em).copy(
-                        shadow = Shadow(Color(0x99021D40), Offset(0f, 4f), 28f),
-                    ),
-                    color = Color.White,
-                    maxLines = 1,
-                )
-                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Bottom) {
-                    Text(
-                        stringResource(if (live) R.string.reporting_live_short else R.string.reporting_not_yet),
-                        style = SType.small,
-                        color = Color.White.copy(alpha = 0.78f),
-                        modifier = Modifier.weight(1f),
-                    )
-                    Row(
-                        Modifier
-                            .height(40.dp)
-                            .clip(CircleShape)
-                            .background(Color.White)
-                            .padding(horizontal = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    ) {
-                        Text(stringResource(R.string.home_open_map), style = SType.smallStrong, color = Brand.navy)
-                        LineIcon(
-                            Lucide.arrowRight,
-                            size = 16.dp,
-                            color = Brand.navy,
-                            stroke = 2.2f,
-                            modifier = Modifier.offset(x = (6f * nudge).dp),
-                        )
-                    }
-                }
-            }
-        }
-    }
+        },
+    )
 }
 
-/** The vehicle's papers, the fuel it takes, and hours today — three small cards. */
+/** The vehicle's papers, today's fuel price and the driver's own score, one row each. */
 @Composable
-internal fun StatTiles(
+internal fun DayRows(
     cockpit: TerminalViewModel,
     fuelType: String?,
-    hours: DrivingHours.State,
     papers: PapersViewModel.Ui,
-    onOpenPapers: () -> Unit,
+    actions: HomeActions,
     modifier: Modifier = Modifier,
 ) {
     val c = Saarthi.colors
     val price by cockpit.fuelPrice.collectAsState()
     val paperFigure = papersFigure(papers)
 
-    val fuels = PumpPrice.shownFor(fuelType)
-    val fuel = fuels.firstOrNull()
+    val fuel = PumpPrice.shownFor(fuelType).firstOrNull()
     val rate = when (fuel) {
         PumpPrice.Fuel.DIESEL -> price?.diesel
         PumpPrice.Fuel.PETROL -> price?.petrol
@@ -289,24 +141,18 @@ internal fun StatTiles(
         else -> stringResource(R.string.rate_per_litre, place)
     }
 
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        StatTile(
-            Lucide.fileText, c.primarySoft, c.primary,
-            stringResource(R.string.tab_papers), paperFigure.value, paperFigure.sub,
-            valueColor = paperFigure.tone,
-            onClick = onOpenPapers,
-            modifier = Modifier.weight(1f),
+    Column(modifier.fillMaxWidth().card().padding(horizontal = 16.dp, vertical = 4.dp)) {
+        InfoRow(
+            Lucide.fileText,
+            stringResource(R.string.tab_papers),
+            paperFigure.sub,
+            end = paperFigure.value,
+            endColor = paperFigure.tone,
+            divider = true,
+            onClick = actions.openPapers,
         )
-        StatTile(
-            Lucide.fuel, c.accentSoft, c.accent,
-            fuelLabel, rate?.let { "₹%.2f".format(it) } ?: "–", fuelSub,
-            modifier = Modifier.weight(1f),
-        )
-        StatTile(
-            Lucide.timer, c.warningSoft, c.warning,
-            stringResource(R.string.stat_today), DrivingHours.format(hours.todayMs), stringResource(R.string.stat_at_wheel),
-            modifier = Modifier.weight(1f),
-        )
+        InfoRow(Lucide.fuel, fuelLabel, fuelSub, end = rate?.let { "₹%.2f".format(it) } ?: "–", divider = true)
+        InfoRow(Lucide.shieldCheck, stringResource(R.string.score_title), stringResource(R.string.home_score_line), ink = c.success, onClick = actions.openScore)
     }
 }
 
@@ -343,33 +189,6 @@ private fun papersFigure(papers: PapersViewModel.Ui): PapersFigure {
             } ?: pluralStringResource(R.plurals.papers_tile_on_file, standing.onFile, standing.onFile)
             PapersFigure(stringResource(R.string.papers_tile_all_valid), sub, c.success)
         }
-    }
-}
-
-@Composable
-private fun StatTile(
-    icon: String,
-    well: Color,
-    ink: Color,
-    label: String,
-    value: String,
-    sub: String,
-    modifier: Modifier = Modifier,
-    valueColor: Color = Saarthi.colors.fg,
-    onClick: (() -> Unit)? = null,
-) {
-    val c = Saarthi.colors
-    Column(
-        modifier
-            .card()
-            .then(if (onClick != null) Modifier.pressable(label = label, onClick = onClick) else Modifier)
-            .padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        IconWell(icon, well = well, ink = ink, size = 30.dp, radius = 10.dp, iconSize = 16.dp)
-        Eyebrow(label, color = c.muted)
-        Text(value, style = SType.headerTitle.copy(fontSize = 19.sp), color = valueColor, maxLines = 1)
-        Text(sub, style = SType.caption, color = c.subtle, maxLines = 2, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -436,16 +255,16 @@ internal fun DispatchSection(
                     dot = false,
                 )
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 FactBox(
                     stringResource(if (job.underway) R.string.dispatch_distance else R.string.dispatch_distance_planned),
                     (if (job.underway) job.actualDistanceKm else planned)?.let { "%,.0f km".format(it) } ?: "–",
-                    Modifier.weight(1f),
+                    Modifier.weight(1f).fillMaxHeight(),
                 )
                 FactBox(
                     stringResource(R.string.dispatch_stops),
                     job.stops.size.takeIf { it > 0 }?.toString() ?: "–",
-                    Modifier.weight(1f),
+                    Modifier.weight(1f).fillMaxHeight(),
                 )
             }
             job.notes?.takeIf { it.isNotBlank() }?.let { note ->
@@ -551,52 +370,19 @@ internal fun FactBox(label: String, value: String, modifier: Modifier = Modifier
     }
 }
 
-private class QuickAction(@StringRes val label: Int, val icon: String, val well: Color, val ink: Color, val go: () -> Unit)
-
-/** Nearby, fuel slip, safety check, notices — four square tiles. */
+/** Nearby, the safety check, notices and an expense slip: four round buttons. */
 @Composable
 internal fun QuickActions(
     checkOutstanding: Boolean,
+    unread: Int,
     actions: HomeActions,
     modifier: Modifier = Modifier,
 ) {
-    val c = Saarthi.colors
-    val items = listOf(
-        QuickAction(R.string.home_action_nearby, Lucide.mapPin, c.primarySoft, c.primary, actions.openNearby),
-        QuickAction(R.string.home_action_expense, Lucide.receipt, c.accentSoft, c.accent, actions.openExpense),
-        QuickAction(
-            R.string.home_action_check,
-            Lucide.shieldCheck,
-            c.successSoft,
-            c.success,
-            if (checkOutstanding) actions.openCheck else actions.checkNotNeeded,
-        ),
-        QuickAction(R.string.home_action_notices, Lucide.bell, c.infoSoft, c.info, actions.openNotices),
-    )
-    // As tall as the longest label needs, and all four the same height.
-    Row(modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        items.forEach { item ->
-            Column(
-                Modifier
-                    .weight(1f)
-                    .defaultMinSize(minHeight = 94.dp)
-                    .fillMaxHeight()
-                    .card()
-                    .pressable(onClick = item.go)
-                    .padding(horizontal = 4.dp, vertical = 12.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-            ) {
-                IconWell(item.icon, well = item.well, ink = item.ink, size = 42.dp)
-                Text(
-                    stringResource(item.label),
-                    style = SType.captionStrong.copy(lineHeight = 14.sp),
-                    color = c.fg,
-                    textAlign = TextAlign.Center,
-                    maxLines = 2,
-                )
-            }
-        }
+    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+        QuickCircle(Lucide.mapPin, stringResource(R.string.home_action_nearby), onClick = actions.openNearby)
+        QuickCircle(Lucide.shieldCheck, stringResource(R.string.home_action_check), onClick = if (checkOutstanding) actions.openCheck else actions.checkNotNeeded)
+        QuickCircle(Lucide.bell, stringResource(R.string.home_action_notices), count = unread, onClick = actions.openNotices)
+        QuickCircle(Lucide.camera, stringResource(R.string.home_action_expense), onClick = actions.openExpense)
     }
 }
 

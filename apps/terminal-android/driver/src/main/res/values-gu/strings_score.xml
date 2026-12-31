@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="score_title">મારો સ્કોર</string>
+    <string name="score_lead">તમારા ડ્રાઇવિંગનો સ્કોર કેવી રીતે બને છે, તમે શું મેળવ્યું છે અને આગળ શું છે.</string>
+    <string name="score_card_title">ડ્રાઇવર સ્કોર</string>
+    <string name="score_card_open">બેજ, સ્ટ્રીક અને તાજેતરના ફેરફાર</string>
+    <string name="score_out_of">100માંથી</string>
+    <string name="score_band_excellent">ઉત્તમ</string>
+    <string name="score_band_good">સારો</string>
+    <string name="score_band_fair">ઠીક</string>
+    <string name="score_band_at_risk">જોખમમાં</string>
+
+    <string name="score_category_safety">સલામતી</string>
+    <string name="score_category_reliability">વિશ્વસનીયતા</string>
+    <string name="score_category_timeliness">સમયપાલન</string>
+    <string name="score_category_compliance">નિયમપાલન</string>
+    <string name="score_category_vehicle_care">વાહનની સંભાળ</string>
+    <string name="score_loading">તમારો સ્કોર લોડ થઈ રહ્યો છે</string>
+
+    <string name="score_streak_title">સલામત ડ્રાઇવિંગ સ્ટ્રીક</string>
+    <plurals name="score_streak_trips">
+        <item quantity="one">સળંગ %1$d સલામત ટ્રિપ</item>
+        <item quantity="other">સળંગ %1$d સલામત ટ્રિપ</item>
+    </plurals>
+    <plurals name="score_streak_unit" tools:ignore="ImpliedQuantity">
+        <item quantity="one">સળંગ સલામત ટ્રિપ</item>
+        <item quantity="other">સળંગ સલામત ટ્રિપ</item>
+    </plurals>
+    <plurals name="score_streak_to_next">
+        <item quantity="one">%2$d સુધી પહોંચવા હજી %1$d સલામત ટ્રિપ.</item>
+        <item quantity="other">%2$d સુધી પહોંચવા હજી %1$d સલામત ટ્રિપ.</item>
+    </plurals>
+    <string name="score_streak_start">વધુ ઝડપ કે આંચકાવાળા ડ્રાઇવિંગ વિના એક ટ્રિપ પૂરી કરો અને તમારી સ્ટ્રીક શરૂ કરો.</string>
+    <string name="score_streak_top">બધા પડાવ પાર થઈ ગયા. આમ જ ચાલુ રાખો.</string>
+    <string name="score_streak_stop">%1$d ટ્રિપ</string>
+    <string name="score_streak_stop_reached">%1$d ટ્રિપ, પૂરી થઈ</string>
+    <string name="score_streak_stop_next">%1$d ટ્રિપ, આગલો પડાવ</string>
+
+    <string name="score_badges_title">બેજ</string>
+    <string name="score_badges_count">%2$dમાંથી %1$d મળ્યા</string>
+    <string name="score_badge_earned_on">%1$sના રોજ મળ્યો</string>
+    <string name="score_badge_locked">હજી મળ્યો નથી</string>
+    <string name="score_badge_progress">%1$d%% પૂરું</string>
+    <string name="score_badge_how">કેવી રીતે મળશે</string>
+    <string name="score_tier_gold">ગોલ્ડ</string>
+    <string name="score_tier_silver">સિલ્વર</string>
+    <string name="score_tier_bronze">બ્રોન્ઝ</string>
+
+    <string name="score_events_title">તાજેતરના ફેરફાર</string>
+    <string name="score_events_empty">તમારા સ્કોરમાં હજી કોઈ ફેરફાર થયો નથી.</string>
+    <string name="score_dispute">વાંધો નોંધાવો</string>
+    <string name="score_dispute_pending">તપાસ ચાલુ છે</string>
+    <string name="score_dispute_accepted">મંજૂર, પૉઇન્ટ પાછા મળ્યા</string>
+    <string name="score_dispute_rejected">મંજૂર ન થયો</string>
+    <string name="score_dispute_note">ફ્લીટ મેનેજર: %1$s</string>
+    <string name="score_dispute_title">આ કપાત સામે વાંધો નોંધાવો</string>
+    <string name="score_dispute_body">શું થયું હતું તે તમારા ફ્લીટ મેનેજરને જણાવો. તેઓ સંમત થાય તો પૉઇન્ટ પાછા મળશે.</string>
+    <string name="score_dispute_label">શું થયું હતું</string>
+    <string name="score_dispute_hint">ઓછામાં ઓછા 10 અક્ષર</string>
+    <string name="score_dispute_send">મારી ફ્લીટને મોકલો</string>
+    <string name="score_dispute_sending">મોકલાઈ રહ્યું છે…</string>
+    <string name="score_dispute_sent">તમારા ફ્લીટ મેનેજરને મોકલી દીધું.</string>
+    <string name="score_dispute_failed">વાંધો મોકલી શકાયો નહીં. થોડી વારમાં ફરી પ્રયાસ કરો.</string>
+
+    <string name="score_failed">તમારો સ્કોર મળી શક્યો નહીં. થોડી વારમાં ફરી પ્રયાસ કરો.</string>
+    <string name="score_offline">તમે ઑફલાઇન છો. સિગ્નલ મળતાં જ તમારો સ્કોર દેખાશે.</string>
+</resources>

@@ -34,7 +34,7 @@
     <string name="papers_not_on_phone">এখনও এই ফোনে নেই</string>
 
     <string name="papers_open_action">খুলুন</string>
-    <string name="papers_opening">%1$s খোলা হচ্ছে।</string>
+    <string name="driver_papers_opening">%1$s খোলা হচ্ছে।</string>
     <string name="papers_not_saved">এটা এখনও এই ফোনে নেই। সিগন্যাল আছে এমন জায়গায় একবার খুলুন, তারপর এটা ফোনে থেকে যাবে।</string>
     <string name="papers_no_viewer">এই ফোনে এই ধরনের ফাইল খোলার কিছু নেই। একটি PDF বা ছবি দেখার অ্যাপ ইনস্টল করে আবার চেষ্টা করুন।</string>
 
@@ -75,7 +75,7 @@
     <string name="papers_photos_none">এই গাড়ির এখনও কোনো ছবি নেই।</string>
     <string name="papers_photo_alt">গাড়ির ছবি</string>
     <string name="papers_qr_none">QR স্টিকারটি দেখানো গেল না। সিগন্যাল আছে এমন জায়গায় আবার খুলুন।</string>
-    <string name="papers_qr_body">এই কোড স্ক্যান করলে Saarthi-তে এই গাড়িটি খোলে।</string>
+    <string name="papers_qr_body">এই কোড স্ক্যান করলে Vahak-তে এই গাড়িটি খোলে।</string>
     <string name="papers_register_title">RTO রেজিস্টার</string>
     <string name="papers_valid_till">%1$s পর্যন্ত বৈধ</string>
     <string name="papers_till">%1$s পর্যন্ত</string>
@@ -92,18 +92,18 @@
     <string name="papers_rc_permit">পারমিট</string>
     <string name="papers_rc_national_permit">ন্যাশনাল পারমিট</string>
     <string name="papers_rc_owner">মালিক</string>
-    <string name="papers_rc_registered">রেজিস্ট্রেশনের তারিখ</string>
+    <string name="driver_papers_rc_registered">রেজিস্ট্রেশনের তারিখ</string>
     <string name="papers_rc_status">অবস্থা</string>
     <string name="papers_rc_class">শ্রেণি</string>
     <string name="papers_rc_fuel">জ্বালানি</string>
     <string name="papers_rc_colour">রং</string>
-    <string name="papers_rc_made">তৈরির তারিখ</string>
-    <string name="papers_rc_chassis">চেসিস নম্বর</string>
-    <string name="papers_rc_engine">ইঞ্জিন নম্বর</string>
-    <string name="papers_rc_rto">রেজিস্ট্রেশন কর্তৃপক্ষ</string>
+    <string name="driver_papers_rc_made">তৈরির তারিখ</string>
+    <string name="driver_papers_rc_chassis">চেসিস নম্বর</string>
+    <string name="driver_papers_rc_engine">ইঞ্জিন নম্বর</string>
+    <string name="driver_papers_rc_rto">রেজিস্ট্রেশন কর্তৃপক্ষ</string>
     <string name="papers_rc_seats">সিট</string>
     <string name="papers_rc_weight">মোট ওজন</string>
-    <string name="papers_rc_financer">ফাইন্যান্স করেছে</string>
+    <string name="driver_papers_rc_financer">ফাইন্যান্স করেছে</string>
     <string name="papers_rc_blacklist">ব্ল্যাকলিস্ট</string>
     <string name="papers_rc_note">শুধু দেখার জন্য RTO রেকর্ডের একটি কপি। গাড়ি চালানোর সময় আসল RC বা তার DigiLocker কপি সঙ্গে রাখুন।</string>
     <string name="papers_licence_title">ড্রাইভিং লাইসেন্স</string>

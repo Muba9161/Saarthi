@@ -7,7 +7,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,35 +34,35 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.saarthi.design.BottomSheet
+import com.saarthi.design.BrandSpinner
+import com.saarthi.design.Ease
+import com.saarthi.design.Garland
+import com.saarthi.design.LinkButton
+import com.saarthi.design.NoticeCard
+import com.saarthi.design.NoticeTone
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.StepBar
+import com.saarthi.design.StepScreen
+import com.saarthi.design.page
+import com.saarthi.design.rise
+import com.saarthi.design.stagger
 import com.saarthi.driver.R
 import com.saarthi.driver.network.DriverApi
 import com.saarthi.driver.ui.DriverViewModel
-import com.saarthi.driver.ui.common.LanguageSheetContent
-import com.saarthi.driver.ui.design.BottomSheet
-import com.saarthi.driver.ui.design.BrandSpinner
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.NoticeCard
-import com.saarthi.driver.ui.design.NoticeTone
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.StepBar
-import com.saarthi.driver.ui.design.StepScreen
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.design.stagger
+import com.saarthi.phone.LanguageSheetContent
 
 /** Where a signed-out driver is: the welcome, a sign-in step, or a registration step. */
 internal enum class AuthStep {
-    WELCOME, EMAIL, PASSWORD, NAME, MOBILE, LICENCE, ACCOUNT, FLEET, REVIEW, EMAIL_CODE;
+    WELCOME, SIGN_IN, NAME, LICENCE, ACCOUNT, FLEET, REVIEW, EMAIL_CODE;
 
     /** Where Back goes from here. */
     val previous: AuthStep
         get() = when (this) {
-            WELCOME, EMAIL, NAME -> WELCOME
-            PASSWORD -> EMAIL
-            MOBILE -> NAME
-            LICENCE -> MOBILE
+            WELCOME, SIGN_IN -> WELCOME
+            NAME -> SIGN_IN
+            LICENCE -> NAME
             ACCOUNT -> LICENCE
             FLEET -> ACCOUNT
             REVIEW -> FLEET
@@ -96,7 +95,7 @@ internal class AuthForm {
  * are still the same two calls, and the server is still the authority on both.
  */
 @Composable
-fun SignedOutFlow(viewModel: DriverViewModel) {
+fun SignedOutFlow(viewModel: DriverViewModel, garland: Garland? = null) {
     val busy by viewModel.busy.collectAsState()
     val error by viewModel.error.collectAsState()
     var step by rememberSaveable { mutableStateOf(AuthStep.WELCOME) }
@@ -135,31 +134,18 @@ fun SignedOutFlow(viewModel: DriverViewModel) {
             when (shown) {
                 null -> WorkingScreen(creating)
                 AuthStep.WELCOME -> WelcomeScreen(
-                    onSignIn = {
+                    onStart = {
                         creating = false
-                        go(AuthStep.EMAIL)
-                    },
-                    onCreate = {
-                        creating = true
-                        go(AuthStep.NAME)
+                        go(AuthStep.SIGN_IN)
                     },
                     onLanguage = { languageOpen = true },
+                    garland = garland,
                 )
-                AuthStep.EMAIL -> EmailStep(
-                    form = form,
-                    onBack = { go(AuthStep.WELCOME, false) },
-                    onContinue = { go(AuthStep.PASSWORD) },
-                    onCreate = {
-                        creating = true
-                        go(AuthStep.NAME)
-                    },
-                )
-                AuthStep.PASSWORD -> PasswordStep(
+                AuthStep.SIGN_IN -> SignInScreen(
                     form = form,
                     error = error,
                     notice = forgotNotice,
                     sendingForgot = sendingForgot,
-                    onBack = { go(AuthStep.EMAIL, false) },
                     onSignIn = {
                         creating = false
                         viewModel.signIn(form.email, form.password)
@@ -171,6 +157,11 @@ fun SignedOutFlow(viewModel: DriverViewModel) {
                             result.onSuccess { msg -> forgotNotice = msg }
                         }
                     },
+                    onCreate = {
+                        creating = true
+                        go(AuthStep.NAME)
+                    },
+                    onLanguage = { languageOpen = true },
                 )
                 AuthStep.EMAIL_CODE -> codeSent?.let { sent ->
                     EmailCodeStep(
@@ -210,7 +201,7 @@ fun SignedOutFlow(viewModel: DriverViewModel) {
                     onGo = { next, ahead -> go(next, ahead) },
                     onSignIn = {
                         creating = false
-                        go(AuthStep.EMAIL)
+                        go(AuthStep.SIGN_IN)
                     },
                     onCreate = {
                         sendingCode = true
@@ -233,17 +224,18 @@ fun SignedOutFlow(viewModel: DriverViewModel) {
     }
 }
 
+/** Name and mobile, licence, email and password, fleet, and a look over it all. */
+internal const val REGISTER_STEPS = 5
+
 /**
- * The frame every sign-in and registration step shares: the step bar, an
- * eyebrow, a big heading, a sentence, then the step's own fields, with the
- * primary action held at the bottom of the screen.
+ * The frame every registration step shares: the bar with the step it is and its
+ * rail, a big heading, a sentence, then the step's own fields, with the primary
+ * action held at the bottom of the screen.
  */
 @Composable
 internal fun AuthStepFrame(
-    total: Int,
     current: Int,
-    barLabel: String,
-    eyebrow: String,
+    stepLabel: String,
     title: String,
     onBack: () -> Unit,
     lead: String? = null,
@@ -251,23 +243,23 @@ internal fun AuthStepFrame(
     content: @Composable ColumnScope.() -> Unit,
 ) {
     val c = Saarthi.colors
-    StepScreen(padding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 28.dp)) {
-        StepBar(total = total, current = current, label = barLabel, onBack = onBack)
+    StepScreen(padding = PaddingValues(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 24.dp)) {
+        StepBar(total = REGISTER_STEPS, current = current, label = stepLabel, onBack = onBack, title = stringResource(R.string.welcome_create))
         // The middle scrolls, so a small phone with the keyboard open still
         // reaches every field; the button stays pinned beneath it.
         Column(
             Modifier
                 .weight(1f)
+                .padding(bottom = 12.dp)
                 .verticalScroll(rememberScrollState()),
         ) {
             Column(
-                Modifier.padding(top = 32.dp),
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+                Modifier.padding(top = 38.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Eyebrow(eyebrow, Modifier.rise(stagger(1)), color = c.primary)
-                Text(title, style = SType.display, color = c.fg, modifier = Modifier.rise(stagger(2)))
+                Text(title, style = SType.display, color = c.fg, modifier = Modifier.rise(stagger(1)))
                 lead?.let {
-                    Text(it, style = SType.lead, color = c.muted, modifier = Modifier.rise(stagger(3)))
+                    Text(it, style = SType.lead, color = c.fg.copy(alpha = 0.84f), modifier = Modifier.rise(stagger(2)))
                 }
             }
             content()
@@ -290,7 +282,7 @@ private fun WorkingScreen(creating: Boolean) {
     Column(
         Modifier
             .fillMaxSize()
-            .background(c.canvas)
+            .page()
             .padding(horizontal = 32.dp, vertical = 40.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(28.dp, Alignment.CenterVertically),
@@ -312,7 +304,7 @@ private fun WorkingScreen(creating: Boolean) {
     }
 }
 
-/** "New to Humsafar? Create an account" — the other door, as a sentence. */
+/** "New to Vahak? Create an account" — the other door, as a sentence. */
 @Composable
 internal fun OtherDoor(prompt: String, action: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Row(

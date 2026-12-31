@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rides_live_yours">तुंदा सफ़र</string>
+    <string name="rides_along_title">कन्नै सफ़र</string>
+    <string name="rides_along_detail">कैब, ऑटो जां कुसै होर दी गड्डी च सफ़र करा करदे ओ? परिवार तुसेंगी लाइव दिक्खी सकदा ऐ.</string>
+    <string name="rides_along_on">तुंदा सफ़र शेयर होआ करदा ऐ</string>
+    <string name="rides_along_on_detail">दिक्खने जां शेयर बंद करने आस्तै टैप करो</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_text_paired">%1$s चे लोकेशन आणि गाडीची माहिती पाठवली जात आहे.</string>
+    <string name="service_text_unpaired">कोणत्याही गाडीशी जोडलेले नाही.</string>
+    <string name="service_text_off_shift">%1$s शी जोडलेले आहे. शिफ्ट मंजूर होईपर्यंत काहीही पाठवले जाणार नाही.</string>
+    <string name="service_text_camera_road">रस्त्याचा कॅमेरा लाइव्ह आहे. %1$s ची माहिती पाठवली जात आहे.</string>
+    <string name="service_text_camera_cabin">केबिनचा कॅमेरा लाइव्ह आहे. %1$s ची माहिती पाठवली जात आहे.</string>
+    <string name="service_action_stop">थांबवा</string>
+</resources>

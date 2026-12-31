@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- What the splash opens on, as in SplashScreen.kt and on Vahak's website. -->
+    <color name="vahak_dawn">#F3EFEC</color>
+
+    <!-- The top of the night every screen after the splash is drawn on. -->
+    <color name="vahak_night">#2A2B2F</color>
+</resources>

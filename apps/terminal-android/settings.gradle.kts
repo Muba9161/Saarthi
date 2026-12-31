@@ -32,19 +32,23 @@ dependencyResolutionManagement {
 // customer's vehicle — and a shared build would make every terminal release
 // wait on the test app compiling.
 /*
- * Three projects, not one.
+ * Two apps, and the modules they are made of.
  *
- * `:core` is the job — telemetry, map, cockpit, checklist, trips, updates — and
- * the two apps are the ways a person reaches it. A tablet is paired to a truck
- * by a fitter and identifies its driver on arrival; a phone is signed in to by
- * the driver, who then scans the truck. Everything after that point is the same
- * work, and it is written once.
+ * `:core` is the job: telemetry, map, cockpit, checklist, trips, updates. A
+ * tablet is paired to a vehicle by a fitter; a phone is signed in to by a
+ * person. Everything after that point is the same work, written once.
  *
- * The alternative was a second copy of eighteen thousand lines, which would
- * have diverged at the first bug fixed in only one of them.
+ * `:terminal` is the tablet's app. `:vahak` is the phone's: one app for
+ * everybody, opening the owner's screens (`:owner`) or the driver's
+ * (`:driver`) by the account that signs in. Both draw with `:design` and
+ * share the phone's own choices (language, appearance, App lock) in `:phone`,
+ * and neither knows the other exists.
  */
 rootProject.name = "saarthi-android"
 include(":core")
 include(":terminal")
+include(":design")
+include(":phone")
 include(":driver")
-
+include(":owner")
+include(":vahak")

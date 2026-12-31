@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="people_gate_drivers_title">तुस इस कारोबार आस्तै गड्डी चलांदे ओ</string>
+    <string name="people_gate_drivers_lead">ट्रिप, कागज़ ते सड़क ड्राइवर स्क्रीन पर न. इस्सै खाते कन्नै उʼनेंगी खोह्लो.</string>
+    <string name="people_driver_screens">ड्राइवर स्क्रीन</string>
+    <string name="people_driver_screens_detail">गड्डी चुनो ते चलाना शुरू करो</string>
+    <string name="people_driver_screens_open">ड्राइवर स्क्रीन खोह्लो</string>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App lock and the language list, the same on every side of the app. -->
+<resources>
+    <string name="lock_prompt_title">Unlock Vahak</string>
+    <string name="lock_prompt_subtitle">Use your fingerprint, face or screen lock</string>
+    <string name="lock_locked">Locked</string>
+    <string name="lock_welcome">Welcome back, %1$s</string>
+    <string name="lock_body">Vahak opens with your fingerprint, face or screen lock.</string>
+    <string name="lock_unlock">Unlock</string>
+    <string name="language_phone_default">Phone default</string>
+    <string name="language_phone_default_sub">Follows your phone</string>
+    <string name="language_sheet_title">Choose a language</string>
+    <string name="language_sheet_blurb">Vahak will speak this language on this phone.</string>
+</resources>

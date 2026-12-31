@@ -52,20 +52,20 @@ import androidx.compose.ui.unit.sp
 import com.saarthi.core.network.NearbyPlaceDto
 import com.saarthi.core.network.PlaceMatchDto
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Brand
-import com.saarthi.driver.ui.design.Ease
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.InlineSpinner
-import com.saarthi.driver.ui.design.LineIcon
-import com.saarthi.driver.ui.design.LinkButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.MapInk
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.Skeleton
-import com.saarthi.driver.ui.design.bottomRule
-import com.saarthi.driver.ui.design.brandGradient
-import com.saarthi.driver.ui.design.pressable
+import com.saarthi.design.Brand
+import com.saarthi.design.Ease
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.InlineSpinner
+import com.saarthi.design.LineIcon
+import com.saarthi.design.LinkButton
+import com.saarthi.design.Lucide
+import com.saarthi.design.MapInk
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.Skeleton
+import com.saarthi.design.bottomRule
+import com.saarthi.design.brandGradient
+import com.saarthi.design.pressable
 import com.saarthi.driver.ui.shift.nearby.NearbyViewModel.Listing
 import com.saarthi.driver.ui.shift.nearby.NearbyViewModel.Reason
 
@@ -122,7 +122,7 @@ internal fun NearbyPanel(
         Row(
             Modifier
                 .fillMaxWidth()
-                .padding(start = 20.dp, end = 20.dp, top = 12.dp),
+                .padding(start = 22.dp, end = 22.dp, top = 12.dp),
             verticalAlignment = Alignment.Bottom,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -166,7 +166,7 @@ internal fun NearbyPanel(
                 .weight(1f)
                 .verticalScroll(rememberScrollState())
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(start = 20.dp, end = 20.dp, top = 12.dp, bottom = 28.dp),
+                .padding(start = 22.dp, end = 22.dp, top = 12.dp, bottom = 28.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             if (routeFailed) Note(stringResource(R.string.toast_route_failed))
@@ -217,7 +217,7 @@ private fun KindTiles(kind: ServiceKind, count: Int?, onKind: (ServiceKind) -> U
         Modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, top = 14.dp, bottom = 4.dp),
+            .padding(start = 22.dp, end = 22.dp, top = 14.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         ServiceKind.entries.forEach { option ->
@@ -332,7 +332,7 @@ private fun FeaturedCard(kind: ServiceKind, index: Int, row: NearbyRow, busy: Bo
                 Eyebrow(row.whereWord(), color = onCard.copy(alpha = 0.72f))
                 Text(place.name, style = SType.headerTitle, color = onCard, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
-            Number(index, onCard, Brand.navy, size = 28.dp)
+            Number(index, onCard, Brand.night, size = 28.dp)
         }
         place.detail().takeIf { it.isNotBlank() }?.let {
             Text(it, style = SType.smallStrong, color = onCard.copy(alpha = 0.9f), maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -376,8 +376,8 @@ private fun FeaturedCard(kind: ServiceKind, index: Int, row: NearbyRow, busy: Bo
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (busy) InlineSpinner(Brand.navy, size = 16.dp) else LineIcon(Lucide.navigation, size = 17.dp, color = Brand.navy, stroke = 2.2f)
-                Text(stringResource(R.string.nearby_navigate), style = SType.bodyStrong, color = Brand.navy)
+                if (busy) InlineSpinner(Brand.night, size = 16.dp) else LineIcon(Lucide.navigation, size = 17.dp, color = Brand.night, stroke = 2.2f)
+                Text(stringResource(R.string.nearby_navigate), style = SType.bodyStrong, color = Brand.night)
             }
         }
     }

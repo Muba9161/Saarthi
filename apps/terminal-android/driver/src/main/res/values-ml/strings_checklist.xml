@@ -35,8 +35,8 @@
     <string name="checklist_back_to_check">പരിശോധനയിലേക്ക് മടങ്ങുക</string>
     <string name="checklist_send_failed_title">പരിശോധന അയച്ചില്ല</string>
     <string name="checklist_send_offline">നിങ്ങൾ ഓഫ്‌ലൈനാണ്. നിങ്ങളുടെ ഉത്തരങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ട് - സിഗ്നൽ കിട്ടുമ്പോൾ വീണ്ടും ശ്രമിക്കുക.</string>
-    <string name="checklist_send_failed">Saarthi-ക്ക് നിങ്ങളുടെ ഫ്ലീറ്റുമായി ബന്ധപ്പെടാനായില്ല. നിങ്ങളുടെ ഉത്തരങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ട്, വീണ്ടും ശ്രമിച്ചാൽ മതി.</string>
+    <string name="checklist_send_failed">Vahak-ക്ക് നിങ്ങളുടെ ഫ്ലീറ്റുമായി ബന്ധപ്പെടാനായില്ല. നിങ്ങളുടെ ഉത്തരങ്ങൾ സൂക്ഷിച്ചിട്ടുണ്ട്, വീണ്ടും ശ്രമിച്ചാൽ മതി.</string>
     <string name="checklist_load_failed_title">ചെക്ക്‌ലിസ്റ്റ് ലോഡ് ആയില്ല</string>
     <string name="checklist_load_offline">നിങ്ങൾ ഓഫ്‌ലൈനാണ്. സിഗ്നൽ കിട്ടുമ്പോൾ വീണ്ടും ശ്രമിക്കുക.</string>
-    <string name="checklist_load_failed">ഈ വാഹനത്തിന്റെ ചെക്ക്‌ലിസ്റ്റ് Saarthi-ക്ക് എടുക്കാനായില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
+    <string name="checklist_load_failed">ഈ വാഹനത്തിന്റെ ചെക്ക്‌ലിസ്റ്റ് Vahak-ക്ക് എടുക്കാനായില്ല. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.</string>
 </resources>

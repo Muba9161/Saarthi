@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="language_phone_default">ফোনের ডিফল্ট</string>
+    <string name="language_phone_default_sub">আপনার ফোনের ভাষা মেনে চলবে</string>
+    <string name="language_sheet_title">ভাষা বেছে নিন</string>
+    <string name="language_sheet_blurb">এই ফোনে বাহক এই ভাষায় কথা বলবে।</string>
+    <string name="lock_welcome">আবার স্বাগত, %1$s</string>
+    <string name="lock_body">বাহক আপনার আঙুলের ছাপ, মুখ বা স্ক্রিন লক দিয়ে খোলে।</string>
+    <string name="lock_prompt_title">বাহক আনলক করুন</string>
+    <string name="lock_prompt_subtitle">আপনার আঙুলের ছাপ, মুখ বা স্ক্রিন লক ব্যবহার করুন</string>
+    <string name="lock_locked">লক করা আছে</string>
+    <string name="lock_unlock">আনলক করুন</string>
+</resources>

@@ -13,7 +13,7 @@ import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.saarthi.core.domain.TerminalState
-import com.saarthi.driver.SaarthiDriverApp
+import com.saarthi.driver.DriverApp
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
@@ -31,7 +31,7 @@ import kotlinx.coroutines.launch
  */
 class CarHomeScreen(carContext: CarContext) : Screen(carContext) {
 
-    private val app = carContext.applicationContext as SaarthiDriverApp
+    private val app = DriverApp.from(carContext)
 
     init {
         /*
@@ -66,7 +66,7 @@ class CarHomeScreen(carContext: CarContext) : Screen(carContext) {
             )
         ) {
             CarSummary.Availability.SignedOut ->
-                return signedOut("Sign in to Saarthi on your phone to get started.")
+                return signedOut("Sign in to Vahak on your phone to get started.")
 
             CarSummary.Availability.NoVehicle ->
                 return signedOut(
@@ -80,7 +80,7 @@ class CarHomeScreen(carContext: CarContext) : Screen(carContext) {
                      * approve them first, was the half that never arrived.
                      */
                     "Scan the vehicle's code or type its number on your phone. " +
-                        "Saarthi follows once approved.",
+                        "Vahak follows once approved.",
                 )
 
             is CarSummary.Availability.Ready -> availability.registrationNumber
@@ -123,7 +123,7 @@ class CarHomeScreen(carContext: CarContext) : Screen(carContext) {
             .build()
 
         return ListTemplate.Builder()
-            .setTitle("Saarthi")
+            .setTitle("Vahak")
             .setSingleList(items)
             .setHeaderAction(Action.APP_ICON)
             /*
@@ -172,7 +172,7 @@ class CarHomeScreen(carContext: CarContext) : Screen(carContext) {
     /** Nothing to show, and the fix is on the phone. */
     private fun signedOut(message: String): Template =
         MessageTemplate.Builder(message)
-            .setTitle("Saarthi")
+            .setTitle("Vahak")
             .setHeaderAction(Action.APP_ICON)
             .setIcon(CarIcon.APP_ICON)
             .build()

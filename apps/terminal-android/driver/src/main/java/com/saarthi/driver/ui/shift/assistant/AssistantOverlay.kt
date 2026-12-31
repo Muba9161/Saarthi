@@ -13,11 +13,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
@@ -37,12 +35,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -56,15 +49,15 @@ import com.saarthi.core.data.AssistantUi
 import com.saarthi.core.domain.AssistantState
 import com.saarthi.core.ui.CockpitVoice
 import com.saarthi.core.ui.TerminalViewModel
+import com.saarthi.design.AlwaysDark
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.ScreenBar
+import com.saarthi.design.page
+import com.saarthi.design.pressable
+import com.saarthi.design.rise
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.AlwaysDark
-import com.saarthi.driver.ui.design.BrandLockup
-import com.saarthi.driver.ui.design.CircleButton
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.pressable
-import com.saarthi.driver.ui.design.rise
 import kotlinx.coroutines.delay
 
 /**
@@ -181,11 +174,11 @@ private fun AssistantScreen(
     Column(
         Modifier
             .fillMaxSize()
-            .drawBehind { drawNightSky() }
+            .page()
             .windowInsetsPadding(WindowInsets.statusBars)
             .windowInsetsPadding(WindowInsets.navigationBars)
             .imePadding()
-            .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
+            .padding(start = 22.dp, end = 22.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         AssistantHeader(onClose)
@@ -264,49 +257,16 @@ private fun AssistantScreen(
     }
 }
 
-/** The logo, Saarthi's name, and close. */
+/** Close, and Saarthi's name. */
 @Composable
 private fun AssistantHeader(onClose: () -> Unit) {
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .height(56.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        BrandLockup(height = 52.dp, plated = true)
-        Text(stringResource(R.string.assistant_title), style = SType.headerTitle, color = Saarthi.colors.fg, modifier = Modifier.weight(1f))
-        CircleButton(
-            Lucide.close,
-            stringResource(R.string.action_close),
-            onClose,
-            background = Color.White.copy(alpha = 0.1f),
-            elevated = false,
-            stroke = 2f,
-        )
-    }
+    ScreenBar(
+        stringResource(R.string.assistant_title),
+        onClose,
+        backIcon = Lucide.close,
+        backLabel = stringResource(R.string.action_close),
+    )
 }
-
-/**
- * The design's ground: `radial-gradient(120% 70% at 50% 30%, #17193A, #0B0B12 70%)`.
- * An ellipse, drawn as a circle under a vertical scale.
- */
-private fun DrawScope.drawNightSky() {
-    drawRect(SkyEdge)
-    val centre = Offset(size.width / 2f, size.height * 0.3f)
-    val radiusX = size.width * 1.2f
-    val radiusY = size.height * 0.7f
-    scale(scaleX = 1f, scaleY = radiusY / radiusX, pivot = centre) {
-        drawCircle(
-            Brush.radialGradient(0f to SkyCentre, 0.7f to SkyEdge, center = centre, radius = radiusX),
-            radius = radiusX,
-            center = centre,
-        )
-    }
-}
-
-private val SkyCentre = Color(0xFF17193A)
-private val SkyEdge = Color(0xFF0B0B12)
 
 /** How often the media volume is looked at while the assistant is open. */
 private const val VOLUME_CHECK_MS = 1_500L

@@ -8,7 +8,7 @@
     <string name="fuel_photograph">पर्ची दी फ़ोटो खिच्चो</string>
     <string name="fuel_taking">फ़ोटो खिच्ची जा करदी ऐ…</string>
     <string name="fuel_photo_first">पैह्लें पर्ची दी फ़ोटो खिच्चो - अंकड़ें दा सबूत ओह्ये ऐ.</string>
-    <string name="fuel_camera_needed">पर्ची दी फ़ोटो खिच्चने आस्तै हमसफ़र गी कैमरे दी लोड़ ऐ. कैमरे दी इजाज़त देओ, फ्ही वापस आओ.</string>
+    <string name="fuel_camera_needed">पर्ची दी फ़ोटो खिच्चने आस्तै वाहक गी कैमरे दी लोड़ ऐ. कैमरे दी इजाज़त देओ, फ्ही वापस आओ.</string>
     <string name="fuel_open_settings">सेटिंग खोह्लो</string>
     <string name="fuel_photo_alt">जेह्ड़ी पर्ची दी तुसें फ़ोटो खिच्ची</string>
     <string name="fuel_retake">फ्ही खिच्चो</string>
@@ -27,7 +27,7 @@
 
     <!-- Expense slips -->
     <string name="expense_title">खर्चे दी पर्ची</string>
-    <string name="expense_lead">कोई बी पर्ची — तेल, टोल, पार्किंग, मरम्मत, खाना — उसदी फ़ोटो खिच्चो ते लिखो जे कितना लग्गा. हून कागज़ संभालने दी लोड़ नेईं.</string>
+    <string name="expense_lead">कोई बी पर्ची (तेल, टोल, पार्किंग, मरम्मत, खाना) उसदी फ़ोटो खिच्चो ते लिखो जे कितना लग्गा. हून कागज़ संभालने दी लोड़ नेईं.</string>
     <string name="expense_step_details">जानकारी</string>
     <string name="expense_kind_label">एह् कुस चीज़ आस्तै हा?</string>
     <string name="expense_cat_fuel">तेल</string>

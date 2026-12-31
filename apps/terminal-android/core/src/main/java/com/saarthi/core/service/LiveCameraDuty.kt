@@ -81,7 +81,7 @@ internal class LiveCameraDuty(
 
         val batch = Batch.of(commands)
         batch.replaced.forEach { acknowledge(it, "Replaced by a later camera command.") }
-        batch.unsupported.forEach { acknowledge(it, "Humsafar does not carry out ${it.type}.") }
+        batch.unsupported.forEach { acknowledge(it, "Vahak does not carry out ${it.type}.") }
 
         // Its own coroutine: a start takes seconds to connect, and a stop that
         // arrives meanwhile must not queue behind it.

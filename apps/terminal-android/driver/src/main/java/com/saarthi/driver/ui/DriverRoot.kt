@@ -19,30 +19,33 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.ui.TerminalViewModel
+import com.saarthi.design.Ease
+import com.saarthi.design.Garland
+import com.saarthi.design.splash.SplashScreen
 import com.saarthi.driver.data.DriverPreferences
 import com.saarthi.driver.ui.auth.SignedOutFlow
 import com.saarthi.driver.ui.auth.UnlockScreen
-import com.saarthi.driver.ui.design.Ease
 import com.saarthi.driver.ui.ride.ChooseRoleScreen
 import com.saarthi.driver.ui.ride.RideReporting
+import com.saarthi.driver.ui.ride.share.SHARE_POLL_MS
 import com.saarthi.driver.ui.ride.share.ShareOverScreen
 import com.saarthi.driver.ui.ride.share.ShareSetupScreen
 import com.saarthi.driver.ui.ride.share.ShareVehicleScreen
 import com.saarthi.driver.ui.ride.share.SharingScreen
 import com.saarthi.driver.ui.shift.ShiftShell
 import com.saarthi.driver.ui.shift.adapter.AdapterSheet
-import com.saarthi.driver.ui.splash.SplashScreen
 import com.saarthi.driver.ui.splash.UnreachableScreen
 import com.saarthi.driver.ui.start.ApprovedScreen
 import com.saarthi.driver.ui.start.ArrivalPhotoScreen
 import com.saarthi.driver.ui.start.AwaitingApprovalScreen
 import com.saarthi.driver.ui.start.ChooseVehicleScreen
 import com.saarthi.driver.ui.start.RejectedScreen
-import com.saarthi.driver.ui.update.AppUpdateHost
+import com.saarthi.driver.ui.start.ShiftAccess
 import kotlinx.coroutines.delay
 
 /**
- * The whole of the driver app, as one surface.
+ * The driver's side of Vahak, as one surface; signed out, it is the way in for
+ * everybody.
  *
  * Which screen shows is derived from where the driver is, never from navigation
  * history — the same rule the fitted terminal follows. A driver approved onto a
@@ -54,21 +57,10 @@ fun DriverRoot(
     driver: DriverViewModel,
     cockpit: TerminalViewModel,
     preferences: DriverPreferences,
+    /** What hangs over the welcome screen on a festival day. */
+    garland: Garland? = null,
 ) {
     val stage by driver.stage.collectAsState()
-
-    /*
-     * The splash holds for at least a moment.
-     *
-     * A session usually restores in well under a second, which would flash the
-     * logo and cut it off mid-stroke. Holding it until the lockup has drawn
-     * itself is the difference between a brand moment and a flicker.
-     */
-    var splashDone by rememberSaveable { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        delay(SPLASH_MIN_MS)
-        splashDone = true
-    }
 
     /*
      * The fleet's yes, celebrated once.
@@ -133,6 +125,9 @@ fun DriverRoot(
         }
     }
 
+    // Location, the reporting service and a screen that stays on: for somebody driving, never at launch.
+    ShiftAccess(stage)
+
     // The rider's phone shares its position for exactly as long as the share is on.
     RideReporting(stage)
 
@@ -158,22 +153,22 @@ fun DriverRoot(
     val fleet by driver.fleet.collectAsState()
 
     val slide = with(LocalDensity.current) { 48.dp.roundToPx() }
-    val shown: DriverViewModel.Stage =
-        if (!splashDone) DriverViewModel.Stage.Restoring else stage
     val obdSetup by driver.obdSetup.collectAsState()
 
     Box(Modifier.fillMaxSize()) {
         AnimatedContent(
-            targetState = shown::class,
+            targetState = stage,
             transitionSpec = {
                 (slideInHorizontally(tween(550, easing = Ease.out)) { slide } + fadeIn(tween(550, easing = Ease.out))) togetherWith
                     fadeOut(tween(220))
             },
             label = "driver-stage",
-        ) { _ ->
-            when (val current = shown) {
-                is DriverViewModel.Stage.Restoring -> SplashScreen()
-                is DriverViewModel.Stage.SignedOut -> SignedOutFlow(driver)
+            // News within a stage redraws it in place; only a new stage slides in.
+            contentKey = { it::class },
+        ) { current ->
+            when (current) {
+                is DriverViewModel.Stage.Restoring -> SplashScreen(garland, opening = false)
+                is DriverViewModel.Stage.SignedOut -> SignedOutFlow(driver, garland)
                 is DriverViewModel.Stage.Unreachable -> UnreachableScreen(driver)
                 is DriverViewModel.Stage.Locked -> UnlockScreen(driver, current.methods)
                 is DriverViewModel.Stage.ChooseRole ->
@@ -206,23 +201,14 @@ fun DriverRoot(
          * driver is standing at it, with the same sheet the shift uses later.
          */
         AdapterSheet(visible = obdSetup, cockpit = cockpit, onClose = driver::dismissObdSetup)
-
-        // A newer Humsafar, offered over whichever screen is up — after the splash.
-        if (splashDone) AppUpdateHost()
     }
 }
-
-/** Long enough for the lockup to trace and flood in. */
-private const val SPLASH_MIN_MS = 2_200L
 
 /** How often to ask whether the fleet has decided. */
 private const val APPROVAL_POLL_MS = 5_000L
 
 /** How often an unreachable session tries again on its own. */
 private const val UNREACHABLE_RETRY_MS = 15_000L
-
-/** How often a shared ride asks whether it is still on. */
-private const val SHARE_POLL_MS = 30_000L
 
 /**
  * How often an unpaired phone on shift tries the vehicle again. Slower than

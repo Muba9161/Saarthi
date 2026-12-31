@@ -22,18 +22,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.saarthi.core.domain.TerminalState
 import com.saarthi.core.ui.TerminalViewModel
+import com.saarthi.design.ButtonTone
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.Hint
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.SaarthiButton
+import com.saarthi.design.SegmentedControl
+import com.saarthi.design.headerClearance
+import com.saarthi.design.rise
+import com.saarthi.design.tabBarClearance
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.ButtonTone
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.Hint
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.SaarthiButton
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.SegmentedControl
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.shift.headerClearance
-import com.saarthi.driver.ui.shift.tabBarClearance
 import kotlinx.coroutines.delay
 
 /**
@@ -120,7 +120,7 @@ fun TripsTab(
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, top = headerClearance(), bottom = tabBarClearance()),
+            .padding(start = 22.dp, end = 22.dp, top = headerClearance(), bottom = tabBarClearance()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         val c = Saarthi.colors

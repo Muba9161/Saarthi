@@ -60,6 +60,10 @@ object CoreConfig {
     var mapStyleUrl: String = "https://tiles.openfreemap.org/styles/liberty"
         private set
 
+    /** The basemap in the light look, for an app that follows Phone, Light or Dark. */
+    var mapStyleUrlLight: String = "https://tiles.openfreemap.org/styles/liberty"
+        private set
+
     /**
      * This app's package name.
      *
@@ -111,6 +115,7 @@ object CoreConfig {
         debug: Boolean,
         developerTools: Boolean,
         allowSimulation: Boolean,
+        mapStyleUrlLight: String = mapStyleUrl,
     ) {
         this.host = host
         this.applicationId = applicationId
@@ -118,6 +123,7 @@ object CoreConfig {
         this.versionCode = versionCode
         this.defaultApiUrl = defaultApiUrl
         this.mapStyleUrl = mapStyleUrl
+        this.mapStyleUrlLight = mapStyleUrlLight
         this.debug = debug
         this.developerTools = developerTools
         this.allowSimulation = allowSimulation

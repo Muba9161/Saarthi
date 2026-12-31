@@ -22,13 +22,13 @@ import androidx.compose.ui.unit.sp
 import com.saarthi.core.network.LicenceCardDto
 import com.saarthi.core.network.VirtualRcDto
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.StatusPill
-import com.saarthi.driver.ui.design.brandGradient
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.design.topRule
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.StatusPill
+import com.saarthi.design.brandGradient
+import com.saarthi.design.card
+import com.saarthi.design.topRule
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneId
@@ -76,7 +76,7 @@ internal fun RegisterLine(validUntil: String, modifier: Modifier = Modifier) {
     Row(
         modifier
             .fillMaxWidth()
-            .card(radius = 16.dp, elevated = false)
+            .card(radius = 18.dp, elevated = false)
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -151,18 +151,18 @@ internal fun VirtualRcCard(rc: VirtualRcDto, modifier: Modifier = Modifier) {
 
         RecordSection(R.string.papers_rc_details) {
             Field(R.string.papers_rc_owner, rc.ownerName)
-            Field(R.string.papers_rc_registered, prettyDate(rc.registrationDate))
+            Field(R.string.driver_papers_rc_registered, prettyDate(rc.registrationDate))
             Field(R.string.papers_rc_status, rc.registrationStatus)
             Field(R.string.papers_rc_class, listOfNotNull(rc.vehicleClass, rc.bodyType).joinToString(" · ").ifBlank { null })
             Field(R.string.papers_rc_fuel, listOfNotNull(rc.fuelType, rc.emissionNorms).joinToString(" · ").ifBlank { null })
             Field(R.string.papers_rc_colour, rc.color)
-            Field(R.string.papers_rc_made, rc.manufacturedOn)
-            Field(R.string.papers_rc_chassis, rc.chassisNumber)
-            Field(R.string.papers_rc_engine, rc.engineNumber)
-            Field(R.string.papers_rc_rto, rc.rto)
+            Field(R.string.driver_papers_rc_made, rc.manufacturedOn)
+            Field(R.string.driver_papers_rc_chassis, rc.chassisNumber)
+            Field(R.string.driver_papers_rc_engine, rc.engineNumber)
+            Field(R.string.driver_papers_rc_rto, rc.rto)
             Field(R.string.papers_rc_seats, rc.seatingCapacity?.toString())
             Field(R.string.papers_rc_weight, rc.grossVehicleWeight?.let { "%,.0f kg".format(it) })
-            Field(R.string.papers_rc_financer, rc.financer)
+            Field(R.string.driver_papers_rc_financer, rc.financer)
             Field(R.string.papers_rc_blacklist, rc.blacklistStatus)
         }
 
@@ -229,7 +229,7 @@ internal fun RecordSection(@StringRes title: Int, rows: @Composable () -> Unit) 
     Column(
         Modifier
             .fillMaxWidth()
-            .card(radius = 20.dp)
+            .card(radius = 26.dp)
             .padding(horizontal = 16.dp, vertical = 6.dp),
     ) {
         Eyebrow(stringResource(title), Modifier.padding(top = 10.dp, bottom = 4.dp), color = Saarthi.colors.muted)

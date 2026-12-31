@@ -7,16 +7,16 @@
     <string name="adapter_connecting">%1$s-ലേക്ക് കണക്റ്റ് ചെയ്യുന്നു…</string>
     <string name="adapter_generic_name">അഡാപ്റ്റർ</string>
     <string name="adapter_failed">%1$s-ലേക്ക് കണക്റ്റ് ചെയ്യാനായില്ല. അത് കുത്തിയിട്ടുണ്ടെന്നും ഇഗ്നിഷൻ ഓൺ ആണെന്നും നോക്കി, വീണ്ടും തിരഞ്ഞെടുക്കുക.</string>
-    <string name="adapter_connected">കണക്റ്റ് ആയി. Saarthi ഈ വാഹനത്തിന്റെ എഞ്ചിൻ നേരിട്ട് വായിക്കുന്നു.</string>
+    <string name="adapter_connected">കണക്റ്റ് ആയി. Vahak ഈ വാഹനത്തിന്റെ എഞ്ചിൻ നേരിട്ട് വായിക്കുന്നു.</string>
     <string name="adapter_connected_note">ഓരോ തവണ വാഹനം സ്റ്റാർട്ട് ചെയ്യുമ്പോഴും ഇത് തനിയെ വീണ്ടും കണക്റ്റ് ആകും. ഒന്നും ഓഫാക്കേണ്ടതില്ല.</string>
-    <string name="adapter_engine_asleep">അഡാപ്റ്റർ കണക്റ്റ് ആയി, പക്ഷേ എഞ്ചിൻ ഇതുവരെ പ്രതികരിക്കുന്നില്ല. ഇഗ്നിഷൻ ഓണാക്കുക, Saarthi വായിക്കാൻ തുടങ്ങും.</string>
+    <string name="adapter_engine_asleep">അഡാപ്റ്റർ കണക്റ്റ് ആയി, പക്ഷേ എഞ്ചിൻ ഇതുവരെ പ്രതികരിക്കുന്നില്ല. ഇഗ്നിഷൻ ഓണാക്കുക, Vahak വായിക്കാൻ തുടങ്ങും.</string>
 
     <string name="adapter_no_radio_title">ഈ ഫോണിൽ ബ്ലൂടൂത്ത് ഇല്ല</string>
     <string name="adapter_no_radio_body">ഈ ഫോണിന് വാഹന അഡാപ്റ്ററുമായി കണക്റ്റ് ചെയ്യാനാവില്ല.</string>
     <string name="adapter_permission_title">ബ്ലൂടൂത്ത് അനുവദിക്കുക</string>
-    <string name="adapter_permission_body">അഡാപ്റ്ററുമായി സംസാരിക്കുന്നതിന് മുമ്പ് അടുത്തുള്ള ഉപകരണങ്ങളുമായി കണക്റ്റ് ചെയ്യാൻ ഹംസഫറിന് അനുമതി വേണം.</string>
+    <string name="adapter_permission_body">അഡാപ്റ്ററുമായി സംസാരിക്കുന്നതിന് മുമ്പ് അടുത്തുള്ള ഉപകരണങ്ങളുമായി കണക്റ്റ് ചെയ്യാൻ വാഹക്കിന് അനുമതി വേണം.</string>
     <string name="adapter_permission_allow">അനുവദിക്കുക</string>
-    <string name="adapter_permission_refused">അനുമതി നിഷേധിച്ചു. ഫോണിന്റെ സെറ്റിംഗ്സിൽ ഹംസഫറിന് അടുത്തുള്ള ഉപകരണങ്ങൾ (Nearby devices) അനുവദിക്കുക.</string>
+    <string name="adapter_permission_refused">അനുമതി നിഷേധിച്ചു. ഫോണിന്റെ സെറ്റിംഗ്സിൽ വാഹക്കിന് അടുത്തുള്ള ഉപകരണങ്ങൾ (Nearby devices) അനുവദിക്കുക.</string>
     <string name="adapter_open_app_settings">സെറ്റിംഗ്സ് തുറക്കുക</string>
     <string name="adapter_off_title">ബ്ലൂടൂത്ത് ഓഫ് ആണ്</string>
     <string name="adapter_off_body">അഡാപ്റ്ററുമായി കണക്റ്റ് ചെയ്യാൻ ബ്ലൂടൂത്ത് ഓണാക്കുക.</string>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The "+" in the bar and what it offers. -->
+    <string name="ui_quick_title">നിങ്ങൾക്ക് എന്താണ് ചെയ്യേണ്ടത്?</string>
+    <string name="ui_quick_add">ചേർക്കുക</string>
+    <string name="ui_quick_post">നിങ്ങളുടെ ആവശ്യം പോസ്റ്റ് ചെയ്യുക</string>
+    <string name="ui_quick_ask_detail">പറയുക അല്ലെങ്കിൽ എഴുതുക</string>
+    <string name="ui_quick_listing_detail">സാധനം, വില, സ്റ്റോക്ക്</string>
+    <string name="ui_quick_fuel_detail">പമ്പ് സ്ലിപ്പിന്റെ ഒരു ഫോട്ടോ</string>
+    <string name="ui_quick_trip_detail">വാഹനവും സ്ഥലവും തിരഞ്ഞെടുക്കുക</string>
+    <string name="ui_quick_paper">രേഖ അപ്‌ലോഡ് ചെയ്യുക</string>
+    <string name="ui_quick_paper_detail">ഇൻഷുറൻസ്, PUC, പെർമിറ്റ്</string>
+    <string name="ui_quick_driver_detail">അവരുടെ ഫോണിനുള്ള ലോഗിൻ</string>
+    <string name="ui_quick_service_detail">ബില്ലിന്റെ ഒരു ഫോട്ടോയിൽ നിന്ന്</string>
+</resources>

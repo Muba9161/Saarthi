@@ -9,13 +9,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.saarthi.driver.R
-import com.saarthi.driver.data.DriverPreferences
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SaarthiSwitch
-import com.saarthi.driver.ui.design.card
-import com.saarthi.driver.ui.lock.AppLockSession
-import com.saarthi.driver.ui.lock.canLockApp
-import com.saarthi.driver.ui.lock.confirmPerson
+import com.saarthi.design.Lucide
+import com.saarthi.design.SaarthiSwitch
+import com.saarthi.design.card
+import com.saarthi.phone.AppLockSession
+import com.saarthi.phone.PhonePreferences
+import com.saarthi.phone.canLockApp
+import com.saarthi.phone.confirmPerson
 
 /**
  * Sign-in and security: App lock, the same switch the owner app has.
@@ -26,7 +26,7 @@ import com.saarthi.driver.ui.lock.confirmPerson
  * itself has a screen lock, fingerprint or face set up.
  */
 @Composable
-internal fun SecurityCard(preferences: DriverPreferences, modifier: Modifier) {
+internal fun SecurityCard(preferences: PhonePreferences, modifier: Modifier) {
     val context = LocalContext.current
     val on by preferences.appLock.collectAsState()
     val available = remember { canLockApp(context) }

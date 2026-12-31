@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fuel_step_photo">फोटो</string>
+    <string name="fuel_step_saved">सेव्ह झाले</string>
+    <string name="fuel_step_label">पायरी %2$d पैकी %1$d: %3$s</string>
+    <string name="fuel_rear_camera">मागचा कॅमेरा</string>
+    <string name="fuel_frame_hint">संपूर्ण पावती चौकटीत बसवा.</string>
+    <string name="fuel_photograph">पावतीचा फोटो घ्या</string>
+    <string name="fuel_taking">फोटो घेत आहे…</string>
+    <string name="fuel_photo_first">आधी पावतीचा फोटो घ्या. तोच या आकड्यांचा पुरावा आहे.</string>
+    <string name="fuel_camera_needed">पावतीचा फोटो घेण्यासाठी वाहकला कॅमेरा हवा. कॅमेऱ्याची परवानगी द्या आणि मग परत या.</string>
+    <string name="fuel_open_settings">सेटिंग्ज उघडा</string>
+    <string name="fuel_photo_alt">तुम्ही फोटो घेतलेली पावती</string>
+    <string name="fuel_retake">पुन्हा फोटो घ्या</string>
+    <string name="fuel_litres">लिटर</string>
+    <string name="fuel_amount">दिलेली रक्कम (₹)</string>
+    <string name="fuel_pump">पंपाचे नाव</string>
+    <string name="fuel_odometer">ओडोमीटर (किमी)</string>
+    <string name="fuel_optional">ऐच्छिक</string>
+    <string name="fuel_rate">₹%1$.2f</string>
+    <string name="fuel_per_litre">म्हणजे लिटरला %1$s.</string>
+    <string name="fuel_save">ही पावती सेव्ह करा</string>
+    <string name="fuel_saving">सेव्ह करत आहे…</string>
+    <string name="fuel_saved_title">सेव्ह झाली</string>
+    <string name="fuel_saved_body">पावती आणि आकडे तुमच्या फ्लीटकडे पोहोचले. आता कागद टाकून दिला तरी चालेल.</string>
+    <string name="fuel_add_another">आणखी एक जोडा</string>
+
+    <string name="expense_title">खर्चाची पावती</string>
+    <string name="expense_lead">कोणत्याही पावतीचा फोटो घ्या (इंधन, टोल, पार्किंग, दुरुस्ती, जेवण) आणि किती खर्च आला ते टाका. आता कागद जपून ठेवायची गरज नाही.</string>
+    <string name="expense_step_details">तपशील</string>
+    <string name="expense_kind_label">हा खर्च कशासाठी होता?</string>
+    <string name="expense_cat_fuel">इंधन</string>
+    <string name="expense_cat_toll">टोल</string>
+    <string name="expense_cat_parking">पार्किंग</string>
+    <string name="expense_cat_repair">दुरुस्ती</string>
+    <string name="expense_cat_food">जेवण</string>
+    <string name="expense_cat_loading">लोडिंग</string>
+    <string name="expense_cat_challan">चलान</string>
+    <string name="expense_cat_other">इतर</string>
+    <string name="expense_vendor">कोणाला दिले</string>
+    <string name="expense_note">नोंद</string>
+</resources>

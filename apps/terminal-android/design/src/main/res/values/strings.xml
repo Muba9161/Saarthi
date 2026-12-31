@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The few words the shared design pieces say themselves. -->
+<resources>
+    <string name="action_back">Back</string>
+    <string name="sos">SOS</string>
+    <string name="sos_raise">Raise an emergency</string>
+    <string name="field_password">Password</string>
+    <string name="password_show">Show password</string>
+    <string name="password_hide">Hide password</string>
+    <string name="field_vehicle_number">Vehicle number</string>
+    <string name="pin_delete">Delete the last digit</string>
+    <string name="pin_progress">%1$d of %2$d digits entered</string>
+    <string name="plate_scan_action">Scan</string>
+</resources>

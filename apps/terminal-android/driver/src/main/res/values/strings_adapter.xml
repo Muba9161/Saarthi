@@ -8,16 +8,16 @@
     <string name="adapter_connecting">Connecting to %1$s…</string>
     <string name="adapter_generic_name">the adapter</string>
     <string name="adapter_failed">Could not connect to %1$s. Check it is plugged in and the ignition is on, then choose it again.</string>
-    <string name="adapter_connected">Connected. Saarthi is reading this vehicle\'s engine directly.</string>
+    <string name="adapter_connected">Connected. Vahak is reading this vehicle\'s engine directly.</string>
     <string name="adapter_connected_note">It will reconnect on its own each time you start the vehicle. There is nothing to switch off.</string>
-    <string name="adapter_engine_asleep">The adapter is connected, but the engine is not answering yet. Turn the ignition on and Saarthi will start reading it.</string>
+    <string name="adapter_engine_asleep">The adapter is connected, but the engine is not answering yet. Turn the ignition on and Vahak will start reading it.</string>
 
     <string name="adapter_no_radio_title">No Bluetooth on this phone</string>
     <string name="adapter_no_radio_body">This phone cannot connect to a vehicle adapter.</string>
     <string name="adapter_permission_title">Allow Bluetooth</string>
-    <string name="adapter_permission_body">Humsafar needs permission to connect to nearby devices before it can talk to the adapter.</string>
+    <string name="adapter_permission_body">Vahak needs permission to connect to nearby devices before it can talk to the adapter.</string>
     <string name="adapter_permission_allow">Allow</string>
-    <string name="adapter_permission_refused">Permission was refused. Allow Nearby devices for Humsafar in your phone\'s settings.</string>
+    <string name="adapter_permission_refused">Permission was refused. Allow Nearby devices for Vahak in your phone\'s settings.</string>
     <string name="adapter_open_app_settings">Open settings</string>
     <string name="adapter_off_title">Bluetooth is off</string>
     <string name="adapter_off_body">Turn Bluetooth on to connect to the adapter.</string>

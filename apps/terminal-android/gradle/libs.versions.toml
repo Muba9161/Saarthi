@@ -24,6 +24,12 @@ mlkitBarcode = "17.3.0"
 # the Latin model is fetched once by Play services instead of adding megabytes
 # to every per-ABI driver APK downloaded over mobile data.
 mlkitTextRecognition = "19.0.1"
+# Reading a paper's number and dates. The bundled build, so an upload is read
+# offline and at once, on any phone.
+mlkitPapers = "16.0.1"
+# Push notifications. Set up from build settings rather than google-services.json, so a
+# build with no Firebase project still compiles and simply has push switched off.
+firebaseBom = "33.7.0"
 okhttp = "4.12.0"
 serialization = "1.7.3"
 securityCrypto = "1.1.0-alpha06"
@@ -84,6 +90,9 @@ androidx-camera-view = { group = "androidx.camera", name = "camera-view", versio
 play-services-location = { group = "com.google.android.gms", name = "play-services-location", version.ref = "playServicesLocation" }
 mlkit-barcode-scanning = { group = "com.google.mlkit", name = "barcode-scanning", version.ref = "mlkitBarcode" }
 mlkit-text-recognition = { group = "com.google.android.gms", name = "play-services-mlkit-text-recognition", version.ref = "mlkitTextRecognition" }
+mlkit-papers-text = { group = "com.google.mlkit", name = "text-recognition", version.ref = "mlkitPapers" }
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-messaging = { group = "com.google.firebase", name = "firebase-messaging" }
 
 maplibre-android = { group = "org.maplibre.gl", name = "android-sdk", version.ref = "maplibre" }
 coil-compose = { group = "io.coil-kt", name = "coil-compose", version.ref = "coil" }

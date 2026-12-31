@@ -21,14 +21,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.saarthi.core.network.PaperFolderDto
 import com.saarthi.core.network.PapersWalletDto
 import com.saarthi.core.ui.TerminalViewModel
+import com.saarthi.design.Eyebrow
+import com.saarthi.design.Lucide
+import com.saarthi.design.SType
+import com.saarthi.design.Saarthi
+import com.saarthi.design.headerClearance
+import com.saarthi.design.rise
+import com.saarthi.design.tabBarClearance
 import com.saarthi.driver.R
-import com.saarthi.driver.ui.design.Eyebrow
-import com.saarthi.driver.ui.design.Lucide
-import com.saarthi.driver.ui.design.SType
-import com.saarthi.driver.ui.design.Saarthi
-import com.saarthi.driver.ui.design.rise
-import com.saarthi.driver.ui.shift.headerClearance
-import com.saarthi.driver.ui.shift.tabBarClearance
 
 /**
  * Papers — every document a checkpoint might ask for, filed in the same
@@ -57,7 +57,7 @@ fun PapersTab(cockpit: TerminalViewModel) {
         Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(start = 20.dp, end = 20.dp, top = headerClearance(), bottom = tabBarClearance()),
+            .padding(start = 22.dp, end = 22.dp, top = headerClearance(), bottom = tabBarClearance()),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         val c = Saarthi.colors

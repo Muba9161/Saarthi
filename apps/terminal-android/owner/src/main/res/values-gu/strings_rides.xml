@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rides_live_yours">તમારી મુસાફરી</string>
+    <string name="rides_along_title">સાથે મુસાફરી</string>
+    <string name="rides_along_detail">કૅબ, ઑટો કે બીજા કોઈના વાહનમાં મુસાફરી કરો છો? પરિવાર તમને લાઇવ જોઈ શકે છે.</string>
+    <string name="rides_along_on">તમારી મુસાફરી શેર થઈ રહી છે</string>
+    <string name="rides_along_on_detail">જોવા કે શેર કરવાનું બંધ કરવા ટૅપ કરો</string>
+</resources>

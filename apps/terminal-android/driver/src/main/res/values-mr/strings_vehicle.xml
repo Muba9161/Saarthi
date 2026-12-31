@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vehicle_sheet_title">गाडीची माहिती</string>
+    <string name="vehicle_live_title">गाडीचा लाइव्ह डेटा</string>
+    <string name="vehicle_live_battery">बॅटरी</string>
+    <string name="vehicle_live_load">लोड</string>
+    <string name="vehicle_unit_volts">V</string>
+    <string name="vehicle_codes_none">बिघाड कोड · एकही नाही</string>
+    <string name="vehicle_codes_unread">बिघाड कोड · ॲडॅप्टर जोडलेला असेल तेव्हाच वाचता येतात</string>
+    <plurals name="vehicle_codes_found">
+        <item quantity="one">बिघाड कोड · %1$d सापडला</item>
+        <item quantity="other">बिघाड कोड · %1$d सापडले</item>
+    </plurals>
+
+    <string name="vehicle_passport_title">गाडीचा पासपोर्ट</string>
+    <string name="vehicle_row_registration">नोंदणी क्रमांक</string>
+    <string name="vehicle_row_type">प्रकार</string>
+    <string name="vehicle_row_make">कंपनी आणि मॉडेल</string>
+    <string name="vehicle_row_year">वर्ष</string>
+    <string name="vehicle_row_fuel">इंधन</string>
+    <string name="vehicle_row_capacity">क्षमता</string>
+    <string name="vehicle_row_fleet">फ्लीट</string>
+    <string name="vehicle_capacity_value">%1$s टन</string>
+    <string name="vehicle_odometer_value">%1$s किमी</string>
+    <string name="vehicle_fuel_electric">इलेक्ट्रिक</string>
+    <string name="vehicle_fuel_hybrid">हायब्रिड</string>
+    <string name="vehicle_fuel_lng">LNG</string>
+
+    <string name="vehicle_you_title">तुम्ही</string>
+    <string name="vehicle_row_name">नाव</string>
+    <string name="vehicle_row_licence_class">लायसन्सचा वर्ग</string>
+    <string name="vehicle_row_licence">लायसन्स</string>
+    <string name="vehicle_row_profile">प्रोफाइल</string>
+    <string name="vehicle_row_trips">ट्रिप</string>
+    <string name="vehicle_licence_valid">%1$s पर्यंत वैध</string>
+    <string name="vehicle_licence_expiring">%1$s ला मुदत संपते</string>
+    <string name="vehicle_licence_expired">%1$s ला मुदत संपली</string>
+    <string name="vehicle_licence_pending">पडताळणी बाकी आहे</string>
+    <string name="vehicle_licence_no_expiry">मुदतीची नोंद नाही</string>
+    <string name="vehicle_licence_rejected">नाकारले</string>
+    <string name="vehicle_profile_pending">बाकी आहे</string>
+    <string name="vehicle_profile_submitted">पाठवले</string>
+    <string name="vehicle_profile_under_review">तपासणी सुरू आहे</string>
+    <string name="vehicle_profile_verified">पडताळणी झाली</string>
+    <string name="vehicle_profile_rejected">नाकारले</string>
+    <string name="vehicle_profile_expired">मुदत संपली</string>
+    <string name="vehicle_profile_suspended">थांबवले आहे</string>
+
+    <string name="vehicle_problems_title">कळवलेल्या अडचणी</string>
+    <string name="vehicle_report_open">अडचण कळवा</string>
+    <string name="vehicle_report_label">काय बिघडले आहे?</string>
+    <string name="vehicle_report_send">तुमच्या फ्लीटला पाठवा</string>
+    <string name="vehicle_report_sending">पाठवत आहे…</string>
+    <string name="vehicle_report_failed">ते पाठवता आले नाही. सिग्नल तपासा आणि पुन्हा प्रयत्न करा.</string>
+    <string name="vehicle_issue_engine">इंजिन</string>
+    <string name="vehicle_issue_tyre">टायर</string>
+    <string name="vehicle_issue_brake">ब्रेक</string>
+    <string name="vehicle_issue_electrical">इलेक्ट्रिकल</string>
+    <string name="vehicle_issue_accident">अपघात</string>
+    <string name="vehicle_issue_body">बॉडी</string>
+    <string name="vehicle_issue_other">इतर</string>
+    <string name="vehicle_issue_status_open">खुली</string>
+    <string name="vehicle_issue_status_acknowledged">दखल घेतली</string>
+    <string name="vehicle_issue_status_in_progress">काम सुरू आहे</string>
+    <string name="vehicle_issue_status_resolved">सोडवली</string>
+    <string name="vehicle_issue_status_dismissed">रद्द केली</string>
+    <string name="vehicle_issue_head">%1$s · %2$s</string>
+    <string name="vehicle_issues_none">या गाडीसाठी काहीही कळवलेले नाही.</string>
+    <string name="vehicle_issues_offline">तुम्ही ऑफलाइन आहात, त्यामुळे आधी कळवलेल्या अडचणी आणता आल्या नाहीत.</string>
+</resources>
