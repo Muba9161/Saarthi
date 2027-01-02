@@ -8,7 +8,7 @@ import { STAGE } from '../imagery';
 import { cn } from '@/lib/utils';
 import { DRIVER_APP_MOMENTS, type DriverAppMoment } from './moments';
 import { AppDownload } from '../app-downloads/app-download';
-import { DRIVER_APP } from '@/features/app-downloads/public-apps';
+import { VAHAK_APP } from '@/features/app-downloads/public-apps';
 import { PhoneFrame } from './phone-frame';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -19,7 +19,7 @@ const MOMENT_MS = 6000;
 const SCREEN_ID = 'driver-app-screen';
 
 /**
- * Humsafar, the driver app, walked through one moment of a shift at a time.
+ * Vahak's driver side, walked through one moment of a shift at a time.
  *
  * The other half of the loop the command centre shows: everything the office
  * sees arrives because a phone in a cab sent it. So the band is about that
@@ -79,11 +79,11 @@ export function DriverAppSection() {
           <SectionHeading
             align="start"
             onDark
-            eyebrow="Humsafar · the driver app"
-            title="Every driver gets a humsafar"
-            body="Humsafar means fellow traveller, and that is the job: one app that walks a driver from the yard gate to the last kilometre, while the office sees every step of it."
+            eyebrow="Vahak · for the driver"
+            title="A companion for every driver"
+            body="Vahak opens to the driver's screens the moment a driver signs in: one app that walks them from the yard gate to the last kilometre, while the office sees every step of it."
           />
-          <AppDownload app={DRIVER_APP} onDark className="mt-8" />
+          <AppDownload app={VAHAK_APP} onDark className="mt-8" />
         </div>
 
         <Reveal

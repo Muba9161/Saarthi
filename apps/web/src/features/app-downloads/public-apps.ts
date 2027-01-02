@@ -2,9 +2,9 @@ import { queryOptions } from '@tanstack/react-query';
 import { absoluteApiUrl, api } from '@/lib/api-client';
 
 /**
- * The phone apps offered as direct downloads.
+ * The phone app offered as a direct download.
  *
- * One place says where each app's public endpoint is and what it is called, so
+ * One place says where the app's public endpoint is and what it is called, so
  * no two screens can point at different builds.
  */
 
@@ -17,32 +17,32 @@ export interface PublicAppRelease {
 }
 
 export interface PublicApp {
-  id: 'driver' | 'owner';
+  id: 'vahak';
   /** The public lookup; the APK itself is at `${path}/download`. */
   path: string;
   name: string;
   /** What the phone's home screen calls it, where that is not `name`. */
   installedAs?: string;
-  /** Who it is for, so a visitor knows which of the two to take. */
+  /** Who it is for. */
   role: string;
 }
 
-export const DRIVER_APP: PublicApp = {
-  id: 'driver',
+/**
+ * VorldX Vahak: the one phone app.
+ *
+ * Owners and drivers install the same app, and the account they sign in with
+ * decides which screens open. It ships under the identity the driver app was
+ * released with — so it is served from the driver endpoint, and a phone that
+ * already had the driver app is offered this one as an ordinary update.
+ */
+export const VAHAK_APP: PublicApp = {
+  id: 'vahak',
   path: '/driver-app/public',
-  name: 'Humsafar',
-  role: 'For whoever is driving',
+  name: 'VorldX Vahak',
+  role: 'For owners and drivers alike',
 };
 
-export const OWNER_APP: PublicApp = {
-  id: 'owner',
-  path: '/owner-app/public',
-  name: 'Vahak owner app',
-  installedAs: 'VorldX Saarthi',
-  role: 'For owners, customers and sellers',
-};
-
-export const PUBLIC_APPS: readonly PublicApp[] = [DRIVER_APP, OWNER_APP];
+export const PUBLIC_APPS: readonly PublicApp[] = [VAHAK_APP];
 
 /**
  * The newest published build of one app, or `null` when there is none.

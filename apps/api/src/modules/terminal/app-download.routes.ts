@@ -25,14 +25,14 @@ export interface DownloadableApp {
 
 export const DRIVER_APP: DownloadableApp = {
   applicationId: DRIVER_APPLICATION_ID,
-  fileStem: 'humsafar',
-  missingMessage: 'No Humsafar release has been published yet. Ask your fleet administrator.',
+  fileStem: 'vahak',
+  missingMessage: 'No Vahak release has been published yet. Ask your fleet administrator.',
 };
 
 export const OWNER_APP: DownloadableApp = {
   applicationId: OWNER_APPLICATION_ID,
   fileStem: 'vorldx-saarthi',
-  missingMessage: 'No Vahak release has been published yet.',
+  missingMessage: 'No owner app release has been published.',
 };
 
 /**

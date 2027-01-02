@@ -16,9 +16,13 @@
   background: #242424;
 }
 
-.app-cards .app-humsafar {
-  background: #ff6200;
-  color: #170900;
+.app-cards.app-cards-one {
+  grid-template-columns: minmax(0, 560px);
+  justify-content: center;
+}
+
+.app-cards .app-vahak {
+  border-top: 4px solid #ff6200;
 }
 
 .app-cards small {
@@ -47,10 +51,6 @@
   line-height: 1.4;
 }
 
-.app-cards .app-humsafar li {
-  border-color: #17090038;
-}
-
 .app-download {
   margin-top: auto;
   padding-top: 28px;
@@ -58,11 +58,6 @@
 
 .app-download .btn {
   width: 100%;
-}
-
-.app-humsafar .btn {
-  background: #170900;
-  color: #fff;
 }
 
 .app-download p {

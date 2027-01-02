@@ -10,7 +10,7 @@ import {
 import { APP_SCREEN } from '../imagery';
 
 /**
- * One moment of a driver's shift, as Humsafar shows it.
+ * One moment of a driver's shift, as Vahak shows it.
  *
  * Every claim here is read off the screen it sits beside, captured from the
  * running app. Nothing describes a feature the screenshot does not show, so
@@ -33,11 +33,11 @@ export const DRIVER_APP_MOMENTS: readonly DriverAppMoment[] = [
   {
     id: 'welcome',
     title: 'Says hello in your language',
-    body: 'Humsafar opens in English or हिन्दी and explains itself in three short cards before it asks for anything.',
+    body: 'Vahak opens in English or हिन्दी and explains itself in three short cards before it asks for anything.',
     tag: 'English · हिन्दी',
     tagIcon: Languages,
     screen: APP_SCREEN.welcome,
-    alt: 'Humsafar welcome screen reading "Scan. Get approved. Drive." with Sign in and Create an account buttons.',
+    alt: 'Vahak welcome screen reading "Scan. Get approved. Drive." with Sign in and Create an account buttons.',
   },
   {
     id: 'quick-login',
@@ -69,7 +69,7 @@ export const DRIVER_APP_MOMENTS: readonly DriverAppMoment[] = [
   {
     id: 'on-shift',
     title: 'Live to the fleet, one tap from help',
-    body: 'While the trip runs, Humsafar reports to the fleet, finds fuel, mechanics, tyres and parking by road distance, turns a photo into a fuel slip, and keeps SOS in reach.',
+    body: 'While the trip runs, Vahak reports to the fleet, finds fuel, mechanics, tyres and parking by road distance, turns a photo into a fuel slip, and keeps SOS in reach.',
     tag: 'SOS always in reach',
     tagIcon: Siren,
     screen: APP_SCREEN.onShift,

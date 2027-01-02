@@ -171,7 +171,7 @@ export const te: Catalogue = {
     'నేను VorldX Saarthi సేవా నిబంధనలు మరియు గోప్యతా విధానానికి అంగీకరిస్తున్నాను.',
   'Terms of Service': 'సేవా నిబంధనలు',
   'Privacy Policy': 'గోప్యతా విధానం',
-  'Get the apps': 'యాప్‌లను పొందండి',
+  'Get the app': 'యాప్‌లను పొందండి',
   'Association name': 'సంఘం పేరు',
   'Travel business name': 'ట్రావెల్ వ్యాపార పేరు',
 

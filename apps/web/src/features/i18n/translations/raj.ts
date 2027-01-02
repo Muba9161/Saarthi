@@ -177,7 +177,7 @@ export const raj: Catalogue = {
     'म्हैं VorldX Saarthi री सेवा सरतां अर गोपनीयता नीति सूं सहमत हूं।',
   'Terms of Service': 'सेवा री सरतां',
   'Privacy Policy': 'गोपनीयता नीति',
-  'Get the apps': 'ऐप्स लेवो',
+  'Get the app': 'ऐप्स लेवो',
   'Association name': 'एसोसिएशन रो नाम',
   'Travel business name': 'ट्रैवल धंधै रो नाम',
 

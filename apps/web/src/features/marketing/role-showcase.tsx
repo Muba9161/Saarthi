@@ -7,7 +7,7 @@ import { Section, SectionHeading } from './marketing-chrome';
 import { ROLE_PORTRAIT } from './imagery';
 import { ROLE_SHOWCASE, type RoleShowcase } from './feature-catalogue';
 import { AppDownload } from './app-downloads/app-download';
-import { OWNER_APP } from '@/features/app-downloads/public-apps';
+import { VAHAK_APP } from '@/features/app-downloads/public-apps';
 import { cn } from '@/lib/utils';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -179,12 +179,13 @@ export function RoleShowcaseSection() {
         body="A haul touches a fleet owner, a driver, a supplier and a customer - and often an association too. Each opens their own screens over the same record, so nobody re-enters what somebody else already typed."
       />
 
-      {/* Every account in this band except the driver signs in to the owner
-          app, so its download sits here, as Humsafar's sits in the next band. */}
+      {/* One app for every account in this band and the next: owners,
+          customers, sellers, operators, associations and drivers all sign in
+          to Vahak, and it opens to their own screens. */}
       <AppDownload
-        app={OWNER_APP}
-        label="Download VorldX Saarthi"
-        audience="For fleet owners, customers, sellers, travel operators and associations. Drivers use Humsafar, just below."
+        app={VAHAK_APP}
+        label="Download VorldX Vahak"
+        audience="One app for fleet owners, customers, sellers, travel operators, associations and drivers. Sign in and it opens to your screens."
         align="center"
         className="mt-8"
       />
